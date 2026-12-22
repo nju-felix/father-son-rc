@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<text x="18" y="23" fill="#163451" font-weight="700" font-size="10" text-anchor="start">我设计的未来飞机</text>
+<text x="400" y="22" fill="#046d6b" font-weight="700" font-size="5" text-anchor="end">FS–01    /    W01     •     外观设计师  __________________</text>
+<text x="18" y="37" fill="#506981" font-weight="400" font-size="5" text-anchor="start">先给飞机起名字，画出座舱、机徽和色带。把纸举远一点，试试看能不能认出哪一面朝上。</text>
+<path d="M18 45L402 45" fill="none" stroke="#046d6b" stroke-width="0.5" stroke-dasharray="none"/>
+<text x="110" y="58" fill="#046d6b" font-weight="700" font-size="6" text-anchor="middle">上面</text>
+<polygon points="106.64,68.0 102.44,79.2 102.44,126.80000000000001 108.32,198.20000000000002 111.68,198.20000000000002 117.56,126.80000000000001 117.56,79.2 113.36,68.0" stroke="#163451" stroke-width=".38" fill="white"/>
+<rect x="25.999999999999986" y="101.6" width="168.00000000000003" height="30.800000000000004" stroke="#163451" stroke-width=".35" fill="white"/>
+<rect x="76.4" y="178.60000000000002" width="67.2" height="19.6" stroke="#163451" stroke-width=".35" fill="white"/>
+<rect x="32.999999999999986" y="126.52000000000001" width="49.00000000000001" height="5.880000000000001" stroke="#163451" stroke-width=".35" fill="white"/>
+<rect x="76.4" y="192.32" width="29.400000000000002" height="5.880000000000001" stroke="#163451" stroke-width=".35" fill="white"/>
+<rect x="138.0" y="126.52000000000001" width="49.00000000000001" height="5.880000000000001" stroke="#163451" stroke-width=".35" fill="white"/>
+<rect x="114.2" y="192.32" width="29.400000000000002" height="5.880000000000001" stroke="#163451" stroke-width=".35" fill="white"/>
+<path d="M110 170.2L110 198.20000000000002" fill="none" stroke="#163451" stroke-width="1" stroke-dasharray="none"/>
+<text x="110" y="214" fill="#506981" font-weight="500" font-size="4.6" text-anchor="middle">左、右翼尖用不同颜色。</text>
+<text x="310" y="58" fill="#046d6b" font-weight="700" font-size="6" text-anchor="middle">下面</text>
+<rect x="226.0" y="101.6" width="168.00000000000003" height="30.800000000000004" stroke="#163451" stroke-width=".35" fill="white"/>
+<rect x="276.4" y="178.60000000000002" width="67.2" height="19.6" stroke="#163451" stroke-width=".35" fill="white"/>
+<rect x="233.0" y="126.52000000000001" width="49.00000000000001" height="5.880000000000001" stroke="#163451" stroke-width=".35" fill="white"/>
+<rect x="276.4" y="192.32" width="29.400000000000002" height="5.880000000000001" stroke="#163451" stroke-width=".35" fill="white"/>
+<rect x="338.0" y="126.52000000000001" width="49.00000000000001" height="5.880000000000001" stroke="#163451" stroke-width=".35" fill="white"/>
+<rect x="314.2" y="192.32" width="29.400000000000002" height="5.880000000000001" stroke="#163451" stroke-width=".35" fill="white"/>
+<polygon points="306.64,68.0 302.44,79.2 302.44,126.80000000000001 308.32,198.20000000000002 311.68,198.20000000000002 317.56,126.80000000000001 317.56,79.2 313.36,68.0" stroke="#163451" stroke-width=".38" fill="white"/>
+<text x="310" y="214" fill="#506981" font-weight="500" font-size="4.6" text-anchor="middle">给下面画醒目的深色宽条。</text>
+<path d="M210 61L210 217" fill="none" stroke="#506981" stroke-width="0.25" stroke-dasharray="2,2"/>
+<text x="18" y="237" fill="#046d6b" font-weight="700" font-size="5.5" text-anchor="start">飞机的名字</text>
+<path d="M55 238L158 238" fill="none" stroke="#163451" stroke-width="0.33" stroke-dasharray="none"/>
+<text x="18" y="258" fill="#046d6b" font-weight="700" font-size="5.5" text-anchor="start">我想用的三种颜色</text>
+<rect x="77" y="248" width="25" height="15" stroke="#163451" stroke-width=".35" fill="white"/>
+<rect x="108" y="248" width="25" height="15" stroke="#163451" stroke-width=".35" fill="white"/>
+<rect x="139" y="248" width="25" height="15" stroke="#163451" stroke-width=".35" fill="white"/>
+<text x="18" y="282" fill="#506981" font-weight="400" font-size="4.3" text-anchor="start">机头朝上    /    这是涂装纸，不用于切割。</text>
+<text x="199" y="242" fill="#046d6b" font-weight="700" font-size="5.5" text-anchor="start">我的机徽</text>
+<rect x="232" y="229" width="63" height="54" stroke="#163451" stroke-width=".35" fill="white"/>
+<text x="310" y="242" fill="#046d6b" font-weight="700" font-size="5.5" text-anchor="start">爸爸的挑战</text>
+<text x="310" y="256" fill="#506981" font-weight="400" font-size="5" text-anchor="start">看我画的图，找一找</text>
+<text x="310" y="267" fill="#506981" font-weight="400" font-size="5" text-anchor="start">机头、机尾和左边的机翼。</text>
+</svg>
