@@ -2,9 +2,9 @@
 
 一起设计和制作一架可维修的电动遥控固定翼飞机。第一架 FS-01 用于基础飞行验证，后续再研究可更换机翼与特技机。
 
-**进度**　FS-01 v0.1 总体布局草案，尚未制造或试飞。
+**进度**　FS-01 v0.1 总体布局草案；已确定首架实做方向为**单发中推 6 通道 Su-27**（通用电子件可复用）。
 
-[下一步 · 机身试件](docs/next.md) ｜ [历次 Agent 沟通纪要](docs/conversations.md) ｜ [试验记录](docs/log.md) ｜ [生成计划与比价表](tools/README.md)
+[下一步 · 机身试件](docs/next.md) ｜ [Su-27 6通采购清单](planning/Su-27-6ch-shopping.md) ｜ [Su-27 3D 架构与接线图](design/Su-27/su27-6ch-3d.html) ｜ [历次 Agent 沟通纪要](docs/conversations.md) ｜ [试验记录](docs/log.md) ｜ [生成计划与比价表](tools/README.md)
 
 ![机械龙候选涂装概念图](docs/dragon.png)
 
