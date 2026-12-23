@@ -14,6 +14,8 @@
 
 下载 HTML 后使用支持 WebGL 2 的浏览器打开。先点「分解」看三张板怎么合拢，再看「电池舱」和「尾推」。设备尺寸和孔位需按实物复核。尾锥与桨盘尚未验证净空。
 
+**可选机头试样**　[原版与圆润版 3D 对照](design/Su-27-Twin/Su27-PP5-nose.html?raw=true) ｜ [采购入口与 1:1 鼻套外形](design/Su-27-Twin/Su27-PP5-nose-guide.pdf) ｜ [材料与试装说明](design/Su-27-Twin/studio/round/README.md)。保留原纸样，试装鼻套后全长约 1200 mm。
+
 **当前图纸 PP5 R2**　900 × 500 × 5 mm 魔术板用三留一。A、B 各切一侧翼身和垂尾，C 切机头与附件。先打印第 1 页复量 100 mm 方框，再切试片。接头承载和尾锥与桨盘的间隙仍需实测。
 
 [排版、尺寸与拼接说明](design/Su-27-Twin/README.md) ｜ [家用 A4 1:1 纸样 · 24 页](design/Su-27-Twin/Su27-PP5-A4.pdf) ｜ [图文店整板 1:1 纸样 · 3 页](design/Su-27-Twin/Su27-PP5-900x500.pdf)
