@@ -2,13 +2,15 @@
 
 一起设计和制作一架可维修的电动遥控固定翼飞机。首架实做采用 Su-27 Twin，FS-01 保留为早期布局研究。
 
-**进度**　90 cm 双发尾推 Su-27 已进入备料阶段。12 月 23 日的 5 笔订单共 21 行商品，含运费 1,300.57 元，其中已付 1,174.57 元、待付 126.00 元。仅统计本批截图，未验收。
+**进度**　90 cm 双发尾推 Su-27 已完成分板排样，待试装。12 月 23 日的 5 笔订单共 21 行商品，含运费 1,300.57 元，其中已付 1,174.57 元、待付 126.00 元。仅统计本批截图，未验收。
 
 [实购明细与核查项](planning/Su-27-Twin-90cm-purchases.md) ｜ [Excel 采购账本](planning/Su-27-Twin-90cm-purchases.xlsx)
 
-**切板前先复核**　实购板材 900 × 500 mm，无法整片容纳 1160 mm 机长的纸样。分件布局及接头尚待确认。
+**当前图纸 PP5 R2**　900 × 500 × 5 mm 魔术板用三留一。A、B 各切一侧翼身和垂尾，C 切机头与附件。先打印第 1 页复量 100 mm 方框，再切试片。接头承载和尾锥与桨盘的间隙仍需实测。
 
-[90cm 双发 Su-27 1:1 A4 切割图纸 PDF](design/Su-27-Twin/Su27-Twin-90cm-A4-tiles.pdf) ｜ [双发 3D 架构与富斯差速接线图](design/Su-27-Twin/su27-twin-90cm-3d.html) ｜ [双发已购清单与混控指南](planning/Su-27-Twin-90cm-shopping.md) ｜ [历次 Agent 沟通纪要](docs/conversations.md) ｜ [试验记录](docs/log.md)
+[排版、尺寸与拼接说明](design/Su-27-Twin/README.md) ｜ [家用 A4 1:1 纸样 · 24 页](design/Su-27-Twin/Su27-PP5-A4.pdf) ｜ [图文店整板 1:1 纸样 · 3 页](design/Su-27-Twin/Su27-PP5-900x500.pdf)
+
+[本周末试装清单](docs/next.md) ｜ [双发 3D 架构与富斯差速接线图](design/Su-27-Twin/su27-twin-90cm-3d.html) ｜ [双发已购清单与混控指南](planning/Su-27-Twin-90cm-shopping.md) ｜ [历次 Agent 沟通纪要](docs/conversations.md) ｜ [试验记录](docs/log.md)
 
 ![机械龙候选涂装概念图](docs/dragon.png)
 
@@ -21,7 +23,7 @@
 3. 查看 [FS-01 总体布局](design/FS-01/FS-01.pdf)，用 [样件采购表](planning/FS-NJ-shopping.xlsx) 比较含运费的整包价格。预算是估算，需核实实际报价。
 4. 先制作 300 mm 静态机身样件，测量质量和粘接效果，把过程写进 [试验记录](docs/log.md)。
 
-## 重新生成布局图
+## 重新生成早期 FS-01 布局图
 
 用 Python 3 在仓库根目录运行以下命令，仅依赖标准库。
 
