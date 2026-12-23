@@ -2,15 +2,23 @@
 
 一起设计和制作一架可维修的电动遥控固定翼飞机。首架实做采用 Su-27 Twin，FS-01 保留为早期布局研究。
 
-**进度**　90 cm 双发尾推 Su-27 已完成分板排样，待试装。12 月 23 日的 5 笔订单共 21 行商品，含运费 1,300.57 元，其中已付 1,174.57 元、待付 126.00 元。仅统计本批截图，未验收。
+**进度**　90 cm 双发尾推 Su-27 已完成分板排样和 3D 试排，待实物验证。12 月 23 日的 5 笔订单共 21 行商品，含运费 1,300.57 元，其中已付 1,174.57 元、待付 126.00 元。仅统计本批截图，未验收。
 
 [实购明细与核查项](planning/Su-27-Twin-90cm-purchases.md) ｜ [Excel 采购账本](planning/Su-27-Twin-90cm-purchases.xlsx)
+
+## 机械龙 05 · 双发 3D 试装台
+
+[下载离线交互模型](design/Su-27-Twin/Su27-PP5-3D.html?raw=true) ｜ [12 视角 PDF 图册](design/Su-27-Twin/Su27-PP5-atlas.pdf) ｜ [GLB 模型](design/Su-27-Twin/Su27-PP5.glb?raw=true) ｜ [使用说明和模型假设](design/Su-27-Twin/studio/README.md)
+
+[![整机、分解和双尾推预览](design/Su-27-Twin/Su27-PP5-views.jpg)](design/Su-27-Twin/Su27-PP5-atlas.pdf)
+
+下载 HTML 后使用支持 WebGL 2 的浏览器打开。先点「分解」看三张板怎么合拢，再看「电池舱」和「尾推」。设备尺寸和孔位需按实物复核。尾锥与桨盘尚未验证净空。
 
 **当前图纸 PP5 R2**　900 × 500 × 5 mm 魔术板用三留一。A、B 各切一侧翼身和垂尾，C 切机头与附件。先打印第 1 页复量 100 mm 方框，再切试片。接头承载和尾锥与桨盘的间隙仍需实测。
 
 [排版、尺寸与拼接说明](design/Su-27-Twin/README.md) ｜ [家用 A4 1:1 纸样 · 24 页](design/Su-27-Twin/Su27-PP5-A4.pdf) ｜ [图文店整板 1:1 纸样 · 3 页](design/Su-27-Twin/Su27-PP5-900x500.pdf)
 
-[本周末试装清单](docs/next.md) ｜ [双发 3D 架构与富斯差速接线图](design/Su-27-Twin/su27-twin-90cm-3d.html) ｜ [双发已购清单与混控指南](planning/Su-27-Twin-90cm-shopping.md) ｜ [历次 Agent 沟通纪要](docs/conversations.md) ｜ [试验记录](docs/log.md)
+[本周末试装清单](docs/next.md) ｜ [旧版富斯差速接线参考](design/Su-27-Twin/su27-twin-90cm-3d.html) ｜ [双发已购清单与混控指南](planning/Su-27-Twin-90cm-shopping.md) ｜ [历次 Agent 沟通纪要](docs/conversations.md) ｜ [试验记录](docs/log.md)
 
 ## 《我和儿子造飞机》第一集
 

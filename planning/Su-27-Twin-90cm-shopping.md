@@ -4,6 +4,8 @@
 >
 > **当前图纸 PP5 R2**　[分板及拼接说明](../design/Su-27-Twin/README.md) ｜ [A4 纸样 24 页](../design/Su-27-Twin/Su27-PP5-A4.pdf) ｜ [整板 3 页](../design/Su-27-Twin/Su27-PP5-900x500.pdf)
 >
+> [当前 3D 试装台与实购分配](../design/Su-27-Twin/studio/README.md) ｜ [12 视角试装图册](../design/Su-27-Twin/Su27-PP5-atlas.pdf)
+>
 > [原版 3D 和混控图](../design/Su-27-Twin/su27-twin-90cm-3d.html)仅作布局参考。旧版整片纸样、杆位及开孔位置已停用。下列重心、重量与性能均为原方案估算，实装后需重新验证。断电用纸圆盘检查桨盘与尾锥间隙，遥控联调拆桨。
 
 ---

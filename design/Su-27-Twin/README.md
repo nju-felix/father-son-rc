@@ -4,6 +4,8 @@
 
 [家用 A4 拼页 PDF · 24 页](Su27-PP5-A4.pdf) ｜ [图文店整板 PDF · 3 页](Su27-PP5-900x500.pdf) ｜ [生成与检查脚本](boards.py) ｜ [实购物料](../../planning/Su-27-Twin-90cm-purchases.md)
 
+[3D 试装台使用说明](studio/README.md) ｜ [离线 3D 文件](Su27-PP5-3D.html?raw=true) ｜ [12 视角图册](Su27-PP5-atlas.pdf) ｜ [GLB 模型](Su27-PP5.glb?raw=true)
+
 ![PP5 R2 排版、俯视图与接缝](Su27-PP5-map.png)
 
 ## 先选一种打印方式
@@ -61,6 +63,6 @@ A、B 各留至少 8 间隔，C 至少 5，所有板件距板边至少 10。试�
 
 ## 版本和复现
 
-本目录旧 14 页 PDF、SVG、3D 和 `plan_90cm.py` 保留作原方案记录。R2 继承翼身外轮廓、原纸样垂尾及铰链几何。切板、杆位、舱壁和接缝统一以 R2 为准。
+本目录旧 14 页 PDF、SVG、旧版 `su27-twin-90cm-3d.html` 和 `plan_90cm.py` 保留作原方案记录。R2 继承翼身外轮廓、原纸样垂尾及铰链几何。切板、杆位、舱壁和接缝统一以 R2 为准。
 
 在本目录用 Python 3 安装 `pymupdf>=1.24`、`fonttools` 和 `shapely>=2` 后执行 `python boards.py`。脚本检查零件间距与板边、逆变换拼合面积、翼身轮廓、定位线、分页覆盖、页面尺寸及校准尺。
