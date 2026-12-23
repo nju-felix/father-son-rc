@@ -12,6 +12,20 @@
 
 [本周末试装清单](docs/next.md) ｜ [双发 3D 架构与富斯差速接线图](design/Su-27-Twin/su27-twin-90cm-3d.html) ｜ [双发已购清单与混控指南](planning/Su-27-Twin-90cm-shopping.md) ｜ [历次 Agent 沟通纪要](docs/conversations.md) ｜ [试验记录](docs/log.md)
 
+## 《我和儿子造飞机》第一集
+
+从一起做手抛机，到为双发苏-27 下单备料，父子俩遇到了一道几何题：机身长 116 厘米，一张 90 × 50 厘米的板子，斜着放能装下吗？
+
+[![《我和儿子造飞机》第一集封面，点击打开视频](docs/videos/Project-D.jpg)](docs/videos/Project-D.mp4)
+
+[下载视频（MP4，约 44 MB）](docs/videos/Project-D.mp4?raw=true) ｜ [高清封面](docs/videos/Project-D.jpg) ｜ [中文字幕（SRT）](docs/videos/Project-D.zh.srt?raw=true)
+
+全片 1 分 36 秒，1080p，普通话旁白，画面已含中文字幕。影片根据 2026 年 12 月 23 日备料时的项目记录改编，使用 AI 情景插画和三维模型演示。
+
+**图纸已更新**　片中的 14 页纸样是早期版本。片尾提出的分板问题已有[排样方案](design/Su-27-Twin/README.md)，在家打印请用 [PP5 R2 的 24 页 A4 纸样](design/Su-27-Twin/Su27-PP5-A4.pdf)。
+
+## 机械龙候选涂装
+
 ![机械龙候选涂装概念图](docs/dragon.png)
 
 *机械龙是 AI 生成的外观概念图。机身上的 05 是涂装方案编号。当前设计尚未经过实物试飞。*
