@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<rect width="420" height="297" fill="#ffffff"/>
+<rect x="12" y="10" width="396" height="18" rx="2" fill="#113851"/>
+<text x="18" y="21.5" fill="#ffffff" font-size="6.2" font-weight="700">Su-27 Twin · 90 cm 双发尾推 6 通道特技机  /  总装尺寸与碳杆布置图</text>
+<text x="402" y="21" fill="#cbd5e1" font-size="3.8" text-anchor="end">翼展 900 mm · 机长 1160 mm · 5mm 魔术板 · 富斯 FS-i6X + A2208×2</text>
+<polygon points="28.00,152.00 28.00,154.80 95.20,167.68 158.20,194.00 222.60,278.00 250.60,278.00 248.64,269.60 263.20,269.60 253.68,196.80 238.00,196.80 237.44,194.00 261.80,189.80 287.00,245.80 297.36,245.80 324.80,245.80 317.80,194.00 285.04,194.00 285.04,189.80 319.20,189.80 319.20,157.60 352.80,154.24 352.80,152.00 352.80,149.76 319.20,146.40 319.20,114.20 285.04,114.20 285.04,110.00 317.80,110.00 324.80,58.20 297.36,58.20 287.00,58.20 261.80,114.20 237.44,110.00 238.00,107.20 253.68,107.20 263.20,34.40 248.64,34.40 250.60,26.00 222.60,26.00 158.20,110.00 95.20,136.32 28.00,149.20" fill="#eef6f5" stroke="#163451" stroke-width="0.5"/>
+<line x1="22.40" y1="152" x2="361.20" y2="152" stroke="#64748b" stroke-width="0.25" stroke-dasharray="3,2"/>
+<line x1="238.00" y1="107.20" x2="248.64" y2="34.40" stroke="#08766b" stroke-width="0.6" stroke-dasharray="2,1"/>
+<line x1="285.60" y1="110.00" x2="296.80" y2="58.20" stroke="#08766b" stroke-width="0.6" stroke-dasharray="2,1"/>
+<line x1="184.80" y1="152.00" x2="184.80" y2="40.00" stroke="#0f172a" stroke-width="1.1"/>
+<line x1="100.80" y1="125.40" x2="319.76" y2="125.40" stroke="#0f172a" stroke-width="1.1"/>
+<line x1="267.40" y1="111.40" x2="290.64" y2="61.00" stroke="#0f172a" stroke-width="1.1"/>
+<line x1="243.60" y1="117.00" x2="301.00" y2="117.00" stroke="#0d9488" stroke-width="1.2"/>
+<rect x="220.78" y="80.32" width="6.44" height="3.36" fill="#2563eb" opacity="0.85"/>
+<rect x="257.74" y="104.12" width="6.44" height="3.36" fill="#2563eb" opacity="0.85"/>
+<rect x="320.60" y="121.48" width="7.84" height="7.84" rx="0.8" fill="#dc2626"/>
+<line x1="330.40" y1="104.06" x2="330.40" y2="146.74" stroke="#dc2626" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="238.00" y1="196.80" x2="248.64" y2="269.60" stroke="#08766b" stroke-width="0.6" stroke-dasharray="2,1"/>
+<line x1="285.60" y1="194.00" x2="296.80" y2="245.80" stroke="#08766b" stroke-width="0.6" stroke-dasharray="2,1"/>
+<line x1="184.80" y1="152.00" x2="184.80" y2="264.00" stroke="#0f172a" stroke-width="1.1"/>
+<line x1="100.80" y1="178.60" x2="319.76" y2="178.60" stroke="#0f172a" stroke-width="1.1"/>
+<line x1="267.40" y1="192.60" x2="290.64" y2="243.00" stroke="#0f172a" stroke-width="1.1"/>
+<line x1="243.60" y1="187.00" x2="301.00" y2="187.00" stroke="#0d9488" stroke-width="1.2"/>
+<rect x="220.78" y="220.32" width="6.44" height="3.36" fill="#2563eb" opacity="0.85"/>
+<rect x="257.74" y="196.52" width="6.44" height="3.36" fill="#2563eb" opacity="0.85"/>
+<rect x="320.60" y="174.68" width="7.84" height="7.84" rx="0.8" fill="#dc2626"/>
+<line x1="330.40" y1="157.26" x2="330.40" y2="199.94" stroke="#dc2626" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="68.60" y="146.68" width="30.80" height="10.64" fill="#f59e0b" opacity="0.85" stroke="#92400e" stroke-width="0.3"/>
+<text x="84.00" y="152.42" font-size="3.2" fill="#ffffff" font-weight="700" text-anchor="middle">3S 2200mAh</text>
+<rect x="114.80" y="147.52" width="14.00" height="8.96" fill="#3b82f6" opacity="0.9"/>
+<text x="121.80" y="152.42" font-size="3.0" fill="#ffffff" font-weight="700" text-anchor="middle">iA6B</text>
+<rect x="142.80" y="125.68" width="18.20" height="7.84" fill="#1d4ed8" opacity="0.75"/>
+<rect x="142.80" y="170.48" width="18.20" height="7.84" fill="#1d4ed8" opacity="0.75"/>
+<line x1="179.20" y1="20.40" x2="179.20" y2="283.60" stroke="#ea580c" stroke-width="0.6" stroke-dasharray="2.5,1.5"/>
+<circle cx="179.20" cy="152" r="2.2" fill="#ea580c"/>
+<text x="181.20" y="23.20" font-size="4.2" fill="#ea580c" font-weight="700">CG 重心 X = 540 mm</text>
+<line x1="28.00" y1="286.00" x2="352.80" y2="286.00" stroke="#475569" stroke-width="0.3"/>
+<line x1="28.00" y1="284.00" x2="28.00" y2="288.00" stroke="#475569" stroke-width="0.3"/>
+<line x1="352.80" y1="284.00" x2="352.80" y2="288.00" stroke="#475569" stroke-width="0.3"/>
+<text x="190.40" y="284.50" font-size="3.6" fill="#163451" text-anchor="middle">机身总长 1160 mm</text>
+<line x1="28.00" y1="276.00" x2="179.20" y2="276.00" stroke="#475569" stroke-width="0.3"/>
+<line x1="28.00" y1="274.00" x2="28.00" y2="278.00" stroke="#475569" stroke-width="0.3"/>
+<line x1="179.20" y1="274.00" x2="179.20" y2="278.00" stroke="#475569" stroke-width="0.3"/>
+<text x="103.60" y="274.50" font-size="3.6" fill="#163451" text-anchor="middle">机头至 CG = 540 mm</text>
+<line x1="179.20" y1="276.00" x2="320.60" y2="276.00" stroke="#475569" stroke-width="0.3"/>
+<line x1="179.20" y1="274.00" x2="179.20" y2="278.00" stroke="#475569" stroke-width="0.3"/>
+<line x1="320.60" y1="274.00" x2="320.60" y2="278.00" stroke="#475569" stroke-width="0.3"/>
+<text x="249.90" y="274.50" font-size="3.6" fill="#163451" text-anchor="middle">CG 至双发防火墙 = 505 mm</text>
+<line x1="18" y1="26.00" x2="18" y2="278.00" stroke="#475569" stroke-width="0.3"/>
+<text x="16" y="152" font-size="3.8" fill="#163451" text-anchor="middle" transform="rotate(-90 16 152)">总翼展 900 mm</text>
+<rect x="358" y="34" width="50" height="252" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.35"/>
+<text x="362" y="42" font-size="3.8" fill="#08766b" font-weight="700">核心参数</text>
+<text x="362" y="47.8" font-size="3.2" fill="#334155">翼展：900 mm</text>
+<text x="362" y="52.8" font-size="3.2" fill="#334155">机长：1160 mm</text>
+<text x="362" y="57.8" font-size="3.2" fill="#334155">起飞重：~800 g</text>
+<text x="362" y="62.8" font-size="3.2" fill="#334155">重心 CG：540 mm</text>
+<text x="362" y="67.8" font-size="3.2" fill="#334155">推重比：1.25–1.40</text>
+<text x="362" y="75.3" font-size="3.8" fill="#08766b" font-weight="700">双发与桨距</text>
+<text x="362" y="81.1" font-size="3.2" fill="#334155">电机：A2208 KV1800×2</text>
+<text x="362" y="86.1" font-size="3.2" fill="#334155">坐标：X=1045, Y=±95</text>
+<text x="362" y="91.1" font-size="3.2" fill="#334155">中心距：190 mm</text>
+<text x="362" y="96.1" font-size="3.2" fill="#334155">6040 桨径：152.4 mm</text>
+<text x="362" y="101.1" font-size="3.2" fill="#334155">桨尖净空：37.6 mm</text>
+<text x="362" y="106.1" font-size="3.2" fill="#334155">左 CW / 右 CCW 对转</text>
+<text x="362" y="113.6" font-size="3.8" fill="#08766b" font-weight="700">4 根 3mm 碳杆</text>
+<text x="362" y="119.39999999999999" font-size="3.2" fill="#334155">1根横向：X=560 长800</text>
+<text x="362" y="124.39999999999999" font-size="3.2" fill="#334155">2根纵向：Y=±95 长782</text>
+<text x="362" y="129.39999999999998" font-size="3.2" fill="#334155">1根裁段：平尾+垂尾</text>
+<text x="362" y="136.89999999999998" font-size="3.8" fill="#08766b" font-weight="700">富斯 FS-i6X 通道</text>
+<text x="362" y="142.7" font-size="3.2" fill="#334155">CH1：双副翼 (Y线)</text>
+<text x="362" y="147.7" font-size="3.2" fill="#334155">CH2：双平尾 (Y线)</text>
+<text x="362" y="152.7" font-size="3.2" fill="#334155">CH3：左发+5V供电</text>
+<text x="362" y="157.7" font-size="3.2" fill="#334155">CH4：双垂尾 (Y线)</text>
+<text x="362" y="162.7" font-size="3.2" fill="#334155">CH6：右发(挑红线!)</text>
+<text x="362" y="167.7" font-size="3.2" fill="#334155">Mix1：CH3→CH6 +100%</text>
+<text x="362" y="172.7" font-size="3.2" fill="#334155">Mix2/3：CH4差速±30%</text>
+</svg>
