@@ -1,10 +1,20 @@
 # 父子造飞机计划 · Project D
 
-一起设计和制作一架可维修的电动遥控固定翼飞机。首架实做采用 Su-27 Twin，FS-01 保留为早期布局研究。
+一起设计和制作一架可维修的电动遥控固定翼飞机。这里整理 Su-27 Twin 的图纸与试装资料，FS-01 保留为早期布局研究。选型讨论见[周末纪要](docs/weekend-discussion-2026-12-25.md)。
 
 **进度**　90 cm 双发尾推 Su-27 已完成分板排样和 3D 试排，待实物验证。12 月 23 日的 5 笔订单共 21 行商品，含运费 1,300.57 元，其中已付 1,174.57 元、待付 126.00 元。仅统计本批截图，未验收。
 
 [实购明细与核查项](planning/Su-27-Twin-90cm-purchases.md) ｜ [Excel 采购账本](planning/Su-27-Twin-90cm-purchases.xlsx)
+
+## 苏-27 家用打印 · ABC 竖版
+
+**[下载 A4 纸样 · 35 页](design/Su-27-Twin/ABC/Su27-ABC-A4.pdf?raw=true)** ｜ [三组整图索引](design/Su-27-Twin/ABC/Su27-ABC-map.png) ｜ [白边裁法](design/Su-27-Twin/ABC/Su27-ABC-trim.png) ｜ [排版与拼接说明](design/Su-27-Twin/README.md)
+
+先试印第 1 页，选 A4 竖向、单面、实际大小 100%。校准框横竖均为 100 mm 后，再印第 2–35 页。A、B、C 各 10 张，分别拼成 900 × 500 mm。B 已镜像，正面朝上拼。请全套重打，不混用旧版。
+
+## 接收机供电与拆桨检查
+
+[接收机首次供电图](design/Su-27-Twin/wiring/Su27-Receiver-Power.png) ｜ [接线手册 · 7 页](design/Su-27-Twin/wiring/Su27-PP5-Wiring.pdf) ｜ [离线手机版](design/Su-27-Twin/wiring/Su27-PP5-Wiring.html?raw=true) ｜ [全部接线资料](design/Su-27-Twin/wiring/)
 
 ## 机械龙 05 · 双发 3D 试装台
 
@@ -16,11 +26,9 @@
 
 **可选机头试样**　[原版与圆润版 3D 对照](design/Su-27-Twin/Su27-PP5-nose.html?raw=true) ｜ [采购入口与 1:1 鼻套外形](design/Su-27-Twin/Su27-PP5-nose-guide.pdf) ｜ [材料与试装说明](design/Su-27-Twin/studio/round/README.md)。保留原纸样，试装鼻套后全长约 1200 mm。
 
-**当前图纸 PP5 R2**　900 × 500 × 5 mm 魔术板用三留一。A、B 各切一侧翼身和垂尾，C 切机头与附件。先打印第 1 页复量 100 mm 方框，再切试片。接头承载和尾锥与桨盘的间隙仍需实测。
+[86 × 45 mm 橡胶鼻套试配卡](design/Su-27-Twin/Project-D-nose-fit-86x45.pdf)用于无动力外形比对。
 
-[排版、尺寸与拼接说明](design/Su-27-Twin/README.md) ｜ [家用 A4 1:1 纸样 · 24 页](design/Su-27-Twin/Su27-PP5-A4.pdf) ｜ [图文店整板 1:1 纸样 · 3 页](design/Su-27-Twin/Su27-PP5-900x500.pdf)
-
-[本周末试装清单](docs/next.md) ｜ [旧版富斯差速接线参考](design/Su-27-Twin/su27-twin-90cm-3d.html) ｜ [双发已购清单与混控指南](planning/Su-27-Twin-90cm-shopping.md) ｜ [历次 Agent 沟通纪要](docs/conversations.md) ｜ [试验记录](docs/log.md)
+[本周末试装清单](docs/next.md) ｜ [双发采购与配置记录](planning/Su-27-Twin-90cm-shopping.md) ｜ [历次 Agent 沟通纪要](docs/conversations.md) ｜ [试验记录](docs/log.md)
 
 ## 《我和儿子造飞机》第一集
 
@@ -32,7 +40,7 @@
 
 全片 1 分 36 秒，1080p，普通话旁白，画面已含中文字幕。影片根据 2026 年 12 月 23 日备料时的项目记录改编，使用 AI 情景插画和三维模型演示。
 
-**图纸已更新**　片中的 14 页纸样是早期版本。片尾提出的分板问题已有[排样方案](design/Su-27-Twin/README.md)，在家打印请用 [PP5 R2 的 24 页 A4 纸样](design/Su-27-Twin/Su27-PP5-A4.pdf)。
+**图纸已更新**　片中的 14 页纸样是早期版本。片尾提出的分板问题已有[排样方案](design/Su-27-Twin/README.md)，在家打印请用 [ABC 竖版 35 页纸样](design/Su-27-Twin/ABC/Su27-ABC-A4.pdf)。
 
 ## 机械龙候选涂装
 

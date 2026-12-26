@@ -2,7 +2,7 @@
 
 > **12 月 23 日更新**　以[实际订单明细](Su-27-Twin-90cm-purchases.md)及[Excel 账本](Su-27-Twin-90cm-purchases.xlsx)为本批采购依据。下表区分设计配置与截图实购，未见订单的物品保留原记录，不计入本批金额。
 >
-> **当前图纸 PP5 R2**　[分板及拼接说明](../design/Su-27-Twin/README.md) ｜ [A4 纸样 24 页](../design/Su-27-Twin/Su27-PP5-A4.pdf) ｜ [整板 3 页](../design/Su-27-Twin/Su27-PP5-900x500.pdf)
+> **当前图纸 PP5 R2**　[分板及拼接说明](../design/Su-27-Twin/README.md) ｜ [ABC 竖版 A4 纸样 35 页](../design/Su-27-Twin/ABC/Su27-ABC-A4.pdf) ｜ [整板 3 页](../design/Su-27-Twin/Su27-PP5-900x500.pdf)
 >
 > [当前 3D 试装台与实购分配](../design/Su-27-Twin/studio/README.md) ｜ [12 视角试装图册](../design/Su-27-Twin/Su27-PP5-atlas.pdf)
 >
@@ -33,7 +33,9 @@
 
 ---
 
-## 二、 富斯 FS-i6X 双发差速混控设置步骤
+## 二、 富斯 FS-i6X 双发差速混控设置步骤（历史记录）
+
+首次通电请看[供电图与拆桨检查手册](../design/Su-27-Twin/wiring/)。下列差速设置不适用于手册的同步油门检查，两者不要混用。
 
 1. **硬件红线铁律**：左发 30A V2 电调 3 线完整插进 `iA6B CH3`（供 5V/5A 电）；**右发 30A V2 电调插进 `CH6` 前，务必挑出中间红线（+5V）并包绝缘胶带**。
 2. **遥控器菜单（长按 OK 键进入 `Functions setup`）**：
