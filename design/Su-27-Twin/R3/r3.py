@@ -168,7 +168,8 @@ def foam_items():
 BAT_X = BATTERY["x0"] + BATTERY["len"] / 2
 BALLAST_X = 12
 # Scale readings, 2026-12-27 (docs/log.md). Props weighed as a pair.
-# Check whether motor mounts and adapters were on the scale before adding them.
+# Each 47 g motor includes its mount and screws, excluding the propeller.
+# Only add prop adapters if confirmed absent from the scale readings.
 SERVO_G = 17
 MEASURED = [  # name, installed mass (g), X, Z
     ("battery 3S 2200", 165.8, BAT_X, PLATE_TOP + 5 + BATTERY["h"] / 2),
