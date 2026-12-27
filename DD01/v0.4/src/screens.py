@@ -31,7 +31,29 @@ def shoot():
     p.set_viewport_size({'width':390,'height':844})
     assert p.evaluate('document.body.scrollWidth<=innerWidth')
     shot('phone')
-    p.add_style_tag(content='header,aside,#top,.tools,.bottom,#pick{display:none!important}main{display:block;min-height:0}#stage{height:100vh}')
+    # Match every modelled part to its sheet and check the measurement reference.
+    sheets=p.evaluate('''() => [...document.querySelectorAll('#catalog [data-part]')].map(b=>{
+        b.click()
+        const d=document.querySelector('#detail')
+        if(d.querySelector('h2 span').textContent!==b.dataset.part ||
+           d.querySelectorAll('.coords div').length!==3 ||
+           d.querySelectorAll('#other option').length!==71 ||
+           /undefined|NaN/.test(d.textContent)) throw Error('图册信息缺失 '+b.dataset.part)
+        return b.dataset.part
+    })''')
+    plan=json.loads((root/'src/plan.json').read_text())
+    assert set(sheets)=={k for k,vv in plan['parts'].items() if not vv['paint']}
+    p.locator('#catalog [data-part="BAT"]').evaluate('e=>e.click()')
+    click('only')
+    p.select_option('#other','RX')
+    assert 'X 113，Y 0，Z −9' in p.inner_text('#distance')
+    click('route')
+    for wire in ['phase','power','control','leadL','leadR']:
+        p.locator(f'#lines [data-wire="{wire}"]').evaluate('e=>e.click()')
+        assert p.locator('#paths tbody tr').count()>=5
+        assert 'NaN' not in p.inner_text('#paths')
+    click('reset')
+    p.add_style_tag(content='header,aside,#top,.tools,.bottom,#pick,#tags,#overlay,#fit{display:none!important}main{display:block;min-height:0}#stage{height:100vh}')
     for i,name,w,h in [(0,'hero',1520,976),(2,'belly',1290,906),(1,'plan',1290,906),(3,'side',1400,610),(5,'front',1020,800),(6,'end',1020,800),(7,'cabin',1340,705),(0,'explode',1420,980)]:
         p.set_viewport_size({'width':w,'height':h})
         view(i)

@@ -1,6 +1,6 @@
 # 纸燕 840 · DD01 v0.4
 
-[六页方案 PDF](DD01-v04.pdf) · [下载离线交互 3D](DD01-v04-3D.html?raw=true) · [静态 GLB](DD01-v04.glb?raw=true) · [分项质量 CSV](DD01-v04-mass.csv) · [模型参数与板件坐标](src/plan.json)
+[在线旋转看模型](https://nju-felix.github.io/father-son-rc/) · [六页方案 PDF](DD01-v04.pdf) · [下载离线交互 3D](DD01-v04-3D.html?raw=true) · [静态 GLB](DD01-v04.glb?raw=true) · [分项质量 CSV](DD01-v04-mass.csv) · [模型参数与板件坐标](src/plan.json)
 
 ![纸燕 840 斜俯视](views/hero.png)
 
@@ -14,7 +14,14 @@
 
 ## 看模型
 
-下载 HTML 后用支持 WebGL 2 的浏览器打开，无需联网。拖动旋转，滚轮或双指缩放。点选部件查看名称。可切换九个观察方向、开舱、透视、分解、显示重心与桨盘。电池位置、后缘额外质量、低头角和双舵面均可调。开舱和分解不改变质量。GLB 是默认中立状态，单位米，Y 朝上。若浏览器只显示静态预览，可下载 GLB 用本地 3D 查看器打开。
+[**打开手机 3D 图册**](https://nju-felix.github.io/father-son-rc/) · [前防火墙](https://nju-felix.github.io/father-son-rc/#P0) · [电池](https://nju-felix.github.io/father-son-rc/#BAT) · [线束总览](https://nju-felix.github.io/father-son-rc/#wires) · [左舵机线](https://nju-felix.github.io/father-son-rc/#leadL)
+
+<a href="https://nju-felix.github.io/father-son-rc/"><img src="views/qr.png" width="152" alt="扫码打开 DD01 v0.4 交互模型"></a>
+
+1. **找零件**　单指拖动旋转，双指或滚轮缩放。点模型、标注或搜索编号，查看零件在机上的位置和材料。可局部放大、单独显示或返回整机。71 个模型部件包括占位和附件，涂装另计。实际下料仍用 F1 图纸。
+2. **看尺寸和量距**　图中虚框表示零件沿模型坐标的外框。卡片列出装配时 X、Y、Z 范围和中点，默认按舵面回中、未分解状态计算。选「量距至」可读两件的外框中点直距与有方向的偏移量。外框中点可能位于零件之外，不能代替重心、最小净空、孔距或裁线长度。
+3. **看线路**　在「线路排布」选择[电机三相线](https://nju-felix.github.io/father-son-rc/#phase)、[电池主电源](https://nju-felix.github.io/father-son-rc/#power)、[电调控制线](https://nju-felix.github.io/father-son-rc/#control)、[左舵机线](https://nju-felix.github.io/father-son-rc/#leadL)或[右舵机线](https://nju-felix.github.io/father-son-rc/#leadR)。参考点和折线长度用于检查布局。颜色只区分用途，线径已放大。虚线处的防火墙或舱壁尚未定孔，插头、极性、线序、接收机通道和走线余量按实物与厂商说明核对。
+4. **试摆和分享**　可切换九个视角、开舱、透视、分解、重心和桨盘显示，调整电池、后缘增重、低头角与双舵面。「复制链接」定位到整机、当前零件或线路，不保存临时视角和试摆值。下载的 HTML 可离线使用。3D 需要 WebGL 2，不支持时显示静态预览。导出 GLB 保留原始中立模型，单位米，Y 朝上，图册标注和线束示意仅在网页中显示。
 
 | 仰视与承力节点 | 拆分观察 |
 |---|---|
@@ -76,3 +83,8 @@ python3 guide.py
 ~~~
 
 第二次打包将默认 3D 视图内嵌为不支持 WebGL 时的后备图。design.py 按三维包围盒筛选，再计算实体交叠体积，忽略装饰面与小于等于 0.002 mm³ 的数值误差。舵面检查抽样为 −12°、0°、+12°，偏转检查排除连杆，不能证明实际机构行程。用机翼几何检查三套平板涡格网格，只估计裸翼小扰动趋势，不包含机身、桨流、粘性、形变和分离。结构材料、胶厚、锚固、接线、通风和动力外廓都需实物确认。
+
+
+### 更新 GitHub Pages
+
+在项目目录重建并检查 `DD01-v04-3D.html` 后，将它原样复制到 `gh-pages` 分支独立工作树的 `index.html`，保留 `.nojekyll`。仅提交网页并正常推送，等待 GitHub Pages 部署成功。匿名获取站点根目录并逐字节对照该 HTML。发布分支与设计分支独立，更新设计资料不会自动替换在线模型。
