@@ -45,6 +45,8 @@
 
 ## 三　装左合页、右磁吸
 
+> **先别把前后托台 BF、BR 粘到正式舱壁。** 下图保留原悬臂托台。薄边胶缝可能被磁铁反复撬开，先用余料做[背板与双三角撑的对照试验](../docs/log.md#v04-magnet-support)。本节托台胶接步骤暂用于试件。
+
 | [全舱开合](https://nju-felix.github.io/father-son-rc/#hatch) | [前合页](https://nju-felix.github.io/father-son-rc/#hatch-HF-90) | [前磁铁合拢](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) |
 |---|---|---|
 | ![翻盖](views/hatch.png) | ![合页上下叶](views/hinge.png) | ![盖磁铁与托台](views/magnets.png) |
