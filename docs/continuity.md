@@ -2,6 +2,8 @@
 
 ## 在新对话中从这里继续
 
+**2026-12-27 · [纸燕 760 v0.3 复核](https://github.com/nju-felix/father-son-rc/blob/main/DD01/v0.3/review/README.md)**　已解除单板限制。建议先验证 760 的结构接头和断电配平。另有 840 × 525 双板估算。两案未实飞，勿混用重心坐标或直接沿用旧手册的动力操作。
+
 **物料决定（2026-12-27）**　暂停苏-27，所有物料优先满足 DD01。对照[分配规则](https://github.com/nju-felix/father-son-rc/blob/main/shared/README.md#物料优先级)和[v0.3 首架用料](https://github.com/nju-felix/father-son-rc/blob/main/DD01/v0.3/README.md#首架用料)清点实物，旧版不另备一套。
 
 **本分支提案 v0.2**　请先读[翼下折脊方案](../v0.2/README.md)和[试验记录](log.md)。v0.2 将电池移至翼下，默认 X140 时估重 525.6 g、重心 X169.4。使用新版模型里的称重表。原交接 PDF、根目录 3D 和 Excel 继续保留 v0.1 数据。两版均未实飞。

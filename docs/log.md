@@ -1,5 +1,7 @@
 # DD01 试验记录
 
+**2026-12-27 · [纸燕 760 v0.3 复核](https://github.com/nju-felix/father-son-rc/blob/main/DD01/v0.3/review/README.md)**　已解除单板限制。建议先验证 760 的结构接头和断电配平。另有 840 × 525 双板估算。两案未实飞，勿混用重心坐标或直接沿用旧手册的动力操作。
+
 ## 2026-12-27 · 全部物料优先满足 DD01（计划变更）
 
 按用户决定暂停苏-27，取消其未执行的物料预留。以[共用物料优先级](https://github.com/nju-felix/father-son-rc/blob/main/shared/README.md#物料优先级)为准，按[v0.3 首架用料](https://github.com/nju-felix/father-son-rc/blob/main/DD01/v0.3/README.md#首架用料)清点一架，v0.2 不重复领料。电调和接收机先供 DD01，不按两机同时装机补购。
