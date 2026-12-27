@@ -6,6 +6,10 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**[F1 制作入口](v0.4/print/README.md)**　[1:1 A4 图纸 · 27 页](v0.4/print/DD01-v04-A4.pdf?raw=true) · [制作手册 · 12 页](v0.4/print/DD01-v04-manual.pdf?raw=true) · [36 件下料表](v0.4/print/DD01-v04-cuts.csv) · [整板图](v0.4/print/DD01-v04-boards.pdf?raw=true)
+
+先单面试印原尺寸图纸第 1 页。只有同一打印设置把横竖 100 mm 都印成 97 mm，才试用制作入口中的 P97 版。先核实木厚、有效杆长和试件胶合，再按图下料。
+
 [六页图册](v0.4/DD01-v04.pdf) · [下载离线 3D 试装台](v0.4/DD01-v04-3D.html?raw=true) · [GLB 模型](v0.4/DD01-v04.glb?raw=true) · [48 项质量表](v0.4/DD01-v04-mass.csv) · [方案、备料与复现](v0.4/README.md)
 
 ![纸燕 840](v0.4/views/hero.png)

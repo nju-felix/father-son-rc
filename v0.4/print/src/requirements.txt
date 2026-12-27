@@ -1,0 +1,5 @@
+PyMuPDF>=1.26,<2
+fonttools>=4.50,<5
+numpy>=2,<3
+shapely>=2,<3
+playwright>=1.45,<2
