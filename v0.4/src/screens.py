@@ -38,7 +38,7 @@ def shoot():
         if(d.querySelector('h2 span').textContent!==b.dataset.part ||
            d.querySelectorAll('.coords div').length!==3 ||
            d.querySelectorAll('#other option').length!==83 ||
-           !d.querySelector('.fixblock .checkit') ||
+           !d.querySelector('.fixblock .checkit') || !d.querySelector('[data-bond]') ||
            /undefined|NaN/.test(d.textContent)) throw Error('图册信息缺失 '+b.dataset.part)
         return b.dataset.part
     })''')
@@ -78,6 +78,31 @@ def shoot():
     click('magMass')
     assert p.inner_text('#mass')=='591.9' and p.inner_text('#cg')=='X186.2'
     click('list');assert p.locator('#book tbody tr').count()==51;click('close')
+    click('reset')
+    p.locator('[data-tab="bonding"]').click()
+    assert p.locator('#bondSelect option').count()==64
+    shot('bond-T0')
+    p.locator('[data-pose="tape"]').click()
+    shot('bond-tape')
+    click('flipBond')
+    p.select_option('#bondSelect','EL')
+    shot('bond-EL')
+    p.select_option('#bondSelect','QL')
+    shot('bond-QL')
+    # Drive each junction from the same controls as a phone user.
+    p.evaluate('''()=>{
+      const sel=document.querySelector('#bondSelect')
+      for(const opt of sel.options){
+       sel.value=opt.value;sel.dispatchEvent(new Event('change'))
+       const root=document.querySelector('#bondCard')
+       if(root.querySelectorAll('.bondStep').length!==4 || /undefined|NaN/.test(root.textContent))
+        throw Error('incomplete joint '+opt.value)
+       for(const e of document.querySelectorAll('[data-pose]:not([hidden])')){
+        e.click()
+        if(!e.classList.contains('on'))throw Error(opt.value+' '+e.dataset.pose)
+       }
+      }
+    }''')
     click('reset')
     p.add_style_tag(content='header,aside,#top,.tools,.bottom,#pick,#tags,#overlay,#fit{display:none!important}main{display:block;min-height:0}#stage{height:100vh}')
     for i,name,w,h in [(0,'hero',1520,976),(2,'belly',1290,906),(1,'plan',1290,906),(3,'side',1400,610),(5,'front',1020,800),(6,'end',1020,800),(7,'cabin',1340,705),(0,'explode',1420,980)]:

@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name=viewport content="width=device-width, initial-scale=1">
-<title>纸燕 840 · DD01 v0.4 | 3D 零件与走线图册</title>
-<meta name="description" content="旋转查看 DD01 纸燕 840，查阅 侧翻舱盖、83 个部件的固定方式和 5 组走线路径。">
+<title>纸燕 840 · DD01 v0.4 | 3D 粘贴与装配图册</title>
+<meta name="description" content="旋转查看 DD01 纸燕 840，逐处查看胶接与贴带、侧翻舱盖、83 个部件的固定方式和 5 组走线路径。">
 <meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.55 "Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:#f5f7f8;color:#173749;font-variant-numeric:tabular-nums}
@@ -47,13 +47,17 @@ main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px
 <canvas id="model"></canvas><img id="fallback" alt="纸燕 840 默认模型预览">
 <nav id="top" aria-label="观察视角"></nav>
 <svg id="overlay" aria-hidden="true"></svg>
+<div id="bondKey"></div>
+<div id="bondTools">
+<button data-pose="apart">分开看</button><button data-pose="join">合拢</button><button data-pose="tape">看贴带</button><button id="flipBond">翻面</button><button data-pose="locate">定位</button>
+</div>
 <div id="tags"></div><div id="pick" aria-live="polite"></div>
 <button id="fit" aria-label="放大查看区域" title="放大查看区域"><svg width="19" height="19" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9V3H9M13 3H19V9M19 13V19H13M9 19H3V13"/></svg></button>
 <div class="tools"><button id="labels" class="on">标注</button><button id="route">走线</button><button id="open">开舱</button><button id="xray">透视</button><button id="explode">分解</button><button id="mark">重心</button><button id="disk">桨盘</button></div>
 <div class="bottom"><span>拖动旋转 · 双指或滚轮缩放</span><span id="legend">840 × 525 mm　/　双板飞翼</span></div>
 </section>
 <aside>
-<div id="tabs"><button data-tab="inspect" class="on">零件</button><button data-tab="hatch">翻盖</button><button data-tab="mounts">固定</button><button data-tab="wiring">走线</button><button data-tab="simulate">试摆</button></div>
+<div id="tabs"><button data-tab="inspect" class="on">零件</button><button data-tab="bonding">粘贴</button><button data-tab="hatch">翻盖</button><button data-tab="mounts">固定</button><button data-tab="wiring">走线</button><button data-tab="simulate">试摆</button></div>
 <div id="panel">
 <section id="inspect">
 <div id="detail"></div>
@@ -61,6 +65,13 @@ main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px
 <div class="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg><input id="query" type="search" placeholder="搜索编号或名称，如 P0、舵机" aria-label="查找零件"><span id="count"></span></div>
 <div id="catalog"></div>
 </div></section>
+<section id="bonding" hidden>
+<div class="title"><h2>粘贴与装配</h2><span id="bondCount"></span></div>
+<div class="bondNav"><button id="prevBond" aria-label="上一个接头">‹</button><select id="bondSelect" aria-label="选择接头"></select><button id="nextBond" aria-label="下一个接头">›</button></div>
+<div id="bondCard"></div>
+<details id="bondRules"><summary>先试胶 · 胶种与固化说明</summary></details>
+<div id="relatedBonds"></div>
+</section>
 <section id="hatch" hidden>
 <div class="title"><h2>侧翻电池舱</h2><span>试装位置 · mm</span></div>
 <div class="angleset">

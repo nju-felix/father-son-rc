@@ -6,6 +6,8 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**[手机看粘贴特写](https://nju-felix.github.io/father-son-rc/#bond-T0)**　[胶与胶带对照](v0.4/bonding.md) · [后缘贴带](https://nju-felix.github.io/father-son-rc/#bond-T0-tape) · [舵面铰链](https://nju-felix.github.io/father-son-rc/#bond-EL) · [后盖片](https://nju-felix.github.io/father-son-rc/#bond-QL)
+
 **已裁板先看[侧翻舱盖、过线和固定补充](v0.4/assembly.md)。**　[开合模拟](https://nju-felix.github.io/father-son-rc/#hatch) · [铰链](https://nju-felix.github.io/father-son-rc/#hatch-HF) · [磁铁与托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [穿侧壁](https://nju-felix.github.io/father-son-rc/#leadL-0) · [固定电线](https://nju-felix.github.io/father-son-rc/#leadR-2) · [各部件固定](https://nju-felix.github.io/father-son-rc/#mounts)
 
 **[手机直接查看 3D 装配图册](https://nju-felix.github.io/father-son-rc/)**　[电池](https://nju-felix.github.io/father-son-rc/#BAT) · [机头前座](https://nju-felix.github.io/father-son-rc/#P0) · [线束总览](https://nju-felix.github.io/father-son-rc/#wires) · [分享二维码](v0.4/views/qr.png)

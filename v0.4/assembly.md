@@ -1,5 +1,7 @@
 # DD01 纸燕 840 · v0.4 侧翻电池舱与装机补充
 
+**[粘贴特写](https://nju-felix.github.io/father-son-rc/#bond-T0)**　[64 处胶接、贴带与机械固定对照](bonding.md)。橙色标两件相贴的范围，青色标胶带或魔术贴。
+
 [模拟开合](https://nju-felix.github.io/father-son-rc/#hatch) · [看五条线路](https://nju-felix.github.io/father-son-rc/#wires) · [查零件固定](https://nju-felix.github.io/father-son-rc/#mounts) · [F1 手册与切割图](print/README.md) · [小件称量记录](../docs/log.md#v04-hatch-mass)
 
 **板子已裁好，先别粘死斜后盖 C。** 先断电、拆桨，摆好电调、接收机、舵机和等尺寸电池假块，再拿实际插头试穿余料。电池主插头从打开的 H 舱口插拔，主电源线和平衡头都留在舱内。舱盖上不加线孔，六个通风口保持通畅。
@@ -182,7 +184,7 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 [MF](https://nju-felix.github.io/father-son-rc/#MF) · [MR](https://nju-felix.github.io/father-son-rc/#MR) · [MFb](https://nju-felix.github.io/father-son-rc/#MFb) · [MRb](https://nju-felix.github.io/father-son-rc/#MRb)
 
-逐对标出互吸面。盖下与托台各固定一颗，用适配胶和绝缘防脱覆盖层包住磁铁，等固化后再试吸。
+托台待验证，暂只做余料试件。逐对标出互吸面。盖下与托台各固定一颗，用适配胶和绝缘防脱覆盖层包住磁铁，等固化后再试吸。
 
 **检查**　补偿胶层和覆盖厚度。拉开检查磁铁不会脱落，抗振不足时加独立保险扣。磁铁远离电池端子与儿童。
 
@@ -190,7 +192,7 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 [BF](https://nju-felix.github.io/father-son-rc/#BF) · [BR](https://nju-felix.github.io/father-son-rc/#BR)
 
-用椴木余料做台面，长边沿 X，靠 SR 内面。以两磁铁和胶层的实际叠厚调低台面，用直角靠模夹持胶接。
+正式件暂缓胶接。用椴木余料做试件，长边沿 X，靠 SR 内面。以两磁铁和胶层的实际叠厚调低台面，用直角靠模夹持胶接。
 
 **检查**　木片薄边与 PP 要做抗剥离试件，必要时在台下加三角撑再核净空。不得在 5 mm 壁顶挖 Ø10 孔。
 
