@@ -6,25 +6,25 @@
 
 [实购明细与核查项](planning/Su-27-Twin-90cm-purchases.md) ｜ [Excel 采购账本](planning/Su-27-Twin-90cm-purchases.xlsx)
 
-## 苏-27 家用打印 · ABC 竖版
+## Su-27 双发 R3.1 · 先做断电试装
+
+**[8 页结构手册](design/Su-27-Twin/R3.1/Su27-R31-guide.pdf)** ｜ [P97 增补纸样](design/Su-27-Twin/R3.1/Su27-R31-P97.pdf) ｜ [离线 3D](design/Su-27-Twin/R3.1/Su27-R31-3D.html?raw=true) ｜ [称重表](design/Su-27-Twin/R3.1/Su27-R31-balance.xlsx) ｜ [下料与复核](design/Su-27-Twin/R3.1/README.md)
+
+**[复称记录](docs/log.md)**　单舱设备 432.5 g，整板 163 g。R3.1 单舱估计 1025.7 g、X595.4，双舱假块对照 1204.4 g、X552.7。两组均需实测，不沿用 R3 配重。
+
+已打印且尺寸合格的 ABC 继续使用。保留完整尾锥，E1 留作备用。先用边料试座架，拿等重块复测重心。[R3 原方案](design/Su-27-Twin/R3/README.md)仅供追溯，已暂停其切尾、配重及电机垫角步骤。R3.1 暂不装桨、通电或试飞。
+
+## 苏-27 家用打印 · ABC 基础纸样
 
 **[下载 A4 纸样 · 35 页](design/Su-27-Twin/ABC/Su27-ABC-A4.pdf?raw=true)** ｜ [三组整图索引](design/Su-27-Twin/ABC/Su27-ABC-map.png) ｜ [白边裁法](design/Su-27-Twin/ABC/Su27-ABC-trim.png) ｜ [排版与拼接说明](design/Su-27-Twin/README.md)
 
-先试印第 1 页，选 A4 竖向、单面、实际大小 100%。校准框横竖均为 100 mm 后，再印第 2–35 页。A、B、C 各 10 张，分别拼成 900 × 500 mm。B 已镜像，正面朝上拼。请全套重打，不混用旧版。
+先试印第 1 页，选 A4 竖向、单面、实际大小 100%。校准框横竖均为 100 mm 后，再印第 2–35 页。A、B、C 各 10 张，分别拼成 900 × 500 mm。B 已镜像，正面朝上拼。已校准并打印的 ABC 不必重打。新印一套时不要混用不同版本。
 
-## R3 结构修正（开切前必看）
-
-**[R3 修正说明](design/Su-27-Twin/R3/README.md)** ｜ [施工手册 · 4 页](design/Su-27-Twin/R3/Su27-R3-guide.pdf)
-
-已打印的纸样照用。R3 将电池和电调前移，电机抬高 64 mm，切掉尾锥，加强机头和 J1 板缝，用碳杆料头横向连接两台电机。
-
-**[设备与板材复称](docs/log.md)与[重心复算](design/Su-27-Twin/R3/README.md#重心复算)**　六类设备装机共 432.5 g。魔术板实测每张 163 g。无配重时重心估计在 X565，超出后限。机头 X12 处总配重约 67 g 可调到目标 X530。装齐后断电实测，重心须在原纸样机头后 520–545 mm 内。
-
-## 接收机供电与拆桨检查
+## 原六舵机方案的接收机供电与拆桨检查
 
 [接收机首次供电图](design/Su-27-Twin/wiring/Su27-Receiver-Power.png) ｜ [接线手册 · 7 页](design/Su-27-Twin/wiring/Su27-PP5-Wiring.pdf) ｜ [离线手机版](design/Su-27-Twin/wiring/Su27-PP5-Wiring.html?raw=true) ｜ [全部接线资料](design/Su-27-Twin/wiring/)
 
-## 机械龙 05 · 双发 3D 试装台
+## 机械龙 05 · 早期 R2 双发 3D 试装台
 
 [下载离线交互模型](design/Su-27-Twin/Su27-PP5-3D.html?raw=true) ｜ [12 视角 PDF 图册](design/Su-27-Twin/Su27-PP5-atlas.pdf) ｜ [GLB 模型](design/Su-27-Twin/Su27-PP5.glb?raw=true) ｜ [使用说明和模型假设](design/Su-27-Twin/studio/README.md)
 
