@@ -33,4 +33,4 @@ python3 build.py
 
 输出在 src/out。模型图变动时，用已安装的 Chromium 或先执行 `python3 -m playwright install chromium`，再执行 `python3 build.py --render`。该命令会更新 src 下的十张视图。执行 `python3 src/flat.py` 可复算平板模型。检查基线为 v0.1，改版时同步更新代码、手册、试算表、检查值和交接文档。交接 PDF 为本次归档快照。更新根目录两份 PDF 和 src/brief.py 后运行 `python3 src/brief.py` 重建快照。
 
-本项目不依赖苏-27 仓库或其安装目录。源码只引用 DD01 内部文件及列出的第三方依赖。[折纸原型对照](docs/prototype/README.md)已记录两个视角，原始图像文件待归档。
+本项目不依赖苏-27 仓库或其安装目录。源码只引用 DD01 内部文件及列出的第三方依赖。[折纸原型对照](docs/prototype/README.md)已记录四个视角，原始图像文件待归档。
