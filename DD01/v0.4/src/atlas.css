@@ -179,3 +179,54 @@ main{display:grid;grid-template-columns:1fr;grid-template-rows:clamp(305px,49dvh
  #detail .links{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 }
 @media(max-width:352px){.bondScene #bondTools button{padding:3px 5px;font-size:.76rem}}
+/* Workshop checklist, readable on a phone and resumable after an atlas close-up. */
+#stepsOpen{background:#d4f5eb;color:#103447;border-color:#d4f5eb;font-weight:600}
+#tasks{width:min(710px,96vw);max-width:96vw;height:min(940px,93dvh);max-height:93dvh;padding:0;background:#f6fafb;overflow:hidden}
+#tasks[open]{display:flex;flex-direction:column}
+.taskHead{padding:15px 22px;background:#103447;color:white}
+.taskHead strong{font-size:1.1rem}
+#taskCount{color:#a5efda;margin-left:auto;margin-right:10px}
+.taskHead button{border:1px solid #6492a0;background:#103447;color:white;padding:5px 12px}
+#taskProgress{display:block;accent-color:#33caa9;width:100%;height:7px;margin:11px 0 14px;background:#446574}
+#taskProgress::-webkit-progress-bar{background:#446574}
+#taskProgress::-webkit-progress-value{background:#55dec0}
+.taskJump{display:grid;grid-template-columns:auto 1fr;gap:8px}
+#taskSelect{border-radius:6px;border:0;min-width:0;background:white;color:#103447;font:inherit;padding:6px}
+#taskBody{overflow:auto;padding:20px 22px 32px;overscroll-behavior:contain;line-height:1.65}
+#taskBody h2{font-size:1.24rem;margin:0}
+#taskBody p{margin:7px 0}
+#taskBody button{white-space:normal}
+.taskIntro,.taskKit{color:#135960;background:#e3f3f0;border-radius:8px;padding:10px 13px}
+.taskIntro{margin:0 0 10px}
+.taskMeta,#taskStorage,.taskTips{color:#536d79;font-size:.88rem}
+.chapter{display:grid;grid-template-columns:32px auto 64px;align-items:center;background:white;width:100%;font-size:.95rem;text-align:left;gap:8px;padding:11px;margin:6px 0;border-color:#d9e6ea}
+.chapter small{text-align:right;color:#497084}
+.chapter i{font:600 .9rem/32px monospace;background:#e1f5f0;color:#006963;text-align:center;border-radius:6px}
+#taskBody article{background:white;padding:16px;border:1px solid #d7e5e8;border-radius:10px;margin:12px 0;font-size:.96rem}
+#taskBody label{display:flex;gap:9px;cursor:pointer;align-items:center}
+#taskBody label small{margin-left:auto;white-space:nowrap;color:#526f7d}
+#taskBody label b{font-size:1.03rem}
+#taskBody label:has(input:checked) b{color:#01756e}
+#taskBody input[type=checkbox]{flex:none;width:20px;height:20px;margin:0;accent-color:#037c72}
+.taskPass,.taskGate{border-left:3px solid #078378;background:#f3faf9;padding:9px 12px;font-size:.91rem}
+.taskGate{border-color:#bf5014;background:#fff4e6;color:#703409}
+.taskRefs,.taskFoot{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 0}
+.taskRefs button,.taskRefs a{font-size:.85rem;color:#006762;text-decoration:none;padding:5px 8px;border:1px solid #c7dedc;background:white;border-radius:6px}
+.taskFoot button{flex:1}
+.sources{margin:20px 0 10px}
+@media(max-width:540px){
+ header>div{gap:4px}
+ header button{padding:3px 6px;font-size:.79rem}
+ header strong{font-size:1rem}
+ header svg{width:26px}
+ .taskHead,#taskBody{padding:12px}
+ #taskBody article{padding:12px}
+ #taskBody label b{font-size:.96rem}
+ .chapter{gap:5px;padding:9px 8px;font-size:.9rem;grid-template-columns:28px auto 55px}
+}
+@media(max-width:390px){
+ header svg{display:none}
+ .taskHead strong{font-size:.92rem}
+ #taskCount{font-size:.82rem;margin-right:3px}
+ #taskClose{padding:4px 6px}
+}

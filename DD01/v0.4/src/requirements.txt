@@ -6,3 +6,4 @@ manifold3d==4.0.0
 mapbox-earcut==2.1.0
 PyMuPDF>=1.24,<2
 playwright>=1.45,<2
+reportlab>=4,<5

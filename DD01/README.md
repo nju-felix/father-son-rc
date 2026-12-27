@@ -8,6 +8,8 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**已裁好魔术板，从这里继续。**　[手机勾选制作清单](https://nju-felix.github.io/father-son-rc/#steps) · [11 章 55 步目录](v0.4/steps.md) · [打印清单 · 每章一页](v0.4/DD01-v04-steps.pdf)
+
 **[手机看粘贴特写](https://nju-felix.github.io/father-son-rc/#bond-T0)**　[胶与胶带对照](v0.4/bonding.md) · [后缘贴带](https://nju-felix.github.io/father-son-rc/#bond-T0-tape) · [舵面铰链](https://nju-felix.github.io/father-son-rc/#bond-EL) · [后盖片](https://nju-felix.github.io/father-son-rc/#bond-QL)
 
 **已裁板先看[侧翻舱盖、过线和固定补充](v0.4/assembly.md)。**　[开合模拟](https://nju-felix.github.io/father-son-rc/#hatch) · [铰链](https://nju-felix.github.io/father-son-rc/#hatch-HF) · [磁铁与托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [穿侧壁](https://nju-felix.github.io/father-son-rc/#leadL-0) · [固定电线](https://nju-felix.github.io/father-son-rc/#leadR-2) · [各部件固定](https://nju-felix.github.io/father-son-rc/#mounts)
