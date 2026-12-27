@@ -1,5 +1,11 @@
 # DD01 试验记录
 
+## 2026-12-27 · 全部物料优先满足 DD01（计划变更）
+
+按用户决定暂停苏-27，取消其未执行的物料预留。以[共用物料优先级](https://github.com/nju-felix/father-son-rc/blob/main/shared/README.md#物料优先级)为准，按[v0.3 首架用料](https://github.com/nju-felix/father-son-rc/blob/main/DD01/v0.3/README.md#首架用料)清点一架，v0.2 不重复领料。电调和接收机先供 DD01，不按两机同时装机补购。
+
+本次没有新增采购、实测或领用记录。下料前核实板材完好情况、碳杆有效长度、层板厚度和设备去向。
+
 ## 2026-12-27 · v0.2 下折脊方案（仅模型检查）
 
 - [图册](../v0.2/DD01-v02.pdf) · [3D 与质量账本](../v0.2/DD01-v02-3D.html?raw=true) · [说明及材料占用](../v0.2/README.md)

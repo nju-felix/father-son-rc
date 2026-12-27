@@ -52,9 +52,9 @@
 
 ## 先盘点，再选样
 
-- [采购账本](https://github.com/nju-felix/father-son-rc/blob/16c0cc6f47ecbdf7c97df39e15ada1811236a953/planning/Su-27-Twin-90cm-purchases.md)与 [SU-27 增补下料](https://github.com/nju-felix/father-son-rc/blob/16c0cc6f47ecbdf7c97df39e15ada1811236a953/design/Su-27-Twin/R3.1/Su27-R31-cuts.csv)显示，SU 已安排第四张板和四根杆。DD01 单独需要一整张 900 × 500 × 5 板和两根直径 3、各至少长 971.9 的杆。未确认分配前不裁料。
+- [共用材料优先供应 DD01](https://github.com/nju-felix/father-son-rc/blob/main/shared/README.md#物料优先级)。以下为 v0.2 单架排样，只作版本对照，切勿与 [v0.3 首架用料](https://github.com/nju-felix/father-son-rc/blob/main/DD01/v0.3/README.md#首架用料)叠加。v0.2 需要一整张 900 × 500 × 5 板和两根直径 3、各至少长 971.9 的杆。
 - 层板按两张完整的 100 × 50 × 3、切缝 1 mm 试排。第一张排前座、两片侧片与两片杆端搭片。第二张排托板及两条底部耐磨条。实厚、刀缝或边缘不符则重排。
-- 现有电机、电池、舵机按两机单电池方案数量够。若两机同时保留电装，尚缺一只电调和一台接收机。轮换要登记去向并重新复核遥控模型、舵向、通道、限位及失控保护。
+- 只安排 DD01 装机。领用时登记电调和接收机去向，复核遥控模型、舵向、通道、限位及失控保护。
 - 下一步先在无风、无人经过处做两份 [A4 纸模](../DD01-paper.pdf)的翼尖对照，再做连接试件与断电试摆。成人负责工具、电池和动力操作。实机须由有经验的固定翼飞手复核。
 
 ## 重建与检查
