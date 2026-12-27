@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>纸燕 840 · DD01 v0.4 | 交互试装</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 "Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:#f5f7f8;color:#173749;font-variant-numeric:tabular-nums}
+button,input{font:inherit;accent-color:#007b7e}button{background:white;color:#244656;cursor:pointer;border:1px solid #ccd9dd;min-height:36px;padding:6px 12px;border-radius:7px;white-space:nowrap}
+button:hover{border-color:#067977}button.on,button.primary{background:#0d394b;border-color:#0d394b;color:white}
+header,.title,header>div,.bottom,.tools,.row,.check{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:0 28px;height:74px;background:#0c3042;color:white}header svg{width:47px}
+header strong{font-size:22px;letter-spacing:1px}header small{color:#87d3ce;margin-left:10px;letter-spacing:2px;font-weight:bold}header button{background:none;color:white;border-color:#628190}
+main{display:grid;grid-template-columns:minmax(0,1fr) 337px;height:calc(100dvh - 74px);min-height:660px}
+#stage{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 45% 38%,#f8fbfc 0%,#e4edf0 66%,#dbe6eb)}
+#model,#fallback{display:block;width:100%;height:100%;position:absolute;inset:0;outline:none;touch-action:none}
+#fallback{display:none;object-fit:contain}
+#top,.bottom,.tools,#pick{position:absolute;z-index:1;left:22px;right:22px}
+#top{top:20px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+#top button,.tools button{pointer-events:auto;font-size:13px;min-height:34px;padding:4px 11px}
+.tools{bottom:65px;justify-content:center;pointer-events:none;flex-wrap:wrap;gap:6px}
+.tools button{border-radius:20px;box-shadow:0 3px 8px #0c304210}
+.bottom{bottom:17px;font-size:12px;color:#456070;pointer-events:none}
+#pick{top:74px;color:#0b515a;font-weight:bold;pointer-events:none}
+aside{padding:17px 22px 28px;background:#fff;overflow:auto;border-left:1px solid #cfdee2}
+h2{font-size:15px;margin:0;color:#123848}.title span{color:#b04022;font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#dae4e8;border:1px solid #dae4e8;border-radius:10px;overflow:hidden;margin:12px 0 10px}
+.stats div{display:flex;flex-direction:column;background:#f3f8f9;color:#486777;padding:9px 11px;font-size:12px}
+.stats b{font-size:20px;color:#123d51}.stats b.accent,output{color:#007578}
+.row{margin-top:10px;font-size:13px;font-weight:500}output{font-weight:700}input[type=range]{width:100%;margin:6px 0 0;cursor:pointer}
+hr{border:0;border-top:1px solid #dde6e9;margin:15px 0 12px}
+.help{font-size:12px;color:#516878;margin:7px 0 0}
+.note{padding:10px 12px;border-radius:6px;background:#eaf5f1;color:#0e605e;font-size:12px;margin:11px 0 7px}
+.check{gap:8px;flex-wrap:wrap;justify-content:flex-start}
+.check button,aside button{font-size:13px;padding:4px 9px;min-height:31px}
+summary{cursor:pointer;color:#075d65;font-size:13px;margin-top:10px}
+dialog{max-width:min(740px,94vw);border:none;border-radius:13px;padding:22px;color:inherit;width:95%;max-height:80dvh}
+dialog::backdrop{background:#09263596}table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:right;padding:6px 4px;border-bottom:1px solid #dce7e9}td:first-child,th:first-child{text-align:left}
+#ledgerHead{position:sticky;top:-22px;background:white;padding:8px 0}#legend{font-weight:600}
+@media(max-width:870px){header{padding:0 15px;height:60px}header strong{font-size:18px}header svg{width:33px}header small{font-size:11px;margin-left:2px}header button{font-size:12px;padding:4px 8px}
+main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px)}aside{overflow:visible;padding:18px;border:none}.stats{grid-template-columns:repeat(4,1fr)}.stats div{padding:6px}.stats b{font-size:17px}.tools,#top,.bottom,#pick{left:10px;right:10px}.tools{bottom:36px}#top{top:10px}#top button,.tools button{font-size:12px;min-height:30px;padding:3px 7px}.bottom{font-size:10px;bottom:9px}#pick{top:54px;font-size:11px}.tools,#top{gap:4px}}
+@media(max-width:540px){header small{display:none}.stats{grid-template-columns:1fr 1fr}header>div{gap:6px}#top button,.tools button{font-size:11px;padding:3px 6px}#pick{top:78px}.bottom span:first-child{display:none}.bottom{justify-content:center}td,th{font-size:11px}}
+</style>
+<header><div><svg viewBox="0 0 72 54" aria-hidden="true"><path fill="#7ad7ce" d="M1 29 33 2 31 49Z"/><path fill="#fff" d="M38 2 71 29 40 49Z"/><path fill="#ff7741" d="m31 49 5-17 4 17-4 4Z"/></svg><strong>纸燕 840</strong><small>DD01　/　V0.4</small></div><div><button id="list">质量明细</button><button id="download">导出 GLB</button><button id="reset">复位</button></div></header>
+<main><section id="stage">
+<canvas id="model"></canvas><img id="fallback" alt="纸燕 840 默认模型预览">
+<nav id="top"></nav><div id="pick"></div>
+<div class="tools"><button id="open">开舱</button><button id="xray">透视</button><button id="explode">分解</button><button id="mark">重心</button><button id="disk">桨盘与地面</button></div>
+<div class="bottom"><span>拖动旋转　·　滚轮缩放　·　点选查看零件</span><span id="legend">840 × 525 mm　/　双板飞翼</span></div>
+</section>
+<aside>
+<div class="title"><h2>装机估算</h2><span>概念验证 · 未实飞</span></div>
+<div class="stats"><div>整机 / g<b id="mass"></b></div><div>重心 / mm<b class="accent" id="cg"></b></div><div>翼载 / g·dm⁻²<b id="load"></b></div><div>裸翼静裕度<b id="margin"></b></div></div>
+<div class="title"><h2>电池与后缘</h2><span id="vv"></span></div>
+<label class="row" for="bat">电池中心 <output id="vb"></output></label><input id="bat" type="range" min="125" max="159" value="137">
+<label class="row" for="tail">X475 额外增重 <output id="vt"></output></label><input id="tail" type="range" min="0" max="20" step=".5" value="0">
+<div class="note" id="advice"></div>
+<hr>
+<div class="title"><h2>俯仰与桨盘</h2><output id="gap"></output></div>
+<label class="row" for="pitch">低头角 <output id="vp"></output></label><input id="pitch" type="range" min="0" max="30" value="0">
+<p class="help">按水平电机轴和硬平面计算。正间隙不保证落地安全。</p>
+<hr>
+<div class="title"><h2>双升降副翼</h2><button id="flat">回中</button></div>
+<label class="row" for="elev">同步上翘 <output id="ve"></output></label><input id="elev" type="range" min="-6" max="6" value="0">
+<label class="row" for="roll">横滚差动 <output id="vr"></output></label><input id="roll" type="range" min="-6" max="6" value="0">
+<p class="help" id="angles"></p>
+<details><summary>怎么看这架纸燕</summary>
+<p class="help">机头窄端为 X0，向后为正。橙色为重心，青色为裸翼中性点。参照标记穿过翼板，透视时观察。质量和重心按舵面回中、完整装机计算，开舱与分解只改变显示。</p>
+<p class="help">差动正值为右滚，机尾向前看右上左下。偏转时隐藏连杆，不模拟舵机负载。移动电池和尾重不会改变外形尺寸。这里的角度和电池位置仅用于试摆。</p></details>
+</aside></main>
+<dialog id="book"><div id="ledgerHead" class="title"><h2>质量与力臂 · 装机状态</h2><button id="close">关闭</button></div><p class="help">单位 g 和 mm。只移动电池，固定托板留在原处。装饰、线束、胶带等并入估算预算。</p><table><thead><tr><th>部件</th><th>质量</th><th>X</th><th>Z</th><th>来源</th></tr></thead><tbody></tbody></table></dialog>
+<script>/*app*/</script></html>
