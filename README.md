@@ -12,6 +12,12 @@
 
 先试印第 1 页，选 A4 竖向、单面、实际大小 100%。校准框横竖均为 100 mm 后，再印第 2–35 页。A、B、C 各 10 张，分别拼成 900 × 500 mm。B 已镜像，正面朝上拼。请全套重打，不混用旧版。
 
+## R3 结构修正（开切前必看）
+
+**[R3 修正说明](design/Su-27-Twin/R3/README.md)** ｜ [施工手册 · 4 页](design/Su-27-Twin/R3/Su27-R3-guide.pdf)
+
+已打印的纸样照用。R3 改了五处：电池和电调前移、机头配重，把重心从中性点之后调回 X530；电机抬高 64 mm，避免机腹着陆打桨；切掉尾锥；加强机头和 J1 板缝；用碳杆料头横向连接两台电机。
+
 ## 接收机供电与拆桨检查
 
 [接收机首次供电图](design/Su-27-Twin/wiring/Su27-Receiver-Power.png) ｜ [接线手册 · 7 页](design/Su-27-Twin/wiring/Su27-PP5-Wiring.pdf) ｜ [离线手机版](design/Su-27-Twin/wiring/Su27-PP5-Wiring.html?raw=true) ｜ [全部接线资料](design/Su-27-Twin/wiring/)
