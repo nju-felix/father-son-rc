@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DD01 v0.3 · 纸燕 760 交互式 3D 试装台</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC",sans-serif;background:#eaf1f5;color:#103348;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{background:#103348;color:#fff;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+header h1{font-size:15px;font-weight:700;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+header .tag{background:#d94e1f;color:#fff;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700}
+header .stats{display:flex;gap:14px;font-size:12px;color:#cde4ea;flex-wrap:wrap}
+header .stats b{color:#fff}
+main{flex:1;display:flex;position:relative;min-height:0}
+#stage{flex:1;position:relative;min-width:0}
+canvas{width:100%;height:100%;display:block}
+aside{width:276px;background:#fff;border-left:1px solid #c9dae2;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;font-size:12.5px}
+.sec{border:1px solid #d9e6ec;border-radius:8px;padding:10px;background:#f8fbfc}
+.sec h2{font-size:12.5px;color:#006f76;margin-bottom:8px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:5px}
+button{border:1px solid #b8cdd6;background:#fff;color:#103348;padding:5px 8px;border-radius:5px;font-size:12px;cursor:pointer;transition:.12s}
+button:hover{background:#e8f3f6;border-color:#006f76}
+button.on{background:#103348;color:#fff;border-color:#103348}
+.ctrl{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.ctrl label{display:flex;justify-content:space-between;font-size:12px;color:#274759}
+.ctrl input[type=range]{width:100%;accent-color:#006f76}
+.readout{background:#edf5f8;border-radius:6px;padding:7px 9px;font-size:12px;line-height:1.55;color:#103348}
+.readout .ok{color:#006f76;font-weight:700}
+.readout .warn{color:#b72828;font-weight:700}
+#tip{position:absolute;left:12px;bottom:12px;background:rgba(16,51,72,.88);color:#fff;padding:6px 10px;border-radius:6px;font-size:12px;pointer-events:none}
+@media(max-width:780px){main{flex-direction:column}aside{width:100%;height:42%;border-left:none;border-top:1px solid #c9dae2}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="tag">v0.3</span> DD01 · 纸燕 760 交互式 3D 试装台</h1>
+  <div class="stats">
+    <span>翼展 <b>760 × 475 mm</b></span>
+    <span>估重 <b id="h-mass">533.6 g</b></span>
+    <span>重心 <b id="h-cg">X168.6</b> (<b id="h-sm">7.5% MAC</b>)</span>
+    <span>净 Vv <b>0.0322</b></span>
+  </div>
+</header>
+<main>
+  <section id="stage">
+    <canvas></canvas>
+    <div id="tip">左键旋转 · 滚轮缩放 · 右键平移 · 轻点零件看名称</div>
+  </section>
+  <aside>
+    <div class="sec">
+      <h2>视角切换</h2>
+      <div class="btns" id="views"></div>
+    </div>
+    <div class="sec">
+      <h2>显示开关</h2>
+      <div class="btns">
+        <button id="b-hatch">开舱盖</button>
+        <button id="b-xray">透视结构</button>
+        <button id="b-disk" class="on">桨盘/地面</button>
+        <button id="b-explode">分解视图</button>
+      </div>
+    </div>
+    <div class="sec">
+      <h2>实时配平与舵面/桨隙模拟</h2>
+      <div class="ctrl">
+        <label><span>电池中心 X</span><b id="v-bat">X135 mm</b></label>
+        <input id="s-bat" type="range" min="123" max="160" step="1" value="135">
+      </div>
+      <div class="ctrl">
+        <label><span>升降副翼偏转（45°斜切）</span><b id="v-elev">+5° (上反)</b></label>
+        <input id="s-elev" type="range" min="-30" max="30" step="1" value="5">
+      </div>
+      <div class="ctrl">
+        <label><span>落地低头角（查桨隙）</span><b id="v-pitch">0°</b></label>
+        <input id="s-pitch" type="range" min="-22" max="5" step="1" value="0">
+      </div>
+      <div class="readout" id="live"></div>
+    </div>
+    <div class="sec">
+      <h2>v0.3 相比 v0.2 解决的问题</h2>
+      <div style="line-height:1.55;color:#2e4f60;font-size:11.8px">
+        1. 翼展扩至 760 mm，翼载降至 20.4 g/dm²。<br>
+        2. 翼尖加高到 78 mm + 后延，净 Vv 提升 50%。<br>
+        3. 电池/电调/接收机全移翼上，免开主翼大孔，落地受压不扯脱。<br>
+        4. 机腹改固定手抛龙骨，低头 15° 桨隙仍余 +6.2 mm。<br>
+        5. 斜碳杆直顶前座木侧片，形成闭合三角桁架。<br>
+        6. 舵面改 45° 斜切胶带铰链，±35° 无卡死。
+      </div>
+    </div>
+  </aside>
+</main>
+<script>/*app*/</script>
+</body>
+</html>
