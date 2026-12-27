@@ -7,7 +7,7 @@ D=ROOT/'fonts'
 D.mkdir(exist_ok=True,parents=True)
 pt=72/25.4
 ink='112F43';gray='38576C';teal='006B67';red='A9331C';blue='205F9E';lite='F1F6F8';orange='FFB41F';line='B7C9D2';pink='FDEDE6';mint='DEF2EE';wh='FFFFFF'
-chars=''.join((ROOT/src).read_text() for src in ['model.py','book.py','brief.py'])+'0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+chars=''.join((ROOT/src).read_text() for src in ['model.py','book.py','brief.py','review_pdf.py'])+'0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
 fonts=[]
 for k in ('Regular','Bold'):
  path=D/(k+'.otf')
