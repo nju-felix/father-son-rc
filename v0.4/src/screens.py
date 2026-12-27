@@ -1,0 +1,58 @@
+"""Render the local offline viewer with Chromium and run interaction checks."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from math import sin, cos, radians
+import json, shutil
+root=Path(__file__).resolve().parent.parent
+v=root/'views'
+v.mkdir(exist_ok=True)
+def shoot():
+ with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--enable-unsafe-swiftshader','--no-sandbox'])
+    p=b.new_page(viewport={'width':1440,'height':926})
+    p.set_default_timeout(9000)
+    errors=[]
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.on('console',lambda m:print(m.text[:350],flush=True) if m.type in ('error','warning') else None)
+    p.set_content((root/'DD01-v04-3D.html').read_text())
+    def click(t):
+        p.locator('#'+t).evaluate('e=>e.click()')
+    def view(i):
+        p.locator('nav button').nth(i).evaluate('e=>e.click()')
+    def setval(id,v):
+        p.locator('#'+id).evaluate('(e,v)=>{e.value=v;e.dispatchEvent(new Event("input"))}',v)
+    def shot(k):
+        p.wait_for_timeout(280)
+        p.screenshot(path=str(v/(k+'.png')))
+    p.wait_for_timeout(450)
+    print('READY',p.evaluate('document.body.dataset.ready'),errors,flush=True)
+    assert p.evaluate('document.body.dataset.ready')=='true'
+    shot('viewer')
+    p.set_viewport_size({'width':390,'height':844})
+    assert p.evaluate('document.body.scrollWidth<=innerWidth')
+    shot('phone')
+    p.add_style_tag(content='header,aside,#top,.tools,.bottom,#pick{display:none!important}main{display:block;min-height:0}#stage{height:100vh}')
+    for i,name,w,h in [(0,'hero',1520,976),(2,'belly',1290,906),(1,'plan',1290,906),(3,'side',1400,610),(5,'front',1020,800),(6,'end',1020,800),(7,'cabin',1340,705),(0,'explode',1420,980)]:
+        p.set_viewport_size({'width':w,'height':h})
+        view(i)
+        if name=='explode':click('explode')
+        shot(name)
+        print(name,flush=True)
+    view(3)
+    setval('pitch',15);shot('pitch')
+    for a in [0,10,15,20,30]:
+        setval('pitch',a)
+        assert f'{24.8*cos(radians(a))-48*sin(radians(a)):.1f}' in p.locator('#gap').text_content()
+    info=json.loads((root/'src/plan.json').read_text())['info']
+    for x in [125,137,159]:
+        for i,g in enumerate([0,5,10,15]):
+            setval('bat',x);setval('tail',g)
+            assert p.locator('#cg').text_content()=='X'+format(info['sweep'][str(x)][i],'.1f')
+    setval('roll',5);setval('elev',3)
+    assert '左舵 -2°　右舵 8°' in p.locator('#angles').text_content()
+    click('reset');click('list');assert p.locator('tbody tr').count()==49;click('close')
+    with p.expect_download() as out: click('download')
+    assert Path(out.value.path()).read_bytes()==(root/'DD01-v04.glb').read_bytes()
+    assert not errors,errors
+    b.close()
+if __name__=='__main__':shoot()
