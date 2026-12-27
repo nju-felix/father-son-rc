@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DD01 纸燕 760 · v0.3 独立复核与配平试算</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#dfe8ea;color:#163447;font:15px/1.62 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{position:relative;max-width:210mm;min-height:296.5mm;margin:20px auto;background:white;padding:11mm 13mm 21mm;break-after:page}
+section:last-of-type{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#426173;letter-spacing:.6px}
+header{border-bottom:2px solid #103649;padding-bottom:10px;margin-bottom:19px}
+header b{font-size:14px;letter-spacing:1px;color:#087775}
+footer{position:absolute;bottom:10mm;left:13mm;right:13mm;border-top:1px solid #b8cace;padding-top:9px}
+footer b{color:#007574}h1,h2,h3,p{margin:0}
+h1{font-size:30px;letter-spacing:-.4px;line-height:1.36;color:#113348;margin-bottom:9px}
+h2{font-size:18px;line-height:1.5;margin:18px 0 7px;color:#006b70}
+h3{font-size:16px;margin-bottom:5px}
+p+p{margin-top:7px}
+.lead{font-size:16px;color:#3b5867;margin-bottom:15px}
+.mini,small{font-size:12.7px;line-height:1.6;color:#486273}
+strong,.hot{color:#a13a1d}
+.notes,.warn,.box{padding:12px 15px;margin:14px 0;background:#e9f5f2;border-left:4px solid #067a73}
+.warn{background:#fff1e9;border-color:#c6532f}
+.box{border:0;background:#f0f5f7}
+.two,.three,.metrics{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr);gap:9px}
+.metrics{grid-template-columns:repeat(4,1fr);gap:1px;color:white;background:#345468;margin:15px 0 17px}
+.metrics div{display:flex;flex-direction:column;background:#143b50;padding:11px 14px;font-size:13px;color:#c4e6e6}
+.metrics b{font-size:22px;color:white}
+svg{display:block;width:100%;height:auto;font-size:14px;fill:#143b50}
+table{width:100%;border-collapse:collapse;text-align:right;margin:9px 0;font-size:14px;line-height:1.5}
+th,td{padding:7px 9px;border-bottom:1px solid #d4dfe2}
+th{background:#173b4e;color:white;font-size:13px}
+td:first-child,th:first-child{text-align:left}
+tr.pick td{background:#e1f3ef;color:#075d60;font-weight:bold}
+tr.caution td{background:#fff2e9;color:#943818}
+.left td,.left th{text-align:left;vertical-align:top}
+.left td:first-child{font-weight:bold;white-space:nowrap}
+.half{margin:0;line-height:1.55}
+.rule{border-top:1px solid #c6d4da;padding-top:11px;margin-top:13px}
+ul{margin:4px 0 0;padding-left:19px}li{margin-bottom:5px}
+a{color:#056f73}input{accent-color:#067a73;max-width:100%;width:100%}
+button{background:#143b50;color:white;padding:6px 12px;border:0;cursor:pointer}
+output{font-size:19px;font-weight:bold;color:#00716c}
+label{font-size:14px} .interactive{border:1px solid #acc9ca;padding:14px;margin:14px 0}
+.print{display:none} .tag{background:#187572;color:white;font-weight:bold;display:inline-block;padding:2px 9px;margin:0 7px 0 0;font-size:13px}
+@media screen and (max-width:690px){section{padding:18px 14px 65px;margin:6px auto;min-height:0}footer{left:14px;right:14px;bottom:13px;font-size:10px}header{font-size:10px}h1{font-size:24px}.two,.three{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}th,td{font-size:11px;padding:6px 3px}.wide{overflow-x:auto}.wide table{min-width:565px} .wide svg{min-width:555px}}
+@media print{
+section:nth-of-type(2),section:nth-of-type(7){font-size:14px;line-height:1.53}
+section:nth-of-type(2) td,section:nth-of-type(7) td{padding:5px 8px;font-size:13.5px}
+section:nth-of-type(2) h2,section:nth-of-type(7) h2{margin:11px 0 5px}
+section:nth-of-type(2) .notes,section:nth-of-type(7) .warn{margin:9px 0;padding:9px 13px}
+section:nth-of-type(3){font-size:14.5px;line-height:1.54}section:nth-of-type(4) td{padding:6px 8px}
+section:nth-of-type(6){font-size:14.5px;line-height:1.55}
+body{background:white}section{margin:0;height:296.5mm}.interactive{display:none}.print{display:block}a{text-decoration:none}}
+</style>
+<section>
+<header><b>DD01　/　纸燕 760</b><span>设计复核　·　v0.3　 /　2026.12.27</span></header>
+<h1>首架保留 760 mm，先验证结构和配平</h1>
+<p class="lead">首架建议沿用蛋蛋的斜前缘、宽直后缘、上折翼尖、中央腹脊和尾部小三角折片。额外板材先做试件，双板备选见第 3 页。暂缓按原手册定型、装桨或手抛。</p>
+<div class="metrics"><div>原版估重<b>533.6 g</b></div><div>原版估算重心<b>X168.6</b></div><div>原版翼载<b>20.4 g/dm²</b></div><div>裸翼静裕度估算<b>7.5% MAC</b></div></div>
+<div class="wide">
+<svg viewBox="0 0 700 304" aria-label="纸燕俯视，原型特征与需要复核的部位">
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" stroke="#e3ecee" fill="none"/></pattern></defs>
+<rect width="700" height="304" fill="url(#grid)"/>
+<g transform="translate(343 36) scale(.505)">
+<path d="M-36 0H36L380 290V475H-380V290Z" fill="#edf5f6" stroke="#11384d" stroke-width="3"/>
+<path d="M-36 0L-380 290V326L-36 20ZM36 0L380 290V326L36 20Z" fill="#c7e8e5"/>
+<path d="M-380 290V495M380 290V495" stroke="#087875" stroke-width="12"/>
+<path d="M-290 295H290L25.5 5M-285 295L-25.5 5" fill="none" stroke="#32779a" stroke-width="4"/>
+<path d="M-27 0H27V325H-27Z" fill="#adc6cd" stroke="#103649" stroke-width="2"/>
+<path d="M0 345V475" stroke="#087875" stroke-width="10"/>
+<rect x="-17.5" y="82" width="35" height="106" fill="#047974"/>
+<rect x="-25" y="-4" width="50" height="8" fill="#b44924"/>
+<path d="M0 0V-40M-76 -40H76" fill="none" stroke="#103649" stroke-width="5"/>
+<path d="M-342 420H-62V475H-342ZM62 420H342V475H62Z" fill="#c4e2df" stroke="#007171" stroke-width="3"/>
+<path d="M-195 168.6H195" stroke="#be4b27" stroke-dasharray="9 7" stroke-width="3"/>
+<circle cy="168.6" r="9" fill="#bb4823"/>
+<g stroke="#b54b27" stroke-width="5" fill="none"><circle cx="26" cy="6" r="16"/><circle cx="0" cy="295" r="17"/><circle cx="-285" cy="295" r="17"/></g>
+</g>
+<g fill="none" stroke-width="1.5"><path d="M364 38H522" stroke="#b54b27"/><path d="M350 121H523" stroke="#b54b27"/><path d="M191 185H110" stroke="#b54b27"/><path d="M352 185L409 144H549" stroke="#b54b27"/><path d="M537 229H574M257 111L205 73H111M270 265L150 285H72" stroke="#087875"/></g>
+<g font-weight="bold"><text x="533" y="42">前座与斜杆</text><text x="533" y="125">重心 X168.6</text><text x="558" y="149">横杆穿过舱壁</text><text x="24" y="190">杆端连接</text><text x="584" y="234">上折翼尖</text><text x="36" y="77">斜前缘</text><text x="12" y="290">双舵面</text></g>
+</svg></div>
+<p class="mini">由仓库几何重绘，机头朝上。X0 取主翼窄端中点，向后为正。橙色圈标出需改的节点。示意图不能用作切割纸样。</p>
+<h2>本轮建议按这个顺序处理</h2>
+<p><span class="tag">01</span><b>先做三处连接试件。</b> 斜碳杆和前座木侧片上下错层，横杆与舱壁、龙骨互相穿插，杆端与搭片也有重叠。都需要实物接头和装配剖面。</p>
+<p><span class="tag">02</span><b>控制后缘重量。</b> 先用 X168 附近做断电试摆。后缘 X430 多 5 g，原电池位置下重心就到 X171.1。先减尾重，再考虑移动电池。</p>
+<p><span class="tag">03</span><b>保留两个独立升降副翼。</b> 暂不加方向舵。先验证左右对称、回中、混控和转弯后的回平。加大翼展带来的低速收益有限，还会加重翼根负担。</p>
+<div class="warn"><strong>本次只做设计复核。</strong> 原施工手册第 2、3、5 页的直接传力、永久上翘量、固定上拉角和手持带桨试车等结论不能直接照用。没有新增实物称重、动力测试或试飞数据。</div>
+<footer><span>基线　main · 3e6e0b2　 /　设计 · bea5837</span><b>结论　01 / 07</b></footer>
+</section>
+<section>
+<header><b>DD01　/　方案比较</b><span>解除单板限制　·　翼身长度仍为 475 mm</span></header>
+<h1>只把翼展加到 840 mm，能慢多少？</h1>
+<p class="lead">同一升力系数下，840 版约慢 3.7%。这项收益要用更大的翼根弯矩、更少的电池前移余量来换。下表先只改翼展，再比较同步调整翼尖和舵机的方案。</p>
+<h2>只加宽机翼，保持 78 mm 翼尖</h2>
+<div class="wide"><table>
+<tr><th>翼展 mm</th><th>面积 dm²</th><th>估重 g</th><th>翼载 g/dm²</th><th>等效 km/h</th><th>弯矩 N·m</th><th>侧面积矩比</th></tr>
+<tr class="pick"><td>760</td><td>26.12</td><td>533.6</td><td>20.43</td><td>26.58</td><td>0.422</td><td>0.0322</td></tr>
+<tr><td>820</td><td>28.10</td><td>542.1</td><td>19.29</td><td>25.83</td><td>0.463</td><td>0.0272</td></tr>
+<tr><td>840</td><td>28.76</td><td>545.0</td><td>18.95</td><td>25.60</td><td>0.476</td><td>0.0258</td></tr>
+<tr><td>880</td><td>30.08</td><td>550.6</td><td>18.30</td><td>25.16</td><td>0.504</td><td>0.0232</td></tr>
+<tr><td>960</td><td>32.72</td><td>562.0</td><td>17.17</td><td>24.37</td><td>0.562</td><td>0.0191</td></tr>
+</table></div>
+<p class="mini">保留鼻宽、翼尖起点 X290 和铰链 X420，按翼展比例调整舵面展向位置和碳杆。电池 X135。只增减翼板和杆重，未计加长线材、补强及 960 的拼缝，结果偏乐观。表中翼载均用未取整面积计算。</p>
+<div class="two">
+<div><h2>为何大翼展未必更省心</h2><p>840 版展弦比从 2.21 增至 2.45，翼载降低 7.2%，但翼根弯矩估计增 12.9%。按原翼尖算，归一化侧面积矩降低约 20%。它只能比较几何，不能推算偏航阻尼降低了多少。</p></div>
+<div><h2>电池还有多少空间</h2><p>若把 X168 当共同试摆目标，760、820、840 版的电池中心分别需 X132.9、126.5、124.4。按原前限 X123，840 仅余 1.4 mm。880 和 960 在原行程内达不到同一目标。</p></div>
+</div>
+<h2>同步调整翼尖和舵机位置</h2>
+<p>三案都试加 15 g 局部补强预算。加宽版另加高翼尖、把两只舵机前移，补回侧面积矩和调重余量。位置仅供估算，拉杆跨横梁的净空、长度及刚度要另核。</p>
+<div class="wide"><table>
+<tr><th>候选</th><th>翼尖高 / 舵机 X</th><th>估重 g</th><th>电池 X¹</th><th>翼载</th><th>等效 km/h</th><th>矩比¹</th></tr>
+<tr class="pick"><td>760 补强</td><td>78 / 318</td><td>548.6</td><td>134.3</td><td>21.00</td><td>26.95</td><td>0.0323</td></tr>
+<tr><td>820 调整</td><td>90 / 278</td><td>558.6</td><td>133.9</td><td>19.88</td><td>26.22</td><td>0.0322</td></tr>
+<tr><td>840 调整</td><td>94 / 268</td><td>562.0</td><td>133.1</td><td>19.54</td><td>25.99</td><td>0.0321</td></tr>
+</table></div>
+<p class="mini">¹ 三案统一以重心 X168 比较。补强假设为 X60 加 6 g、X295 加 4 g、X150 加 5 g。只是一笔增重预算，不能据此确定胶量或认可强度。新翼尖质量另计。</p>
+<div class="notes"><b>选择条件</b>　先做 760 节点与断电试装。若实测翼载明显超出预算，或可靠飞行记录显示低速余量不足，再评估 820 或 840。若实际问题是跑偏、舵量过敏或机翼扭曲，先解决对应问题。</div>
+<p class="mini">等效速度按 V = √(2mg / ρSC<sub>L</sub>)，ρ = 1.225 kg/m³、C<sub>L</sub> = 0.60。弯矩用半翼承受一半重量、升力按面积均布的 1g 算例，忽略惯性卸载和阵风。两者都不代表实飞限值。</p>
+<footer><span>各方案只比较一架　 /　备料不叠加</span><b>翼展　02 / 07</b></footer>
+</section>
+<section>
+<header><b>DD01　/　双板候选</b><span>另一个方向　·　保留平面比例</span></header>
+<h1>想飞得更慢，值得试 840 × 525 mm</h1>
+<p class="lead">将翼展和翼身长同步放大约 10.5%，保持斜前缘角度和展弦比。主翼投影面积增至 31.91 dm²。这个方案比只加宽更接近纸燕原来的轮廓，但需要重新验证结构和舵效。</p>
+<div class="wide"><svg viewBox="0 0 700 226" aria-label="两张板的排料构想，主翼完整至铰链，后缘在第二张板">
+<text x="0" y="17" font-weight="bold">第一张　整片主翼到铰链</text>
+<text x="361" y="17" font-weight="bold">第二张　后缘毛坯、翼尖、机身件</text>
+<g stroke="#8ba6af" stroke-width="2.8" fill="#f4f7f7">
+<g transform="translate(0 28) scale(.374)">
+<rect width="900" height="500"/>
+<path d="M410.2 12H489.8L870 332.5V476.2H30V332.5Z" fill="#c6e9e2" stroke="#007077"/>
+<path d="M30 476.2H870" stroke="#b13d1e" stroke-width="6" stroke-dasharray="14 8"/>
+<text x="450" y="356" stroke="none" fill="#153a4d" text-anchor="middle" font-size="37">840 × 464.2 mm</text></g>
+<g transform="translate(361 28) scale(.374)">
+<rect width="900" height="500"/>
+<rect x="30" y="10" width="840" height="60.79" fill="#ffe3d4" stroke="#c65a35"/>
+<text x="450" y="54" stroke="none" fill="#153a4d" text-anchor="middle" font-size="35">840 × 60.8 mm</text>
+<g fill="#cfdee4"><rect x="10" y="82" width="346" height="66.5"/><rect x="366" y="82" width="325" height="42"/>
+<rect x="10" y="158" width="325" height="42"/><rect x="345" y="158" width="205" height="54"/><rect x="565" y="158" width="127.1" height="54"/>
+<rect x="10" y="318" width="150" height="20"/><rect x="170" y="318" width="150" height="20"/><rect x="330" y="318" width="74" height="42"/></g>
+<g fill="#c6e9e2" stroke="#007077"><rect x="10" y="222" width="226.6" height="86.2"/><rect x="250" y="222" width="226.6" height="86.2"/><rect x="490" y="222" width="143.7" height="49.7"/></g>
+<text x="450" y="436" stroke="none" fill="#153a4d" text-anchor="middle" font-size="35">余料先做连接试件</text></g></g></svg></div>
+<p class="mini">两张 900 × 500 板的矩形包络校验通过，板边及各毛坯间至少留 6 mm。橙色后缘毛坯需区分两片活动舵和三段固定后缘，另计切缝与接头。此图仅检验板幅，不能直接下料。</p>
+<h2>把接缝、后缘胶带和附件再称一次</h2>
+<p>同样计入 15 g 补强，另假设后缘在 X475 集中增重。以电池 X135 比较重心。若要与 760 版保持相同的裸翼静裕度，试算目标应随外形放大到 X186.4，不能套用 X168。</p>
+<div class="wide"><table>
+<tr><th>后缘新增</th><th>估重 g</th><th>翼载 g/dm²</th><th>重心 X</th><th>裸翼静裕度</th><th>所需电池 X</th></tr>
+<tr><td>0 g</td><td>574.2</td><td>17.99</td><td>184.5</td><td>8.0%</td><td>141.7</td></tr>
+<tr class="pick"><td>5 g 算例</td><td>579.2</td><td>18.15</td><td>187.0</td><td>7.4%</td><td>133.0</td></tr>
+<tr><td>10 g</td><td>584.2</td><td>18.31</td><td>189.4</td><td>6.8%</td><td>124.3</td></tr>
+<tr class="caution"><td>15 g</td><td>589.2</td><td>18.46</td><td>191.9</td><td>6.2%</td><td>115.6　超前限</td></tr>
+</table></div>
+<p class="mini">同比放大翼面、翼尖、背鳍、杆长和舵机站位，板厚、器材重量、上舱、龙骨和动力位置不变。裸翼中性点按比例估为 X216.9。接口和线束尚未重新设计。后缘新增量为超出旧账和补强预算的净增量。</p>
+<div class="notes"><b>以 5 g 后缘增量为例</b>　与 548.6 g 的 760 补强版相比，等升力系数速度约从 26.95 降到 25.05 km/h，降幅约 7%。翼根弯矩估计增约 17%。这是值得做样件的备选，仍缺配平与强度证据。</div>
+<p><b>决定是否继续的试件。</b> 先称包含胶带、连接件的后缘样段，再核实三个固定段的承力、两舵抗扭和舵机负担。横杆移到 X326 附近，需复查与龙骨、舱尾的交叉。假定每根足 1 m，约需三根杆，主杆各约 641 mm，两斜杆各约 430 mm。</p>
+<footer><span>双板方案尚无施工图　 /　下一页静态表格仅适用原版 760</span><b>双板　03 / 07</b></footer>
+</section>
+<section>
+<header><b>DD01　/　质量与重心</b><span>原版账本　·　未计第 2 页补强</span></header>
+<h1>先控制尾重，再用电池微调</h1>
+<p class="lead">电池占原估重约 31%。沿机身移动 10 mm，整机重心只移动约 3.1 mm。X 是从主翼前端中心向后量的距离，单位 mm。电池 X 和整机重心是两个不同位置。</p>
+<h2>哪些上过秤</h2>
+<table class="left">
+<tr><th>来源</th><th>装机项</th><th>合计 g</th></tr>
+<tr><td>同批复称</td><td>电池 165.8、电机含架及螺丝 47、电调 38.1、接收机 15、舵机 17 × 2</td><td>299.90</td></tr>
+<tr><td>均分</td><td>两支 6040 桨合称 13.5，单支暂用一半，桨夹是否计入待核</td><td>6.75</td></tr>
+<tr><td>面积折算</td><td>整板实称 163 g，按净面积计入，扣除胶合试片与边料</td><td>128.69</td></tr>
+<tr><td>材料估值</td><td>木件 19.02、碳杆 21.24。整片木料按 9 g、碳杆每米约 10.96 g</td><td>40.26</td></tr>
+<tr><td>安装估值</td><td>拉杆舵角及绑带 16、桨夹线束和缓冲 14、胶和胶带 28</td><td>58.00</td></tr>
+<tr class="pick"><td>合计估算</td><td>电池中心 X135，整机重心 X168.64，Z 在翼板中面以上约 12.1</td><td>533.60</td></tr>
+</table>
+<h2>后缘 X430 多出的每一克</h2>
+<table>
+<tr><th>另增质量</th><th>电池 X123</th><th>电池 X135</th><th>电池 X160</th><th>重心取 X168 所需电池 X</th></tr>
+<tr class="pick"><td>0 g</td><td>164.9</td><td>168.6</td><td>176.4</td><td>132.9</td></tr>
+<tr><td>5 g</td><td>167.4</td><td>171.1</td><td>178.8</td><td>125.0</td></tr>
+<tr><td>10 g</td><td>169.8</td><td>173.5</td><td>181.1</td><td>117.1　超前限</td></tr>
+<tr class="caution"><td>15 g</td><td>172.2</td><td>175.8</td><td>183.3</td><td>109.2　超前限</td></tr>
+</table>
+<p>把电池推到名义前限 X123，若要求重心不晚于 X170，X430 还能增加约 10.4 g。插头、绑带和实物尺寸都可能缩短行程。这个上限不能作为可放心使用的尾部重量预算。</p>
+<div class="interactive" id="calculator">
+<h3>离线试算　·　切换机型，比较重心变化</h3>
+<p><label>估算方案　<select id="model" style="padding:6px;max-width:100%">
+<option value="stock">760 原版</option><option value="reinforced">760 补强预算 +15 g</option>
+<option value="scaled">840 × 525 双板，含补强，后缘另计</option></select></label></p><p class="mini" id="basis"></p>
+<div class="three">
+<label>电池中心　<b id="bText"></b><input id="b" type="range" min="123" max="160" step=".5" value="135"></label>
+<label>新增质量　<b id="wText"></b><input id="w" type="range" min="0" max="35" step=".5" value="0"></label>
+<label>新增位置　<b id="aText"></b><input id="a" type="range" min="-40" max="475" value="430"></label>
+</div>
+<svg viewBox="0 0 660 63" aria-label="试算重心位置，浅色区间为原手册 X165 到 X170 或按比例折算">
+<rect width="600" x="30" y="19" height="13" fill="#e8eff3"/><rect id="band" x="230" y="19" width="66.667" height="13" fill="#8acfc4"/>
+<g id="ticks" text-anchor="middle"><text x="30" y="52">150</text><text x="230" y="52">165</text><text x="296.67" y="52">170</text><text x="430" y="52">180</text><text x="630" y="52">195</text></g>
+<path id="pin" d="M-7 6H7L0 17Z M0 17V36" stroke="#b24324" fill="#b24324" stroke-width="2"/>
+</svg>
+<output id="calc" aria-live="polite"></output>
+<p class="mini" id="needed"></p>
+<p><button type="button" id="reset">恢复原版</button> <button type="button" id="scaled">试算双板后缘 +5 g</button> <button type="button" id="tail">原版尾重 +15 g，电池最前</button></p>
+<p class="mini">浅绿色是原手册 X165–170 或同比放大的对照区间，未验证为可飞范围。只填尚未计入的单项增量。打印版保留原版静态表格。</p>
+</div>
+<div class="print box"><h3>怎么核对实物</h3><p>整机重心 = Σ（质量 × 本件中心 X）÷ 总质量。以最终装机状态测一次，再移动电池固定复测。若总重和电池质量不变，所需电池位移 =（目标重心 − 实测重心）× 总重 ÷ 电池质量。</p><p>例　假设总重 533.6 g、重心 X171、电池 165.8 g，希望断电试摆至 X168，电池应前移约 9.7 mm。若实际行程不足，应重新布置或减尾重，不能硬挤线束。</p></div>
+<div class="warn"><strong>实物顺序</strong>　先称裸机、选定电池及安装附件，再核对全机。左右也要平衡。X165–170 沿用原方案作台架对照，尚未验证为飞行包线。拆掉桨、电机和电调会到约 X203.5，禁止直接手抛。</div>
+<footer><span>重量换算　 /　同批电装复称和 v0.3 质量明细</span><b>配平　04 / 07</b></footer>
+</section>
+<section>
+<header><b>DD01　/　结构与空间</b><span>对照施工手册、排样和 3D 源码</span></header>
+<h1>先把三处接头做出来</h1>
+<p class="lead">原程序核对了平面排样，尚未证明木片、碳杆和泡沫在三维空间能装到一起。以下位置按 3D 模型的表贴碳杆复核。若改为埋杆，须另画开槽剖面并检查剩余板厚。</p>
+<div class="wide"><svg viewBox="0 0 700 200" aria-label="前座错层和横杆与舱壁龙骨的干涉示意">
+<g fill="#f0f5f7"><rect width="338" height="200"/><rect x="350" width="350" height="200"/></g>
+<g font-weight="bold"><text x="14" y="24">A　前座局部横截面　X5</text><text x="365" y="24">B　主梁站位　X295</text></g>
+<rect x="35" y="119" width="276" height="21" fill="#c3d9df" stroke="#5b8799"/>
+<rect x="169" y="35" width="13" height="84" fill="#deaa6e" stroke="#85502e"/>
+<rect x="182" y="35" width="21" height="84" fill="#c3d9df" stroke="#5b8799"/>
+<circle cx="196.7" cy="146.3" r="6.3" fill="#173b4e"/>
+<path d="M169 80H112M196 148L222 166H243" fill="none" stroke="#153a4d"/>
+<text x="45" y="83">木侧片</text><text x="47" y="135" font-size="12">5 mm 主翼</text><text x="245" y="170">斜碳杆</text>
+<path d="M211 119H227M211 140H227M220 119V140" stroke="#af411e" fill="none" stroke-width="1.6"/>
+<text x="232" y="134" fill="#a13a1d">隔 5 mm</text>
+<rect x="372" y="97" width="306" height="21" fill="#c3d9df" stroke="#5b8799"/>
+<path d="M412 97V53H433V97M617 97V53H638V97M515 118V180H536V118" fill="#c3d9df" stroke="#5b8799"/>
+<path d="M373 90.7H678M373 124.3H678" stroke="#153a4d" stroke-width="12.6"/>
+<path d="M412 90.7H433M617 90.7H638M515 124.3H536" stroke="#dc552b" stroke-width="12.6"/>
+<text x="447" y="69">上舱左右侧壁</text><text x="546" y="169">下龙骨</text>
+<text x="372" y="154" fill="#a13a1d">橙色为干涉</text>
+</svg></div>
+<p class="mini">截面只画局部。X 向后，Y 从中线向两翼量，Z 向上。模型中的舱壁、龙骨和两根主杆不能占用相同体积。</p>
+<h2>接头如何改</h2>
+<p><b>A　前座到斜杆。</b> 木侧片在 |Y|19–22、Z2.5–22.5，斜杆前端中心在 |Y|25.5、Z−4，半径 1.5。二者没有直接接触。建议试做与防火墙相连的翼下木托和斜杆承座，让杆端有实际承压面，先做同材料试件检查剥离和压溃。</p>
+<p><b>B　主梁过中线。</b> 保持上下碳杆各自连续。在舱壁和龙骨的交叉处为杆及胶层留出空间，旁加局部承托，不能切断碳杆。上下两杆只有在中间材料和胶层可靠传递剪力时才能一起工作。</p>
+<p><b>C　斜杆到下横杆。</b> 两根杆的轴线交于 X295、|Y|285、Z−4。搭片顶面 Z−5，比杆底 Z−5.5 高 0.5 mm。先试配端部抵接和带槽搭片，再复量下料长度。原 389.2 mm 是到轴线的距离。</p>
+<h2>舱内和落地还有三处余量</h2>
+<table class="left"><tr><th>部位</th><th>按模型复算</th><th>实物检查</th></tr>
+<tr><td>电池</td><td>托板 X85–185。电池 X160 时尾端 X213，悬出 28 mm</td><td>设防滑止挡和独立绑带。带插头合盖实测可用行程</td></tr>
+<tr><td>接收机</td><td>后缘 X274 处盖内高约 17.85 mm，机身占 15 mm</td><td>仅余 2.85 mm，核实插针朝向、线束弯曲和检修空间</td></tr>
+<tr><td>腹底</td><td>5.5 mm 宽耐磨条，估计重心离地 84 mm，静态侧倾约 1.9° 即过支承边</td><td>试轻量加宽滑靴，实测侧倾、压缩和翼尖触地，避免在草面卡住</td></tr></table>
+<p class="mini">原刚性模型水平桨隙 19.8 mm，低头 15° 仅 6.2 mm。3D 低头滑块转向与读数相反，且未统一电机倾角。用断电等直径纸圆盘复核，不能凭画面判断可落地。</p>
+<footer><span>来源　src/viewer.js　 /　src/layout.py　 /　原手册第 2、5 页</span><b>结构　05 / 07</b></footer>
+</section>
+<section>
+<header><b>DD01　/　稳定性与操控</b><span>平板裸翼近似　·　未验证实飞性能</span></header>
+<h1>纵向静稳定有依据，配平仍要验证</h1>
+<p class="lead">重心在中性点之前，说明小扰动下有纵向静稳定的依据。能不能以合适的速度平飞，还要看舵面能否抵消俯仰力矩。模型也没有证明它松杆会自动回平。</p>
+<h2>纵向　｜　用两套网格复算</h2>
+<p>原涡格法在 10.5 mm 网格复得中性点 X196.2。更改网格尺寸，结果在 X196.2–198.0。另一套沿斜前缘、铰链和舵端分格的半翼模型，从 442、1,768 到 3,978 个面元分别得 X197.5、197.0、196.8。两种算法都是线性平板近似。</p>
+<div class="wide"><svg viewBox="0 0 696 105" aria-label="重心与中性点局部放大图">
+<rect x="0" y="0" width="696" height="105" fill="#f1f6f6"/>
+<path d="M48 61H648" stroke="#486273" stroke-width="2"/>
+<rect x="108" width="60" y="44" height="27" fill="#abd6cf"/>
+<path d="M151.7 34V72" stroke="#b74221" stroke-width="3"/>
+<path d="M482.4 33V71" stroke="#076d71" stroke-width="3"/>
+<path d="M159 42H475M165 38L159 42L165 46M469 38L475 42L469 46" stroke="#163447" fill="none"/>
+<g text-anchor="middle"><text x="151" y="23" font-weight="bold" fill="#a43e20">重心 X168.6</text><text x="482" y="23" font-weight="bold" fill="#076d71">裸翼中性点 X196.2</text><text x="318" y="34">相距 27.6 mm</text>
+<text x="48" y="91">X160</text><text x="168" y="91">170</text><text x="288" y="91">180</text><text x="408" y="91">190</text><text x="528" y="91">200</text><text x="648" y="91">210</text></g></svg></div>
+<p class="mini">平均气动弦 MAC 367.44 mm，静裕度 = (中性点 X − 重心 X) / MAC。原版为 7.50%。若假设整机中性点前后偏 10 mm，静裕度约 4.8%–10.2%。这是敏感性示例，不是测得的误差界。</p>
+<h2>俯仰　｜　3–4 mm 上翘只能作为可调起点</h2>
+<p>以 X168、55 mm 舵弦、无动力平板模型为例，对称上翘与所需升力有关。下表展示趋势。高迎角分离、低雷诺数、翼尖涡、螺旋桨气流和机身会改变结果。</p>
+<table><tr><th>假设升力系数</th><th>等效速度</th><th>线性迎角</th><th>模型所需上翘</th></tr>
+<tr><td>0.35</td><td>34.8 km/h</td><td>9.1°</td><td>3.6 mm</td></tr>
+<tr><td>0.40</td><td>32.6 km/h</td><td>10.4°</td><td>4.1 mm</td></tr>
+<tr><td>0.60</td><td>26.6 km/h</td><td>15.6°</td><td>6.2 mm，线性外推不可靠</td></tr></table>
+<p class="mini">不能把表内数值直接设成首飞舵量。原手册 22–26 km/h 需 C<sub>L</sub> 约 0.88–0.63，缺少可配平最大升力实测，无法确定巡航或失速速度。几何 45° 倒角也不能证明连杆在 ±35° 下无干涉。</p>
+<h2>横向与航向　｜　保留翼尖，避免过度操纵</h2>
+<p>原 0.0322 是各侧面面积乘到重心的距离之和，再除以翼面积和翼展。它没有计算侧滑气动力、偏航阻尼、翼尖失速或螺旋稳定性。电池移至 X160 时指标降至 0.0298，低于程序自设的 0.032。该阈值缺乏实飞标定。</p>
+<p>先对齐左右翼板扭角、翼尖折角和两舵中位。保留油门、俯仰、横滚三项操作。向右转时先小幅右滚，按需轻拉，出弯主动回平。没有独立方向舵，不能单独修正偏航。先在模拟器练习，再由有经验的飞手评估。</p>
+<div class="notes"><b>推力线也要统一基准。</b> 以桨心 X−40、Z24 作支点，几何过重心角约 3.3°。3D 用的是 X0、Z24，结果约 4.1°。两者都不能直接定垫片厚度。先实测轴线、孔距及安装方向，预留可调整性。</div>
+<footer><span>混控比例、上翘量、油门百分比都没有经过实飞校准</span><b>操控　06 / 07</b></footer>
+</section>
+<section>
+<header><b>DD01　/　样机验证单</b><span>可打印　·　只记录实测结果</span></header>
+<h1>先用第二张板做试件</h1>
+<p class="lead">先用可用边料，必要时再启用第二张。保留第一张做完整主翼，避免在高弯矩处拼接。每次只改一项，记录改动前后的质量和位置。</p>
+<h2>根据采购记录，先清点这些实物</h2>
+<table class="left">
+<tr><th>项目</th><th>账面已购</th><th>首架与试件</th></tr>
+<tr><td>5 mm PP 板</td><td>900 × 500 共 4 张</td><td>原排样 1 张，另留可用料试接头、滑靴、翼尖。逐张核实完好程度</td></tr>
+<tr><td>Ø3 实心杆</td><td>4 根，长度待测</td><td>原版两根各约需 973.2 mm，含切缝。先验证接头。820–960 各案若有 1 m 杆可用 3 根，横杆各一，斜杆共用一根</td></tr>
+<tr><td>椴木层板</td><td>100 × 50 共 10 片</td><td>原排样 3 片，另留木料试做前座。逐片称重、核实厚度和胶接</td></tr>
+<tr><td>动力和控制</td><td>电机 3、电调 2、电池 3<br>舵机 8、遥控套装 1</td><td>A2208 KV1800、30A、3S 2200、iA6B 各 1，MG90S 两只，FS-i6X。6040 桨核对桨向及适配，数量不等于动力裕量</td></tr>
+</table>
+<p class="mini">苏-27 暂停，材料优先 DD01。采购量不等于现有可用量。先核对杆长、板厚、胶带、绑带、接头、安装附件和设备去向，不按两机同时装机补购。</p>
+<h2>家庭试验顺序</h2>
+<p><b>① 纸模对照。</b> 按同一份 A4 纸样做两架，只改变翼尖折角。直立、半折各滑翔三次，记跑偏、抬头、低头。不由纸模推算动力机配平。孩子可参与观察和记录。</p>
+<p><b>② 成人做连接试件。</b> 用同批材料比较原接头与改接头，在相同支撑和逐级载荷下记录挠度、卸载回弹和剥离。翼根检查左右一致性、舵面回中及翼尖扭转。出现裂纹、松脱、残余变形或两翼不一致即停止。</p>
+<p><b>③ 断电试摆。</b> 用实物外廓和固定等重假块核实线束、舱盖、绑带、托板与纸桨盘。核实全机纵横向平衡，未复核质量、重心和结构前不做全尺寸手抛。</p>
+<p><b>④ 成人拆桨调控。</b> 独立模型位，两个舵机分通道。自机尾看，拉杆两舵同上，右滚右上左下。检查回中、四角组合不顶死、实际舵量、低速率档、失控停机和遥控距离。记录毫米值，避免直接套用混控百分比。</p>
+<div class="warn"><strong>停止条件</strong>　禁止手持带桨试车或套用固定抛投油门。动力验证需成人使用可靠固定的专用试台，人员避开桨盘，核实电流、推力、温升、振动及器材额定限制。没有合适条件就暂停，由有经验的固定翼飞手复核后再安排首飞。</div>
+<table class="left">
+<tr><td>实测日期 / 构型</td><td>___________________　　整机 ________ g　　电池 ________ g</td></tr>
+<tr><td>纵向 / 横向平衡</td><td>电池 X ______　　重心 X ______　　左右偏差 ______ mm</td></tr>
+<tr><td>舵面 / 纸盘</td><td>左 / 右中位 ______ / ______ mm　　最小净空 ______ mm</td></tr>
+</table>
+<p class="mini">可追溯资料　<a href="https://github.com/nju-felix/father-son-rc/tree/3e6e0b239a1b8fb4ac4ed20f538750e34c3d787d/DD01/v0.3">v0.3 设计及源码</a>　·　<a href="https://github.com/nju-felix/father-son-rc/blob/3e6e0b239a1b8fb4ac4ed20f538750e34c3d787d/docs/log.md">复称记录</a>　·　<a href="https://github.com/nju-felix/father-son-rc/blob/3e6e0b239a1b8fb4ac4ed20f538750e34c3d787d/planning/Su-27-Twin-90cm-purchases.md">采购明细</a>　·　<a href="https://github.com/nju-felix/father-son-rc/tree/main/DD01/v0.3/review">复算脚本与完整结果</a></p>
+<footer><span>DD01　 /　父子试验记录　·　未放行制作或首飞</span><b>验证　07 / 07</b></footer>
+</section>
+<script>
+const el = id => document.getElementById(id)
+// mass at X135, first moment, area, comparison target, x-axis scale
+const models={
+  stock:[533.6,89988.019,26.124,168,1],
+  reinforced:[548.6,92278.019,26.124,168,1],
+  scaled:[574.246316,105922.698394,31.913252,186.395131,840/760]
+}
+function recalc(){
+  const key=el('model').value
+  const [m0,mx0,area,ref,k]=models[key]
+  const start=key==='scaled'?165:150
+  const px=x=>30+600*(x-start)/45
+  el('basis').textContent='起始估重 '+m0.toFixed(1)+' g，电池 165.8 g。'+(key==='scaled'?'以原重心 X168.64 同比放大作对照。':'以 X168 作断电试摆对照。')
+  el('band').setAttribute('x',px(165*k))
+  el('band').setAttribute('width',px(170*k)-px(165*k))
+  el('ticks').querySelectorAll('text').forEach((t,i)=>t.textContent=start+[0,15,20,30,45][i])
+  const [b,w,a]=['b','w','a'].map(k=>Number(el(k).value))
+  el('bText').textContent='X'+b
+  el('wText').textContent=w+' g'
+  el('aText').textContent='X'+a
+  const m=m0+w, mx=mx0+165.8*(b-135)+w*a
+  const cg=mx/m, target=b+(ref*m-mx)/165.8
+  el('pin').setAttribute('transform','translate('+px(cg)+' 0)')
+  el('calc').textContent='重心 X'+cg.toFixed(2)+'　'+m.toFixed(1)+' g　翼载 '+(m/area).toFixed(2)+' g/dm²'
+  el('needed').textContent='取 X'+ref.toFixed(1)+' 做断电对照时，电池需放在 X'+target.toFixed(1)+(target<123||target>160?'，超出原标称行程。':'，还须核实实物行程。')
+}
+function scenario(key,b,w){
+  el('model').value=key
+  el('b').value=b;el('w').value=w
+  el('a').max=key==='scaled'?525:475
+  el('a').value=key==='scaled'?475:430
+  recalc()
+}
+el('model').onchange=()=>scenario(el('model').value,135,0)
+el('tail').onclick=()=>scenario('stock',123,15)
+el('scaled').onclick=()=>scenario('scaled',135,5)
+el('reset').onclick=()=>scenario('stock',135,0)
+for(const id of ['b','w','a'])el(id).oninput=recalc
+scenario('stock',135,0)
+</script></html>
