@@ -1,12 +1,13 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
+import {parts, groups, routes} from './details.js'
 const plan=__PLAN__, s=plan.info, $=id=>document.getElementById(id), rad=Math.PI/180
 const data=Uint8Array.from(atob(__GLB__),a=>a.charCodeAt(0))
 const canvas=$('model'), stage=$('stage')
 let scene, craft, body, renderer, camera, orbit, marker, ring, grid, floor, shadow, picker, selected
 const meshes=[], state={open:false,mark:false,disk:false,explode:false,xray:false}
-let frame=0, index=0, zoom=1, down=0
+let frame=0, index=0, down=null
 const views=[
  ['斜俯',[-.93,.92,1.26],[281,28,0],1010,692],
  ['顶视',[.0001,1,0],[263,0,0],1050,740],
@@ -16,10 +17,10 @@ const views=[
  ['前座',[-.3,-1,.57],[20,0,0],252,220],
  ['杆端',[.3,-1,.3],[318,-5,307],135,125],
  ['电装',[0,1,.46],[154,14,0],415,265],
- ['后缘',[1,.76,1.14],[421,0,215],500,312]]
+ ['后缘',[1,.76,1.14],[421,0,215],500,312],['走线',[.003,1,.12],[168,12,0],580,600]]
 function init(gltf){
  scene=new T.Scene()
- renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true})
+ renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:false})
  renderer.setPixelRatio(Math.min(2,devicePixelRatio))
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
  camera=new T.OrthographicCamera(-1,1,1,-1,1,6000)
@@ -28,7 +29,7 @@ function init(gltf){
  scene.add(new T.HemisphereLight(0xfaffff,0xd4e3eb,1.75))
  const sun=new T.DirectionalLight(0xfff7e9,2.05)
  sun.position.set(-205,1050,-410);sun.target.position.set(260,0,0);sun.castShadow=true
- sun.shadow.mapSize.set(2048,2048)
+ sun.shadow.mapSize.set(...(innerWidth<850?[1024,1024]:[2048,2048]))
  Object.assign(sun.shadow.camera,{left:-800,right:800,top:800,bottom:-800,near:10,far:2900})
  sun.shadow.bias=-.00015;sun.shadow.normalBias=.5;sun.shadow.radius=3
  scene.add(sun,sun.target)
@@ -68,23 +69,37 @@ function init(gltf){
  shadow=new T.Mesh(new T.PlaneGeometry(3600,3600),new T.ShadowMaterial({opacity:.14}))
  shadow.rotation.x=-Math.PI/2;shadow.position.set(230,-79.05,0);shadow.receiveShadow=true;scene.add(shadow)
  picker=new T.Raycaster()
- canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]})
+ initAtlas()
+ const pointers=new Set()
+ canvas.addEventListener('pointerdown',e=>{
+  pointers.add(e.pointerId);down=pointers.size===1?[e.clientX,e.clientY]:null
+ })
+ canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);down=null})
+ canvas.addEventListener('pointermove',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)down=null})
  canvas.addEventListener('pointerup',e=>{
+  pointers.delete(e.pointerId)
   if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return
+  down=null
   const r=canvas.getBoundingClientRect()
   picker.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
-  const hit=picker.intersectObjects(meshes.filter(m=>m.visible&&!m.userData.p.paint&&m.material.opacity>.35),false)[0]
-  select(hit?.object)
+  if (wireMode){
+   const h=picker.intersectObjects(wires.children,true)[0]
+   if(h){chooseWire(h.object.userData.id);return}
+  }
+  const hits=picker.intersectObjects(meshes.filter(m=>m.visible&&!m.userData.p.paint),false)
+  const hit=hits.find(h=>h.object.material.opacity>.35)||hits[0]
+  if(hit)inspect(hit.object.name,false);else if(!wireMode)clearPart()
  })
  new ResizeObserver(resize).observe(stage)
- view(0)
+ restoreRoute()
  document.body.dataset.ready='true'
 }
 function select(m){
  if(selected)selected.material.emissive.setHex(0)
+ compareId=''
  selected=m
- if(m)m.material.emissive.setHex(0x71370d)
- $('pick').textContent=m?(m.name+'　'+m.userData.p.name):''
+ if(m)m.material.emissive.setHex(0x812800)
+ $('pick').textContent=''
  draw()
 }
 function draw(){
@@ -93,6 +108,7 @@ function draw(){
   frame=0
   shadow.visible=camera.position.y>80&&index!==1&&index!==2
   renderer.render(scene,camera)
+  renderLeaders()
  })
 }
 function resize(){
@@ -100,14 +116,20 @@ function resize(){
  if(!w||!h||!renderer)return
  renderer.setSize(w,h,false)
  const v=views[index],size=Math.max(v[3]/(w/h),v[4])*(state.explode?1.21:1)*(h<770&&index===0&&w>750?1.15:1)
- camera.top=size/2;camera.bottom=-size/2
- camera.right=size*w/h/2;camera.left=-camera.right;camera.updateProjectionMatrix();draw()
+ const reserve= h<500 ? 140 : 162
+ const adjusted=Math.max(size, (v[4]*(state.explode?1.21:1))*h/Math.max(160,h-reserve))
+ camera.top=adjusted/2;camera.bottom=-adjusted/2
+ camera.right=adjusted*w/h/2;camera.left=-camera.right;camera.updateProjectionMatrix();draw()
 }
-function view(n){
+function view(n,quiet=false){
  if(!renderer)return
  index=n
- for(let k of Object.keys(state))state[k]=false
- if(n===7)state.open=true
+ solo=false;focusOn=false
+ wireMode=n===9
+ if(!wireMode){wireId='';$('paths').replaceChildren()}
+ if(!quiet){switchTab(wireMode?'wiring':(tabNow==='simulate'?'simulate':'inspect'));select(null)}
+  for(let k of Object.keys(state))state[k]=false
+ if(n===7||n===9)state.open=true
  if(n===3)state.disk=true
  if(n===5||n===6)state.xray=true
  $('pitch').value=0
@@ -115,7 +137,7 @@ function view(n){
  orbit.target.set(...at)
  camera.position.copy(new T.Vector3(...eye).normalize().multiplyScalar(1800).add(orbit.target))
  camera.zoom=1;camera.lookAt(orbit.target);orbit.update()
- select(null);resize();refresh()
+ select(null);resize();refresh();if(!quiet)details()
 }
 function refresh(){
  let b=+$('bat').value,g=+$('tail').value,d=+$('pitch').value,e=+$('elev').value,r=+$('roll').value
@@ -147,9 +169,14 @@ function refresh(){
    }
    m.visible=!(state.open&&group==='hatch')&&!(group==='link'&&(e||r||state.explode))
    let fade=state.xray&&(['wing','fins','bay','keel','hatch','elevL','elevR'].includes(group)||m.name==='VL'||m.name==='VR'||m.name==='QL'||m.name==='QR')
-   if(fade&&p.paint)m.visible=false
+   if (wireMode&&group==='hatch')m.visible=false
+   if (wireMode&&['bay','fins'].includes(group))fade=true
+   if (selected && m!==selected && !p.paint)fade=true
+   if (selected===m) {fade=false;m.visible=true}
+   if (selected&&solo&&selected!==m)m.visible=false
+   if ((selected||fade)&&p.paint)m.visible=false
    const mat=m.material
-   mat.transparent=fade;mat.opacity=fade?.16:1;mat.depthWrite=!fade;m.castShadow=!fade&&!p.paint
+   mat.transparent=fade;mat.opacity=fade?(selected?.15:.23):1;mat.depthWrite=!fade;m.castShadow=!fade&&!p.paint
    if(m.children[0])m.children[0].material.opacity=fade?.16:.32
  }
  // Nose down positive. The forward bottom edge (X6, Z -79) stays on ground.
@@ -159,27 +186,32 @@ function refresh(){
  marker.visible=state.mark
  marker.children[0].position.set(x,z,0);marker.children[1].position.set(s.neutral,0,0)
  ring.visible=grid.visible=floor.visible=state.disk
+ $('route').classList.toggle('on',wireMode)
+ document.querySelector('.bottom').classList.toggle('readouts',state.mark||state.explode)
+ syncWires(b)
  draw()
 }
 $('reset').onclick=()=>{
  $('bat').value=s.bat
  for(const k of ['tail','pitch','elev','roll'])$(k).value=0
- view(0);refresh()
+ switchTab('inspect');$('query').value='';catalog();labels=true;$('labels').classList.add('on');view(0);refresh()
 }
 $('flat').onclick=()=>{$('elev').value=0;$('roll').value=0;refresh()}
-for(let i=0;i<views.length;i++){
+for(let i=0;i<9;i++){
  const el=document.createElement('button');el.textContent=views[i][0];el.onclick=()=>view(i);$('top').append(el)
 }
 for(const k of Object.keys(state))$(k).onclick=()=>{
+ if(wireMode||focusOn)view(0)
+ solo=false;focusOn=false
  state[k]=!state[k]
  if(k==='explode'&&state.explode){state.open=false;state.disk=false;$('pitch').value=0}
  if(k==='disk'&&state.disk)state.explode=false
- select(null);resize();refresh()
+ select(null);resize();refresh();details()
 }
 for(const k of ['bat','tail','pitch','elev','roll'])$(k).oninput=()=>{
  if(k==='pitch'){state.disk=true;state.explode=false;resize()}
  if(k==='bat'||k==='tail'){state.mark=true;if(k==='bat')state.open=true}
- refresh()
+ refresh();if(selected)details()
 }
 $('download').title='导出初始装配模型，不保存模拟姿态'
 $('download').onclick=()=>{
@@ -189,7 +221,7 @@ $('download').onclick=()=>{
 $('list').onclick=()=>{
  const rows=plan.ledger.map(r=>r.id==='BAT'?{...r,x:+$('bat').value}:r)
  rows.push({name:'后缘额外增重',g:+$('tail').value,x:475,z:0,source:'当前模拟'})
- document.querySelector('tbody').innerHTML=rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.g.toFixed(2)+'</td><td>'+r.x.toFixed(1)+'</td><td>'+r.z.toFixed(1)+'</td><td>'+r.source+'</td></tr>').join('')
+ document.querySelector('#book tbody').innerHTML=rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.g.toFixed(2)+'</td><td>'+r.x.toFixed(1)+'</td><td>'+r.z.toFixed(1)+'</td><td>'+r.source+'</td></tr>').join('')
  $('book').showModal()
 }
 $('close').onclick=()=>$('book').close()
@@ -198,6 +230,327 @@ function fallback(e){
  $('fallback').src='data:image/png;base64,'+__STILL__
  $('fallback').style.display='block';$('pick').textContent='浏览器无法绘制 3D，显示静态预览。可导出 GLB。'
  document.querySelector('.tools').style.display='none';$('top').style.display='none'
+}
+
+// Atlas presentation. Coordinates always describe installed parts, never their exploded offsets.
+let tabNow='inspect', labels=true, wireMode=false, wireId='', lastWire='', wires, solo=false, focusOn=false
+const dict={}, v3=(x,y,z)=>new T.Vector3(x,z,-y)
+const num=x=>String(Math.round(x*100)/100).replace('-','−')
+const bits=(arr)=>arr.map(num).join(' × ')
+function ranges(k){
+ const b=dict[k].geometry.boundingBox
+ const offset=k==='BAT'?+$('bat').value-s.bat:0
+ return [[b.min.x*1000+offset,b.max.x*1000+offset],[-b.max.z*1000,-b.min.z*1000],[b.min.y*1000,b.max.y*1000]]
+}
+function center(k){return ranges(k).map(([a,b])=>(a+b)/2)}
+function pos(k){
+ const m=dict[k], p=m.geometry.boundingBox.getCenter(new T.Vector3())
+ return m.localToWorld(p)
+}
+function switchTab(t){
+ tabNow=t
+ for(const b of document.querySelectorAll('[data-tab]')){
+  b.classList.toggle('on',b.dataset.tab===t);b.setAttribute('aria-pressed',b.dataset.tab===t)
+  $(b.dataset.tab).hidden=b.dataset.tab!==t
+ }
+ $('panel').scrollTop=0
+}
+function catalog(){
+ const query=$('query').value.trim().toLowerCase()
+ const entries=Object.values(parts).filter(p=>[p.title,p.material,p.id,groups[p.group],plan.parts[p.id].name].some(a=>a.toLowerCase().includes(query)))
+ $('count').textContent=entries.length+' 件'
+ $('catalog').innerHTML=entries.length?groups.map((title,i)=>{
+  const group=entries.filter(p=>p.group===i)
+  if(!group.length)return ''
+  return '<details '+(query||i===0?'open':'')+'><summary>'+title+'<small>'+group.length+' 件</small></summary>'+
+  group.map(p=>'<button data-part="'+p.id+'"><span class="code">'+p.id+'</span>'+p.title+'<small>'+p.material.split(' · ')[0]+'</small></button>').join('')+'</details>'
+ }).join(''):'<p class="helper">没有匹配的零件，试试「接收机」或「翼尖」。</p>'
+}
+function details(){
+ const el=$('detail')
+ for(const b of $('catalog').querySelectorAll('[data-part]'))b.classList.toggle('active',b.dataset.part===selected?.name)
+ if(!selected){
+  el.innerHTML='<div class="title"><h2>纸燕 840　<span>v0.4</span></h2><span>设计尺寸 · mm</span></div>'+
+  '<div class="three"><div>主翼翼展<strong>840</strong></div><div>含舵面翼长<strong>525</strong></div><div>翼尖后伸<strong>20</strong></div></div>'+
+  '<p class="helper">点选零件查看尺寸和安装位置，向下滑可量两件间距。机头窄端为 X0，朝后为正。从机尾看，Y 向右，Z 从翼板中面向上。</p>'
+  return
+ }
+ const k=selected.name, p=parts[k], bounds=ranges(k), c=center(k)
+ const dims=bounds.map(([a,b])=>b-a)
+ const w=plan.ledger.find(r=>r.id===(k==='PROP'?'prop':k))
+ const connections=routes().filter(r=>[r.from,r.to].includes(k))
+ el.innerHTML='<div class="title"><h2><span>'+k+'</span>'+p.title+'</h2><button id="backTo">整机</button></div>'+
+  '<div class="size">'+(p.size||bits(dims)).replace(' 占位','')+' <span class="unit">mm · '+p.material+(p.size?.endsWith('占位')&&!p.material.includes('占位')?' · 占位':'')+'</span></div>'+
+  '<div class="pair"><button id="focus" class="'+(focusOn?'on':'')+'">'+(focusOn?'全局位置':'局部放大')+'</button><button id="only" class="'+(solo?'on':'')+'">'+(solo?'显示周边':'单独看')+'</button><button id="find">目录</button></div>'+
+  '<div class="coords">'+bounds.map(([a,b],i)=>'<div><b>'+['X 向后','Y 向右','Z 向上'][i]+'</b><span>'+num(a)+' 至 '+num(b)+'</span><small>中心 '+num(c[i])+'</small></div>').join('')+'</div>'+
+  '<div class="unit">装配外框 · mm　机头 X0 / 中线 Y0 / 翼中面 Z0</div>'+
+  '<p class="helper">'+p.note+'</p>'+
+  (w?'<p class="unit">'+w.source+'　'+num(w.g)+' g　质心 X'+num(k==='BAT'?c[0]:w.x)+'</p>':'')+
+  '<label class="measure">量距至<select id="other"><option value="">选择另一个零件</option>'+
+  [...new Set([...p.refs,...Object.keys(parts)])].filter(r=>r!==k).map(r=>'<option value="'+r+'">'+r+' · '+parts[r].title+'</option>').join('')+
+  '</select></label><div id="distance" class="unit" aria-live="polite"></div>'+
+  '<div class="refs">'+p.refs.map(r=>'<button data-part="'+r+'">'+parts[r].title+'</button>').join('')+'</div>'+
+  (connections.length?'<div class="refs">'+connections.map(r=>'<button data-wire="'+r.id+'">查看'+r.name+'</button>').join('')+'</div>':'')+
+  '<div class="unit">坐标为舵面回中、未分解时的轴向外框。外框中点不等于质量重心。</div>'
+ $('other').value=compareId
+ function measure(){
+  compareId=$('other').value
+  if(!compareId){$('distance').textContent='';draw();return}
+  const delta=center(compareId).map((v,i)=>v-c[i])
+  $('distance').textContent='外框中点直距 '+num(Math.hypot(...delta))+' mm，装配状态下从 '+k+' 到 '+compareId+' 的偏移量为 '+delta.map((d,i)=>'XYZ'[i]+' '+num(d)).join('，')+' mm。仅供定位，不能当作净距或线长。'
+  draw()
+ }
+ $('other').onchange=()=>{
+  if($('other').value){
+   solo=false;focusOn=false;state.explode=false;state.open=false;state.disk=false
+   $('elev').value=$('roll').value=$('pitch').value=0
+   index=0;refresh();resize();aim()
+  }
+  measure();details()
+ }
+ measure()
+ $('backTo').onclick=()=>view(0)
+ $('find').onclick=()=>{$('panel').scrollTop=$('library').offsetTop-$('inspect').offsetTop}
+ $('only').onclick=()=>{compareId='';solo=!solo;if(solo)focusOn=true;refresh();aim();details()}
+ $('focus').onclick=()=>{compareId='';focusOn=!focusOn;if(!focusOn)solo=false;refresh();aim();details()}
+}
+function aim(){
+ if(!selected)return
+ craft.updateMatrixWorld(true)
+ const center=pos(selected.name)
+ const v=views[index]
+ const dir=camera.position.clone().sub(orbit.target).normalize()
+ orbit.target.copy(focusOn?center:new T.Vector3(...v[2]))
+ camera.position.copy(dir.multiplyScalar(1800).add(orbit.target))
+ const diag=1000*selected.geometry.boundingBox.getSize(new T.Vector3()).length()
+ camera.zoom=focusOn?T.MathUtils.clamp(Math.min(camera.right*1.68,camera.top*1.32)/Math.max(diag,5),.42,16):1
+ camera.updateProjectionMatrix();orbit.update();draw()
+}
+function inspect(k,zoom=true){
+ if(!dict[k])return
+ if(zoom||wireMode){
+  const range=center(k)
+  const mode=range[2]<-1?2:0
+  view(mode,true)
+  if(['linkL','linkR'].includes(k)){$('elev').value=0;$('roll').value=0}
+  if(k!=='H'&&['gear','battery','tray','straps'].includes(parts[k]&&plan.parts[k].group))state.open=true
+  if(mode===2){
+   camera.position.set(-390,-1480,730).add(orbit.target);orbit.update()
+  }
+ }
+ switchTab('inspect')
+ solo=false;focusOn=zoom
+ select(dict[k]);refresh();resize()
+ if(zoom)aim()
+ details()
+}
+function clearPart(){
+ select(null);solo=false;focusOn=false;details();refresh()
+}
+function chooseWire(id){
+ wireId=id
+ view(9,true)
+ switchTab('wiring')
+ wireDetails()
+ if(!id)return
+ const pts=routes(+$('bat').value).find(r=>r.id===id).pts
+ const box=new T.Box3().setFromPoints(pts.map(p=>v3(...p)))
+ const dest=box.getCenter(new T.Vector3())
+ const size=box.getSize(new T.Vector3()).length()
+ camera.zoom=T.MathUtils.clamp(Math.min(camera.right*1.65,camera.top*1.24)/(size+26),1,8)
+ orbit.target.copy(dest)
+ camera.position.set(450,1650,470).add(dest);camera.updateProjectionMatrix();orbit.update();draw()
+}
+function wireDetails(){
+ const lines=routes(+$('bat').value)
+ $('lines').innerHTML=[{id:'',name:'全部线路',color:'#40586a'},...lines].map(p=>
+ '<button data-wire="'+p.id+'" class="routeRow '+(p.id===wireId?'active':'')+'"><i class="swatch" style="background:'+p.color+'"></i>'+p.name+'</button>').join('')
+ const active=lines.find(r=>r.id===wireId)
+ const list=active?[active]:lines
+ $('paths').innerHTML=list.map(r=>{
+  const span=r.pts.slice(1).reduce((n,p,i)=>n+v3(...p).distanceTo(v3(...r.pts[i])),0)
+  const caption='<div class="step" style="--c:'+r.color+'"><strong>'+r.ends+'</strong><small>'+r.note+'</small></div>'
+  return caption+(active?'<div class="refs">'+[r.from,r.to].map(k=>'<button data-part="'+k+'">'+parts[k].title+'</button>').join('')+'</div>'+
+  '<h3>折线路径约 '+Math.round(span)+' mm</h3><p class="unit">含虚线段。未计接头和弯曲余量，不作裁线长度。</p>'+
+  '<table><thead><tr><th>参考点</th><th>X</th><th>Y</th><th>Z</th></tr></thead><tbody class="points">'+r.pts.map((p,j)=>'<tr><td>'+(j===0?'起点':j===r.pts.length-1?'终点':j===r.gap||j===r.gap+1?'待核':j+1)+'</td>'+p.map(x=>'<td>'+num(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'')
+ }).join('')+'<div class="note">每条彩线代表一束线，线径放大示意。颜色不代表线序、极性或通道。舱壁和防火墙保留原几何，接口、天线、散热与实际固定仍待实物确认。</div>'
+}
+function syncWires(b){
+ wires.visible=wireMode
+ const key=wireId+'-'+b
+ if(!wireMode||lastWire===key)return
+ lastWire=key
+ for(const m of wires.children){m.geometry.dispose();m.material.dispose()}
+ wires.clear()
+ for(const r of routes(b)){
+  const active=!wireId||r.id===wireId
+  function add(geom,loc,color=r.color){
+   const mat=new T.MeshBasicMaterial({color,transparent:true,opacity:active?1:.19,depthWrite:false,depthTest:false})
+   const m=new T.Mesh(geom,mat);m.position.copy(loc);m.renderOrder=active?20:18
+   m.userData.id=r.id;wires.add(m);return m
+  }
+  const points=r.pts.map(a=>v3(...a))
+  const thick=wireId?1.45:2.7
+  for(let i=0;i<points.length;i++){
+   const point=points[i]
+   const end=!i||i===points.length-1
+   const gap=r.gap===i||r.gap+1===i
+   add(new T.SphereGeometry(end?thick*2.05:gap?thick*.48:thick,14,8),point,gap?'#c95511':r.color)
+   if(!i)continue
+   const start=points[i-1],dir=point.clone().sub(start)
+   if(!dir.length())continue
+   if(i-1===r.gap){
+    const m=new T.Line(new T.BufferGeometry().setFromPoints([start,point]),new T.LineDashedMaterial({color:'#c95511',dashSize:1,gapSize:1,transparent:true,opacity:active?1:.2,depthTest:false,depthWrite:false}))
+    m.computeLineDistances();m.renderOrder=21;m.userData.id=r.id;wires.add(m)
+   }else{
+    const tube=add(new T.CylinderGeometry(thick,thick,dir.length(),12),point.clone().lerp(start,.5))
+    tube.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize())
+   }
+  }
+ }
+}
+function initAtlas(){
+ for(const m of meshes){
+  if(m.userData.p.paint)continue
+  if(!parts[m.name])throw Error('缺少部件说明 '+m.name)
+  dict[m.name]=m;m.geometry.computeBoundingBox()
+ }
+ wires=new T.Group();craft.add(wires)
+ $('query').oninput=catalog;catalog()
+ $('panel').addEventListener('click',e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  if(b.hasAttribute('data-part'))inspect(b.dataset.part)
+  else if(b.hasAttribute('data-wire'))chooseWire(b.dataset.wire)
+ })
+ for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{
+  const t=b.dataset.tab
+  if(t==='wiring'){chooseWire('');return}
+  if(wireMode||t==='simulate'){view(0)}
+  switchTab(t);if(t==='inspect')details()
+ }
+ $('route').onclick=()=>wireMode?view(0):chooseWire('')
+ $('labels').onclick=()=>{labels=!labels;$('labels').classList.toggle('on',labels);draw()}
+ $('fit').onclick=()=>{
+  const big=document.body.classList.toggle('large')
+  $('fit').classList.toggle('on',big)
+  $('fit').setAttribute('aria-label',big?'返回图册':'放大查看区域')
+  $('fit').title=big?'返回图册':'放大查看区域'
+  resize();if(focusOn)aim()
+ }
+ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('large'))$('fit').click()})
+ window.addEventListener('hashchange',restoreRoute)
+}
+function restoreRoute(){
+ const hash=location.hash.slice(1)
+ if(Object.prototype.hasOwnProperty.call(dict,hash)){inspect(hash);return}
+ if(hash==='wires'||routes().some(r=>r.id===hash)){chooseWire(hash==='wires'?'':hash);return}
+ view(0)
+}
+let toastTimer
+$('share').onclick=async()=>{
+ const hash=wireMode?wireId||'wires':selected?.name||''
+ const href=location.href.split('#')[0]+(hash?'#'+hash:'')
+ const web=/^https?:/.test(location.protocol)
+ try{
+  if(!web)throw Error('offline')
+  await navigator.clipboard.writeText(href)
+  $('toast').textContent=hash?'已复制当前部件或线路链接':'已复制整机链接'
+ }catch{
+  if(web){window.prompt('复制图册链接',href);return}
+  $('toast').textContent='离线文件请直接分享 HTML 文件。'
+ }
+ clearTimeout(toastTimer);$('toast').hidden=false
+ toastTimer=setTimeout(()=>$('toast').hidden=true,2600)
+}
+
+
+// Project true 3D anchors each frame. Pin text to a safe margin to keep the airframe clear.
+const callouts=[
+ ['can','H','FL','ER','FR','servoL'],
+ ['can','H','FL','K','FR','ER'],
+ ['B0','D1','YL','YR','RB','QL'],
+ ['can','H','D1','FL'],
+ ['can','B0','FL','FR'],
+ ['P0','VL','VR','B0'],
+ ['JR','QR','RB','YR'],
+ ['ESC','BAT','RX','W1'],
+ ['ER','hornR','servoR','TR'],
+ ['can','ESC','BAT','RX','servoL','servoR']
+]
+const short={can:'电机',PROP:'前桨',P0:'前座',servoL:'左舵机',servoR:'右舵机',ER:'右舵面',EL:'左舵面',H:'舱盖',B0:'腹脊',BAT:'电池',RX:'接收机',ESC:'电调',FL:'左翼尖',FR:'右翼尖',K:'折片',D1:'滑靴'}
+let prevTags='', compareId=''
+function renderLeaders(){
+ const W=stage.clientWidth,H=stage.clientHeight,small=W<650,tiny=H<400
+ const svg=$('overlay'), layer=$('tags')
+ if(!labels){svg.innerHTML='';layer.innerHTML='';prevTags='';return}
+ function project(v){const q=v.clone().project(camera);return [(q.x+1)*W/2,(1-q.y)*H/2]}
+ let html=''
+ const activeRoute=wireMode&&routes(+$('bat').value).find(r=>r.id===wireId)
+ let ids=activeRoute?[activeRoute.from,activeRoute.to]:selected?[selected.name,compareId].filter(Boolean):
+    (state.open&&index===0?['can','BAT','RX','FL','FR','ER']:callouts[index])
+ if(small||tiny)ids=ids.slice(0,4)
+ const items=ids.filter(k=>dict[k]?.visible).map((k,i)=>{
+   const anchor=activeRoute?craft.localToWorld(v3(...(i===0?activeRoute.pts[0]:activeRoute.pts[activeRoute.pts.length-1]))):pos(k)
+   const [x,y]=project(anchor)
+   return {k,x,y}
+ }).filter(a=>a.x>=0&&a.x<=W&&a.y>0&&a.y<=H)
+ const idsKey=items.map(a=>a.k).join('/')+'-'+!!selected+'-'+wireId
+ if(prevTags!==idsKey){
+  layer.replaceChildren()
+  for(const {k} of items){
+   const b=document.createElement('button')
+   b.className=selected?'active':''
+   b.innerHTML='<em>'+k+'</em>'+(selected?parts[k].title:short[k]||parts[k].title)
+   b.onclick=()=>{if(document.body.classList.contains('large'))$('fit').click();inspect(k)}
+   layer.append(b)
+  }
+  prevTags=idsKey
+ }
+ items.forEach((a,j)=>a.button=layer.children[j])
+ const topY=Math.max(...Array.from($('top').children,b=>b.offsetHeight+b.offsetTop))+$('top').offsetTop+9
+ const bottomY=document.querySelector('.tools').offsetTop-40
+ const line=(pts,color,width=1.2,extra='')=>'<polyline points="'+pts.map(v=>v.join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" '+extra+'/>'
+ if(selected){
+  if(compareId){
+   const a=project(pos(selected.name)),b=project(pos(compareId))
+   html+=line([a,b],'#087c83',2.4)
+  }
+  const bb=selected.geometry.boundingBox
+  const corners=Array.from({length:8},(_,i)=>project(selected.localToWorld(new T.Vector3(
+    i&1?bb.max.x:bb.min.x,i&4?bb.max.y:bb.min.y,i&2?bb.min.z:bb.max.z))))
+  const dimensions=ranges(selected.name).map(([a,b])=>b-a)
+  const used=[]
+  for(let j=0;j<3;j++){
+   const axis=1<<j
+   const pairs=corners.flatMap((a,t)=>t&axis?[]:[[a,corners[t+axis]]])
+   for(const pair of pairs)html+=line(pair,'#b34e1d',1,'stroke-dasharray="3 3" opacity=".56"')
+   const mids=pairs.map(([a,b])=>({x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,len:Math.hypot(a[0]-b[0],a[1]-b[1])})).filter(q=>q.len>55&&q.x>41&&q.x<W-41&&q.y>topY+49&&q.y<bottomY+10)
+   mids.sort((a,b)=>Math.hypot(b.x-W/2,b.y-H/2)-Math.hypot(a.x-W/2,a.y-H/2))
+   const m=mids.find(q=>!used.some(u=>Math.abs(u.x-q.x)<88&&Math.abs(u.y-q.y)<32))
+   if(m){used.push(m);html+='<g transform="translate('+m.x+','+m.y+')"><rect x="-40" y="-11" width="80" height="22" rx="4" fill="#fff5e9" stroke="#f1b58b"/><text fill="#883614" font-size="12" font-weight="bold" text-anchor="middle" y="4">'+'XYZ'[j]+' '+num(dimensions[j])+'</text></g>'}
+  }
+ }
+ const top=[],bottom=[]
+ items.sort((a,b)=>a.y-b.y)
+ items.forEach((a,j)=>(j<Math.ceil(items.length/2)?top:bottom).push(a))
+ for(const [isTop,row] of [[true,top],[false,bottom]]){
+  row.sort((a,b)=>a.x-b.x)
+  row.forEach(({x,y,k,button},i)=>{
+   const w=button.offsetWidth,h=button.offsetHeight
+   const fraction=row.length===1?.5:row.length===2?(i?.82:.18):[.14,.5,.86][i]
+   const fit=$('fit')
+   const clearance=!isTop&&fit.offsetTop<bottomY+h?fit.offsetWidth+14:9
+   const left=Math.min(W-w-clearance,Math.max(9,W*fraction-w/2))
+   const y0=isTop?topY:bottomY
+   button.style.left=left+'px';button.style.top=y0+'px'
+   const end=[left+w/2,y0+(isTop?h:0)]
+   const col=k===compareId?'#087c83':selected?'#c64c19':activeRoute?.color||'#116d73'
+   html+=line([[x,y],[x+(end[0]-x)*.56,end[1]+(isTop?9:-9)],end],col,1.2,'opacity=".8"')
+   html+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+col+'" stroke="#fff" stroke-width="1.7"/>'
+  })
+ }
+ svg.innerHTML=html
 }
 refresh()
 new GLTFLoader().parseAsync(data.buffer,'').then(init).catch(fallback)

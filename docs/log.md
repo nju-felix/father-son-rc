@@ -1,5 +1,13 @@
 # DD01 试验记录
 
+## 2026-12-27 · v0.4 手机 3D 装配图册（网页与模型检查）
+
+[公开查看](https://nju-felix.github.io/father-son-rc/) · [电调控制线](https://nju-felix.github.io/father-son-rc/#control) · [接收机](https://nju-felix.github.io/father-son-rc/#RX) · [图册说明](../v0.4/README.md#看模型)
+
+- 复用 v0.4 GLB，按装配坐标读取 71 个非涂装部件的外框。以默认电池和接收机为例，两个外框中点从前到后的偏移为 X +113、Y 0、Z −9 mm，直距约 113.36 mm。该值只用于定位。
+- 根据电装占位添加 5 组可切换的线束示意。两道绑带最外沿距中线 20 mm，舱壁内面为 24 mm，单侧理论空隙只有 4 mm。过板的位置用虚线示意，保留未开孔的 P0、SL、SR。先断电试摆核实插头、弯曲半径及固定方式，再定孔和线长。
+- Chromium 模拟手机横竖屏，检查单指旋转、双指缩放、目录点选、零件量距及五组走线。复测重心、舵面、桨隙读数，验证导出 GLB 与原件一致。GitHub Pages 匿名读取成功。未新增称重、下料或实飞记录。
+
 ## 2026-12-27 · v0.4 F1 制作图纸（文件检查）
 
 [打印入口](../v0.4/print/README.md) · [A4 纸样](../v0.4/print/DD01-v04-A4.pdf) · [制作手册](../v0.4/print/DD01-v04-manual.pdf) · [下料表](../v0.4/print/DD01-v04-cuts.csv)

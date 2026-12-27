@@ -1,6 +1,8 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name=viewport content="width=device-width, initial-scale=1">
-<title>纸燕 840 · DD01 v0.4 | 交互试装</title>
+<title>纸燕 840 · DD01 v0.4 | 3D 零件与走线图册</title>
+<meta name="description" content="旋转查看 DD01 纸燕 840，查阅 71 个部件的坐标、尺寸和 5 组线束路径示意。">
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.55 "Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:#f5f7f8;color:#173749;font-variant-numeric:tabular-nums}
 button,input{font:inherit;accent-color:#007b7e}button{background:white;color:#244656;cursor:pointer;border:1px solid #ccd9dd;min-height:36px;padding:6px 12px;border-radius:7px;white-space:nowrap}
@@ -38,15 +40,32 @@ td,th{text-align:right;padding:6px 4px;border-bottom:1px solid #dce7e9}td:first-
 @media(max-width:870px){header{padding:0 15px;height:60px}header strong{font-size:18px}header svg{width:33px}header small{font-size:11px;margin-left:2px}header button{font-size:12px;padding:4px 8px}
 main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px)}aside{overflow:visible;padding:18px;border:none}.stats{grid-template-columns:repeat(4,1fr)}.stats div{padding:6px}.stats b{font-size:17px}.tools,#top,.bottom,#pick{left:10px;right:10px}.tools{bottom:36px}#top{top:10px}#top button,.tools button{font-size:12px;min-height:30px;padding:3px 7px}.bottom{font-size:10px;bottom:9px}#pick{top:54px;font-size:11px}.tools,#top{gap:4px}}
 @media(max-width:540px){header small{display:none}.stats{grid-template-columns:1fr 1fr}header>div{gap:6px}#top button,.tools button{font-size:11px;padding:3px 6px}#pick{top:78px}.bottom span:first-child{display:none}.bottom{justify-content:center}td,th{font-size:11px}}
+/*atlas*/
 </style>
-<header><div><svg viewBox="0 0 72 54" aria-hidden="true"><path fill="#7ad7ce" d="M1 29 33 2 31 49Z"/><path fill="#fff" d="M38 2 71 29 40 49Z"/><path fill="#ff7741" d="m31 49 5-17 4 17-4 4Z"/></svg><strong>纸燕 840</strong><small>DD01　/　V0.4</small></div><div><button id="list">质量明细</button><button id="download">导出 GLB</button><button id="reset">复位</button></div></header>
+<header><div><svg viewBox="0 0 72 54" aria-hidden="true"><path fill="#7ad7ce" d="M1 29 33 2 31 49Z"/><path fill="#fff" d="M38 2 71 29 40 49Z"/><path fill="#ff7741" d="m31 49 5-17 4 17-4 4Z"/></svg><strong>纸燕 840</strong><small>DD01 · v0.4</small></div><div><button id="share">复制链接</button><button id="reset">复位</button></div></header>
 <main><section id="stage">
 <canvas id="model"></canvas><img id="fallback" alt="纸燕 840 默认模型预览">
-<nav id="top"></nav><div id="pick"></div>
-<div class="tools"><button id="open">开舱</button><button id="xray">透视</button><button id="explode">分解</button><button id="mark">重心</button><button id="disk">桨盘与地面</button></div>
-<div class="bottom"><span>拖动旋转　·　滚轮缩放　·　点选查看零件</span><span id="legend">840 × 525 mm　/　双板飞翼</span></div>
+<nav id="top" aria-label="观察视角"></nav>
+<svg id="overlay" aria-hidden="true"></svg>
+<div id="tags"></div><div id="pick" aria-live="polite"></div>
+<button id="fit" aria-label="放大查看区域" title="放大查看区域"><svg width="19" height="19" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9V3H9M13 3H19V9M19 13V19H13M9 19H3V13"/></svg></button>
+<div class="tools"><button id="labels" class="on">标注</button><button id="route">走线</button><button id="open">开舱</button><button id="xray">透视</button><button id="explode">分解</button><button id="mark">重心</button><button id="disk">桨盘</button></div>
+<div class="bottom"><span>拖动旋转 · 双指或滚轮缩放</span><span id="legend">840 × 525 mm　/　双板飞翼</span></div>
 </section>
 <aside>
+<div id="tabs"><button data-tab="inspect" class="on">零件图册</button><button data-tab="wiring">线路排布</button><button data-tab="simulate">试摆</button></div>
+<div id="panel">
+<section id="inspect">
+<div id="detail"></div>
+<div id="library">
+<div class="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg><input id="query" type="search" placeholder="搜索编号或名称，如 P0、舵机" aria-label="查找零件"><span id="count"></span></div>
+<div id="catalog"></div>
+</div></section>
+<section id="wiring" hidden><div class="title"><h2>线束路径</h2><span>示意 · 接口待实测</span></div>
+<p class="helper">点选一组线束查看路线。颜色区分用途，虚线段表示过板位置待定。</p>
+<div id="lines"></div><div id="paths"></div>
+</section><section id="simulate" hidden>
+<div class="pair"><button id="list">质量明细</button><button id="download">导出原版 GLB</button></div>
 <div class="title"><h2>装机估算</h2><span>概念验证 · 未实飞</span></div>
 <div class="stats"><div>整机 / g<b id="mass"></b></div><div>重心 / mm<b class="accent" id="cg"></b></div><div>翼载 / g·dm⁻²<b id="load"></b></div><div>裸翼静裕度<b id="margin"></b></div></div>
 <div class="title"><h2>电池与后缘</h2><span id="vv"></span></div>
@@ -65,6 +84,9 @@ main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px
 <details><summary>怎么看这架纸燕</summary>
 <p class="help">机头窄端为 X0，向后为正。橙色为重心，青色为裸翼中性点。参照标记穿过翼板，透视时观察。质量和重心按舵面回中、完整装机计算，开舱与分解只改变显示。</p>
 <p class="help">差动正值为右滚，机尾向前看右上左下。偏转时隐藏连杆，不模拟舵机负载。移动电池和尾重不会改变外形尺寸。这里的角度和电池位置仅用于试摆。</p></details>
-</aside></main>
+</section>
+<div class="provenance">DD01 v0.4　/　双板原型 · 未实飞<br>尺寸为设计值，器材外廓与线束路径待实机核对。</div>
+</div></aside></main>
+<div id="toast" hidden role="status"></div>
 <dialog id="book"><div id="ledgerHead" class="title"><h2>质量与力臂 · 装机状态</h2><button id="close">关闭</button></div><p class="help">单位 g 和 mm。只移动电池，固定托板留在原处。装饰、线束、胶带等并入估算预算。</p><table><thead><tr><th>部件</th><th>质量</th><th>X</th><th>Z</th><th>来源</th></tr></thead><tbody></tbody></table></dialog>
 <script>/*app*/</script></html>

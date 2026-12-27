@@ -6,6 +6,10 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**[手机直接查看 3D 装配图册](https://nju-felix.github.io/father-son-rc/)**　[电池](https://nju-felix.github.io/father-son-rc/#BAT) · [机头前座](https://nju-felix.github.io/father-son-rc/#P0) · [线束总览](https://nju-felix.github.io/father-son-rc/#wires) · [分享二维码](v0.4/views/qr.png)
+
+单指旋转、双指缩放。点选零件后可查坐标、量距、单独看或复制直达链接。线束为装配示意，孔位、接头和线长待实物核对。
+
 **[F1 制作入口](v0.4/print/README.md)**　[1:1 A4 图纸 · 27 页](v0.4/print/DD01-v04-A4.pdf?raw=true) · [制作手册 · 12 页](v0.4/print/DD01-v04-manual.pdf?raw=true) · [36 件下料表](v0.4/print/DD01-v04-cuts.csv) · [整板图](v0.4/print/DD01-v04-boards.pdf?raw=true)
 
 先单面试印原尺寸图纸第 1 页。只有同一打印设置把横竖 100 mm 都印成 97 mm，才试用制作入口中的 P97 版。先核实木厚、有效杆长和试件胶合，再按图下料。
