@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Su-27 Twin · 90cm 双发尾推 6通道 3D 架构与富斯 FS-i6X 接线图</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    canvas { touch-action: none; }
+    .part-btn.active {
+      border-color: var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+    }
+    .tab-btn.active, .main-tab.active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-[1440px] mx-auto p-3 sm:p-4 space-y-3">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">Su-27 Twin · 90 cm 双发尾推 6 通道 3D 架构与接线图</h1>
+          <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] font-mono">翼展 900mm · 机长 1160mm · 双发 A2208 + 6040 对转桨 · 推重比 ~1.35</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          富斯 FS-i6X + iA6B 专属版 · 机尾双发对转消除反扭 · 支持 CH3+CH6 双发差速转向特技
+        </p>
+      </div>
+      <div class="flex items-center gap-1.5 text-xs">
+        <button id="mtab-3d" class="main-tab active px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium cursor-pointer transition">3D 结构与装配</button>
+        <button id="mtab-wiring" class="main-tab px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium cursor-pointer transition">富斯 FS-i6X 接线与差速混控</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: 3D Architecture -->
+    <div id="view-3d" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+      <div class="lg:col-span-8 flex flex-col gap-3 min-w-0">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
+          <!-- Controls bar -->
+          <div class="px-3 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5 sm:pb-0">
+              <button data-cam="iso" class="cam-btn px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">整机等轴</button>
+              <button data-cam="twin" class="cam-btn px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">双尾喷口/电机</button>
+              <button data-cam="nose" class="cam-btn px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">前舱电池配平</button>
+              <button data-cam="top" class="cam-btn px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">俯视</button>
+              <button data-cam="side" class="cam-btn px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">侧视</button>
+              <button id="btn-xray" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer font-medium">透视: 关</button>
+              <button id="btn-cg" class="px-2 py-1 rounded border border-[var(--primary)] cursor-pointer font-medium">CG: 开</button>
+            </div>
+            <label class="flex items-center gap-2 shrink-0">
+              <span class="text-[var(--muted-foreground)]">爆炸分解</span>
+              <input id="explode-slider" type="range" min="0" max="100" value="0" class="w-24 sm:w-32 accent-[var(--primary)] cursor-pointer" />
+              <span id="explode-val" class="font-mono tabular-nums w-8 text-right">0%</span>
+            </label>
+          </div>
+
+          <!-- 3D Canvas -->
+          <div class="relative w-full h-[380px] sm:h-[470px] select-none">
+            <canvas id="canvas3d" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+            <div class="absolute bottom-2.5 left-2.5 pointer-events-none flex flex-wrap gap-1.5 text-xs">
+              <span class="px-2 py-0.5 rounded bg-[var(--card)]/85 border border-[var(--border)] flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#cbd5e1;border:1px solid #475569"></span>5mm 魔术板
+              </span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)]/85 border border-[var(--border)] flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#1e293b"></span>3mm 实心碳杆×4
+              </span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)]/85 border border-[var(--border)] flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#dc2626"></span>双发 A2208 + 6040对转
+              </span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)]/85 border border-[var(--border)] flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#0d9488"></span>6舵面 (MG90S×6)
+              </span>
+            </div>
+            <div id="hover-tip" class="hidden absolute top-2.5 left-2.5 pointer-events-none px-2.5 py-1 rounded-lg bg-[var(--card)]/95 border border-[var(--primary)] text-xs font-medium shadow-sm"></div>
+          </div>
+        </div>
+
+        <!-- 6-Channel Live Test Panel (with Differential Thrust!) -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">富斯 FS-i6X 六通道与双发差速实时联动</h2>
+            <div class="flex items-center gap-3 text-xs">
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input id="diff-mix" type="checkbox" checked class="accent-[var(--primary)]" />
+                <span>开启 CH4→双发差速混控</span>
+              </label>
+              <button id="btn-reset-ch" class="text-[var(--link)] hover:underline cursor-pointer">全部回中</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2.5 text-xs">
+            <label class="flex flex-col gap-1">
+              <div class="flex justify-between"><span>CH1 副翼 (滚转)</span><span id="val-ch1" class="font-mono text-[var(--muted-foreground)]">0°</span></div>
+              <input id="ch1" type="range" min="-30" max="30" value="0" class="accent-[var(--primary)] cursor-pointer" />
+            </label>
+            <label class="flex flex-col gap-1">
+              <div class="flex justify-between"><span>CH2 平尾升降 (俯仰)</span><span id="val-ch2" class="font-mono text-[var(--muted-foreground)]">0°</span></div>
+              <input id="ch2" type="range" min="-35" max="35" value="0" class="accent-[var(--primary)] cursor-pointer" />
+            </label>
+            <label class="flex flex-col gap-1">
+              <div class="flex justify-between"><span>CH3/6 双发总油门</span><span id="val-ch3" class="font-mono text-[var(--muted-foreground)]">35%</span></div>
+              <input id="ch3" type="range" min="0" max="100" value="35" class="accent-[var(--primary)] cursor-pointer" />
+            </label>
+            <label class="flex flex-col gap-1">
+              <div class="flex justify-between"><span>CH4 方向舵+差速</span><span id="val-ch4" class="font-mono text-[var(--muted-foreground)]">0°</span></div>
+              <input id="ch4" type="range" min="-30" max="30" value="0" class="accent-[var(--primary)] cursor-pointer" />
+            </label>
+          </div>
+          <div id="rpm-readout" class="text-xs font-mono text-[var(--muted-foreground)] flex items-center justify-between pt-1 border-t border-[var(--border)]">
+            <span>左发 (CH3 CW)：35%</span>
+            <span>右发 (CH6 CCW)：35%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Inspector -->
+      <div class="lg:col-span-4 flex flex-col gap-3 min-w-0">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span id="det-cat" class="text-xs px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">90 cm 双发尾推 Su-27</span>
+              <h2 id="det-name" class="text-sm sm:text-base font-bold mt-1.5">点击任意 3D 部件查看装配坐标</h2>
+            </div>
+            <span id="det-weight" class="text-xs font-mono px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] shrink-0">~800 g</span>
+          </div>
+          <div class="space-y-2 text-xs leading-relaxed">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)] font-semibold mb-0.5">安装位置与坐标（机头尖端 X=0）</div>
+              <div id="det-pos">全长 1160mm、翼展 900mm；重心 CG = 540mm；双发装在机尾左右喷口 X=1045mm, Y=±95mm（两支 6040 桨尖净空 37.6mm），3S 2200mAh 电池前移至 X=145~255mm 精准配平。</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)] font-semibold mb-0.5">实际已购材料规格</div>
+              <div id="det-mat">富斯 FS-i6X + iA6B + 新西达 A2208 KV1800 ×2 + 好盈天行者 30A V2 ×2 + 6040 正反桨 + MG90S ×6 + 3S 2200mAh + 5mm 魔术板 + 3mm 实心碳杆 ×4。</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)] font-semibold mb-0.5">装配核心提示</div>
+              <div id="det-mount">右发 30A V2 电调插进 iA6B CH6 前必须挑出中间红线（+5V）绝缘包好！点击顶部“富斯 FS-i6X 接线与差速混控”查看完整步骤。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-col gap-2.5">
+          <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-xs pb-0.5">
+            <button data-filter="all" class="tab-btn active px-2.5 py-1 rounded-lg border border-[var(--border)] cursor-pointer">全部 (11)</button>
+            <button data-filter="power" class="tab-btn px-2.5 py-1 rounded-lg border border-[var(--border)] cursor-pointer">双发动力</button>
+            <button data-filter="structure" class="tab-btn px-2.5 py-1 rounded-lg border border-[var(--border)] cursor-pointer">魔术板/碳杆</button>
+            <button data-filter="control" class="tab-btn px-2.5 py-1 rounded-lg border border-[var(--border)] cursor-pointer">6通舵面</button>
+          </div>
+          <div id="parts-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5 max-h-[340px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: FlySky FS-i6X Twin Wiring & Differential Thrust Guide -->
+    <div id="view-wiring" class="hidden space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">富斯 FS-i6X + iA6B · 双发差速 6 通道完整接线图</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">仅左发 30A V2 电调（CH3）保留 +5V 红线向接收机和 6 个 MG90S 供电；右发（CH6）必须挑出红线绝缘！</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-lg bg-red-500/15 text-red-600 dark:text-red-400 font-semibold">⚠ 右发电调插 CH6 前必须挑掉中间红线！</span>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 940 445" class="w-full min-w-[700px] h-auto block">
+            <!-- Battery + BB Alarm -->
+            <rect x="18" y="24" width="175" height="86" rx="10" fill="var(--background)" stroke="#f59e0b" stroke-width="2"/>
+            <text x="105" y="48" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="700">3S 2200mAh 电池</text>
+            <text x="105" y="68" text-anchor="middle" fill="var(--foreground)" font-size="12">XT60 主线 + 3S 平衡口</text>
+            <text x="105" y="88" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="600">平衡口插 BB 响 (设3.6V)</text>
+
+            <!-- XT60 1-to-2 splitter -->
+            <line x1="105" y1="110" x2="105" y2="138" stroke="#f59e0b" stroke-width="3"/>
+            <rect x="26" y="138" width="158" height="36" rx="6" fill="var(--background)" stroke="#f59e0b" stroke-width="1.6"/>
+            <text x="105" y="160" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">XT60 一公转二母并联线</text>
+
+            <!-- Split to Left & Right ESCs -->
+            <path d="M65 174 L65 204 M145 174 L145 316 L195 316" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+
+            <!-- Left ESC -->
+            <rect x="18" y="204" width="175" height="84" rx="10" fill="var(--background)" stroke="#2563eb" stroke-width="2"/>
+            <text x="105" y="226" text-anchor="middle" fill="#2563eb" font-size="12.5" font-weight="700">左电调 好盈 30A V2</text>
+            <text x="105" y="245" text-anchor="middle" fill="#10b981" font-size="12" font-weight="600">✔ 保留 3 线 (供 5V/5A)</text>
+            <text x="105" y="264" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5">→ 左电机 A2208 + 6040 正桨(CW)</text>
+
+            <!-- Right ESC -->
+            <rect x="18" y="316" width="175" height="96" rx="10" fill="var(--background)" stroke="#dc2626" stroke-width="2"/>
+            <text x="105" y="338" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="700">右电调 好盈 30A V2</text>
+            <text x="105" y="357" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">✖ 挑出中间红线包胶带!</text>
+            <text x="105" y="376" text-anchor="middle" fill="var(--foreground)" font-size="11.5">只插 信号(白) + 地线(黑)</text>
+            <text x="105" y="395" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5">→ 右电机 A2208 + 6040 反桨(CCW)</text>
+
+            <!-- Receiver FS-iA6B (Center) -->
+            <rect x="305" y="48" width="215" height="350" rx="12" fill="var(--background)" stroke="#3b82f6" stroke-width="2.2"/>
+            <text x="412" y="76" text-anchor="middle" fill="#3b82f6" font-size="14" font-weight="700">富斯 FS-iA6B 接收机</text>
+            <text x="412" y="96" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">插头白/橙线朝 S，黑/棕朝 -</text>
+            <text x="412" y="114" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">双天线呈 90° 布置 (座舱中段)</text>
+
+            <g font-size="12" font-family="monospace">
+              <rect x="325" y="130" width="175" height="32" rx="5" fill="var(--card)" stroke="var(--border)"/>
+              <text x="336" y="150" fill="var(--foreground)" font-weight="700">CH1 · 副翼 (AIL)</text>
+
+              <rect x="325" y="172" width="175" height="32" rx="5" fill="var(--card)" stroke="var(--border)"/>
+              <text x="336" y="192" fill="var(--foreground)" font-weight="700">CH2 · 升降 (ELE)</text>
+
+              <rect x="325" y="214" width="175" height="32" rx="5" fill="var(--card)" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="336" y="234" fill="#2563eb" font-weight="700">CH3 · 左发油门+5V</text>
+
+              <rect x="325" y="256" width="175" height="32" rx="5" fill="var(--card)" stroke="var(--border)"/>
+              <text x="336" y="276" fill="var(--foreground)" font-weight="700">CH4 · 双垂尾 (RUD)</text>
+
+              <rect x="325" y="298" width="175" height="32" rx="5" fill="var(--card)" stroke="var(--border)"/>
+              <text x="336" y="318" fill="var(--muted-foreground)" font-weight="700">CH5 · 空闲(航灯/陀螺)</text>
+
+              <rect x="325" y="340" width="175" height="32" rx="5" fill="var(--card)" stroke="#dc2626" stroke-width="1.6"/>
+              <text x="336" y="360" fill="#dc2626" font-weight="700">CH6 · 右发(挑红线)</text>
+            </g>
+
+            <!-- ESC signal wires to RX -->
+            <path d="M193 246 L252 246 L252 230 L325 230" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+            <path d="M193 356 L325 356" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6,3"/>
+            <text x="200" y="224" fill="#2563eb" font-size="11.5">3线完整</text>
+            <text x="200" y="348" fill="#dc2626" font-size="11.5">仅信号+地线</text>
+
+            <!-- Right Outputs -->
+            <line x1="500" y1="146" x2="605" y2="74" stroke="#0d9488" stroke-width="2"/>
+            <rect x="605" y="46" width="315" height="52" rx="8" fill="var(--background)" stroke="#0d9488" stroke-width="1.6"/>
+            <text x="619" y="68" fill="var(--foreground)" font-size="12" font-weight="700">CH1 → 30cm Y线 → 左右副翼 MG90S ×2</text>
+            <text x="619" y="86" fill="var(--muted-foreground)" font-size="12">对称安装使左右副翼天然一上一下实现滚转</text>
+
+            <line x1="500" y1="188" x2="605" y2="144" stroke="#0284c7" stroke-width="2"/>
+            <rect x="605" y="116" width="315" height="52" rx="8" fill="var(--background)" stroke="#0284c7" stroke-width="1.6"/>
+            <text x="619" y="138" fill="var(--foreground)" font-size="12" font-weight="700">CH2 → 30cm Y线+延长线 → 左右平尾 MG90S ×2</text>
+            <text x="619" y="156" fill="var(--muted-foreground)" font-size="12">舵臂朝同侧或镜像安装，核对拉杆时左右同步上翘</text>
+
+            <line x1="500" y1="272" x2="605" y2="218" stroke="#14b8a6" stroke-width="2"/>
+            <rect x="605" y="190" width="315" height="52" rx="8" fill="var(--background)" stroke="#14b8a6" stroke-width="1.6"/>
+            <text x="619" y="212" fill="var(--foreground)" font-size="12" font-weight="700">CH4 → 30cm Y线+延长线 → 双垂尾 MG90S ×2</text>
+            <text x="619" y="230" fill="var(--muted-foreground)" font-size="12">控制双垂尾方向舵，同时触发下方双发差速混控！</text>
+
+            <!-- FS-i6X Mix Box -->
+            <rect x="605" y="264" width="315" height="150" rx="10" fill="var(--background)" stroke="#f59e0b" stroke-width="1.8"/>
+            <text x="619" y="288" fill="#f59e0b" font-size="12.5" font-weight="700">富斯 FS-i6X 菜单设置双发差速（长按 OK 进菜单）</text>
+            <text x="619" y="310" fill="var(--foreground)" font-size="12">1. Functions → Aux. channels：将 Ch6 设为 None</text>
+            <text x="619" y="330" fill="var(--foreground)" font-size="12">2. Mix #1 (双发同步)：State=ON, Master=Ch3,</text>
+            <text x="633" y="347" fill="var(--muted-foreground)" font-size="12">Slave=Ch6, Pos.mix=+100%, Neg.mix=+100%</text>
+            <text x="619" y="368" fill="var(--foreground)" font-size="12">3. Mix #2 (左发差速)：Master=Ch4, Slave=Ch3, ±30%</text>
+            <text x="619" y="388" fill="var(--foreground)" font-size="12">4. Mix #3 (右发差速)：Master=Ch4, Slave=Ch6, ∓30%</text>
+            <text x="619" y="406" fill="#10b981" font-size="11.5">★ 地面拆桨测试：打左方向→右发加速、左发减速即正确！</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 90cm TWIN-ENGINE PUSHER SU-27 PARTS DATA (900mm span x 1160mm length)
+    // =========================================================================
+    const PARTS = [
+      {
+        id: 'twin_motors', name: '双发新西达 A2208 KV1800 + 6040 对转桨', cat: 'power', catLabel: '双发动力 · CH3/CH6',
+        weight: '~112 g', color: '#dc2626',
+        pos: '机尾左右双喷口 X = 1045 ~ 1088 mm，Y = ±95 mm（两电机中心距 190 mm，6 寸桨直径 152.4 mm，两桨尖净空 37.6 mm 绝不打架）。',
+        mat: '新西达 XXD A2208 KV1800 ×2（焊好 3.5mm 香蕉头）+ 乾丰 APC 6040 正桨(CW 左) + 6040 反桨(CCW 右)。',
+        mount: '【装桨铁律】正反桨印字凸面均朝向机头！测试风向均向机尾吹，且左桨逆时针/右桨顺时针（对转）；转向反了互换该电机任意两根相线。',
+        cam: { yaw: -1.18, pitch: 0.34, zoom: 1.85, panX: 2.8, panY: 0.05 },
+        explode: [1.6, 0, 0.2]
+      },
+      {
+        id: 'motor_mounts', name: '双尾 3mm 桦木电机防火墙', cat: 'power', catLabel: '尾部承力座',
+        weight: '~18 g', color: '#b45309',
+        pos: '左右尾喷口端面 X = 1038 ~ 1045 mm，Y = ±95 mm，每块 40×40×3 mm。',
+        mat: '3 mm 桦木航空层板（或硬木片）×2 块，背后直接顶住两根 3mm 纵向实心碳杆！',
+        mount: '用环氧胶或大量热熔胶+纤维胶带将木片与尾撑和纵向碳杆牢牢粘成一体；电机十字架用 M3 螺丝锁在木片上方便随时拆换。',
+        cam: { yaw: -1.15, pitch: 0.32, zoom: 1.9, panX: 2.6, panY: 0.05 },
+        explode: [1.0, 0, 0.2]
+      },
+      {
+        id: 'battery', name: '前移 3S 2200mAh 电池 + BB 响', cat: 'power', catLabel: '供电与重心核心',
+        weight: '~192 g', color: '#f59e0b',
+        pos: '座舱最前段 X = 145 ~ 255 mm（双发在机尾，所以电池必须尽量前移以抵消尾重，使 CG 精准落在 X = 540 mm）。',
+        mat: '格氏 ACE 3S 11.1V 2200mAh 30C/45C（XT60）+ 1-8S 航模 BB 响低压报警器（设 3.6V）。',
+        mount: '底面贴魔术贴 + 2 根魔术贴扎带绑紧；留 40 mm 前后滑动空间，整机装好后通过前后挪动电池做最终 CG 精调。',
+        cam: { yaw: -0.58, pitch: 0.45, zoom: 1.75, panX: -2.0, panY: 0.05 },
+        explode: [-0.6, 0, 1.5]
+      },
+      {
+        id: 'twin_escs', name: '双好盈天行者 30A V2 电调 + XT60 并联线', cat: 'power', catLabel: '双路电调 · CH3/CH6',
+        weight: '~78 g', color: '#2563eb',
+        pos: '左右机腹进气道风道内 X = 410 ~ 475 mm，Y = ±70 mm（正对进气口强制风冷，前后走线最短）。',
+        mat: '好盈天行者 Skywalker 30A V2 ×2（仅 33g/个，5V/5A UBEC）+ XT60 一公转二母并联线 ×1。',
+        mount: '3M 双面胶粘在进气道内侧壁；【红线铁律】左电调正常插 CH3 供电，右电调插 CH6 前必须挑掉中间红线包好胶带！',
+        cam: { yaw: -0.7, pitch: 0.38, zoom: 1.65, panX: -0.5, panY: -0.1 },
+        explode: [0, 0, -1.2]
+      },
+      {
+        id: 'receiver', name: '富斯 FS-iA6B 6通道接收机', cat: 'control', catLabel: '控制中枢 · CH1~6',
+        weight: '~15 g', color: '#3b82f6',
+        pos: '座舱中段 X = 310 ~ 360 mm（位于电池后方、双电调前方，远离电机强磁干扰）。',
+        mat: '富斯 FlySky FS-iA6B（随 FS-i6X 套装自带），配 30cm 60芯 Y 线 ×3 + 30cm 延长线 ×4（不防反插 JR 头）。',
+        mount: '3M 双面胶减震固定；双天线呈 90° 夹角布置，白色/橙色信号线对准外壳 S 标识插入。',
+        cam: { yaw: -0.55, pitch: 0.5, zoom: 1.75, panX: -1.2, panY: 0.05 },
+        explode: [0, -0.8, 1.0]
+      },
+      {
+        id: 'main_plate', name: '90 cm Su-27 平板翼身主平面', cat: 'structure', catLabel: '5mm 魔术板主体',
+        weight: '~145 g', color: '#cbd5e1',
+        pos: '全机主平面 X = 0 ~ 1040 mm，翼展 900 mm（无中央开槽！整张机身完整，强度比中推版更高）。',
+        mat: '5 mm 魔术板（PP 发泡耐摔板），按 A4 1:1 拼接图纸描线切割，机头前缘贴 20mm 纤维胶带防撞。',
+        mount: '2 张 5mm 魔术板即可切出全机主平面、座舱、进气道与双垂尾；机头尖端双层叠粘防撞块。',
+        cam: { yaw: -0.7, pitch: 0.55, zoom: 1.15, panX: 0, panY: 0 },
+        explode: [0, 0, 0]
+      },
+      {
+        id: 'carbon_spars', name: '4 根 3mm × 1米 实心碳纤维杆骨架', cat: 'structure', catLabel: '核心防折翼骨架',
+        weight: '~34 g', color: '#1e293b',
+        pos: '① 1 根横向主翼梁 X=560mm(长800mm)；② 2 根纵向双尾梁 Y=±95mm, X=260~1042mm(直抵电机座)；③ 第 4 根裁段加强平尾与垂尾根部。',
+        mat: '直径 3 mm 实心碳纤维杆 × 4 根（长度 1 米）。',
+        mount: '在 5mm 魔术板背面划 3mm 深窄槽，压入碳杆后打热熔胶/UHU POR 封槽，表面贴一层 20mm 玻璃纤维胶带，暴力拉眼镜蛇绝不折翼！',
+        cam: { yaw: -0.75, pitch: 0.65, zoom: 1.25, panX: 0.2, panY: 0 },
+        explode: [0, 0, -0.7]
+      },
+      {
+        id: 'fuselage_pods', name: '流线座舱盖 + 机腹双进气道滑撬', cat: 'structure', catLabel: '立体机身与滑撬',
+        weight: '~100 g', color: '#e2e8f0',
+        pos: '机背座舱与脊背 X = 130 ~ 780 mm（做磁吸快拆前盖换电池）；机腹双进气道 X = 320 ~ 1040 mm，Y = ±72 mm。',
+        mat: '5 mm 魔术板折弯粘接，进气道底面贴满 20mm 玻璃纤维胶带作为草地机腹滑降滑撬。',
+        mount: 'UHU POR 胶粘牢，进气道内壁留出前/后通风口给 30A 电调强制风冷。',
+        cam: { yaw: -0.65, pitch: 0.25, zoom: 1.25, panX: -0.4, panY: 0.1 },
+        explode: [0, 0, 0.9]
+      },
+      {
+        id: 'ailerons', name: '左右主翼副翼 + MG90S ×2 (CH1)', cat: 'control', catLabel: '滚转控制 · CH1',
+        weight: '~46 g', color: '#0d9488',
+        pos: '主翼后缘 Y = ±160 ~ 420 mm（深 55 mm），2 个 MG90S 舵机埋装在主翼下方 Y = ±250 mm 处，用 1 根 30cm Y 线接 CH1。',
+        mat: 'MG90S 金属齿舵机 ×2 + 5mm 魔术板切 45° 倒角 + 纤维胶带铰链 + 尼龙四孔舵角 + 20cm 1.2mm 钢丝拉杆（裁短使用）。',
+        mount: '舵机先缠一圈美纹纸再打热熔胶埋槽，以后换机无损取出；对称安装保证打杆时左右副翼一上一下。',
+        cam: { yaw: -1.0, pitch: 0.52, zoom: 1.35, panX: 0.4, panY: 0 },
+        explode: [0.6, 0, 0.4]
+      },
+      {
+        id: 'elevators', name: '左右大面积平尾升降舵 + MG90S ×2 (CH2)', cat: 'control', catLabel: '俯仰 / 眼镜蛇 · CH2',
+        weight: '~50 g', color: '#0284c7',
+        pos: '机尾左右平尾 X = 915 ~ 1065 mm，Y = ±150 ~ 335 mm（给内侧 6040 桨留足间隙！），2 个 MG90S 用 Y 线接 CH2。',
+        mat: 'MG90S 金属齿舵机 ×2 + 30cm Y 线 + 30cm 延长线 + 纤维胶带铰链 + 1.2mm 钢丝拉杆。',
+        mount: '【间隙检查】平尾内端距双发桨尖留 ≥15 mm 间隙，全行程上下打满舵均不碰桨叶！',
+        cam: { yaw: -1.15, pitch: 0.42, zoom: 1.55, panX: 2.3, panY: 0 },
+        explode: [1.3, 0, 0.2]
+      },
+      {
+        id: 'twin_fins', name: '外倾双垂尾 + 双方向舵 MG90S ×2 (CH4)', cat: 'control', catLabel: '偏航 + 差速联动 · CH4',
+        weight: '~60 g', color: '#14b8a6',
+        pos: '尾撑上方 X = 770 ~ 1040 mm，Y = ±125 mm（外移避开内侧双 6040 桨！），高 165 mm，向外倾斜 8°。',
+        mat: '5 mm 魔术板 + MG90S ×2（Y 线接 CH4）+ 纤维胶带铰链；底部插接主平面并用 UHU + 热熔胶双面补强。',
+        mount: '配合富斯 FS-i6X 差速混控：打方向舵时双垂尾偏转的同时，外侧电机加速、内侧电机减速，急转弯与落叶飘丝滑无比！',
+        cam: { yaw: -1.1, pitch: 0.3, zoom: 1.5, panX: 2.1, panY: 0.35 },
+        explode: [0.9, 0, 1.3]
+      }
+    ];
+
+    const PART_MAP = Object.fromEntries(PARTS.map(p => [p.id, p]));
+
+    // =========================================================================
+    // 2. STATE & TAB SWITCHING
+    // =========================================================================
+    let selectedId = null, hoveredId = null;
+    let xrayMode = false, showCG = true, diffMix = true;
+    let explode = 0;
+    let ch1 = 0, ch2 = 0, ch3 = 35, ch4 = 0;
+    let propAngleL = 0, propAngleR = 0;
+
+    const cam = { yaw: -0.82, pitch: 0.46, zoom: 1.15, panX: 0.15, panY: 0 };
+    const targetCam = { ...cam };
+    const CAM_PRESETS = {
+      iso:  { yaw: -0.82, pitch: 0.46, zoom: 1.15, panX: 0.15, panY: 0 },
+      twin: { yaw: -1.18, pitch: 0.36, zoom: 1.85, panX: 2.7,  panY: 0.05 },
+      nose: { yaw: -0.58, pitch: 0.42, zoom: 1.75, panX: -2.0, panY: 0.05 },
+      top:  { yaw: 0.001, pitch: 1.53, zoom: 1.18, panX: 0.15, panY: 0 },
+      side: { yaw: -1.57, pitch: 0.04, zoom: 1.25, panX: 0.15, panY: 0 }
+    };
+
+    document.getElementById('mtab-3d').addEventListener('click', () => {
+      document.getElementById('view-3d').classList.remove('hidden');
+      document.getElementById('view-wiring').classList.add('hidden');
+      document.getElementById('mtab-3d').classList.add('active');
+      document.getElementById('mtab-wiring').classList.remove('active');
+      resizeCanvas();
+    });
+    document.getElementById('mtab-wiring').addEventListener('click', () => {
+      document.getElementById('view-3d').classList.add('hidden');
+      document.getElementById('view-wiring').classList.remove('hidden');
+      document.getElementById('mtab-wiring').classList.add('active');
+      document.getElementById('mtab-3d').classList.remove('active');
+    });
+
+    // =========================================================================
+    // 3. 3D GEOMETRY (1 unit = 100mm, Origin at X = 560)
+    // =========================================================================
+    const X0 = 560;
+    const pt = (x, y, z) => [(x - X0) / 100, y / 100, z / 100];
+
+    function rotAroundAxis(p, origin, axis, rad) {
+      const [px, py, pz] = [p[0] - origin[0], p[1] - origin[1], p[2] - origin[2]];
+      const c = Math.cos(rad), s = Math.sin(rad);
+      let rx = px, ry = py, rz = pz;
+      if (axis === 'y') { rx = px * c + pz * s; rz = -px * s + pz * c; }
+      else if (axis === 'z') { rx = px * c - py * s; ry = px * s + py * c; }
+      else if (axis === 'x') { ry = py * c - pz * s; rz = py * s + pz * c; }
+      return [rx + origin[0], ry + origin[1], rz + origin[2]];
+    }
+
+    function addQuad(faces, partId, p0, p1, p2, p3, color, opts = {}) { faces.push({ partId, pts: [p0, p1, p2, p3], color, ...opts }); }
+    function addTri(faces, partId, p0, p1, p2, color, opts = {}) { faces.push({ partId, pts: [p0, p1, p2], color, ...opts }); }
+    function addBox(faces, partId, x0, x1, y0, y1, z0, z1, color, opts = {}) {
+      const a = pt(x0, y0, z0), b = pt(x1, y0, z0), c = pt(x1, y1, z0), d = pt(x0, y1, z0);
+      const e = pt(x0, y0, z1), f = pt(x1, y0, z1), g = pt(x1, y1, z1), h = pt(x0, y1, z1);
+      addQuad(faces, partId, e, f, g, h, color, opts);
+      addQuad(faces, partId, d, c, b, a, color, opts);
+      addQuad(faces, partId, a, b, f, e, color, opts);
+      addQuad(faces, partId, c, d, h, g, color, opts);
+      addQuad(faces, partId, d, a, e, h, color, opts);
+      addQuad(faces, partId, b, c, g, f, color, opts);
+    }
+    function addPrism(faces, partId, ptsTop, ptsBot, color, opts = {}) {
+      addQuad(faces, partId, ptsTop[0], ptsTop[1], ptsTop[2], ptsTop[3], color, opts);
+      addQuad(faces, partId, ptsBot[3], ptsBot[2], ptsBot[1], ptsBot[0], color, opts);
+      for (let i = 0; i < 4; i++) {
+        const j = (i + 1) % 4;
+        addQuad(faces, partId, ptsBot[i], ptsBot[j], ptsTop[j], ptsTop[i], color, opts);
+      }
+    }
+    function addTube(faces, partId, pA, pB, radius, segs, color, opts = {}) {
+      const dx = pB[0] - pA[0], dy = pB[1] - pA[1], dz = pB[2] - pA[2];
+      const len = Math.hypot(dx, dy, dz) || 1;
+      const ux = dx / len, uy = dy / len, uz = dz / len;
+      let vx = 0, vy = 0, vz = 1;
+      if (Math.abs(uz) > 0.9) { vx = 1; vy = 0; vz = 0; }
+      let wx = uy * vz - uz * vy, wy = uz * vx - ux * vz, wz = ux * vy - uy * vx;
+      const wl = Math.hypot(wx, wy, wz) || 1;
+      wx /= wl; wy /= wl; wz /= wl;
+      const v2x = wy * uz - wz * uy, v2y = wz * ux - wx * uz, v2z = wx * uy - wy * ux;
+      const ringA = [], ringB = [];
+      for (let i = 0; i < segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        const ca = Math.cos(a) * radius, sa = Math.sin(a) * radius;
+        const ox = wx * ca + v2x * sa, oy = wy * ca + v2y * sa, oz = wz * ca + v2z * sa;
+        ringA.push([pA[0] + ox, pA[1] + oy, pA[2] + oz]);
+        ringB.push([pB[0] + ox, pB[1] + oy, pB[2] + oz]);
+      }
+      for (let i = 0; i < segs; i++) {
+        const j = (i + 1) % segs;
+        addQuad(faces, partId, ringA[i], ringB[i], ringB[j], ringA[j], color, opts);
+      }
+      if (opts.cap) {
+        for (let i = 1; i < segs - 1; i++) {
+          addTri(faces, partId, ringA[0], ringA[i + 1], ringA[i], color, opts);
+          addTri(faces, partId, ringB[0], ringB[i], ringB[i + 1], color, opts);
+        }
+      }
+    }
+
+    function buildSceneFaces() {
+      const faces = [];
+      const plateA = xrayMode ? 0.30 : 0.96;
+      const podA = xrayMode ? 0.24 : 0.96;
+
+      const addPlateQuad = (x0, y0, x1, y1, x2, y2, x3, y3, col, partId = 'main_plate', alpha = plateA) => {
+        const t = [pt(x0, y0, 3), pt(x1, y1, 3), pt(x2, y2, 3), pt(x3, y3, 3)];
+        const b = [pt(x0, y0, -3), pt(x1, y1, -3), pt(x2, y2, -3), pt(x3, y3, -3)];
+        addPrism(faces, partId, t, b, col, { alpha, isSkin: partId === 'main_plate' });
+      };
+
+      // 1. SOLID SU-27 MAIN PLATE (No center cutout! Extra strong!)
+      addPlateQuad(0, -10, 240, -56, 240, 56, 0, 10, '#94a3b8');
+      addPlateQuad(240, -56, 610, -150, 610, 150, 240, 56, '#cbd5e1');
+      addPlateQuad(610, -150, 1040, -135, 1040, 135, 610, 150, '#cbd5e1');
+      // Characteristic Su-27 rear radar sting between twin nozzles (X=1040..1160)
+      addPlateQuad(1040, -20, 1160, -8, 1160, 8, 1040, 20, '#94a3b8');
+
+      for (const s of [-1, 1]) {
+        const q = (a, b, c, d, col, pid = 'main_plate') => {
+          const pts = s === 1 ? [a, b, c, d] : [d, c, b, a];
+          addPlateQuad(pts[0][0], pts[0][1] * s, pts[1][0], pts[1][1] * s, pts[2][0], pts[2][1] * s, pts[3][0], pts[3][1] * s, col, pid);
+        };
+        // Swept main wing (span 900mm -> Y=±450)
+        q([465, 150], [695, 450], [795, 450], [748, 150], '#e2e8f0');
+        // Fixed horizontal stabilizer root (shifted outboard of twin 6040 props: Y=145..335)
+        q([835, 135], [925, 335], [962, 335], [918, 135], '#e2e8f0');
+
+        // 2. AILERONS (CH1, Y=160..420)
+        const ailRad = (s * ch1 * Math.PI) / 180;
+        const hA = pt(750, s * 160, 0), hB = pt(788, s * 420, 0);
+        const teA = rotAroundAxis(pt(806, s * 160, 0), hA, 'y', ailRad);
+        const teB = rotAroundAxis(pt(840, s * 420, 0), hB, 'y', ailRad);
+        const th = 0.04;
+        const tA = [hA[0], hA[1], hA[2] + th], tB = [hB[0], hB[1], hB[2] + th];
+        const tC = [teB[0], teB[1], teB[2] + th], tD = [teA[0], teA[1], teA[2] + th];
+        if (s === 1) addPrism(faces, 'ailerons', [tA, tD, tC, tB], [hA, teA, teB, hB], '#0d9488');
+        else addPrism(faces, 'ailerons', [tB, tC, tD, tA], [hB, teB, teA, hA], '#0d9488');
+        addBox(faces, 'ailerons', 688, 712, s * 250 - 7, s * 250 + 7, -16, -2, '#2563eb');
+        addTube(faces, 'ailerons', pt(712, s * 250, -10), pt(780, s * 250, -5), 0.013, 4, '#64748b');
+
+        // 3. ELEVATORS (CH2, outboard of twin props: Y=150..335)
+        const elevRad = (-ch2 * Math.PI) / 180;
+        const ehA = pt(920, s * 150, 0), ehB = pt(960, s * 335, 0);
+        const eteA = rotAroundAxis(pt(1035, s * 150, 0), ehA, 'y', elevRad);
+        const eteB = rotAroundAxis(pt(1060, s * 335, 0), ehB, 'y', elevRad);
+        const etA = [ehA[0], ehA[1], ehA[2] + th], etB = [ehB[0], ehB[1], ehB[2] + th];
+        const etC = [eteB[0], eteB[1], eteB[2] + th], etD = [eteA[0], eteA[1], eteA[2] + th];
+        if (s === 1) addPrism(faces, 'elevators', [etA, etD, etC, etB], [ehA, eteA, eteB, ehB], '#0284c7');
+        else addPrism(faces, 'elevators', [etB, etC, etD, etA], [ehB, eteB, eteA, ehA], '#0284c7');
+        addBox(faces, 'elevators', 820, 844, s * 165 - 7, s * 165 + 7, -16, -2, '#1d4ed8');
+        addTube(faces, 'elevators', pt(844, s * 165, -10), pt(945, s * 175, -5), 0.013, 4, '#64748b');
+
+        // 4. TWIN CANTED VERTICAL FINS (Y=±125..148, outboard of props)
+        const yB = s * 125, yT = s * 148;
+        const fIn  = [pt(770, yB - 2.5, 3), pt(975, yB - 2.5, 3), pt(975, yT - 2.5, 168), pt(895, yT - 2.5, 168)];
+        const fOut = [pt(770, yB + 2.5, 3), pt(975, yB + 2.5, 3), pt(975, yT + 2.5, 168), pt(895, yT + 2.5, 168)];
+        addPrism(faces, 'twin_fins', fOut, fIn, '#e2e8f0');
+        const rudRad = (ch4 * Math.PI) / 180;
+        const rhB = pt(977, yB, 3), rhT = pt(977, yT, 168);
+        const rtB = rotAroundAxis(pt(1040, yB, 3), rhB, 'z', rudRad);
+        const rtT = rotAroundAxis(pt(1040, yT, 168), rhT, 'z', rudRad);
+        addPrism(faces, 'twin_fins',
+          [[rhB[0], rhB[1] + 0.025, rhB[2]], [rtB[0], rtB[1] + 0.025, rtB[2]], [rtT[0], rtT[1] + 0.025, rtT[2]], [rhT[0], rhT[1] + 0.025, rhT[2]]],
+          [[rhB[0], rhB[1] - 0.025, rhB[2]], [rtB[0], rtB[1] - 0.025, rtB[2]], [rtT[0], rtT[1] - 0.025, rtT[2]], [rhT[0], rhT[1] - 0.025, rhT[2]]],
+          '#14b8a6'
+        );
+
+        // 5. VENTRAL TWIN ENGINE NACELLES (X=320..1040, Y=±85)
+        addBox(faces, 'fuselage_pods', 320, 1038, s * 85 - 24, s * 85 + 24, -46, -3, '#cbd5e1', { alpha: podA, isSkin: true });
+
+        // 6. TWIN ESCs inside ventral intakes (X=410..475)
+        addBox(faces, 'twin_escs', 410, 475, s * 85 - 12, s * 85 + 12, -36, -18, '#2563eb');
+
+        // 7. LONGITUDINAL 3mm CARBON SPARS (Y=±95, straight into motor mounts!)
+        addTube(faces, 'carbon_spars', pt(260, s * 95, -5), pt(1042, s * 95, -5), 0.026, 5, '#1e293b');
+
+        // 8. TWIN BIRCH MOTOR MOUNTS (X=1038..1045, Y=±95)
+        addBox(faces, 'motor_mounts', 1038, 1045, s * 95 - 20, s * 95 + 20, -24, 20, '#b45309');
+
+        // 9. TWIN XXD A2208 MOTORS + COUNTER-ROTATING 6040 PROPS (X=1045..1090, Y=±95)
+        addTube(faces, 'twin_motors', pt(1045, s * 95, -2), pt(1072, s * 95, -2), 0.13, 10, '#dc2626', { cap: true });
+        addTube(faces, 'twin_motors', pt(1072, s * 95, -2), pt(1088, s * 95, -2), 0.05, 8, '#94a3b8', { cap: true });
+        const pHub = pt(1082, s * 95, -2);
+        const bladeLen = 0.762; // 6-inch (152.4mm) prop -> radius 76.2mm (gap = 190 - 152.4 = 37.6mm!)
+        const pAng = (s === -1) ? propAngleL : -propAngleR; // Counter-rotating CW vs CCW!
+        for (let b = 0; b < 2; b++) {
+          const ang = pAng + b * Math.PI;
+          const p1 = rotAroundAxis([pHub[0] - 0.02, pHub[1] - 0.045, pHub[2] + 0.06], pHub, 'x', ang);
+          const p2 = rotAroundAxis([pHub[0] + 0.02, pHub[1] + 0.045, pHub[2] + 0.06], pHub, 'x', ang);
+          const p3 = rotAroundAxis([pHub[0] + 0.01, pHub[1] + 0.032, pHub[2] + bladeLen], pHub, 'x', ang);
+          const p4 = rotAroundAxis([pHub[0] - 0.01, pHub[1] - 0.032, pHub[2] + bladeLen], pHub, 'x', ang);
+          addQuad(faces, 'twin_motors', p1, p2, p3, p4, s === -1 ? '#334155' : '#1e293b');
+          addQuad(faces, 'twin_motors', p4, p3, p2, p1, '#475569');
+        }
+      }
+
+      // Main transverse 3mm carbon wing spar (X=560, Y=-400..+400)
+      addTube(faces, 'carbon_spars', pt(560, -400, -5), pt(560, 400, -5), 0.030, 6, '#1e293b', { cap: true });
+
+      // Dorsal Cockpit & Spine
+      addBox(faces, 'fuselage_pods', 140, 760, -34, 34, 3, 52, '#f1f5f9', { alpha: podA, isSkin: true });
+      addBox(faces, 'fuselage_pods', 175, 330, -28, 28, 42, 68, '#38bdf8', { alpha: xrayMode ? 0.25 : 0.8 });
+
+      // Forward Battery + BB Alarm (X=145..255) & Receiver (X=310..360)
+      addBox(faces, 'battery', 145, 255, -18, 18, 6, 32, '#f59e0b');
+      addBox(faces, 'battery', 260, 282, -12, 12, 8, 20, '#ef4444'); // BB alarm
+      addBox(faces, 'receiver', 310, 360, -16, 16, 6, 22, '#3b82f6');
+
+      return faces;
+    }
+
+    // =========================================================================
+    // 4. RENDERER & INTERACTION
+    // =========================================================================
+    const canvas = document.getElementById('canvas3d');
+    const ctx = canvas.getContext('2d');
+    let projectedPolys = [];
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width < 10) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function projectPoint(p, w, h) {
+      const x = p[0] - cam.panX, y = p[1] - cam.panY, z = p[2];
+      const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+      const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      const x1 = x * cy - y * sy, y1 = x * sy + y * cy, z1 = z;
+      const vx = x1, vy = z1 * cp - y1 * sp, vz = y1 * cp + z1 * sp;
+      const scale = (Math.min(w, h) * 0.94 * cam.zoom) / Math.max(1.2, 16.5 - vz);
+      return { sx: w * 0.5 + vx * scale, sy: h * 0.52 - vy * scale, vz, scale };
+    }
+
+    function hexToRgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+    function shadeColor(hex, intensity, isSelected, isHovered) {
+      let [r, g, b] = hexToRgb(hex);
+      r = Math.min(255, Math.round(r * intensity));
+      g = Math.min(255, Math.round(g * intensity));
+      b = Math.min(255, Math.round(b * intensity));
+      if (isSelected) {
+        r = Math.min(255, Math.round(r * 0.65 + 249 * 0.35));
+        g = Math.min(255, Math.round(g * 0.65 + 115 * 0.35));
+        b = Math.min(255, Math.round(b * 0.65 + 22 * 0.35));
+      } else if (isHovered) { r = Math.min(255, r + 26); g = Math.min(255, g + 26); b = Math.min(255, b + 26); }
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function getThemeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      return {
+        primary: cs.getPropertyValue('--primary').trim() || '#3b82f6',
+        grid: isLight ? 'rgba(15, 23, 42, 0.07)' : 'rgba(248, 250, 252, 0.07)',
+        edge: isLight ? 'rgba(15, 23, 42, 0.25)' : 'rgba(15, 23, 42, 0.45)'
+      };
+    }
+
+    function updateDiffReadout() {
+      const delta = diffMix ? Math.round((ch4 / 30) * 30) : 0;
+      const thrL = Math.max(0, Math.min(100, ch3 + delta));
+      const thrR = Math.max(0, Math.min(100, ch3 - delta));
+      document.getElementById('rpm-readout').innerHTML =
+        `<span>左发 (CH3 · 6040 CW)：<strong style="color:var(--foreground)">${thrL}%</strong></span>` +
+        `<span>右发 (CH6 · 6040 CCW)：<strong style="color:var(--foreground)">${thrR}%</strong></span>`;
+      return [thrL, thrR];
+    }
+
+    function render() {
+      if (!document.getElementById('view-3d').classList.contains('hidden')) {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = rect.width, h = rect.height;
+        const tc = getThemeColors();
+
+        const k = 0.14;
+        cam.yaw += (targetCam.yaw - cam.yaw) * k;
+        cam.pitch += (targetCam.pitch - cam.pitch) * k;
+        cam.zoom += (targetCam.zoom - cam.zoom) * k;
+        cam.panX += (targetCam.panX - cam.panX) * k;
+        cam.panY += (targetCam.panY - cam.panY) * k;
+
+        const [thrL, thrR] = updateDiffReadout();
+        if (thrL > 0) propAngleL += 0.04 + (thrL / 100) * 0.5;
+        if (thrR > 0) propAngleR += 0.04 + (thrR / 100) * 0.5;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = tc.grid; ctx.lineWidth = 1;
+        for (let g = -6; g <= 6; g += 1.5) {
+          const a1 = projectPoint([g, -5.5, -1.0], w, h), b1 = projectPoint([g, 5.5, -1.0], w, h);
+          ctx.beginPath(); ctx.moveTo(a1.sx, a1.sy); ctx.lineTo(b1.sx, b1.sy); ctx.stroke();
+          const a2 = projectPoint([-6, g, -1.0], w, h), b2 = projectPoint([6, g, -1.0], w, h);
+          ctx.beginPath(); ctx.moveTo(a2.sx, a2.sy); ctx.lineTo(b2.sx, b2.sy); ctx.stroke();
+        }
+
+        const rawFaces = buildSceneFaces();
+        const lightDir = [-0.45, -0.35, 0.82];
+        const drawList = [];
+
+        for (const f of rawFaces) {
+          const meta = PART_MAP[f.partId];
+          const ex = meta.explode[0] * explode, ey = meta.explode[1] * explode, ez = meta.explode[2] * explode;
+          const pts3 = f.pts.map(p => [p[0] + ex, p[1] + ey, p[2] + ez]);
+          const u = [pts3[1][0] - pts3[0][0], pts3[1][1] - pts3[0][1], pts3[1][2] - pts3[0][2]];
+          const v = [pts3[2][0] - pts3[0][0], pts3[2][1] - pts3[0][1], pts3[2][2] - pts3[0][2]];
+          let nx = u[1] * v[2] - u[2] * v[1], ny = u[2] * v[0] - u[0] * v[2], nz = u[0] * v[1] - u[1] * v[0];
+          const nl = Math.hypot(nx, ny, nz) || 1;
+          const diff = Math.abs((nx * lightDir[0] + ny * lightDir[1] + nz * lightDir[2]) / nl);
+          const proj = pts3.map(p => projectPoint(p, w, h));
+          let avgZ = 0; for (const pr of proj) avgZ += pr.vz; avgZ /= proj.length;
+
+          drawList.push({
+            partId: f.partId, proj,
+            avgZ: avgZ + (f.isSkin && xrayMode ? -0.05 : 0),
+            color: f.color, intensity: 0.50 + 0.50 * diff,
+            alpha: f.alpha !== undefined ? f.alpha : 0.98
+          });
+        }
+
+        drawList.sort((a, b) => a.avgZ - b.avgZ);
+        projectedPolys = drawList;
+
+        for (const poly of drawList) {
+          const isSel = poly.partId === selectedId, isHov = poly.partId === hoveredId;
+          ctx.save();
+          ctx.globalAlpha = isSel ? Math.max(poly.alpha, 0.85) : poly.alpha;
+          ctx.fillStyle = shadeColor(poly.color, poly.intensity, isSel, isHov);
+          ctx.beginPath();
+          ctx.moveTo(poly.proj[0].sx, poly.proj[0].sy);
+          for (let i = 1; i < poly.proj.length; i++) ctx.lineTo(poly.proj[i].sx, poly.proj[i].sy);
+          ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = isSel ? '#f97316' : (isHov ? tc.primary : tc.edge);
+          ctx.lineWidth = isSel ? 1.4 : 0.7; ctx.stroke();
+          ctx.restore();
+        }
+
+        if (showCG) {
+          const cgX = (540 - X0) / 100;
+          const c1 = projectPoint([cgX, -4.7, 0.25], w, h), c2 = projectPoint([cgX, 4.7, 0.25], w, h);
+          const cgPt = projectPoint([cgX, 0, 0.25], w, h);
+          ctx.save();
+          ctx.strokeStyle = '#f97316'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.moveTo(c1.sx, c1.sy); ctx.lineTo(c2.sx, c2.sy); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath(); ctx.arc(cgPt.sx, cgPt.sy, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.font = 'bold 12px ui-sans-serif, system-ui, sans-serif';
+          ctx.fillText('CG 重心 (X=540mm)', cgPt.sx + 8, cgPt.sy - 6);
+          ctx.restore();
+        }
+      }
+      requestAnimationFrame(render);
+    }
+
+    function pointInPoly(x, y, pts) {
+      let inside = false;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const xi = pts[i].sx, yi = pts[i].sy, xj = pts[j].sx, yj = pts[j].sy;
+        if (((yi > y) !== (yj > y)) && (x < ((xj - xi) * (y - yi)) / (yj - yi + 1e-9) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+    function pickPart(mx, my) {
+      for (let i = projectedPolys.length - 1; i >= 0; i--) {
+        const poly = projectedPolys[i];
+        if (xrayMode && (poly.partId === 'main_plate' || poly.partId === 'fuselage_pods')) continue;
+        if (pointInPoly(mx, my, poly.proj)) return poly.partId;
+      }
+      return null;
+    }
+
+    let dragging = false, dragMode = 'orbit', lastX = 0, lastY = 0, downX = 0, downY = 0;
+    canvas.addEventListener('pointerdown', e => {
+      dragging = true; dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
+      lastX = downX = e.clientX; lastY = downY = e.clientY; canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', e => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      if (dragging) {
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+        if (dragMode === 'orbit') {
+          targetCam.yaw += dx * 0.008;
+          targetCam.pitch = Math.max(-1.45, Math.min(1.53, targetCam.pitch + dy * 0.008));
+        } else {
+          targetCam.panX -= dx * 0.012 / cam.zoom;
+          targetCam.panY += dy * 0.012 / cam.zoom;
+        }
+      } else {
+        const hit = pickPart(mx, my); hoveredId = hit;
+        const tip = document.getElementById('hover-tip');
+        if (hit) { tip.textContent = PART_MAP[hit].name + ' · 点击查看详情'; tip.classList.remove('hidden'); }
+        else tip.classList.add('hidden');
+      }
+    });
+    canvas.addEventListener('pointerup', e => {
+      if (!dragging) return; dragging = false;
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) < 5) {
+        const rect = canvas.getBoundingClientRect();
+        const hit = pickPart(e.clientX - rect.left, e.clientY - rect.top);
+        if (hit) selectPart(hit, false);
+      }
+    });
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    canvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      targetCam.zoom = Math.max(0.55, Math.min(2.8, targetCam.zoom * (e.deltaY > 0 ? 0.9 : 1.1)));
+    }, { passive: false });
+
+    function setXray(on) {
+      xrayMode = on;
+      const btn = document.getElementById('btn-xray');
+      btn.textContent = `透视: ${xrayMode ? '开' : '关'}`;
+      btn.classList.toggle('border-[var(--primary)]', xrayMode);
+    }
+
+    function selectPart(id, moveCam = true) {
+      selectedId = id; const p = PART_MAP[id]; if (!p) return;
+      document.getElementById('det-cat').textContent = p.catLabel;
+      document.getElementById('det-name').textContent = p.name;
+      document.getElementById('det-weight').textContent = p.weight;
+      document.getElementById('det-pos').textContent = p.pos;
+      document.getElementById('det-mat').textContent = p.mat;
+      document.getElementById('det-mount').textContent = p.mount;
+      if (['battery', 'twin_escs', 'receiver', 'carbon_spars'].includes(id) && !xrayMode && explode < 0.2) setXray(true);
+      if (moveCam && p.cam) Object.assign(targetCam, p.cam);
+      document.querySelectorAll('.part-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.id === id));
+    }
+
+    function renderPartsList(filter = 'all') {
+      const box = document.getElementById('parts-list'); box.innerHTML = '';
+      PARTS.filter(p => filter === 'all' || p.cat === filter).forEach(p => {
+        const btn = document.createElement('button');
+        btn.dataset.id = p.id;
+        btn.className = `part-btn w-full text-left px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer flex items-center justify-between gap-2 ${selectedId === p.id ? 'active' : ''}`;
+        btn.innerHTML = `<div class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${p.color}"></span><span class="text-xs font-medium truncate">${p.name}</span></div><span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">${p.weight}</span>`;
+        btn.addEventListener('click', () => selectPart(p.id, true));
+        box.appendChild(btn);
+      });
+    }
+
+    document.getElementById('btn-xray').addEventListener('click', () => setXray(!xrayMode));
+    document.getElementById('btn-cg').addEventListener('click', e => {
+      showCG = !showCG; e.target.textContent = `CG: ${showCG ? '开' : '关'}`;
+      e.target.classList.toggle('border-[var(--primary)]', showCG);
+    });
+    document.getElementById('explode-slider').addEventListener('input', e => {
+      explode = e.target.value / 100; document.getElementById('explode-val').textContent = e.target.value + '%';
+    });
+    document.querySelectorAll('.cam-btn').forEach(btn => btn.addEventListener('click', () => Object.assign(targetCam, CAM_PRESETS[btn.dataset.cam])));
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); renderPartsList(btn.dataset.filter);
+    }));
+    const bindCh = (id, unit, setter) => document.getElementById(id).addEventListener('input', e => {
+      setter(Number(e.target.value)); document.getElementById('val-' + id).textContent = e.target.value + unit;
+    });
+    bindCh('ch1', '°', v => ch1 = v); bindCh('ch2', '°', v => ch2 = v);
+    bindCh('ch3', '%', v => ch3 = v); bindCh('ch4', '°', v => ch4 = v);
+    document.getElementById('diff-mix').addEventListener('change', e => diffMix = e.target.checked);
+    document.getElementById('btn-reset-ch').addEventListener('click', () => {
+      ch1 = 0; ch2 = 0; ch3 = 0; ch4 = 0;
+      ['ch1','ch2','ch3','ch4'].forEach(id => {
+        document.getElementById(id).value = 0;
+        document.getElementById('val-' + id).textContent = id === 'ch3' ? '0%' : '0°';
+      });
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('themechange', () => {});
+    resizeCanvas(); renderPartsList('all'); render();
+  </script>
+</body>
+</html>

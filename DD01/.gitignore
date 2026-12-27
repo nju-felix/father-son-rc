@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+src/fonts/
+src/out/
+src/phone0.png
+src/mobile.png
+src/DD01-*.png
+*.tmp
+~$*
+.DS_Store
+.env*

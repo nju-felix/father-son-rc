@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DD01 · 纸燕 660 / v0.2 设计试摆</title>
+<style>
+:root{--ink:#102f42;--blue:#036c75;--orange:#f26331;--line:#d8e2e4;--muted:#526d79}
+*{box-sizing:border-box}body{color:var(--ink);margin:0;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#e8eff1}
+header,footer,nav,.row,.actions{display:flex;align-items:center;gap:12px}
+header,footer{padding:14px 2.5vw;background:var(--ink);color:white;justify-content:space-between}
+mark{background:transparent;color:#ff9866;font-weight:bold;font-size:14px;margin-right:5px;letter-spacing:2px}
+header b{font-size:21px} header span{color:#c1d8df;font-size:13px}
+button,input{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:white;padding:6px 11px;border-radius:7px;cursor:pointer;white-space:nowrap}
+header button{color:#fff;background:#214659;border-color:#54717e;font-size:13px}
+button:hover,button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+nav{padding:12px 2.5vw;background:white;border-bottom:1px solid var(--line);gap:7px;flex-wrap:wrap}
+nav button{font-size:14px;padding:6px 13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 328px;flex:1}
+body{display:flex;flex-direction:column;min-height:100dvh}
+section{position:relative;min-height:490px;background:radial-gradient(ellipse at 50% 40%,#fafcfd,#d9e5ea)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+section small{position:absolute;top:15px;left:20px;letter-spacing:1px;color:var(--muted);font:12px monospace;pointer-events:none}
+#pick{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);background:#0b3245ee;pointer-events:none;color:white;padding:6px 15px;border-radius:9px;white-space:nowrap;font-size:13px}
+#pick:empty{display:none}
+.actions{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);gap:5px;font-size:13px}
+.actions button{padding:5px 10px;box-shadow:0 1px 5px #2341}
+aside{padding:24px;background:#fff;border-left:1px solid var(--line)}
+i{color:var(--blue);font:700 12px monospace;letter-spacing:1.2px}h2{font-size:23px;line-height:1.25;margin:8px 0 10px}
+p{color:var(--muted);font-size:14px;margin:8px 0 16px}
+.row{justify-content:space-between;gap:4px}.row b{font:700 21px monospace}.row span{font-size:13px;color:var(--muted)}
+.stats{padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:14px}
+.stats label{display:block;font-size:13px;color:var(--muted)}.stats b{display:block;line-height:1.65}
+input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;margin:10px 0 15px}
+output{font:bold 16px monospace;color:var(--blue)}
+#hint{padding:10px 12px;background:#e5f5f3;color:#075758;font-size:13px;border-radius:7px}
+#hint.warn{background:#fff0e5;color:#8d3d19}
+footer{background:white;border-top:1px solid var(--line);padding-block:9px;color:var(--muted);font-size:12px}
+dialog{width:min(705px,95vw);border:0;border-radius:12px;padding:0;color:var(--ink);max-height:88dvh}
+dialog::backdrop{background:#08283990}
+.fix{position:sticky;top:0;background:#f2f7f9;padding:14px 17px;border-bottom:1px solid var(--line)}
+.fix p{font-size:12px;margin:6px 0}
+table{border-collapse:collapse;font-size:13px;width:100%}th,td{text-align:left;padding:4px 12px;border-bottom:1px solid var(--line)}
+td input{width:84px;border:1px solid #cedde4;background:#f3f9ff;color:#075c92;border-radius:4px;padding:4px}
+td input:invalid{background:#ffe1cb}
+td:last-child{color:var(--muted);font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:800px){header span,footer span{display:none}main{display:block}section{min-height:0;height:49dvh;min-height:330px}aside{padding:15px 18px}h2{font-size:20px;margin:4px 0}p{margin:6px 0 12px}nav{gap:5px;padding:9px 10px}nav button{padding:4px 9px;font-size:13px}header{padding:9px 13px}header b{font-size:17px}header button{font-size:12px;padding:5px 7px}.stats{padding:8px 0;margin-bottom:8px}.actions{bottom:9px}td,th{padding:5px 4px;font-size:12px}td input{width:59px;padding:3px}td:last-child{max-width:60px;font-size:11px}.fix{padding:10px}.fix button{font-size:12px;padding:5px}.fix b{font-size:14px}section small{font-size:10px;top:9px;left:11px}}
+</style></head><body>
+<header><b><mark>DD01</mark> 纸燕 660　<span>蛋蛋的折纸飞翼　/　v0.2</span></b><div class="row"><button id="ledger">称重表</button><button id="save">导出 GLB</button></div></header>
+<nav></nav><main><section><canvas></canvas><small>DD01　/　V0.2　　·　　660 × 480 mm</small><div id="pick"></div><div class="actions"><button id="reset">视角复位</button><button id="style">白纸配色</button><button id="point">显示重心</button></div></section>
+<aside><i id="num"></i><h2></h2><p id="desc"></p>
+<div class="row stats"><div><label>估重 / g</label><b id="mass"></b></div><div><label>重心 / mm</label><b id="cg"></b></div><div><label>翼载 / g/dm²</label><b id="load"></b></div></div>
+<div class="row"><label for="bat">电池中心 X</label><output id="bx"></output></div><input id="bat" type="range" min="118" max="166" value="140">
+<div id="extra"><div class="row"><label for="tail">尾部加重 · X430</label><output id="tx"></output></div><input id="tail" type="range" min="0" max="20" value="0"></div>
+<div id="att" hidden><div class="row"><label for="pitch">机头下俯</label><output id="px"></output></div><input id="pitch" type="range" min="0" max="15" value="0" step="0.5"></div>
+<div id="hint"></div></aside></main>
+<footer>概念试摆，未实飞。X 从主翼前端向后量。<span>拖动旋转　·　滚轮或双指缩放　·　轻点零件查看名称</span></footer>
+<dialog><div class="fix"><div class="row"><b>质量与重心</b><button id="defaults">恢复默认</button><button id="export">导出记录</button><button id="close">完成</button></div><p>蓝格输入整行克数和中心 X。未安装填 0。位置修正只影响账本，电池除外。另计尾部滑块。更改仅本次有效，关闭页面前可导出 JSON。</p><output id="sum"></output></div>
+<table><thead><tr><th>部件</th><th>g</th><th>X / mm</th><th>默认依据</th></tr></thead><tbody></tbody></table></dialog>
+<script>/*app*/</script></body></html>
