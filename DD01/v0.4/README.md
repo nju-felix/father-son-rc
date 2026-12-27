@@ -1,6 +1,6 @@
 # 纸燕 840 · DD01 v0.4
 
-[在线旋转看模型](https://nju-felix.github.io/father-son-rc/) · [六页方案 PDF](DD01-v04.pdf) · [下载离线交互 3D](DD01-v04-3D.html?raw=true) · [静态 GLB](DD01-v04.glb?raw=true) · [分项质量 CSV](DD01-v04-mass.csv) · [模型参数与板件坐标](src/plan.json)
+[在线旋转看模型](https://nju-felix.github.io/father-son-rc/) · [六页方案 PDF](DD01-v04.pdf) · [下载离线交互 3D](DD01-v04-3D.html?raw=true) · [带翻盖动画的 GLB](DD01-v04.glb?raw=true) · [分项质量 CSV](DD01-v04-mass.csv) · [模型参数与板件坐标](src/plan.json)
 
 ![纸燕 840 斜俯视](views/hero.png)
 
@@ -14,14 +14,21 @@
 
 ## 看模型
 
+**[侧翻舱盖与装机补充](assembly.md)**　[模拟开合](https://nju-felix.github.io/father-son-rc/#hatch) · [合页](https://nju-felix.github.io/father-son-rc/#hatch-HF) · [磁铁和托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [查固定](https://nju-felix.github.io/father-son-rc/#mounts) · [过侧壁](https://nju-felix.github.io/father-son-rc/#leadL-0) · [翼面贴线](https://nju-felix.github.io/father-son-rc/#leadR-2) · [越过碳杆](https://nju-felix.github.io/father-son-rc/#leadR-5)
+
+| 侧翻开盖 | 合盖磁吸 | 舵机线跨杆 |
+|---|---|---|
+| ![左侧翻盖](views/hatch.png) | ![右侧磁铁和托台](views/magnets.png) | ![软护套与固定带](views/cross.png) |
+
 [**打开手机 3D 图册**](https://nju-felix.github.io/father-son-rc/) · [前防火墙](https://nju-felix.github.io/father-son-rc/#P0) · [电池](https://nju-felix.github.io/father-son-rc/#BAT) · [线束总览](https://nju-felix.github.io/father-son-rc/#wires) · [左舵机线](https://nju-felix.github.io/father-son-rc/#leadL)
 
 <a href="https://nju-felix.github.io/father-son-rc/"><img src="views/qr.png" width="152" alt="扫码打开 DD01 v0.4 交互模型"></a>
 
-1. **找零件**　单指拖动旋转，双指或滚轮缩放。点模型、标注或搜索编号，查看零件在机上的位置和材料。可局部放大、单独显示或返回整机。71 个模型部件包括占位和附件，涂装另计。实际下料仍用 F1 图纸。
-2. **看尺寸和量距**　图中虚框表示零件沿模型坐标的外框。卡片列出装配时 X、Y、Z 范围和中点，默认按舵面回中、未分解状态计算。选「量距至」可读两件的外框中点直距与有方向的偏移量。外框中点可能位于零件之外，不能代替重心、最小净空、孔距或裁线长度。
-3. **看线路**　在「线路排布」选择[电机三相线](https://nju-felix.github.io/father-son-rc/#phase)、[电池主电源](https://nju-felix.github.io/father-son-rc/#power)、[电调控制线](https://nju-felix.github.io/father-son-rc/#control)、[左舵机线](https://nju-felix.github.io/father-son-rc/#leadL)或[右舵机线](https://nju-felix.github.io/father-son-rc/#leadR)。参考点和折线长度用于检查布局。颜色只区分用途，线径已放大。虚线处的防火墙或舱壁尚未定孔，插头、极性、线序、接收机通道和走线余量按实物与厂商说明核对。
-4. **试摆和分享**　可切换九个视角、开舱、透视、分解、重心和桨盘显示，调整电池、后缘增重、低头角与双舵面。「复制链接」定位到整机、当前零件或线路，不保存临时视角和试摆值。下载的 HTML 可离线使用。3D 需要 WebGL 2，不支持时显示静态预览。导出 GLB 保留原始中立模型，单位米，Y 朝上，图册标注和线束示意仅在网页中显示。
+1. **找零件**　单指拖动旋转，双指或滚轮缩放。点模型、标注或搜索编号，查看零件在机上的位置和材料。可局部放大、单独显示或返回整机。83 个模型部件包括占位和附件，涂装另计。「固定」中按 22 组查安装方法。实际下料仍用 F1 图纸。
+2. **看尺寸和量距**　图中虚框表示零件沿模型坐标的外框。卡片列出装配时 X、Y、Z 范围和中点，按合盖、舵面回中、未分解状态计算。选「量距至」可读两件的外框中点直距与有方向的偏移量。外框中点可能位于零件之外，不能代替重心、最小净空、孔距或裁线长度。
+3. **看线路**　在「走线」选择[电机三相线](https://nju-felix.github.io/father-son-rc/#phase)、[电池主电源](https://nju-felix.github.io/father-son-rc/#power)、[电调控制线](https://nju-felix.github.io/father-son-rc/#control)、[左舵机线](https://nju-felix.github.io/father-son-rc/#leadL)或[右舵机线](https://nju-felix.github.io/father-son-rc/#leadR)。选线后点过线、固定或跨杆按钮放大局部。参考点和折线长度用于检查布局。颜色只区分用途，线径已放大。虚线处的防火墙或舱壁尚未定孔，插头、极性、线序、接收机通道和走线余量按实物与厂商说明核对。
+4. **看翻盖**　在「翻盖」内选全舱、前后合页或磁吸，拖动 0°–90° 滑杆或点「演示开合」。上叶、盖下磁铁和 H 一起转动，轴销、下叶、台上磁铁和托台留在舱壁。纸样尺寸不变。扣合、抗振和防脱需实测。
+5. **试摆和分享**　可切换九个视角、开舱、透视、分解、重心和桨盘显示，调整电池、后缘增重、低头角与双舵面。「复制链接」可定位到零件、固定目录、线路与局部点，或分享翻盖位置和角度。相机方向、试摆质量与配平值不保存。下载的 HTML 可离线使用。3D 需要 WebGL 2，不支持时显示静态预览。GLB 的默认状态是合盖、舵面中立，单位米，Y 朝上。支持动画的查看器可播放 DD01_Hatch。标注、线束、护套与贴线示意仅在网页中显示。
 
 | 仰视与承力节点 | 拆分观察 |
 |---|---|
@@ -61,7 +68,7 @@
 | 6040 单桨 | 拟用前拉适配桨，旋向、桨夹和电流未定 | 两支合称 13.5 g，暂取 6.75 g |
 | 安装及耗材 | 舵角连杆、绑带、接头、桨夹、胶带和接缝 | 暂估 63 g，已含后缘增量 5 g。核对桨夹是否重复、磁铁和胶带是否足额 |
 
-**[侧翻舱盖试装与小件称量](../docs/log.md#v04-hatch-mass)**　已记录磁铁、合页和配重块的秤读数及试摆位置。整套舱盖增重待确认，原 48 项质量表和 3D 模型仍作为对照基准。
+**[侧翻舱盖试装与小件称量](../docs/log.md#v04-hatch-mass)**　已记录磁铁、合页和配重块的秤读数及试摆位置。已建模 2 只合页、4 颗磁铁及 2 片试装托台。维持 48 项基准质量，网页「试摆」可单独试加四颗磁铁，整套增重待称。
 
 ## 验证顺序
 
@@ -78,11 +85,16 @@
 python3 -m pip install -r requirements.txt
 npm ci --prefix ../../src
 OPENBLAS_NUM_THREADS=1 python3 design.py
+python3 check_wires.py
+node check_animation.mjs
+node assembly-guide.mjs
 node build.mjs
 python3 screens.py
 node build.mjs
 python3 guide.py
 ~~~
+
+check_wires.py 使用半径 0.05 mm 的细探针核对五条中心线，不代表线径。仅允许明确标出的过板段穿过各自的板。check_animation.mjs 在 6 个时刻读取 GLB 的活动和固定部件坐标。assembly-guide.mjs 根据线路和固定说明同步补充手册中的表格和固定方法。
 
 第二次打包将默认 3D 视图内嵌为不支持 WebGL 时的后备图。design.py 按三维包围盒筛选，再计算实体交叠体积，忽略装饰面与小于等于 0.002 mm³ 的数值误差。舵面检查抽样为 −12°、0°、+12°，偏转检查排除连杆，不能证明实际机构行程。用机翼几何检查三套平板涡格网格，只估计裸翼小扰动趋势，不包含机身、桨流、粘性、形变和分离。结构材料、胶厚、锚固、接线、通风和动力外廓都需实物确认。
 

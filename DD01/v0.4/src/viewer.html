@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name=viewport content="width=device-width, initial-scale=1">
 <title>纸燕 840 · DD01 v0.4 | 3D 零件与走线图册</title>
-<meta name="description" content="旋转查看 DD01 纸燕 840，查阅 71 个部件的坐标、尺寸和 5 组线束路径示意。">
+<meta name="description" content="旋转查看 DD01 纸燕 840，查阅 侧翻舱盖、83 个部件的固定方式和 5 组走线路径。">
 <meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.55 "Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:#f5f7f8;color:#173749;font-variant-numeric:tabular-nums}
@@ -53,7 +53,7 @@ main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px
 <div class="bottom"><span>拖动旋转 · 双指或滚轮缩放</span><span id="legend">840 × 525 mm　/　双板飞翼</span></div>
 </section>
 <aside>
-<div id="tabs"><button data-tab="inspect" class="on">零件图册</button><button data-tab="wiring">线路排布</button><button data-tab="simulate">试摆</button></div>
+<div id="tabs"><button data-tab="inspect" class="on">零件</button><button data-tab="hatch">翻盖</button><button data-tab="mounts">固定</button><button data-tab="wiring">走线</button><button data-tab="simulate">试摆</button></div>
 <div id="panel">
 <section id="inspect">
 <div id="detail"></div>
@@ -61,13 +61,35 @@ main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px
 <div class="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg><input id="query" type="search" placeholder="搜索编号或名称，如 P0、舵机" aria-label="查找零件"><span id="count"></span></div>
 <div id="catalog"></div>
 </div></section>
+<section id="hatch" hidden>
+<div class="title"><h2>侧翻电池舱</h2><span>试装位置 · mm</span></div>
+<div class="angleset">
+ <div class="title"><label for="lid">开合角度</label><output id="angleNow" for="lid">0°</output></div>
+ <input id="lid" type="range" aria-label="舱盖开合角度" min="0" max="90" step="1" value="0">
+ <div class="pair"><button data-angle="0">合上</button><button data-angle="45">半开</button><button data-angle="90">掀开</button><button id="cycle">演示开合</button></div>
+</div>
+<div id="stations" class="stations">
+ <button data-station="all">全舱</button><button data-station="HF">前合页</button><button data-station="HR">后合页</button><button data-station="MF">前磁吸</button><button data-station="MR">后磁吸</button>
+</div>
+<div id="stationInfo"></div>
+<div class="unit">从机尾看，左侧两轴同线，右侧两对磁铁。沿 H 前端向后量 60、230。掀起高度和合页角度需实物确认。</div>
+<div id="hardware"></div>
+<p class="note">合页秤显 0 g，待复称。磁铁 4 颗共 3.6 g。托台、胶层与防脱带需计入最终增重。先用假块试插拔，断电拆桨，检查六个通风口和各接头。</p>
+</section>
+<section id="mounts" hidden>
+<div class="title"><h2>安装与固定</h2><span>地面试装</span></div>
+<p class="helper">展开查看固定步骤和检查方法，点零件名定位。胶接先用同批 PP、木片和碳杆做试件，按胶厂要求固化，再做剥离、弯扭和抗拔检查。孔位和附件须按实物核对。</p>
+<div id="methodList"></div>
+</section>
 <section id="wiring" hidden><div class="title"><h2>线束路径</h2><span>示意 · 接口待实测</span></div>
-<p class="helper">点选一组线束查看路线。颜色区分用途，虚线段表示过板位置待定。</p>
-<div id="lines"></div><div id="paths"></div>
+<p class="helper"><b class="holeIcon">◎</b> 过板候选点　<b class="tieIcon">▰</b> 固线点　虚线待核。点线路再选点位放大。</p>
+<div id="lines"></div><div id="portHelp"></div><div id="paths"></div>
 </section><section id="simulate" hidden>
-<div class="pair"><button id="list">质量明细</button><button id="download">导出原版 GLB</button></div>
+<div class="pair"><button id="list">质量明细</button><button id="download">导出动画 GLB</button></div>
 <div class="title"><h2>装机估算</h2><span>概念验证 · 未实飞</span></div>
 <div class="stats"><div>整机 / g<b id="mass"></b></div><div>重心 / mm<b class="accent" id="cg"></b></div><div>翼载 / g·dm⁻²<b id="load"></b></div><div>裸翼静裕度<b id="margin"></b></div></div>
+<label class="masscheck"><input type="checkbox" id="magMass">试加四颗磁铁 · 共 3.6 g</label>
+<p class="unit">默认按原 48 项估算。选中只增加磁铁，未计合页、托台和新增胶层。以合盖状态计算，配重未装。</p>
 <div class="title"><h2>电池与后缘</h2><span id="vv"></span></div>
 <label class="row" for="bat">电池中心 <output id="vb"></output></label><input id="bat" type="range" min="125" max="159" value="137">
 <label class="row" for="tail">X475 额外增重 <output id="vt"></output></label><input id="tail" type="range" min="0" max="20" step=".5" value="0">

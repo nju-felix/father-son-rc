@@ -104,3 +104,40 @@ main{display:grid;grid-template-columns:1fr;grid-template-rows:clamp(305px,49dvh
  #top button{font-size:.77rem;padding:4px 2px}
  #top{gap:2px}
 }
+/* Keep the hatch and fixation controls usable on the phone half-sheet. */
+#tabs button{padding:4px 1px;min-width:0;font-size:.92rem}
+#tabs .on{background:#f0faf8}
+.angleset{padding:10px 12px;border:1px solid #c7e0df;border-radius:10px;background:#f3faf9;margin:10px 0}
+.angleset .title{font-size:.89rem;color:#295068;font-weight:600}
+#angleNow{font-weight:700;font-size:1.08rem}
+#lid{margin:0;display:block;height:34px;cursor:pointer}
+.angleset .pair{margin:0;gap:4px}
+#hatch .pair button{padding:4px 5px;font-size:.86rem}
+#panel #cycle{flex:1.6;background:#006b67;color:white;border-color:#006b67}
+#panel button[data-angle].on{color:#036560;background:#def1eb;border-color:#087a72}
+.stations{display:grid;grid-template-columns:.8fr repeat(4,1fr);gap:3px;margin:12px 0}
+#panel .stations button{padding:3px 1px;font-size:.83rem}
+#stationInfo .helper{margin-top:0}
+#panel .fixblock{border-left:3px solid #007873;background:#f0f7f6;padding:10px 12px;color:#214557;border-radius:0 6px 6px 0;margin:10px 0;line-height:1.6;font-size:.9rem}
+.fixblock h3,#hardware h3{font-size:.94rem;margin:0 0 5px;color:#125455}
+.fixblock .checkit{display:block;color:#85421c;margin-top:6px;font-size:.84rem}
+#methodList details{border-bottom:1px solid #d7e6e9}
+#methodList summary{margin:0;padding:12px 0;font-weight:600}
+#methodList summary::marker{color:#19877d}
+#methodList details[open] summary{padding-bottom:1px}
+#hardware h3{margin-top:15px}
+#hardware .refs{margin:6px 0}
+#hardware .refs button{font-size:.84rem}
+#detail .jump,.jump{color:white;background:var(--teal);border-color:var(--teal)}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.links button{flex:1}
+.holeIcon{color:#bb491a}.tieIcon{color:#0a7775}
+#paths .step small{display:block;line-height:1.6}
+#paths #spots button{padding:5px 9px;min-width:49px}
+#paths #spots{margin:8px 0}
+#spotRead{color:#0b5c61;font-weight:600;font-size:.84rem}
+#portHelp details{margin:10px 0}
+#portHelp summary{font-weight:600;font-size:.88rem}
+.masscheck{display:flex;align-items:center;font-size:.91rem;gap:6px}
+.masscheck input{width:18px;height:18px;margin:4px 0}
+@media(max-width:370px){#hatch .pair button,#panel .stations button{font-size:.78rem;padding:3px 2px}.angleset{padding:8px}}

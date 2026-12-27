@@ -8,6 +8,8 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**已裁板先看[侧翻舱盖、过线和固定补充](v0.4/assembly.md)。**　[开合模拟](https://nju-felix.github.io/father-son-rc/#hatch) · [铰链](https://nju-felix.github.io/father-son-rc/#hatch-HF) · [磁铁与托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [穿侧壁](https://nju-felix.github.io/father-son-rc/#leadL-0) · [固定电线](https://nju-felix.github.io/father-son-rc/#leadR-2) · [各部件固定](https://nju-felix.github.io/father-son-rc/#mounts)
+
 **[手机直接查看 3D 装配图册](https://nju-felix.github.io/father-son-rc/)**　[电池](https://nju-felix.github.io/father-son-rc/#BAT) · [机头前座](https://nju-felix.github.io/father-son-rc/#P0) · [线束总览](https://nju-felix.github.io/father-son-rc/#wires) · [分享二维码](v0.4/views/qr.png)
 
 单指旋转、双指缩放。点选零件后可查坐标、量距、单独看或复制直达链接。线束为装配示意，孔位、接头和线长待实物核对。
@@ -16,7 +18,7 @@
 
 先单面试印原尺寸图纸第 1 页。只有同一打印设置把横竖 100 mm 都印成 97 mm，才试用制作入口中的 P97 版。先核实木厚、有效杆长和试件胶合，再按图下料。
 
-[六页图册](v0.4/DD01-v04.pdf) · [下载离线 3D 试装台](v0.4/DD01-v04-3D.html?raw=true) · [GLB 模型](v0.4/DD01-v04.glb?raw=true) · [48 项质量表](v0.4/DD01-v04-mass.csv) · [方案、备料与复现](v0.4/README.md)
+[六页图册](v0.4/DD01-v04.pdf) · [下载离线 3D 试装台](v0.4/DD01-v04-3D.html?raw=true) · [带翻盖动画的 GLB](v0.4/DD01-v04.glb?raw=true) · [48 项质量表](v0.4/DD01-v04-mass.csv) · [方案、备料与复现](v0.4/README.md)
 
 ![纸燕 840](v0.4/views/hero.png)
 
