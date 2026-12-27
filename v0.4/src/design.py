@@ -2,6 +2,7 @@
 All dimensions in mm. Export GLB in metres with Y vertical."""
 from pathlib import Path
 import csv, json
+import hatch
 from itertools import combinations
 from math import sin, cos, atan2, radians, degrees, hypot, pi
 import numpy as np
@@ -18,7 +19,7 @@ parts={}; meshes={}; ledger=[]; pp={}; ply={}
 palette=dict(paper='#f9faf6',ice='#d9ebe9',navy='#143449',ink='#102735',
     teal='#087f83',aqua='#47c4b7',fire='#ff622f',honey='#e6b474',oak='#be834a',
     rubber='#202936',steel='#9eafbc',silver='#d4dde1',brass='#efb047',
-    graphite='#354556',blue='#057c99')
+    graphite='#354556',blue='#057c99',hinge='#d8e3f3',pivot='#244451',copper='#d86722')
 def plate(p,z,t):
     return tm.creation.extrude_polygon(p,t,engine='earcut').apply_translation([0,0,z])
 def slab(p,y,t):
@@ -68,7 +69,7 @@ spine=P([(0,0),(0,43),(275,43),(312,0)])
 h=rect(0,-29,275,29)
 for x in (14,25,36,47,247,258):
     h=h.difference(rect(x,-16,x+4,16))
-panel('H','可拆舱盖 · 六道通风口',h,45.5,'teal','hatch',(0,0,138))
+panel('H','侧翻舱盖 · 六道通风口',h,45.5,'teal','hatch',(0,0,138))
 # White stencil on the hatch; small decals are included in the finish budget.
 D=P([(0,0),(14,0),(18,4),(18,20),(14,24),(0,24)],
     holes=[[(5,5),(11,5),(13,7),(13,17),(11,19),(5,19)]])
@@ -182,6 +183,9 @@ for k,n,g,x,z in [
  ('tail','后缘接头与铰链增量',5,475,2)]:
     weight(k,n,g,x,z,BU)
 
+# Keep F1 cutting sheets and 48-row balance baseline independent of optional hardware.
+hatch.fit_hatch(add, block, rod)
+
 def balance(bat=BAT,extra=0,omit=()):
     rows=[(r['g'],bat if r['id']=='BAT' else r['x'],r['z']) for r in ledger if r['id'] not in omit]
     g,x,z=np.array(rows+[(extra,475,0)]).T
@@ -237,7 +241,8 @@ def export():
             baseColorFactor=list(color),metallicFactor=.32 if k in ['head','nut','can','mount'] else .04,
             roughnessFactor=.62,doubleSided=True))
         scene.add_geometry(obj,node_name=k,geom_name=k)
-    scene.export(OUT/'DD01-v04.glb')
+    raw=scene.export(file_type='glb')
+    (OUT/'DD01-v04.glb').write_bytes(hatch.animate(raw,parts))
     reload=tm.load_scene(OUT/'DD01-v04.glb')
     assert np.isclose(reload.geometry['A'].extents[2],.84)
     assert reload.geometry['ER'].centroid[2]<0<reload.geometry['EL'].centroid[2]
@@ -253,6 +258,7 @@ def gap(down):
 
 def run():
     assert not overlap(meshes)
+    hatch.validate_hatch(meshes,parts,overlap,BAT)
     for bx in [125,159]:
         ms=meshes.copy()
         ms['BAT']=ms['BAT'].copy().apply_translation([bx-BAT,0,0])

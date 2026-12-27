@@ -138,7 +138,7 @@
    "color": "#087f83"
   },
   "H": {
-   "name": "可拆舱盖 · 六道通风口",
+   "name": "侧翻舱盖 · 六道通风口",
    "group": "hatch",
    "move": [
     0,
@@ -1214,6 +1214,138 @@
    ],
    "paint": false,
    "color": "#202936"
+  },
+  "HF": {
+   "name": "前合页 · 盖叶",
+   "group": "hatch",
+   "move": [
+    0,
+    0,
+    138
+   ],
+   "paint": false,
+   "color": "#d8e3f3"
+  },
+  "HFb": {
+   "name": "前合页 · 壁叶",
+   "group": "latch",
+   "move": [
+    0,
+    -56,
+    24
+   ],
+   "paint": false,
+   "color": "#d8e3f3"
+  },
+  "HFp": {
+   "name": "前合页 · 轴销",
+   "group": "latch",
+   "move": [
+    -28,
+    -56,
+    24
+   ],
+   "paint": false,
+   "color": "#244451"
+  },
+  "MF": {
+   "name": "前磁铁 · 盖下",
+   "group": "hatch",
+   "move": [
+    0,
+    0,
+    119
+   ],
+   "paint": false,
+   "color": "#d86722"
+  },
+  "MFb": {
+   "name": "前磁铁 · 台上",
+   "group": "latch",
+   "move": [
+    0,
+    56,
+    45
+   ],
+   "paint": false,
+   "color": "#057c99"
+  },
+  "BF": {
+   "name": "前磁铁托台",
+   "group": "latch",
+   "move": [
+    0,
+    56,
+    24
+   ],
+   "paint": false,
+   "color": "#e6b474"
+  },
+  "HR": {
+   "name": "后合页 · 盖叶",
+   "group": "hatch",
+   "move": [
+    0,
+    0,
+    138
+   ],
+   "paint": false,
+   "color": "#d8e3f3"
+  },
+  "HRb": {
+   "name": "后合页 · 壁叶",
+   "group": "latch",
+   "move": [
+    0,
+    -56,
+    24
+   ],
+   "paint": false,
+   "color": "#d8e3f3"
+  },
+  "HRp": {
+   "name": "后合页 · 轴销",
+   "group": "latch",
+   "move": [
+    -28,
+    -56,
+    24
+   ],
+   "paint": false,
+   "color": "#244451"
+  },
+  "MR": {
+   "name": "后磁铁 · 盖下",
+   "group": "hatch",
+   "move": [
+    0,
+    0,
+    119
+   ],
+   "paint": false,
+   "color": "#d86722"
+  },
+  "MRb": {
+   "name": "后磁铁 · 台上",
+   "group": "latch",
+   "move": [
+    0,
+    56,
+    45
+   ],
+   "paint": false,
+   "color": "#057c99"
+  },
+  "BR": {
+   "name": "后磁铁托台",
+   "group": "latch",
+   "move": [
+    0,
+    56,
+    24
+   ],
+   "paint": false,
+   "color": "#e6b474"
   }
  },
  "ledger": [
@@ -1243,7 +1375,7 @@
   },
   {
    "id": "H",
-   "name": "可拆舱盖 · 六道通风口",
+   "name": "侧翻舱盖 · 六道通风口",
    "g": 5.499,
    "x": 139.068,
    "z": 48.0,

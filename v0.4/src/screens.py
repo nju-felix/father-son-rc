@@ -37,7 +37,8 @@ def shoot():
         const d=document.querySelector('#detail')
         if(d.querySelector('h2 span').textContent!==b.dataset.part ||
            d.querySelectorAll('.coords div').length!==3 ||
-           d.querySelectorAll('#other option').length!==71 ||
+           d.querySelectorAll('#other option').length!==83 ||
+           !d.querySelector('.fixblock .checkit') ||
            /undefined|NaN/.test(d.textContent)) throw Error('图册信息缺失 '+b.dataset.part)
         return b.dataset.part
     })''')
@@ -52,6 +53,31 @@ def shoot():
         p.locator(f'#lines [data-wire="{wire}"]').evaluate('e=>e.click()')
         assert p.locator('#paths tbody tr').count()>=5
         assert 'NaN' not in p.inner_text('#paths')
+        assert p.locator('#paths .fixblock').count()==1
+        for n in range(p.locator('#spots [data-spot]').count()-1):
+            p.locator(f'#spots [data-spot="{n}"]').evaluate('e=>e.click()')
+            assert 'mm' in p.inner_text('#spotRead')
+            if wire=='leadL' and n in (0,2,5):shot({0:'port',2:'tape',5:'cross'}[n])
+    click('reset')
+    p.locator('[data-tab="hatch"]').click()
+    assert p.inner_text('#angleNow')=='68°'
+    shot('hatch')
+    for site in ['HF','HR','MF','MR','all']:
+        p.locator(f'[data-station="{site}"]').click()
+        for a in (0,45,90):
+            setval('lid',a)
+            assert p.inner_text('#angleNow')==f'{a}°'
+            if site=='MF' and a==0:shot('magnets')
+            if site=='HF' and a==90:shot('hinge')
+    click('cycle')
+    p.wait_for_function("document.querySelector('#cycle').textContent==='演示开合'")
+    assert p.inner_text('#angleNow')=='0°'
+    p.locator('[data-tab="mounts"]').click()
+    assert p.locator('#methodList [data-part]').count()==len(sheets)
+    p.locator('[data-tab="simulate"]').click()
+    click('magMass')
+    assert p.inner_text('#mass')=='591.9' and p.inner_text('#cg')=='X186.2'
+    click('list');assert p.locator('#book tbody tr').count()==51;click('close')
     click('reset')
     p.add_style_tag(content='header,aside,#top,.tools,.bottom,#pick,#tags,#overlay,#fit{display:none!important}main{display:block;min-height:0}#stage{height:100vh}')
     for i,name,w,h in [(0,'hero',1520,976),(2,'belly',1290,906),(1,'plan',1290,906),(3,'side',1400,610),(5,'front',1020,800),(6,'end',1020,800),(7,'cabin',1340,705),(0,'explode',1420,980)]:
