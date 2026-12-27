@@ -42,7 +42,7 @@ main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px
 @media(max-width:540px){header small{display:none}.stats{grid-template-columns:1fr 1fr}header>div{gap:6px}#top button,.tools button{font-size:11px;padding:3px 6px}#pick{top:78px}.bottom span:first-child{display:none}.bottom{justify-content:center}td,th{font-size:11px}}
 /*atlas*/
 </style>
-<header><div><svg viewBox="0 0 72 54" aria-hidden="true"><path fill="#7ad7ce" d="M1 29 33 2 31 49Z"/><path fill="#fff" d="M38 2 71 29 40 49Z"/><path fill="#ff7741" d="m31 49 5-17 4 17-4 4Z"/></svg><strong>纸燕 840</strong><small>DD01 · v0.4</small></div><div><button id="share">复制链接</button><button id="reset">复位</button></div></header>
+<header><div><svg viewBox="0 0 72 54" aria-hidden="true"><path fill="#7ad7ce" d="M1 29 33 2 31 49Z"/><path fill="#fff" d="M38 2 71 29 40 49Z"/><path fill="#ff7741" d="m31 49 5-17 4 17-4 4Z"/></svg><strong>纸燕 840</strong><small>DD01 · v0.4</small></div><div><button id="stepsOpen">制作清单</button><button id="share">复制链接</button><button id="reset">复位</button></div></header>
 <main><section id="stage">
 <canvas id="model"></canvas><img id="fallback" alt="纸燕 840 默认模型预览">
 <nav id="top" aria-label="观察视角"></nav>
@@ -121,5 +121,11 @@ main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px
 <div class="provenance">DD01 v0.4　/　双板原型 · 未实飞<br>尺寸为设计值，器材外廓与线束路径待实机核对。</div>
 </div></aside></main>
 <div id="toast" hidden role="status"></div>
+<dialog id="tasks" aria-label="DD01 制作目录">
+<div class="taskHead"><div class="title"><strong>纸燕 840　制作清单</strong><span id="taskCount"></span><button id="taskClose">回模型</button></div>
+<progress id="taskProgress" value="0"></progress>
+<div class="taskJump"><button id="taskHome">目录</button><select id="taskSelect" aria-label="选择大步骤"></select></div></div>
+<div id="taskBody"></div>
+</dialog>
 <dialog id="book"><div id="ledgerHead" class="title"><h2>质量与力臂 · 装机状态</h2><button id="close">关闭</button></div><p class="help">单位 g 和 mm。只移动电池，固定托板留在原处。装饰、线束、胶带等并入估算预算。</p><table><thead><tr><th>部件</th><th>质量</th><th>X</th><th>Z</th><th>来源</th></tr></thead><tbody></tbody></table></dialog>
 <script>/*app*/</script></html>

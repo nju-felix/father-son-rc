@@ -1,3 +1,4 @@
+import {initSteps,stepsRoute} from './checklist.js'
 import {bonds,families,forPart,rules,primary,materials} from './bonds.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
@@ -244,6 +245,7 @@ $('list').onclick=()=>{
 }
 $('close').onclick=()=>$('book').close()
 function fallback(e){
+ stepsRoute(location.hash.slice(1))
  console.warn(e);renderer=null
  $('fallback').src='data:image/png;base64,'+__STILL__
  $('fallback').style.display='block';$('pick').textContent='浏览器无法绘制 3D，显示静态预览。可导出 GLB。'
@@ -518,8 +520,10 @@ function initAtlas(){
  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('large'))$('fit').click()})
  window.addEventListener('hashchange',restoreRoute)
 }
-function restoreRoute(){
- const hash=location.hash.slice(1)
+function restoreRoute(override){
+ const hash=typeof override==='string'?override:location.hash.slice(1)
+ if(hash.startsWith('steps'))view(0)
+ if(stepsRoute(hash))return
  if(Object.prototype.hasOwnProperty.call(dict,hash)){inspect(hash);return}
  const door=/^hatch(?:-(all|HF|HR|MF|MR))?(?:-(\d{1,2}))?$/.exec(hash)
  if(door){hatchView(door[1]||'all',door[2]===undefined?68:+door[2]);return}
@@ -788,6 +792,10 @@ function wireMarkers(project,w,h){
  return html
 }
 
+initSteps(hash=>{
+ if(renderer)restoreRoute(hash)
+ else $('stepsOpen').click()
+})
 refresh()
 new GLTFLoader().parseAsync(data.buffer,'').then(init).catch(fallback)
 

@@ -1,0 +1,22 @@
+import {bonds} from './bonds.js'
+import {parts,routes} from './details.js'
+export function linkText(id){
+ if(parts[id])return id+' '+parts[id].title
+ if(id.startsWith('bond-')){
+  const [,key,mode]=id.split('-')
+  const joint=bonds.find(b=>b.id===key)
+  if(joint)return joint.name+(mode==='tape'?' · 贴带':'')
+ }
+ if(id==='hatch')return '翻盖模拟'
+ if(id.startsWith('hatch-')){
+  const [,k]=id.split('-')
+  if(parts[k])return parts[k].title+' · 开合'
+ }
+ const [key,n]=id.split('-')
+ const r=routes().find(t=>t.id===key)
+ if(r){
+  const points=[...(r.port?['过板']:[]),...r.ties.map((_,i)=>'固定 '+(i+1)),...(r.cross?['跨杆']:[])]
+  if(n===undefined||points[n])return r.name+(n===undefined?'':' · '+points[n])
+ }
+ throw Error('未知工序链接 '+id)
+}

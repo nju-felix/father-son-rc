@@ -1,5 +1,9 @@
 # 纸燕 840 · DD01 v0.4
 
+**[从裁好板开始 · 11 章 55 步](steps.md)**　[手机勾选目录](https://nju-felix.github.io/father-son-rc/#steps) · [直接开始第 1 章](https://nju-felix.github.io/father-son-rc/#steps-1) · [A4 清单与二维码 · 12 页](DD01-v04-steps.pdf)
+
+点工序旁的 3D 按钮看局部，再按顶部「回清单」回到原位。勾选保存在当前浏览器，不写入仓库。实测数据另填[试验记录](../docs/log.md)。
+
 [**粘贴与装配详图**](bonding.md) · [分开看胶面](https://nju-felix.github.io/father-son-rc/#bond-T0) · [看胶带](https://nju-felix.github.io/father-son-rc/#bond-T0-tape) · [看后接头](https://nju-felix.github.io/father-son-rc/#bond-QL)
 
 [在线旋转看模型](https://nju-felix.github.io/father-son-rc/) · [六页方案 PDF](DD01-v04.pdf) · [下载离线交互 3D](DD01-v04-3D.html?raw=true) · [带翻盖动画的 GLB](DD01-v04.glb?raw=true) · [分项质量 CSV](DD01-v04-mass.csv) · [模型参数与板件坐标](src/plan.json)
@@ -94,8 +98,11 @@ node build.mjs
 node check_animation.mjs
 python3 screens.py
 node build.mjs
+python3 steps_pdf.py
 python3 guide.py
 ~~~
+
+steps.js 是手机清单、steps.md 和打印清单的共同来源。build.mjs 构建网页和文字目录，并核对工序链接覆盖所有接头。steps_pdf.py 用 ReportLab 生成二维码，按同一数据排版并检查每章页数与链接。
 
 check_bonds.py 对 65 处胶接标记取样，核对两侧名义几何。build.mjs 将 64 项接头说明和跳转链接写入 GLB 的 extras，保留原网格及动画。局部拆分和着色在网页中显示。check_wires.py 使用半径 0.05 mm 的细探针核对五条中心线，不代表线径。仅允许明确标出的过板段穿过各自的板。check_animation.mjs 在 6 个时刻读取 GLB 的活动和固定部件坐标。assembly-guide.mjs 根据线路和固定说明同步补充手册中的表格和固定方法。
 

@@ -1,3 +1,4 @@
+import "./steps-guide.mjs"
 import {installBondData} from './bond-data.mjs'
 installBondData('../DD01-v04.glb')
 import fs from 'node:fs'

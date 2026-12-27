@@ -31,6 +31,24 @@ def shoot():
     p.set_viewport_size({'width':390,'height':844})
     assert p.evaluate('document.body.scrollWidth<=innerWidth')
     shot('phone')
+    click('stepsOpen')
+    assert p.locator('.chapter').count()==11
+    shot('steps')
+    for c in range(1,12):
+        p.select_option('#taskSelect',str(c))
+        assert p.locator('#taskBody article').count()==5
+        assert p.evaluate('taskBody.scrollWidth<=taskBody.clientWidth')
+    p.select_option('#taskSelect','1')
+    shot('steps-first')
+    p.locator('#job1 input').check()
+    assert p.inner_text('#taskCount')=='1 / 55'
+    p.locator('#job3 [data-atlas="bond-T0"]').click()
+    assert p.locator('#bonding').is_visible()
+    click('stepsOpen')
+    assert p.locator('#job1 input').is_checked()
+    p.locator('#job1 input').uncheck()
+    click('taskClose')
+    click('reset')
     # Match every modelled part to its sheet and check the measurement reference.
     sheets=p.evaluate('''() => [...document.querySelectorAll('#catalog [data-part]')].map(b=>{
         b.click()
