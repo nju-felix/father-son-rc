@@ -1,3 +1,5 @@
+import {installBondData} from './bond-data.mjs'
+installBondData('../DD01-v04.glb')
 import fs from 'node:fs'
 import path from 'node:path'
 import {build} from '../../src/node_modules/esbuild/lib/main.js'

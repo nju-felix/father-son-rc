@@ -141,3 +141,41 @@ main{display:grid;grid-template-columns:1fr;grid-template-rows:clamp(305px,49dvh
 .masscheck{display:flex;align-items:center;font-size:.91rem;gap:6px}
 .masscheck input{width:18px;height:18px;margin:4px 0}
 @media(max-width:370px){#hatch .pair button,#panel .stations button{font-size:.78rem;padding:3px 2px}.angleset{padding:8px}}
+/* Bond details are attached to the same rotatable WebGL assembly. */
+#bondTools,#bondKey{display:none}
+.bondScene #top,.bondScene .tools,.bondScene .bottom{display:none}
+.bondScene #bondTools,.bondScene #bondKey{position:absolute;display:flex;justify-content:center;align-items:center;gap:5px;left:8px;right:8px;z-index:2}
+.bondScene #bondTools{bottom:11px}
+.bondScene #bondTools button{min-height:34px;padding:4px 11px;box-shadow:0 2px 4px #092c3c15}
+.bondScene #bondTools button.on{background:#086c69;border-color:#086c69}
+.bondScene #bondKey{top:9px;color:#103447;font-size:.9rem;font-weight:700;pointer-events:none}
+#bondKey b,#bondKey span{border-radius:5px;background:#fff;padding:4px 10px}
+#bondKey b{color:#fff}#bondKey .amber{background:#a64014}#bondKey .teal{background:#007872}#bondKey .steel{background:#364f61}
+.bondScene #fit{bottom:57px;z-index:3}
+#detail .bondJump{background:#aa4316;border-color:#aa4316}
+#detail .links button{padding:5px 6px;font-size:.84rem}
+.bondNav{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:5px;margin:10px 0}
+#panel .bondNav button{font-size:1.4rem;line-height:1;padding:4px}
+#bondSelect{color:var(--ink);border:1px solid #a7c8cc;background:#f3f9fa;border-radius:7px;padding:6px 7px;max-width:100%;font-size:16px}
+.bondPair{font-weight:600;line-height:1.65;color:#113a4a;margin:9px 0;font-size:.91rem}
+.bondPair strong{display:inline-block;background:#ffeadb;color:#8c3612;font-size:.8rem;padding:2px 7px;border-radius:4px;margin-right:8px}
+.bondStep{display:grid;grid-template-columns:3em 1fr;align-items:start;gap:3px;font-size:.91rem;line-height:1.6;padding:9px 0;border-top:1px solid #deeaec}
+.bondStep b{color:#1e5367}.bondStep.g b{color:#a13a12}.bondStep.t b{color:#007976}
+#bondRules,.jointLinks{font-size:.89rem;color:#155463;background:#eff7f7;border:1px solid #d8eaea;border-radius:8px;padding:10px;margin:10px 0}
+#bondRules summary{font-weight:600;padding:0}
+#bondRules p{margin:8px 0}
+#relatedBonds h3{font-size:.94rem;margin-bottom:5px}
+#panel [data-bond]{white-space:normal}
+#panel .jointLinks button{min-height:30px;font-size:.84rem}
+.jointLinks .refs{max-height:142px;overflow:auto;margin:6px 0 0}
+.trial{font-weight:600;color:#91340b;background:#fff1dc;border-left:3px solid #c9521e;padding:8px;margin:4px 0 9px;font-size:.88rem}
+@media(max-width:540px){
+ #panel .bondNav{margin:7px 0}
+ #tabs button{font-size:.86rem}
+ #bondKey b,#bondKey span{font-size:.78rem;padding:4px 6px}
+ .bondScene #bondTools button{font-size:.82rem;padding:3px 7px}
+ .bondScene #bondTools{gap:4px}
+ #bondCard .bondStep{font-size:.88rem;padding:7px 0}
+ #detail .links{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+}
+@media(max-width:352px){.bondScene #bondTools button{padding:3px 5px;font-size:.76rem}}

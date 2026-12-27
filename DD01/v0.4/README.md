@@ -1,5 +1,7 @@
 # 纸燕 840 · DD01 v0.4
 
+[**粘贴与装配详图**](bonding.md) · [分开看胶面](https://nju-felix.github.io/father-son-rc/#bond-T0) · [看胶带](https://nju-felix.github.io/father-son-rc/#bond-T0-tape) · [看后接头](https://nju-felix.github.io/father-son-rc/#bond-QL)
+
 [在线旋转看模型](https://nju-felix.github.io/father-son-rc/) · [六页方案 PDF](DD01-v04.pdf) · [下载离线交互 3D](DD01-v04-3D.html?raw=true) · [带翻盖动画的 GLB](DD01-v04.glb?raw=true) · [分项质量 CSV](DD01-v04-mass.csv) · [模型参数与板件坐标](src/plan.json)
 
 ![纸燕 840 斜俯视](views/hero.png)
@@ -86,15 +88,16 @@ python3 -m pip install -r requirements.txt
 npm ci --prefix ../../src
 OPENBLAS_NUM_THREADS=1 python3 design.py
 python3 check_wires.py
-node check_animation.mjs
+python3 check_bonds.py
 node assembly-guide.mjs
 node build.mjs
+node check_animation.mjs
 python3 screens.py
 node build.mjs
 python3 guide.py
 ~~~
 
-check_wires.py 使用半径 0.05 mm 的细探针核对五条中心线，不代表线径。仅允许明确标出的过板段穿过各自的板。check_animation.mjs 在 6 个时刻读取 GLB 的活动和固定部件坐标。assembly-guide.mjs 根据线路和固定说明同步补充手册中的表格和固定方法。
+check_bonds.py 对 65 处胶接标记取样，核对两侧名义几何。build.mjs 将 64 项接头说明和跳转链接写入 GLB 的 extras，保留原网格及动画。局部拆分和着色在网页中显示。check_wires.py 使用半径 0.05 mm 的细探针核对五条中心线，不代表线径。仅允许明确标出的过板段穿过各自的板。check_animation.mjs 在 6 个时刻读取 GLB 的活动和固定部件坐标。assembly-guide.mjs 根据线路和固定说明同步补充手册中的表格和固定方法。
 
 第二次打包将默认 3D 视图内嵌为不支持 WebGL 时的后备图。design.py 按三维包围盒筛选，再计算实体交叠体积，忽略装饰面与小于等于 0.002 mm³ 的数值误差。舵面检查抽样为 −12°、0°、+12°，偏转检查排除连杆，不能证明实际机构行程。用机翼几何检查三套平板涡格网格，只估计裸翼小扰动趋势，不包含机身、桨流、粘性、形变和分离。结构材料、胶厚、锚固、接线、通风和动力外廓都需实物确认。
 
