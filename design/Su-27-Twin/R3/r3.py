@@ -136,8 +136,10 @@ def check_carbon():
 
 
 # ----------------------------------------------------------------------------
-# Mass and balance (estimate, replace with scale readings)
-FOAM_RHO = 0.30   # kg/m2 for 5 mm, 15x expanded PP (0.9 g/cm3 / 15 * 5 mm)
+# Mass and balance. Positions, structure and wiring are still estimates.
+BOARD_G = 163  # One uncut 900 x 500 mm, 5 mm PP sheet (docs/log.md).
+BOARD_AREA_M2 = 0.9 * 0.5
+FOAM_RHO = BOARD_G / 1000 / BOARD_AREA_M2  # kg/m², applied only to installed parts
 
 
 def foam_items():
@@ -164,24 +166,29 @@ def foam_items():
 
 
 BAT_X = BATTERY["x0"] + BATTERY["len"] / 2
-PARTS = [  # name, g, X, Z
-    ("motors A2208 x2 (with cross mount)", 96, 1056, MOTOR["z"]),
-    ("props 6040 x2", 14, PROP_X, MOTOR["z"]),
-    ("basswood firewalls x2", 18, 1041, 25),
-    ("ESC Skywalker 30A V2 x2", 64, 179, 12),
+BALLAST_X = 12
+# Scale readings, 2026-12-27 (docs/log.md). Props weighed as a pair.
+# Check whether motor mounts and adapters were on the scale before adding them.
+SERVO_G = 17
+MEASURED = [  # name, installed mass (g), X, Z
+    ("battery 3S 2200", 165.8, BAT_X, PLATE_TOP + 5 + BATTERY["h"] / 2),
+    ("ESC Skywalker 30A V2 x2", 2 * 38.1, 179, 12),
     ("receiver iA6B", 15, 300, 12),
+    ("motors A2208 x2", 2 * 47, 1056, MOTOR["z"]),
+    ("aileron MG90S x2", 2 * SERVO_G, 714, 10),
+    ("elevator MG90S x2", 2 * SERVO_G, 908, 10),
+    ("props 6040 x2", 13.5, PROP_X, MOTOR["z"]),
+]
+PARTS = MEASURED + [
+    ("basswood firewalls x2", 18, 1041, 25),
     ("XT60 split lead", 15, 160, 10),
     ("motor wire extensions 6 x 0.8 m 18AWG", 43, 600, -10),
-    ("aileron MG90S x2", 27, 714, 10),
-    ("elevator MG90S x2", 27, 908, 10),
     ("pushrods, horns, clevises", 16, 800, 8),
     ("servo extensions x4 + Y leads x3", 42, 500, 6),
     ("carbon rods 3 mm (all)", 50, 640, 0),
     ("glue, fibre tape, hot glue", 70, 650, 0),
     ("velcro and strap", 10, BAT_X, 20),
-    ("battery 3S 2200", 185, BAT_X, PLATE_TOP + 5 + BATTERY["h"] / 2),
 ]
-BALLAST_X = 12
 
 
 def balance(rho=FOAM_RHO, target=CG_TARGET, extra=()):
@@ -193,11 +200,12 @@ def balance(rho=FOAM_RHO, target=CG_TARGET, extra=()):
     cg0 = mx / m
     ballast = max(0.0, (target * m - mx) / (BALLAST_X - target))
     total = m + ballast
+    trimmed_cg = (mx + ballast * BALLAST_X) / total
     zc = mz / total
-    tilt = math.degrees(math.atan((MOTOR["z"] - zc) / (PROP_X - target)))
+    tilt = math.degrees(math.atan((MOTOR["z"] - zc) / (PROP_X - trimmed_cg)))
     wl = total / (PLANFORM.area / 1e4)
     return dict(items=items, mass=m, cg=cg0, ballast=ballast, auw=total, z=zc, tilt=tilt,
-                wing_loading=wl, margin=(NP_X - target) / 542 * 100)
+                trimmed_cg=trimmed_cg, wing_loading=wl, margin=(NP_X - trimmed_cg) / 542 * 100)
 
 
 def r2_reference(rho=FOAM_RHO):
@@ -340,11 +348,11 @@ def page_plan(doc, bal):
     nx, ny = f(NP_X, 0)
     line(pg, [(nx, ny + 2.4), (nx - 2, ny + 5.6), (nx + 2, ny + 5.6), (nx, ny + 2.4)], TEAL, .3, None, PALE)
     tags = [
-        (f(20, -60), "① 电池前移到机头 X32-138", RED), (f(120, 52), "② ESC + 接收机进座舱", RED),
-        (f(40, 74), "③ 机头加强：NT 叠板 + NB 侧板 + NK 龙骨", RED),
-        (f(1050, -15), "④ 尾锥切掉", RED), (f(915, -172), "⑤ 电机抬高 + 挂架", RED),
-        (f(870, 70), "⑥ G5", RED), (f(1000, 112), "G4", RED),
-        (f(CG_TARGET - 25, 30), "CG 530", RED), (f(NP_X + 6, 26), "NP≈585", TEAL),
+        (f(20, -80), "① 电池前移到机头 X32-138", RED), (f(65, 87), "② ESC + 接收机进座舱", RED),
+        (f(40, 135), "③ 机头加强：NT 叠板 + NB 侧板 + NK 龙骨", RED),
+        (f(1090, -32), "④ 切尾锥", RED), (f(930, -195), "⑤ 抬高电机", RED),
+        (f(870, 62), "⑥ G5", RED), (f(975, 62), "G4", RED),
+        (f(CG_TARGET - 40, 62), f"CG {CG_TARGET}", RED), (f(NP_X + 4, 62), f"NP≈{NP_X:.0f}", TEAL),
     ]
     for (x, y), t, c in tags:
         label(pg, x, y, t, 2.9, c, True)
@@ -361,19 +369,19 @@ def page_plan(doc, bal):
         (f"R2 布局            X{r2_reference():.0f}", RED, 3.3),
         (f"R3 不加配重        X{bal['cg']:.0f}", INK, 3.3),
         (f"目标                X{CG_TARGET}  ({CG_BAND[0]}-{CG_BAND[1]})", INK, 3.3),
-        (f"机头配重约          {bal['ballast']:.0f} g", INK, 3.3),
+        (f"机头 X{BALLAST_X} 配重约     {bal['ballast']:.0f} g", INK, 3.3),
         (f"全重约              {bal['auw']:.0f} g", INK, 3.3),
         (f"翼载约              {bal['wing_loading']:.1f} g/dm²", INK, 3.3),
         ("", INK, 3),
         ("NP 为平板涡格法估算，误差约 ±15。", GREY, 2.9),
-        ("配重以实物称重、托重心为准。", GREY, 2.9),
+        (f"整板实测 {BOARD_G} g。配重以实测为准。", GREY, 2.9),
     ]
     y = 44
     for t, c, sz in rows:
         if t:
             label(pg, x, y, t, sz, c, sz > 4)
         y += 6.6 if sz > 4 else 5.6
-    label(pg, 14, 203, "俯视，机头朝左。粉色斜纹 = 切除的尾锥；红框 = 防火墙；橙块 = 抬高后的电机；黑竖线 = 桨盘（侧看）。", 3.1, GREY)
+    label(pg, 14, 201, "机头朝左。粉色为切除的尾锥，橙色为电机，黑竖线为桨盘。", 3.1, GREY)
 
 
 # ----------------------------------------------------------------------------
@@ -415,7 +423,7 @@ def page_side(doc, bal):
     for (x, z), t, c in [((20, 50), "电池 + 配重在机头", INK), ((200, -45), "NK 龙骨 + 550 碳杆", RED),
                          ((560, -62), "进气道（机腹最低面）", GREY), ((1100, 22), "← 挂架 + 防火墙", RED),
                          ((1095, 70), "R3 桨盘", INK), ((470, 10), "CG", RED),
-                         ((1060, -66), "抬头 10° 着地线", GREY)]:
+                         ((950, -70), "抬头 10° 着地线", GREY)]:
         label(pg, *f(x, z), t, 2.9, c, True)
     # numbers
     c = check_clearance()
@@ -535,11 +543,11 @@ def page_steps(doc, bal):
         ("接线用手册第 6 页方案 B：左 ESC→CH3，右 ESC 拔红线", INK),
         ("→CH6，遥控器混控 CH3→CH6 100%。3 根 Y 线正好够。", INK),
         ("9  配平（最重要）", TEAL),
-        (f"在翼下 X{CG_TARGET} 两侧画记号，装好电池后用手指托住。", INK),
-        (f"估算不加配重重心在 X{bal['cg']:.0f}，明显偏后（中性点约 X{NP_X:.0f}）。", RED),
-        (f"在机头最前端 X0-25 下面加配重，估计 {bal['ballast'] - 15:.0f}-{bal['ballast'] + 15:.0f} g，", INK),
-        (f"直到托在 X{CG_BAND[0]}-{CG_BAND[1]} 之间机头微沉。实购配重先用上。", INK),
-        ("重心不到 X545 不准试飞。以后加方向舵舵机要重新配平。", RED),
+        (f"从原纸样机头向后量 {CG_TARGET} mm，在翼下左右对称做标记。", INK),
+        (f"不加配重估计 X{bal['cg']:.0f}，偏后。机头 X{BALLAST_X} 处估需 {bal['ballast']:.0f} g。", RED),
+        ("电池固定并断开，按飞行配置装齐，拆桨时在桨位放等重物。", INK),
+        (f"两侧托住 X{CG_TARGET}，逐步调到平衡。固定配重后复测平衡点。", INK),
+        (f"实测不在 X{CG_BAND[0]}-{CG_BAND[1]} 内不试飞。更换设备后重新配平。", RED),
         ("10  装桨前", TEAL),
         ("纸圆盘 Ø152 复核桨盘；两桨旋向相反、都向前推；", INK),
         ("失控保护设油门最低；首飞请有经验的飞手。", INK),
@@ -562,15 +570,20 @@ def report(bal, clear):
     print("== carbon")
     for rod, cuts, left in check_carbon():
         print(f"  {rod}: {[c for c in cuts if c[1]]} left {left:.0f}")
-    print("== balance (foam %.2f kg/m2)" % FOAM_RHO)
+    foam_area = sum(area for _, area, _, _ in foam_items()) / 1e6
+    print(f"== balance ({BOARD_G} g/sheet, {FOAM_RHO:.4f} kg/m2)")
+    print(f"  installed foam: {foam_area:.4f} m2, {foam_area * FOAM_RHO * 1000:.1f} g")
+    print(f"  measured equipment: {sum(item[1] for item in MEASURED):.1f} g")
     print(f"  R2 layout CG X{r2_reference():.0f}   NP X{NP_X:.0f}")
-    print(f"  R3 no ballast: mass {bal['mass']:.0f} g, CG X{bal['cg']:.0f}")
-    print(f"  ballast at X{BALLAST_X} for CG X{CG_TARGET}: {bal['ballast']:.0f} g -> AUW {bal['auw']:.0f} g, "
+    print(f"  R3 no ballast: mass {bal['mass']:.1f} g, CG X{bal['cg']:.1f}")
+    old_cg = (bal['mass'] * bal['cg'] + 40 * BALLAST_X) / (bal['mass'] + 40)
+    print(f"  previous 40 g at X{BALLAST_X}: CG X{old_cg:.1f}")
+    print(f"  ballast at X{BALLAST_X}: {bal['ballast']:.1f} g -> CG X{bal['trimmed_cg']:.1f}, AUW {bal['auw']:.1f} g, "
           f"{bal['wing_loading']:.1f} g/dm2, static margin {bal['margin']:.0f}% MAC")
     print(f"  CG height Z{bal['z']:.0f}, thrust tilt {bal['tilt']:.1f} deg nose-down")
-    for rho in (0.22, 0.26, 0.30, 0.34):
+    for rho in (0.22, 0.26, 0.30, 0.34, FOAM_RHO):
         b = balance(rho)
-        print(f"    rho {rho:.2f}: no-ballast CG X{b['cg']:.0f}, ballast {b['ballast']:.0f} g, AUW {b['auw']:.0f} g")
+        print(f"    {rho * BOARD_AREA_M2 * 1000:.0f} g/sheet: no-ballast CG X{b['cg']:.1f}, ballast {b['ballast']:.1f} g, AUW {b['auw']:.1f} g")
 
 
 def main():
@@ -580,6 +593,7 @@ def main():
     bal = balance()
     report(bal, clear)
     assert CG_BAND[0] <= CG_TARGET <= CG_BAND[1] < NP_X - 30
+    assert math.isclose(bal["trimmed_cg"], CG_TARGET)
     parts, cap_len, cap_w = board_d()
     doc = fitz.open()
     page_plan(doc, bal)
