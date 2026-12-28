@@ -4,6 +4,8 @@
 
 **[可选 S 试件 · 一片托板固定一只舵机](https://nju-felix.github.io/father-son-rc/lite/side/)**　[分解、安装与 1:1 纸样](v0.4/lite/side/DD01-S.pdf) · [做法、实作参考与试验记录](v0.4/lite/side/README.md)。先在边料上试，不把 B 的耳钉和坐标套到 S 上。
 
+**[A4 剪贴 · 一张纸 17 组](https://nju-felix.github.io/father-son-rc/DD01-v04-stickers-main.pdf)**　[全套 5 页](https://nju-felix.github.io/father-son-rc/DD01-v04-stickers.pdf) · [手机贴放位置图](v0.4/livery/DD01-v04-stickers-map.png) · [怎么剪、怎么贴](v0.4/livery/README.md)。全套含首页，按实际大小单面打印。
+
 **先画基准**　[主翼 A 正反面定位图与魔术贴](v0.4/lite/DD01-Lite-marks.pdf) · [第 1.2 步切换翼顶和翼底](https://nju-felix.github.io/father-son-rc/lite/#1.2) · [可选 1:1 转印纸样](v0.4/lite/DD01-Lite-transfer.pdf)。按尺寸量画只需看单页图。需要等大转印时，单面 100% 打印 1–10 页正面，11–20 页反面，先量 50 mm 校准尺。
 
 沿用 17 件已裁 PP。先核实安装耳与十字架，别按旧 X351 直贴机壳。两套双耳木座占 26 片，主体仍为 11 片，共试排 4 张椴木。机壳中心 X359、D223.5 为试摆值。预计动手 9 小时 15 分，另计涂装、固化、返工和验证。本版到无桨地检为止。
