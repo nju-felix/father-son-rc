@@ -1,3 +1,4 @@
+import {fitPanel} from './fit.js'
 import {byId,stations,filterStations,sections,seatInfo,woodNotes,mapJump} from './station-list.js'
 import {parts} from './details.js'
 import {bonds} from './bonds.js'
@@ -60,6 +61,7 @@ export const numberList={
   const nearby=near.map(k=>link(k,byId[k].num+' '+byId[k].title)).join('')
   return '<div class="stationTitle'+(s.wood?' wood':'')+'"><b>'+s.num+'</b><strong>'+s.title+'</strong><small>'+s.id+'</small>'+extra+'</div>'+
    '<div class="stationDims">'+(seatInfo[s.id]?'耳下双支承 · 试件尺寸待量':(s.info.size||dimensions(s.id)+'（外包）')+' mm　·　'+s.info.material)+'</div>'+
+   fitPanel(s)+
    (detail?'<div class="stationNote">'+detail+'</div>':'')+
    (b.id==='motor'?'<div class="jointPick">'+['P0','mount','can','head','hub','PROP','nut'].map(k=>link(k,byId[k].num+' '+byId[k].short)).join('')+'</div>':'')+
    (sub?'<div class="jointLabel">这件与哪里拼接</div>'+sub:'')+

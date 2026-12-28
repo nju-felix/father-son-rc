@@ -61,11 +61,20 @@ export function placementRows(bounds,bat=137,alarmX=215){
   if(/^E[LR]$/.test(k))set('上表面铰线中点',at(464,footY),'X464 · '+lateral(footY),line(at(464,69*side),at(464,378*side)))
   if(/^T[LR0]$/.test(k))set('前边中点',[484,y,0],'X484 · '+lateral(y),line([484,box[1][0],0],[484,box[1][1],0]))
   if(/^servo/.test(k))set('机壳中心',[x,y,z],axis,[rectangle(box,2.5)],'从 X0 向后量 351，再从中线向'+(side===-1?'左':'右')+'量 223.5。机壳前后 X339.5–362.5，输出轴示意 X357。先实量安装耳和线头，机壳不直接涂胶。')
-  if(seat)set('前后座中间基准',at(351,footY),'X335 / 367',[331,363].map(q=>rectangle([[q,q+8],box[1]],2.5)),
-   '木座示例，前座中心 X335、后座 X367。外廓只计两座木片，不含舵机、螺钉和出线口空隙。按实测耳距和板厚复核，避免 X334 附近压线。')
+  if(seat)set('前后座中间基准',at(351,footY),'X335 / 367',[
+    ...[-9,3].map(v=>rectangle([[331,339],[footY+v,footY+v+6]],2.5)),
+    rectangle([[363,371],box[1]],2.5)],
+   '木座示例，前座中心 X335、后座 X367。轮廓标实际贴翼的三处足印。前脚中间净宽 6，示例高 9，禁胶。按实测耳距和板厚复核，避免 X334 附近压线。')
+  if(k==='B1')row.paths=[rectangle([[6,206],[-2.5,2.5]],-71),rectangle(box,-76)]
+  if(/^D[01]$/.test(k))row.paths=[rectangle(box,-76)]
+  if(/^G[LR]$/.test(k))row.paths=[rectangle(box,-2.5)]
+  if(/^W[01]$/.test(k))row.paths=[rectangle(box,2.5)]
+  if(k==='RX')row.paths=[rectangle(box,2.5),rectangle([[254,286],[-8,8]],2.5)]
+  if(k==='C')row.paths=[-1,1].map(s=>[[275,s*24,45.5],[275,s*29,45.5],[312,s*29,2.5],[312,s*24,2.5],[275,s*24,45.5]])
+  if(k==='P0')row.paths.push([[0,-25,2.5],[0,25,2.5],[0,25,-2.5],[0,-25,-2.5],[0,-25,2.5]])
   if(/^horn/.test(k))set('连杆连接示意',[475,y,17.5],'X475 · '+lateral(y),[rectangle(box,2.5)])
   if(/^link/.test(k))set('连杆中点示意',[416,y,23.75],'X357 → X475',line([357,y,30],[475,y,17.5]))
-  if(/^BF$|^BR$/.test(k))set('台面中心',[x,17,40.8],'X'+x+' · 右17',[rectangle([box[0],[10,24]],40.8)],'示例台面 Z40.8。先量这对磁铁含胶和包带的总厚 h，台面高度取 Z45.5−h，前后分别定高。')
+  if(/^BF$|^BR$/.test(k))set('台面中心',[x,17,40.8],'X'+x+' · 右17',[rectangle([[x-8,x+8],[10,24]],40.8),[[x-10,24,23.8],[x+10,24,23.8],[x+10,24,37.8],[x-10,24,37.8],[x-10,24,23.8]]],'示例台面 Z40.8。先量这对磁铁含胶和包带的总厚 h，台面高度取 Z45.5−h，前后分别定高。')
   if(/^H[FR]p$/.test(k))row.short='X'+x+' · 左30.2'
   if(/^pin/.test(k))row.note+=' 对频后 CH1 右舵机，CH2 左舵机，CH3 电调，CH4–6 预留。'
   if(k==='BAT')row.note='初摆中心 X137，两条绑带中心 X120、166。当前模型电池在 X'+bat+'。行程要逐点复核插头、托架和合盖净空。'

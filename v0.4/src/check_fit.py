@@ -1,0 +1,102 @@
+"""Cross-check R7 installation drawings, the GLB position index and the guide."""
+import csv
+import json
+from math import dist, atan2, degrees
+from pathlib import Path
+import re
+
+import fitz
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+PRINT = ROOT / 'print'
+MM = 72 / 25.4
+SITE = 'https://nju-felix.github.io/father-son-rc/'
+glb = (ROOT / 'DD01-v04.glb').read_bytes()
+end = 20 + int.from_bytes(glb[12:16], 'little')
+model = json.loads(glb[20:end])
+data = model['extras']['dd01']
+
+# A web rebuild updates metadata, but the actual GLB wire solids come from design.py.
+# Check the exported rings around each bend all the way through the servo seat.
+for side in ('leadL', 'leadR'):
+    wire = next(w for w in data['wiring']['leads'] if w['id'] == side)
+    node = next(n for n in model['nodes'] if n.get('name') == 'wire_' + side)
+    primitive = model['meshes'][node['mesh']]['primitives'][0]
+    acc = model['accessors'][primitive['attributes']['POSITION']]
+    view = model['bufferViews'][acc['bufferView']]
+    offset = end + 8 + view.get('byteOffset', 0) + acc.get('byteOffset', 0)
+    assert acc['componentType'] == 5126 and view.get('byteStride', 12) == 12
+    points = np.frombuffer(glb, '<f4', count=acc['count'] * 3, offset=offset).reshape(-1, 3)
+    xyz = points[:, [0, 2, 1]] * [1000, -1000, 1000]
+    assert len(wire['ties']) == 3 and wire['seatPort'] in wire['pts']
+    for center in wire['pts'][wire['pts'].index(wire['cross']):]:
+        radial = np.linalg.norm(xyz - center, axis=1)
+        assert np.count_nonzero(abs(radial - wire['radius']) < 0.001) >= 12, (side, center)
+
+positions = data['positions']
+assert positions['edition'] == 'R7'
+with (ROOT / 'DD01-v04-positions.csv').open(encoding='utf-8-sig', newline='') as stream:
+    table = list(csv.reader(stream))[1:]
+assert len(table) == len(positions['items']) == len(data['numberIndex']) == 94
+
+book = fitz.open(PRINT / 'DD01-v04-fit.pdf')
+rods = fitz.open(PRINT / 'DD01-v04-rods.pdf')
+f1 = fitz.open(PRINT / 'DD01-v04-A4.pdf')
+guide = fitz.open(ROOT / 'DD01-v04-steps.pdf')
+assert (len(book), len(rods), len(guide)) == (21, 3, 12)
+for pdf in [book, rods, guide]:
+    for p in pdf:
+        dims = sorted(v / MM for v in (p.rect.width, p.rect.height))
+        assert dist(dims, [210, 297]) < 0.3, (pdf.name, p.number, dims)
+
+
+def links(page):
+    return [link.get('uri', '') for link in page.get_links()]
+
+
+def check_rectangles(page, *expected):
+    drawn = {tuple(round(x / MM, 2) for x in d['rect']) for d in book[page - 1].get_drawings()}
+    for item in expected:
+        assert item in drawn, (page, item)
+
+
+# Calibration, both B1 faces, split front seat, rear seat, W0 and W1.
+check_rectangles(1, (15, 46, 115, 146))
+check_rectangles(3, (16, 53, 216, 77), (16, 96, 216, 120))
+check_rectangles(5, (46, 64, 54, 70), (46, 76, 54, 82), (78, 64, 86, 82))
+check_rectangles(7, (34, 64, 109, 102), (109, 64, 184, 102))
+for n in [1, 2]:
+    assert rods[n].get_pixmap().digest == f1[24 + n].get_pixmap().digest, n
+assert SITE + 'DD01-v04-rods.pdf' in links(book[20])
+guide_urls = [url for page in guide for url in links(page)]
+assert guide_urls.count(SITE + 'DD01-v04-rods.pdf') == 5
+sections = re.split(r'^### (\d+\.\d+)　', (ROOT / 'steps.md').read_text(), flags=re.M)
+steps = dict(zip(sections[1::2], sections[2::2]))
+assert len(steps) == 55
+for key, body in steps.items():
+    refs = re.findall(re.escape(positions['book']) + r'#page=\d+', body)
+    assert refs and all(url in links(guide[int(key.split('.')[0])]) for url in refs), key
+
+for i, (entry, row, station) in enumerate(zip(positions['items'], table, data['numberIndex'])):
+    f = entry['fit']
+    num = f'{i + 1:02d}'
+    assert entry['number'] == row[0] == num and row[1] == entry['id'] == station['id']
+    assert row[2:4] == [entry['name'], entry['datum']]
+    assert list(map(float, row[4:13])) == entry['point'] + sum(entry['bounds'], [])
+    assert all(row[15:]) and row[15:19] == [f[k] for k in ('basis', 'size', 'mount', 'check')]
+    assert row[19].split(' / ') == f['steps']
+    assert 1 <= f['page'] <= 8 and f['index'] == 9 + i // 8 == int(row[21])
+    refs = links(book[f['index'] - 1])
+    assert row[22] == entry['link'] == SITE + '#place-' + num and row[22] in refs
+    assert row[20] == positions['book'] + '#page=' + str(f['page']) and row[20] in refs
+    for key in f['steps']:
+        assert key in steps and SITE + '#build-' + key.replace('.', '-') in refs, (num, key)
+
+for i in (16, 17):
+    a, b = positions['items'][i]['lines'][0]
+    dx, dy = abs(a[0] - b[0]), abs(a[1] - b[1])
+    length = dist(a, b)
+    for value in (length, length + 3 * dy / dx, degrees(atan2(dx, dy))):
+        assert f'{value:.2f}' in rods[0].get_text()
+print('R7 OK: 94 linked records, 55 jobs, A4 footprints, mirrored rod ends and original F1 gauges.')

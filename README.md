@@ -8,6 +8,10 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**R7 装配更新**　[94 个编号的安装图和尺寸 · A4 共 21 页](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf) · [只打印碳杆下料、量规和接头 · 3 页](https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf) · [按 2.4 下料](https://nju-felix.github.io/father-son-rc/#build-2-4) · [按 2.5 修斜口](https://nju-felix.github.io/father-son-rc/#build-2-5) · [制作清单](https://nju-felix.github.io/father-son-rc/DD01-v04-steps.pdf)
+
+两根横杆各 652 mm，左右斜杆各先取 401 mm。390.49 mm 是两斜口中心距，按木件修端。原 F1 板件继续用。舵机线越过横杆后从木座前脚中间通过，旧图 X334 不再贴带。[打开 3D 查接头与尺寸](https://nju-felix.github.io/father-son-rc/#place-17) · [这次复核](docs/log.md#v04-fit-r7)
+
 **板已裁好，先定位再上色**　[打印 1:1 涂装与粘接定位图 · A4 共 32 页](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf)　[电池托板原尺寸图 · 第 5 页](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=5)　[看翼顶和翼底整图](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-map.pdf)　[拼接顺序与留白](v0.4/print/README.md#paint-p1)
 
 **[小机长涂装 · 旋转看整机](https://nju-felix.github.io/father-son-rc/#livery)**　[翼顶](https://nju-felix.github.io/father-son-rc/#livery-top) · [舱盖](https://nju-felix.github.io/father-son-rc/#livery-lid) · [鲨鱼嘴](https://nju-felix.github.io/father-son-rc/#livery-wallL) · [画画手册](https://nju-felix.github.io/father-son-rc/DD01-v04-livery.pdf) · [下载带贴图 GLB](v0.4/DD01-v04.glb)

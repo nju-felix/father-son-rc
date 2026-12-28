@@ -11,7 +11,14 @@ def intersects(m,p):
 
 def check(ms=meshes):
     solids = {k:m for k,m in ms.items() if not parts[k]['paint']}
-    moving = {k:solids.pop(k) for k in list(solids) if parts[k]['group']=='hatch'}
+    # R7 seat sample: lower front feet leave a 6 x 9 through-passage.
+    # Include these in the wire tests, even though they are workshop overlays.
+    for side in [-1,1]:
+        for i,(dx,dy,z,w,h) in enumerate([(335,-6,7,6,9),(335,6,7,6,9),
+                                           (335,0,14.5,18,6),(367,0,10,18,15)]):
+            center=[dx,side*223.5+dy,z]
+            solids[f'seat{side}:{i}']=tm.creation.box([8,w,h,]).apply_translation(center)
+    moving = {k:solids.pop(k) for k in list(solids) if k in parts and parts[k]['group']=='hatch'}
     probes=[]
     # Integer BAT slider, all 35 positions. Constant segments only need testing
     # once against static solids. Test changing segments again at every X.
@@ -26,6 +33,8 @@ def check(ms=meshes):
                     end=route['pts'][-1 if channel==3 else 0]
                     assert np.allclose(end,[p[0,0], *p.mean(axis=0)[1:]]),route['id']
                 if 'joinAt' in route:
+                    assert len(route['ties'])==3 and route['seatPort'] in route['pts']
+                    assert np.allclose(np.abs(route['seatPort']),[335,223.5,8.5])
                     # The optional sleeve must fit between ties 2 and 3 on the wing.
                     a,b=np.asarray(route['ties'][1:3])
                     assert np.allclose((a+b)/2,route['joinAt'])

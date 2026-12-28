@@ -1,3 +1,4 @@
+import {pagesFor,titles,book,rodBook} from './fit.js'
 // Keep the printed chapter.step identifiers. Each row gives a goal and a default illustration.
 // Supplementary links cover jobs which span a pair of parts or more than one reference.
 import {lessons} from './steps.js'
@@ -106,6 +107,8 @@ export const jobs=lessons.flatMap((ch,c)=>ch.items.map((s,j)=>{
  const [goal,scene,hint]=guideRows[c][j]
  const refs=[...new Set([...s.links,...(extra[key]?.split(' ')||[])])]
  const links=(bench[key]?.split(' ')||[]).map(id=>[topics[id],site+'DD01-v04-bench.html#'+id])
+ for(const page of pagesFor(key))links.push(['R7 图 '+page+' · '+titles[page],book+'#page='+page])
+ if(['2.4','2.5','5.3','5.4','5.5'].includes(key))links.push(['碳杆量规 · 3 页',rodBook])
  if(key==='1.4')links.push(['涂装与留白 · A4 拼接',site+'DD01-v04-paint-A4.pdf'])
  if(['4.2','7.3','7.4'].includes(key))links.push(['托板原尺寸定位',site+'DD01-v04-paint-A4.pdf#page=5'])
  if(workshop[key])links.push(['操作图 0'+workshop[key],site+'DD01-v04-workshop.pdf#page='+workshop[key]])

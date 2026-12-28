@@ -50,3 +50,11 @@
 #paintQuick a{font-weight:700;color:#8c4614}
 #modelLinks #paintOpen{background:#fff2da;color:#88410b;border-color:#efc88e}
 @media(min-width:380px) and (max-width:480px){header strong{display:inline}}
+.fitCard{margin:8px 0;border:1px solid #b4d8d3;border-radius:8px;color:#123b4a;background:#f5fbf9;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.fitCard summary{padding:8px 10px;cursor:pointer;color:#006761;font-weight:bold}
+.fitCard[open]{padding:0 10px 10px}
+.fitCard[open] summary{margin:0 -10px 8px;border-bottom:1px solid #cfe5de}
+.fitCard p{margin:6px 0}
+.fitCard .fitCheck{color:#894214;background:#fff2dc;padding:5px 7px}
+.fitCard>div{display:flex;gap:6px;flex-wrap:wrap}
+.fitCard a,.fitBook{display:inline-block;font-weight:700;color:#006761;border-bottom:1px solid #aacdc7;padding:5px 2px}

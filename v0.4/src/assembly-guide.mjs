@@ -12,7 +12,7 @@ function replace(name,body){
  assert(page.includes(start)&&page.includes(end))
  page=page.slice(0,page.indexOf(start)+start.length)+'\n'+body.join('\n')+'\n'+page.slice(page.indexOf(end))
 }
-const lines=['### 模型路径与固定点','','**采用 R5 舵机座试件时**，原线第四固定点 X334 和出线末段附近有前脚。先试摆 6 宽线口、护套弯曲和上横杆净空，再重新定位胶带。下表保留 R4 标称线路。','','下表按电池中心 X137 计算。各点表示线束中心，点坐标可放大。折线长度含穿板段，主电源含 XT60 内部 30 mm 占位。未计实际弯折、插拔或检修余量，不能据此裁线。','','| 查看线路 | 约长 mm | 过板 | 固定点 |','|---|---:|---|---|']
+const lines=['### 模型路径与固定点','','**R7 舵机走线**　取消 X334 第四条短带。两侧在 X326、D200 越杆后从前座前方转弯，沿 D223.5、Z8.5 进入 6 宽线口。核实实线、护套与螺钉间隙。见[局部图 08](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=8)。','','下表按电池中心 X137 计算。各点表示线束中心，点坐标可放大。折线长度含穿板段，主电源含 XT60 内部 30 mm 占位。未计实际弯折、插拔或检修余量，不能据此裁线。','','| 查看线路 | 约长 mm | 过板 | 固定点 |','|---|---:|---|---|']
 for(const r of routes()){
  const length=r.pts.slice(1).reduce((n,p,i)=>n+Math.hypot(...p.map((v,j)=>v-r.pts[i][j])),0)
  const port=r.port?link(r.id+'-0',r.wall+' '+xyz(r.port)):'舱内'

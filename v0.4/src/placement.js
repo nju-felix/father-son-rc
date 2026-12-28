@@ -1,3 +1,4 @@
+import {fitPanel,book} from './fit.js'
 import {placementRows,panels,accents,fmt,span,lateral,getRow,isBottom} from './placement-data.js'
 import {stations,byId} from './station-list.js'
 const $=id=>document.getElementById(id)
@@ -51,9 +52,11 @@ export function makePlacement(api){
    '<div class="placeName"><button id="placePrev" aria-label="上一件">‹</button><b>'+stationTitle(id)+'</b><button id="placeNext" aria-label="下一件">›</button></div>'+
    '<div class="placeSmall">'+focus.kind+'　·　'+id+'　/　mm</div>'+axes(...focus.anchor.map(fmt))+
    '<div class="placeActions"><button data-install-part="'+id+'">看安装细节 ›</button>'+btn(group.id,'回'+group.name+'定位')+'</div>'+
+   fitPanel(byId[focus.id])+
    '<p>'+focus.note+'</p><b>模型外廓 · mm</b>'+axes(...focus.box.map(span))+
-   '<p class="placeSmall">外廓包含伸出的部分。孔位、切口、支座高度按手里实物复量。</p>':
+   '<p class="placeSmall">放大局部显示 ΔX、ΔY 外廓投影，含突出物。孔位、切口、支座高度按手里实物复量。</p>':
    '<h3>'+group.title+'</h3><div class="placeRows">'+keys.map(k=>jumpRow(rows[k])).join('')+'</div><p>'+group.hint+'</p>')+
+   '<a class="fitBook" href="'+book+'" target="_blank" rel="noopener">R7 安装图册 · 8 张图和 94 件明细 ↗</a>'+
    '<div class="placeSmall">从主翼窄端中点 X0 向后量，距中线左负右正。翼板中面 Z0，上表面 Z2.5。图上尺寸为设计值，单位 mm。'+(isBottom(group.id)?'腹面朝上时按飞机自身左右认件。':'')+'</div>'+
    '<div class="placeMore">'+other.map(s=>btn(s.id,stationTitle(s.id))).join('')+'</div>'+
    '<a href="https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=5" target="_blank" rel="noopener">电池托板 1:1 · 拼接图第 5 页 ↗</a><br>'+
@@ -92,6 +95,24 @@ export function makePlacement(api){
    svg+=path([P([0,0,z]),from,to],'#ca5419',true)
    if(Math.abs(y)>75)svg+=label(lateral(y),(from[0]+to[0])/2,(from[1]+to[1])/2-8)
    if(Math.abs(x)>30)svg+=label('X'+fmt(x),from[0]+(from[0]<to[0]?-28:28),from[1]+4)
+  }
+  // Dimension the actual XY envelope while the part is enlarged. Keep the
+  // endpoints attached to the geometry if the camera has been orbited.
+  if(zoom&&focus&&!slant){
+   const [[x0,x1],[y0,y1]]=focus.box,z=focus.anchor[2]
+   const dim=(p,q,t,offset)=>{
+    const dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy)
+    if(len<12)return
+    const n=[-dy/len,dx/len],shift=(a,v)=>a.map((c,i)=>c+n[i]*v)
+    const a=shift(p,offset),b=shift(q,offset),c='#af4a13'
+    const mid=shift([(a[0]+b[0])/2,(a[1]+b[1])/2],Math.sign(offset)*11)
+    if(mid[0]<33||mid[0]>w-33||mid[1]<53||mid[1]>h-50)return
+    svg+=path([p,a,b,q],c,true)+path([a,b],c)+dot(a,c)+dot(b,c)+label(t,mid[0],mid[1]+4)
+   }
+   const d=isBottom(group.id)?-1:1
+   const v=d>0?y1:y0
+   dim(P([x0,v,z]),P([x1,v,z]),'ΔX '+fmt(x1-x0),-14)
+   dim(P([x1,y0,z]),P([x1,y1,z]),'ΔY '+fmt(y1-y0),d*14)
   }
   // Keep each marker tied to its real point while the four labels stay outside the model.
   pts.sort((a,b)=>a.p[1]-b.p[1])

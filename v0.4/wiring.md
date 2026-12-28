@@ -34,10 +34,10 @@
 
 | 舵机至接收机 | 原线直达的折线 | 舵机到可选接头 | 接头到接收机 | 过壁与通道 |
 |---|---:|---:|---:|---|
-| [左翼试位](https://nju-felix.github.io/father-son-rc/#leadL-6) | 314 mm | 104 mm | 210 mm | [SL](https://nju-felix.github.io/father-son-rc/#leadL-0) → [CH2](https://nju-felix.github.io/father-son-rc/#plug-rx2) |
-| [右翼试位](https://nju-felix.github.io/father-son-rc/#leadR-6) | 305 mm | 104 mm | 201 mm | [SR](https://nju-felix.github.io/father-son-rc/#leadR-0) → [CH1](https://nju-felix.github.io/father-son-rc/#plug-rx1) |
+| [左翼试位](https://nju-felix.github.io/father-son-rc/#leadL-6) | 315 mm | 105 mm | 210 mm | [SL](https://nju-felix.github.io/father-son-rc/#leadL-0) → [CH2](https://nju-felix.github.io/father-son-rc/#plug-rx2) |
+| [右翼试位](https://nju-felix.github.io/father-son-rc/#leadR-6) | 306 mm | 105 mm | 201 mm | [SR](https://nju-felix.github.io/father-son-rc/#leadR-0) → [CH1](https://nju-felix.github.io/father-son-rc/#plug-rx1) |
 
-以上按模型路径取整，未计插拔、护套、弯曲及检修余量。用细绳从机壳出线处沿实路量到插头尾端。接头可先放在固定点 2、3 之间，X306.5，距中线 131 mm。图中约 24 × 9 × 4 mm 的黑壳为假设，青带跨缝。若原线够不到该点，沿线找平整、可检修的位置。余线折成宽松 S 形，分段限位，避开摆臂、碳杆、活动盖和天线。不得拉紧或让接头承担线束拉力。
+R7 取消 X334 旧带，改从木座前方转弯穿两脚净口。只在 X288、300、313 试贴。详见[图 08](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=8)。以上按模型路径取整，未计插拔、护套、弯曲及检修余量。用细绳从机壳出线处沿实路量到插头尾端。接头可先放在固定点 2、3 之间，X306.5，距中线 131 mm。图中约 24 × 9 × 4 mm 的黑壳为假设，青带跨缝。若原线够不到该点，沿线找平整、可检修的位置。余线折成宽松 S 形，分段限位，避开摆臂、碳杆、活动盖和天线。不得拉紧或让接头承担线束拉力。
 
 [看翼面接头图](views/extension-location.png) · [各处固定坐标、跨杆护套及进舱方法](assembly.md) · [看所有线路](https://nju-felix.github.io/father-son-rc/#wires)
 

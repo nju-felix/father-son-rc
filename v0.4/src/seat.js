@@ -42,7 +42,7 @@ export function seatControls(root,b,redraw){
   [['D','耳孔距',26,32,.1],['H','耳下高',13,18,.1],['t','板厚',2.5,4,.1],['L','螺长',4,10,.5]].map(([name,title,min,max,step])=>
   '<label>'+title+' '+name+'<input type="range" data-size="'+name+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+opts[name]+'"><output>'+opts[name]+'</output></label>').join('')+
   '<button id="seatDefault">恢复本侧示例值</button></div>'+
-  '<div id="seatGuide"></div><div class="unit">示例按机壳 23×12、座内距 24、每边外扩 8 试摆。叠高向上取整到整层，壳底预留至少 1。量不到的尺寸不要猜。前座 X331–339，后座 X363–371，舵机中心 X351、距中线 223.5。试件前脚与 X334 附近原线有干涉风险，重排线和固定点。装后复称，复核重心和连杆高度。</div>'+
+  '<div id="seatGuide"></div><div class="unit">示例按机壳 23×12、座内距 24、每边外扩 8 试摆。叠高向上取整到整层，壳底预留至少 1。量不到的尺寸不要猜。前座 X331–339，后座 X363–371，舵机中心 X351、距中线 223.5。R7 从两脚中间穿线，取消 X334 贴带。先验穿插头、弯线和跨杆间隙。装后复称，复核重心和连杆高度。</div>'+
   '<div class="refs"><button data-scene="plug-link">拉杆特写</button><button data-wire="lead'+k+'">核对这侧原线</button><a class="benchJump" target="_blank" rel="noopener" href="https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#seat">量法图 ↗</a></div>'
  const update=()=>{
   for(const el of root.querySelectorAll('[data-seat-step]'))el.setAttribute('aria-pressed',String(seatState.stage===el.dataset.seatStep))

@@ -116,9 +116,11 @@ def shoot():
         for n in range(p.locator('#spots [data-spot]').count()-1):
             p.locator(f'#spots [data-spot="{n}"]').evaluate('e=>e.click()')
             assert 'mm' in p.inner_text('#spotRead')
+            if n==4 and wire in ('leadL','leadR'):
+                assert '木座线口' in p.inner_text('#spotRead')
             if n==6 and wire in ('leadL','leadR'):
                 info=p.inner_text('#paths')
-                assert '104 mm' in info and ('210 mm' if wire=='leadL' else '201 mm') in info
+                assert '105 mm' in info and ('210 mm' if wire=='leadL' else '201 mm') in info
             if wire=='leadL' and n in (0,2,5,6):shot({0:'port',2:'tape',5:'cross',6:'extension-location'}[n])
     click('reset')
     p.locator('[data-tab="hatch"]').click()

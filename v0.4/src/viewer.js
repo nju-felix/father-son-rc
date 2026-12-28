@@ -1065,7 +1065,7 @@ function initAssembly(){
  }
 }
 function pointList(route){
- return [...(route.port?[{point:route.port,label:route.wall+' 过线'}]:[]),...route.ties.map((point,i)=>({point,label:'固定 '+(i+1)})),...(route.cross?[{point:route.cross,label:'跨杆'}]:[]),...(route.joinAt?[{point:route.joinAt,label:'可选接头'}]:[]),...(route.focus?[{point:route.focus,label:route.via||'接收机插口'}]:[])]
+ return [...(route.port?[{point:route.port,label:route.wall+' 过线'}]:[]),...route.ties.map((point,i)=>({point,label:'固定 '+(i+1)})),...(route.seatPort?[{point:route.seatPort,label:'木座线口'}]:[]),...(route.cross?[{point:route.cross,label:'跨杆'}]:[]),...(route.joinAt?[{point:route.joinAt,label:'可选接头'}]:[]),...(route.focus?[{point:route.focus,label:route.via||'接收机插口'}]:[])]
 }
 const pointText=p=>'X'+num(p[0])+'　Y'+num(p[1])+'　Z'+num(p[2])
 function zoomSpot(i){
@@ -1083,7 +1083,7 @@ function zoomSpot(i){
  }else frameArea(item.point,eye,onWing?18:route.id==='phase'?32:42)
  for(const button of $('spots').children)button.classList.toggle('on',+button.dataset.spot===i)
  $('spotRead').textContent=item.label+'　'+pointText(item.point)+' mm'+
-  (route.cross&&item.point[0]===334?'　木座试件前脚靠近此处。先穿线，重排末段和固定点，勿照旧贴死。':'')
+  (route.seatPort&&item.point===route.seatPort?'　此处只穿线，不贴带。实量净口、插头和螺钉余量。':'')
 }
 function wireMarkers(project,w,h){
  let html=''

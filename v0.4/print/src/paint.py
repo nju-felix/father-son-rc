@@ -140,7 +140,7 @@ class Sheet(Art):
 def page(d,n,title,sub='',wide=True):
     w,h=(297,210) if wide else (210,297)
     a=Sheet(d,w,h)
-    a.t(12,14.2,'DD01    /    纸燕 840     +     v0.4 R6     /     P1',3.5,TEAL,True)
+    a.t(12,14.2,'DD01    /    纸燕 840     +     v0.4 R7     /     P1',3.5,TEAL,True)
     a.t(w-12,14.2,f'A4     ·     mm          {n:02}   /   32',3.5,GREY,True,1)
     a.line(12,18,w-12,18,RULE,.24)
     a.t(12,28,title,6.35,INK,True)
@@ -193,6 +193,9 @@ def wing(d,under):
     # have installed bounds recorded in R6. No lip, air gap or scarf is added.
     A=Polygon([uv(v-8,u-450) for u,v in f.PLAN[0]['A'][0]])
     assert A.bounds==(15,2.5,855,486.5)
+    wire=next(r for r in R6['wiring']['leads'] if r['id']=='leadR')
+    trail=[(x,y) for x,y,_ in wire['pts'] if x>=280 and y>=29]
+    trail.insert(0,(280,29))
     solids=[A]+[patch(*r6(k)) for k in ['T0','TL','TR','EL','ER']]
     pp=unary_union(solids)
     reserves=[patch(0,525,-34,34),patch(317,335,-420,420)]
@@ -206,7 +209,7 @@ def wing(d,under):
         else:
             reserves.append(patch(330,375,210*s,237*s))
             reserves.append(patch(464,490,216*s,231*s))
-            reserves.append(LineString([uv(x,y*s) for x,y in [(280,29),(288,52),(300,105),(313,157),(326,200),(334,212),(336,223.5)]]).buffer(8))
+            reserves.append(LineString([uv(x,y*s) for x,y in trail]).buffer(8))
         for x,y in [(288,52),(300,105),(313,157)] if not under else []:
             reserves.append(patch(x-10,x+10,(y-5)*s,(y+5)*s))
         reserves.append(patch(314,338,57*s,77*s))
@@ -241,10 +244,9 @@ def wing(d,under):
             word(408,s*211,'舵机 '+k+'   /   X351',BLUE,3.05,90)
             word(503,s*223.5,'E'+k+'   /   309 × 61',GREY)
             word(511,s*223.5,'机身'+('左' if k=='L' else '右')+'侧   ·   仅画上面',GREY,3)
-            for x,y in [(288,52),(300,105),(313,157),(334,212)]:
+            for x,y,_ in wire['ties']:
                 a.cross(*uv(x,y*s),1.8,BLUE)
-            a.path([uv(x,y*s) for x,y in [(280,29),(287,48),(288,52),(300,105),(313,157),
-                    (322,185),(326,200),(333,209),(334,212),(336,223.5),(339.5,223.5)]],BLUE,.29,DASH)
+            a.path([uv(x,y*s) for x,y in trail],BLUE,.29,DASH)
             word(309,s*72,'走线试摆 '+k,BLUE,3)
         else:
             part('U'+k,'ply')
@@ -548,7 +550,7 @@ def underside(d):
         '薄魔术贴试位 X254–286、左右各 8，另加可拆保险带。',
         '舵机线从侧壁 X280 出来。固定点用 (X, D) 标记，两侧相同。',
         '依次 (288, 52)、(300, 105)、(313, 157)，跨杆处 (326, 200)。',
-        '第 4 处 (334, 212) 可能压住前脚，先挪开试摆，切勿照点穿孔。',
+        '取消 X334 的第 4 处贴带。跨杆后沿 D223.5 穿入木座，见 R7 图 08。',
         '横杆短带可试 D57–77、X314–338。先验证粘性，不能压线。',
         '电装断电拆桨试摆。间隙不够、挤线或顶盖时停下，不强粘。'],AMBER,6.71)
 

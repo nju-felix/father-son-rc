@@ -1,3 +1,5 @@
+import {fitPanel} from './fit.js'
+import {byId} from './station-list.js'
 // Local teaching views share the aircraft's camera, battery slider and hatch axis.
 import * as T from 'three'
 import {alarmGeometry,alarmParts,alarmFit,alarmIds,alarmNames,modes,modeNames,origin} from './alarm-spec.js'
@@ -94,6 +96,7 @@ export class Alarm {
   $('alarmHow').innerHTML='<h3>'+heading+'</h3><p>'+detail+'</p><p>'+tips[m]+'</p>'+
    '<div class="aNote">'+(shifted?'后移 9 mm，高位插头可试 X125–159。若插头底距翼面不足 33，先按 X149 止。托板部分位于第一道后通风窗下，第二道后窗留空。实测温升、气流和听音。':'原位置 X196–244 可避开两道后窗。原整块按低位 X140 止，示例插头抬高后可试到 X150。')+'</div>'+
    '<p class="unit">模型按整套约 48 × 28 × 16 占位。两端包带沿壁各伸出 8，托板下的防脱带另厚约 0.3。数码窗仅示意。插头、报警板、固定材料与线长均待实测，未定下料。线束随电池位置示意重新布线。默认质量未含报警器套件。</p>'
+  $('alarmHow').insertAdjacentHTML('beforeend',fitPanel(byId[({tray:'BBtray',wall:'BBrail',plug:'BBlead',lead:'BBlead'})[m]||'BB']))
   this.api.refresh(this.lidView?this.lid:90)
   if(reframe){this.api.aim();$('panel').scrollTop=0}
  }

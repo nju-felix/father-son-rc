@@ -38,15 +38,15 @@
 | ![SL 试摆位置](views/port.png) | ![胶带两端贴在翼面](views/tape.png) | ![线束加软套越过横杆](views/cross.png) |
 
 1. 左右舵机分别放在 X351、离中线 223.5 附近，摆臂朝连杆方向。先把通往接收机的三孔头从翼面向内穿过对应舱壁，接收机端留缓弯，别让插针承受拉力。左右分别接独立通道，按实机验证混控。
-2. 翼面外侧用试过能无损揭下的短纤维胶带横跨线束护套，若伤板改用线夹，胶带两端压在干净的翼面上。先用同材余料试粘。每侧试贴 4 处，前 3 处在碳杆前方，最后 1 处在碳杆和舵机之间。最后一处空间小，按实物挪开舵机耳座，别把胶粘到摆臂上。
-3. 在 X326、离中线约 200 的跨杆位置，加一小段柔软绝缘护套。线从 RT 上方通过。碳杆顶 Z5.5，模型线中心 Z9，两者差 3.5，仍须扣除实际线径、护套与包带厚度。**不锯杆、不开槽穿杆。** 胶带贴在护套两侧的翼面上，勿拉紧线束压在杆上。
+2. 翼面外侧用试过能无损揭下的短纤维胶带横跨线束护套，若伤板改用线夹，胶带两端压在干净的翼面上。先用同材余料试粘。每侧试贴 3 处，全部位于横杆前方。前木脚间的[左线口](https://nju-felix.github.io/father-son-rc/#leadL-4)和[右线口](https://nju-felix.github.io/father-son-rc/#leadR-4)只穿线，不压带。
+3. 在 X326、离中线约 200 的跨杆位置，加一小段柔软绝缘护套。线从 RT 上方通过。碳杆顶 Z5.5，模型线中心 Z9，两者差 3.5，仍须扣除实际线径、护套与包带厚度。**不锯杆、不开槽穿杆。** 留松弯，护套和线束均不可拉紧压在杆上。
 4. 用细绳走一次实物路线，另留两端松弯、插拔和检修余量。原线若短，使用线序、插头和载流能力匹配的舵机延长线，连接处防脱并留在可检修的位置。对插处可先试在翼面 X306.5、距中线 131，见[左](https://nju-felix.github.io/father-son-rc/#leadL-6)与[右](https://nju-felix.github.io/father-son-rc/#leadR-6)。不要把余线绕在碳杆或拉杆上。
 5. 拆桨检查左右全行程、回中、混控四角、失控停机和地面遥控距离。确认线不会拉紧、磨损或被运动件勾住，固定件不松脱，再确定斜后盖 C 的安装。出现异常先断电。
 
 <!-- paths -->
 ### 模型路径与固定点
 
-**采用 R5 舵机座试件时**，原线第四固定点 X334 和出线末段附近有前脚。先试摆 6 宽线口、护套弯曲和上横杆净空，再重新定位胶带。下表保留 R4 标称线路。
+**R7 舵机走线**　取消 X334 第四条短带。两侧在 X326、D200 越杆后从前座前方转弯，沿 D223.5、Z8.5 进入 6 宽线口。核实实线、护套与螺钉间隙。见[局部图 08](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=8)。
 
 下表按电池中心 X137 计算。各点表示线束中心，点坐标可放大。折线长度含穿板段，主电源含 XT60 内部 30 mm 占位。未计实际弯折、插拔或检修余量，不能据此裁线。
 
@@ -55,8 +55,8 @@
 | [电机三相线](https://nju-felix.github.io/father-son-rc/#phase) | 59 | [P0 X-1.5 Y17 Z34](https://nju-felix.github.io/father-son-rc/#phase-0) | [X10 Y22 Z30](https://nju-felix.github.io/father-son-rc/#phase-1) |
 | [电池主电源](https://nju-felix.github.io/father-son-rc/#power) | 132 | 舱内 | 电调端约束，电池端留松弯 |
 | [电调控制线](https://nju-felix.github.io/father-son-rc/#control) | 194 | 舱内 | [X94 Y-22 Z13](https://nju-felix.github.io/father-son-rc/#control-0)<br>[X192 Y-22 Z13](https://nju-felix.github.io/father-son-rc/#control-1) |
-| [左舵机线](https://nju-felix.github.io/father-son-rc/#leadL) | 314 | [SL X280 Y-26.5 Z17](https://nju-felix.github.io/father-son-rc/#leadL-0) | [X288 Y-52 Z4.5](https://nju-felix.github.io/father-son-rc/#leadL-1)<br>[X300 Y-105 Z4.5](https://nju-felix.github.io/father-son-rc/#leadL-2)<br>[X313 Y-157 Z4.5](https://nju-felix.github.io/father-son-rc/#leadL-3)<br>[X334 Y-212 Z4.5](https://nju-felix.github.io/father-son-rc/#leadL-4) |
-| [右舵机线](https://nju-felix.github.io/father-son-rc/#leadR) | 305 | [SR X280 Y26.5 Z17](https://nju-felix.github.io/father-son-rc/#leadR-0) | [X288 Y52 Z4.5](https://nju-felix.github.io/father-son-rc/#leadR-1)<br>[X300 Y105 Z4.5](https://nju-felix.github.io/father-son-rc/#leadR-2)<br>[X313 Y157 Z4.5](https://nju-felix.github.io/father-son-rc/#leadR-3)<br>[X334 Y212 Z4.5](https://nju-felix.github.io/father-son-rc/#leadR-4) |
+| [左舵机线](https://nju-felix.github.io/father-son-rc/#leadL) | 315 | [SL X280 Y-26.5 Z17](https://nju-felix.github.io/father-son-rc/#leadL-0) | [X288 Y-52 Z4.5](https://nju-felix.github.io/father-son-rc/#leadL-1)<br>[X300 Y-105 Z4.5](https://nju-felix.github.io/father-son-rc/#leadL-2)<br>[X313 Y-157 Z4.5](https://nju-felix.github.io/father-son-rc/#leadL-3) |
+| [右舵机线](https://nju-felix.github.io/father-son-rc/#leadR) | 306 | [SR X280 Y26.5 Z17](https://nju-felix.github.io/father-son-rc/#leadR-0) | [X288 Y52 Z4.5](https://nju-felix.github.io/father-son-rc/#leadR-1)<br>[X300 Y105 Z4.5](https://nju-felix.github.io/father-son-rc/#leadR-2)<br>[X313 Y157 Z4.5](https://nju-felix.github.io/father-son-rc/#leadR-3) |
 <!-- /paths -->
 
 ## 三　装左合页、右加强磁吸
@@ -142,7 +142,7 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 按安装耳实测值试做前后双支承，木片用环氧 AB 胶叠粘。先试钻、试上螺钉，再拆下舵机。木贴 PP 抗拔合格后用泡沫胶薄粘木座底面，舵机两耳用配套螺钉锁在木座上，保留拆卸空间。
 
-**检查**　整机是占位，02、03 号显示局部试件。前脚避开出线，重排 X334 固线点。实测耳距、托座厚度和螺钉长度，复核抬高后的连杆角度。不得只拧入 5 mm 泡沫或只靠魔术贴。
+**检查**　整机是占位，02、03 号显示局部试件。前脚中间穿线，不在 X334 贴带。实测耳距、托座厚度和螺钉长度，复核抬高后的连杆角度。不得只拧入 5 mm 泡沫或只靠魔术贴。
 
 ### 舵机摆臂
 
