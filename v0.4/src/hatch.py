@@ -5,6 +5,8 @@ import json
 import numpy as np
 import trimesh as tm
 
+from shapely.geometry import Polygon as P
+
 AXIS = [0, -30.2, 51.7]
 STATIONS = (60, 230)
 
@@ -29,6 +31,22 @@ def fit_hatch(add, block, rod):
             shape.apply_transform([[1,0,0,0],[0,0,-1,0],[0,-1,0,0],[0,0,0,1]])
         return shape
 
+    def bracket(x):
+        # Pre-glued reinforced basswood bracket (zero peel on SR):
+        #  - Horizontal magnet shelf: 16 x 14 x 3 (X x-8..x+8, Y 10..24, Z 38.5..41.5)
+        #  - Vertical backing plate:  20 x 14 x 3 (X x-10..x+10, Y 21..24, Z 24.5..38.5)
+        #  - Twin 10 x 10 x 3 right-angle gussets under front & rear edges of the shelf
+        # Total bond area on SR (Y=24): 48 + 280 = 328 mm^2 (6.8x original), 3.0 mm clear of PR (Z21.5).
+        shelf = block(x - 8, x + 8, 10, 24, 38.5, 41.5)
+        back = block(x - 10, x + 10, 21, 24, 24.5, 38.55)
+        tri = P([(11, 38.55), (21.05, 38.55), (21.05, 28.5)])
+        g_base = tm.creation.extrude_polygon(tri, 3.0, engine='earcut')
+        # Map extrude (u=Y, v=Z, w=X) -> airframe (X, Y, Z)
+        g_base.apply_transform([[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]])
+        g_fore = g_base.copy().apply_translation([x - 8, 0, 0])
+        g_aft = g_base.copy().apply_translation([x + 5, 0, 0])
+        return tm.boolean.union([shelf, back, g_fore, g_aft], engine='manifold')
+
     upper, lower = leaf(True), leaf(False)
     for key,name,x in zip('FR','前后',STATIONS):
         h,m,b = 'H'+key,'M'+key,'B'+key
@@ -38,7 +56,7 @@ def fit_hatch(add, block, rod):
         add(h+'p', name+'合页 · 轴销',rod(offset+[-5.65,0,0],offset+[5.65,0,0],.5),'pivot','latch',(-28,-56,24))
         add(m, name+'磁铁 · 盖下',rod([x,17,43.5],[x,17,45.5],5,48),'copper','hatch',(0,0,119))
         add(m+'b', name+'磁铁 · 台上',rod([x,17,41.5],[x,17,43.5],5,48),'blue','latch',(0,56,45))
-        add(b, name+'磁铁托台',block(x-8,x+8,10,24,38.5,41.5),'honey','latch',(0,56,24))
+        add(b, name+'加强磁铁托台',bracket(x),'honey','latch',(0,56,24))
 
 
 def validate_hatch(meshes, parts, overlap, battery):

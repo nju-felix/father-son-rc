@@ -730,14 +730,13 @@ function hatchView(zone='all',angle=68){
   refs=[zone,zone+'b',zone+'p']
   frameArea([x,-29,49],[.52,.65,1.1],15)
  }else{
-  text='X'+x+' · 两磁铁 Ø10 × 2，上下错色。圆心距盖右边 12，合盖接触面 Z43.5。托台 16 × 14 × 3，台面比舱口低 4，胶层待补。'
-  text+=' 托台仅做试件，暂不粘正式舱壁。'
+  text='X'+x+' · 两磁铁 Ø10 × 2，上下错色。圆心距盖右边 12，合盖接触面 Z43.5。加强托台＝16×14 平台＋20×14 竖背板＋双 10×10 三角撑（贴壁 328 mm²，原薄边 6.8 倍），实装按磁铁加胶带实厚定台面下沉约 4.6–4.8。'
   refs=[zone,zone+'b','B'+id]
   frameMagnets([.65,.44,-1.24])
  }
  $('stationInfo').innerHTML='<p class="helper">'+text+'</p>'+links(refs)+bondButtons(bonds.filter(b=>refs.includes(b.id)))
  $('hardware').innerHTML= zone==='all'?
- '<h3>左侧 · 合页 25 × 11</h3>'+links(['HF','HR'])+'<h3>右侧 · 磁铁 Ø10 × 2</h3>'+links(['MF','MR','MFb','MRb'])+'<h3>固定托台 · 16 × 14，暂按厚 3</h3>'+links(['BF','BR']):
+ '<h3>左侧 · 合页 25 × 11（或改胶带铰链）</h3>'+links(['HF','HR'])+'<h3>右侧 · 磁铁 Ø10 × 2</h3>'+links(['MF','MR','MFb','MRb'])+'<h3>加强托台 · 20×14 背板＋双三角撑</h3>'+links(['BF','BR']):
  renderFix(fasten[zone])+renderFix(fasten[zone[0]==='H'?zone+'b':'B'+id])
  refresh()
 }

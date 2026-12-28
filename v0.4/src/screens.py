@@ -8,7 +8,7 @@ v=root/'views'
 v.mkdir(exist_ok=True)
 def shoot():
  with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--enable-unsafe-swiftshader','--no-sandbox'])
+    b=pw.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('google-chrome'),args=['--enable-unsafe-swiftshader','--no-sandbox'])
     p=b.new_page(viewport={'width':1440,'height':926})
     p.set_default_timeout(9000)
     errors=[]

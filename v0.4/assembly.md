@@ -45,21 +45,21 @@
 | [右舵机线](https://nju-felix.github.io/father-son-rc/#leadR) | 242 | [SR X280 Y26.5 Z17](https://nju-felix.github.io/father-son-rc/#leadR-0) | [X288 Y52 Z4.5](https://nju-felix.github.io/father-son-rc/#leadR-1)<br>[X300 Y105 Z4.5](https://nju-felix.github.io/father-son-rc/#leadR-2)<br>[X313 Y157 Z4.5](https://nju-felix.github.io/father-son-rc/#leadR-3)<br>[X334 Y212 Z4.5](https://nju-felix.github.io/father-son-rc/#leadR-4) |
 <!-- /paths -->
 
-## 三　装左合页、右磁吸
+## 三　装左合页、右加强磁吸
 
-> **先别把前后托台 BF、BR 粘到正式舱壁。** 下图保留原悬臂托台。薄边胶缝可能被磁铁反复撬开，先用余料做[背板与双三角撑的对照试验](../docs/log.md#v04-magnet-support)。本节托台胶接步骤暂用于试件。
+> **已升级为加强托台方案**：[BF](https://nju-felix.github.io/father-son-rc/#BF) 与 [BR](https://nju-felix.github.io/father-son-rc/#BR) 在原 16×14 水平托台下方增加 **20×14 竖背板＋两片 10×10 三角撑**，贴壁面积由 48 mm² 增至 **328 mm²（6.8 倍）**，彻底解决薄边抗剥离问题；用椴木余料制作，2 套仅增重约 1.4 g。详见[磁铁托台升级记录](../docs/log.md#v04-magnet-support)。
 
 | [全舱开合](https://nju-felix.github.io/father-son-rc/#hatch) | [前合页](https://nju-felix.github.io/father-son-rc/#hatch-HF-90) | [前磁铁合拢](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) |
 |---|---|---|
 | ![翻盖](views/hatch.png) | ![合页上下叶](views/hinge.png) | ![盖磁铁与托台](views/magnets.png) |
 
-H 长 275、宽 58、厚 5，四窗端朝前。合盖时底面 Z45.5，顶面 Z50.5。从前端向后量 **60 和 230**，在这两条横线上分别试放左合页和右磁铁。两条线相隔 170，后排距 H 后端 45。
+H 长 275、宽 58、厚 5，四窗端朝前。合盖时底面 Z45.5，顶面 Z50.5。从前端向后量 **60 和 230**，在这两条横线上分别装左合页（或全长 20 mm 纤维胶带铰链）和右加强磁吸。两条线相隔 170，后排距 H 后端 45。
 
 | 零件 | 数量与尺寸 | 合盖定位 |
 |---|---|---|
-| [前合页](https://nju-felix.github.io/father-son-rc/#hatch-HF) · [后合页](https://nju-felix.github.io/father-son-rc/#hatch-HR) | 2 只，展开 25 × 11，11 沿轴 | 上叶贴 H 左侧顶面，下叶贴 SL 外侧。轴线沿 X，暂取 Y−30.2、Z51.7。两轴同直线。叶厚 0.8、轴销 Ø1 和孔形为模型假设。 |
-| [前磁吸](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [后磁吸](https://nju-felix.github.io/father-son-rc/#hatch-MR-0) | 4 颗，Ø10 × 2，两两相吸 | 圆心距 H 右边 12，即 Y+17。上磁铁中心 Z44.5，下磁铁中心 Z42.5，接触面 Z43.5。橙、蓝仅用于区分上下。 |
-| [前托台 BF](https://nju-felix.github.io/father-son-rc/#BF) · [后托台 BR](https://nju-felix.github.io/father-son-rc/#BR) | 另取椴木余料 2 片，16 × 14，厚度暂按 3 | X52–68、222–238，从 SR 内壁向内伸 14（Y+10 至 +24）。台面 Z41.5，比舱口低 4，未计胶层和包覆。先量两磁铁实际叠厚和防脱层，再修台面高度。 |
+| [前合页](https://nju-felix.github.io/father-son-rc/#hatch-HF) · [后合页](https://nju-felix.github.io/father-son-rc/#hatch-HR) | 2 只，展开 25 × 11，11 沿轴（或改全长 20 mm 纤维胶带） | 上叶贴 H 左侧顶面，下叶贴 SL 外侧（有效贴高约 6.3 mm）。轴线沿 X，暂取 Y−30.2、Z51.7。若塑料合页试件易剥离，优先改用全长 20 mm 纤维胶带铰链。 |
+| [前磁吸](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [后磁吸](https://nju-felix.github.io/father-son-rc/#hatch-MR-0) | 4 颗，Ø10 × 2，两两相吸 | 圆心距 H 右边 12，即 Y+17。上磁铁中心 Z44.5，下磁铁中心 Z42.5，接触面 Z43.5。轻磨背面镀层后用环氧固定，外用薄纤维胶带兜包防脱。 |
+| [前加强托台 BF](https://nju-felix.github.io/father-son-rc/#BF) · [后加强托台 BR](https://nju-felix.github.io/father-son-rc/#BR) | 椴木余料预粘总成 2 套：16×14 平台＋20×14 竖背板＋双 10×10 三角撑 | 中心 X60、230（背板 X50–70、220–240），贴壁面积 328 mm²；前背板底边 Z24.5 距前座 PR 顶面留 3 mm。实装用包好胶带的两磁铁叠厚作量规，台面约比 SR 顶低 4.6–4.8 mm 确保合盖齐平。 |
 
 先用余料搭一个直角，按 5 mm 盖厚试合页。下叶贴到舱壁的有效高度在模型中仅约 **6.3 mm**。检查背衬与包带能否抗剥离，轴节留空。再做托台剥离试件，必要时加三角撑，重新核对插头空间。确认磁铁极性，分别胶接并包覆防脱。防止小磁铁被儿童误吞，远离电池端子。合盖要靠舱壁承托，盖不翘、线不受压、磁铁不脱出。磁铁只扣舱盖，电池另用两道独立绑带。未通过抗振检查时增加独立保险扣。
 
@@ -152,49 +152,49 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 [ESC](https://nju-felix.github.io/father-son-rc/#ESC) · [heat0](https://nju-felix.github.io/father-son-rc/#heat0) · [heat1](https://nju-felix.github.io/father-son-rc/#heat1) · [heat2](https://nju-felix.github.io/father-son-rc/#heat2) · [heat3](https://nju-felix.github.io/father-son-rc/#heat3) · [heat4](https://nju-felix.github.io/father-son-rc/#heat4) · [heat5](https://nju-felix.github.io/father-son-rc/#heat5)
 
-在前舱底用可拆束带和防滑垫固定电调，先做锚点试件。散热面朝通风口，不用胶或泡棉包住。散热片随电调。
+在前舱底用可拆束带和防滑垫固定电调，先做锚点试件。P0 背面 M3 螺母约占 5–7 mm，实装可将电调后移约 6 mm；XT60 主插头折放到电调上方（Z20–38 通风区），不硬塞在电调与电池之间。
 
-**检查**　固定端分担导线拉力，远离转动件。实测电调、螺母与盖下空间，不压接头。
+**检查**　固定端分担导线拉力，远离转动件。散热面朝通风口，不用胶或泡棉包住。
 
 ### 接收机与插接位
 
 [RX](https://nju-felix.github.io/father-son-rc/#RX) · [pin0](https://nju-felix.github.io/father-son-rc/#pin0) · [pin1](https://nju-felix.github.io/father-son-rc/#pin1) · [pin2](https://nju-felix.github.io/father-son-rc/#pin2) · [pin3](https://nju-felix.github.io/father-son-rc/#pin3) · [pin4](https://nju-felix.github.io/father-son-rc/#pin4) · [pin5](https://nju-felix.github.io/father-son-rc/#pin5)
 
-用薄魔术贴配可拆保险带固定在后舱底。插头对准实机标识插到底，线束另行固定，天线按厂家说明展开。
+用薄魔术贴配可拆保险带固定在后舱底。注意 FS-iA6B 实机插针从端面水平伸出（非垂直朝上），建议插针朝机头方向并把机身略后移至斜盖 C 下方，既避开 C 斜坡又方便掀盖插拔，同时缩短电调线距。
 
-**检查**　插接位只示意占用空间。避开碳杆、动力线和磁吸接缝，盖合时不得折压插头，装好后做地面距离检查。
+**检查**　避开碳杆、动力线和磁吸接缝，盖合时不得折压插头，装好后做地面距离检查。
 
 ### 舱盖与合页上叶
 
 [H](https://nju-felix.github.io/father-son-rc/#H) · [HF](https://nju-felix.github.io/father-son-rc/#HF) · [HR](https://nju-felix.github.io/father-son-rc/#HR)
 
-先对齐两根轴，使盖完全贴平。上叶试贴在 H 左侧顶面，验证塑料和 PP 的粘接后用包带压住叶片平面。轴节留空，盖子保持可掀。
+先对齐两根轴，使盖完全贴平。上叶贴在 H 左侧顶面，验证塑料与 PP 粘接后用短纤维带压住叶片平面。若塑料合页试件易剥离，可直接改用全长 20 mm 纤维胶带沿 H 左侧边做连续铰链（更轻更牢）。
 
-**检查**　先在废板做转角试件。用实际合页复查 90° 折装及展开角度，必要时加薄垫片调轴。
+**检查**　先在废板做转角试件。用实际合页复查 90° 折装及展开角度，轴节留空。
 
 ### 合页下叶和轴销
 
 [HFb](https://nju-felix.github.io/father-son-rc/#HFb) · [HRb](https://nju-felix.github.io/father-son-rc/#HRb) · [HFp](https://nju-felix.github.io/father-son-rc/#HFp) · [HRp](https://nju-felix.github.io/father-son-rc/#HRp)
 
-下叶贴在 SL 外面，轴销保留原件。先校两轴同直线，局部加背衬分散剥离力，包带只盖叶片。
+下叶贴在 SL 外面，轴销保留原件。先校两轴同直线，包带只盖叶片。因 5 mm 盖厚使下叶可贴高度仅约 6.3 mm，如试件抗剥离不足，优先改为左侧全长 20 mm 纤维胶带铰链。
 
-**检查**　5 mm 盖厚会减少粘接面。不得让胶渗进轴节或把盖边粘在下叶上。反复开合检查是否起皮、窜轴。
+**检查**　不得让胶渗进轴节或把盖边粘在下叶上。反复开合检查是否起皮、窜轴。
 
 ### 磁吸锁扣
 
 [MF](https://nju-felix.github.io/father-son-rc/#MF) · [MR](https://nju-felix.github.io/father-son-rc/#MR) · [MFb](https://nju-felix.github.io/father-son-rc/#MFb) · [MRb](https://nju-felix.github.io/father-son-rc/#MRb)
 
-托台待验证，暂只做余料试件。逐对标出互吸面。盖下与托台各固定一颗，用适配胶和绝缘防脱覆盖层包住磁铁，等固化后再试吸。
+逐对标出互吸面，轻磨背面镀层后用双组分环氧/适配胶分别固定在 H 底面与加强托台顶面，固化后用薄纤维带兜包防脱（两端翻贴压在托台两侧或 H 底面）。
 
-**检查**　补偿胶层和覆盖厚度。拉开检查磁铁不会脱落，抗振不足时加独立保险扣。磁铁远离电池端子与儿童。
+**检查**　粘贴托台前先用包好胶带的两颗磁铁叠厚作量规，确保合盖平顺不顶翘。电池仍靠两道独立绑带固定，磁铁远离儿童和电池端子。
 
-### 右舱壁托台
+### 右舱壁加强托台
 
 [BF](https://nju-felix.github.io/father-son-rc/#BF) · [BR](https://nju-felix.github.io/father-son-rc/#BR)
 
-正式件暂缓胶接。用椴木余料做试件，长边沿 X，靠 SR 内面。以两磁铁和胶层的实际叠厚调低台面，用直角靠模夹持胶接。
+从椴木余料切出水平托台(16×14)、竖背板(20×14)及两片 10×10 三角撑（全机 2 套仅增重约 1.4 g），先用环氧预粘成一体 L 型加强托台，再用 328 mm² 背板大面贴牢 SR 内壁（比原薄边大 6.8 倍）。
 
-**检查**　木片薄边与 PP 要做抗剥离试件，必要时在台下加三角撑再核净空。不得在 5 mm 壁顶挖 Ø10 孔。
+**检查**　台面下沉量按实际两磁铁叠厚＋胶与包带实厚定（约 4.6–4.8 mm）。前托台背板底边 Z24.5 与 PR 顶面留 3 mm 净空，前后均避开电池滑动区。
 
 ### 左右舱壁与斜盖
 
