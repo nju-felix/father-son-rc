@@ -22,7 +22,7 @@ for(const [time,angle] of [[0,0],[.7,45],[1.4,90],[2.6,90],[3.3,45],[4,0]]){
  for(const [id,x] of [['F',60],['R',230]]){
   expect('H'+id+'p',[x,-30.2,51.7])
   expect('M'+id+'b',[x,17,42.5])
-  expect('B'+id,[x,17,40])
+  expect('B'+id,[x,17,33])
   expect('M'+id,[x,-30.2+47.2*c+7.2*s,51.7+47.2*s-7.2*c])
  }
 }

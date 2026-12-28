@@ -88,7 +88,7 @@ pages=[section(0,'裁好板以后，按这份清单做',
    <table><thead><tr><th>章</th><th>操作</th><th>F1 手册页</th><th>动手约</th><th>本册页</th></tr></thead><tbody>{rows}</tbody></table>
    <div class="note">怎么看图，什么时候打勾</div>
    <p>从机尾向前看分左右，X 从主翼窄端中心向后量，Z 从翼板中面向上量。橙色标记相贴范围，青色标记贴带。先看对位和用胶，再看用带。完成检查后才勾选。时间未含固化、等待与返工。</p>
-   <div class="key"><b>先做试件。</b> 手头透明航模泡沫胶对 PP 的附着力待核。余料充分固化后再试剥离和弯扭。磁铁托台暂缓正式粘接。出现松脱、软化、卡滞或净空不足时，停在对应工序。</div>
+   <div class="key"><b>先做试件。</b> 手头透明航模泡沫胶对 PP 的附着力待核。余料充分固化后再试剥离和弯扭。右侧磁铁托台已升级为 20×14 竖背板＋双 10×10 三角撑预粘总成（贴壁 328 mm²）。出现松脱、软化、卡滞或净空不足时，停在对应工序。</div>
    <div class="note">工作台分工</div>
    <p>成人负责刀锯、胶、电池、电气与动力。加工前断电拆桨并移开电池。孩子可协助核编号、读尺和记重量。不得拆去动力件直接手抛或手持带桨试车。</p>""")]
 for i,ch in enumerate(chapters,1):
@@ -103,7 +103,7 @@ for i,ch in enumerate(chapters,1):
 
 html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>DD01 纸燕 840 · 从裁好板到地面检查</title><style>'+style+'</style><body>'+''.join(pages)+'</body></html>'
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox'])
+    browser=pw.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('google-chrome'),args=['--no-sandbox'])
     pg=browser.new_page()
     pg.emulate_media(media='print')
     pg.set_content(html)
