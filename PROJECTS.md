@@ -1,5 +1,7 @@
 # 一个仓库，两个项目
 
+**新机型从这里开始**　[通用设计与制图要求](shared/aircraft-design.md) · [DD01 复盘与安装定位实例](https://github.com/nju-felix/father-son-rc/blob/DD01/docs/design-review.md)
+
 在 `main` 中按目录打开项目。原来的[仓库首页](README.md)仍保留 SU 的旧入口和书签。
 
 | 项目 | 打开目录 | 只读本项目的记录 |
