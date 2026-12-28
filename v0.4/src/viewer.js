@@ -4,6 +4,7 @@ import {alarmIds} from './alarm-spec.js'
 import {byId} from './station-list.js'
 import {buildSeat,seatLabels,seatControls,seatAim,seatState} from './seat.js'
 import {showPlug} from './plugs.js'
+import {makeGuide} from './guided.js'
 import {lessons} from './steps.js'
 import {initSteps,stepsRoute} from './checklist.js'
 import {bonds,families,forPart,rules,primary,applyNote,adhesive,names,tapeArea} from './bonds.js'
@@ -103,7 +104,7 @@ function init(gltf){
   pointers.delete(e.pointerId)
   if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return
   down=null
-  if(bondNow||alarm.active)return
+  if(bondNow||alarm.active||guide.active)return
   const r=canvas.getBoundingClientRect()
   picker.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
   if (wireMode){
@@ -242,6 +243,7 @@ function refresh(){
  draw()
 }
 $('reset').onclick=()=>{
+ if(guide.active||guide.detail)guide.exit()
  savedMap=null
  if(numberList.filter)numberList.filter()
  $('magMass').checked=true;$('alarmG').value=0;if(alarm){alarm.shifted=true;alarm.h=33}resetStacks();$('bat').value=s.bat
@@ -282,7 +284,7 @@ $('list').onclick=()=>{
 }
 $('close').onclick=()=>$('book').close()
 function fallback(e){
- stepsRoute(location.hash.slice(1))
+ if(!guide.route(location.hash.slice(1)))stepsRoute(location.hash.slice(1))
  console.warn(e);renderer=null
  $('fallback').src='data:image/png;base64,'+__STILL__
  $('fallback').style.display='block';$('pick').textContent='浏览器无法绘制 3D，显示静态预览。可导出 GLB。'
@@ -609,7 +611,7 @@ function initAtlas(){
  }
  $('overlay').addEventListener('click',e=>{
   const id=e.target.closest('[data-install]')?.dataset.install
-  if(id)openStation(id)
+  if(id&&!guide.active)openStation(id)
  })
  numberList.init(openStation,homeStation,enableNumbers,draw)
  initAssembly()
@@ -657,12 +659,24 @@ function initAtlas(){
  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('large'))$('fit').click()})
  window.addEventListener('hashchange',restoreRoute)
 }
-function restoreRoute(override){
+function restoreRoute(override,inGuide=false){
  const hash=typeof override==='string'?override:location.hash.slice(1)
+ if(!inGuide&&(!guide.detail||typeof override!=='string'||hash.startsWith('build'))&&guide.route(hash))return
  if(hash.startsWith('steps'))view(0)
  if($('plugs').open&&!hash.startsWith('plug-'))$('plugs').close()
  if(stepsRoute(hash))return
  const [mode,stationNo,joint,poseKey,step]=hash.split('-')
+ if(['balance','throws','clearance'].includes(mode)){
+  switchTab('simulate')
+  view(mode==='clearance'?3:mode==='throws'?8:1)
+  if(mode!=='throws')state[mode==='clearance'?'disk':'mark']=true
+  refresh()
+  if(!guide.active&&mode!=='balance'){
+   const row=$(mode==='throws'?'elev':'pitch')
+   $('panel').scrollTop=row.getBoundingClientRect().top-$('panel').getBoundingClientRect().top-96
+  }
+  return
+ }
  if(mode==='alarm'){openAlarm(...hash.split('-').slice(1));return}
  if(mode==='part'&&resolveStation(stationNo)){
   openStation(stationNo,joint,poseKey)
@@ -700,7 +714,7 @@ function restoreRoute(override){
 }
 let toastTimer
 $('share').onclick=async()=>{
- const hash=alarm.active?alarm.hash:bondNow?'part-'+numberList.focus.num+'-'+bondNow.id+'-'+bondPose+(bondNow.seat?'-'+(seatState.cut||seatState.stage):''):mapShown()&&['all','wood'].includes($('numberGroup').value)&&!$('numberSearch').value?'map-'+$('numberGroup').value+'-'+(1+numberList.start/4):tabNow==='hatch'?'hatch-'+station+'-'+Math.round(lidAngle):tabNow==='mounts'?'mounts':wireMode?wireId?wireId+(spot>=0?'-'+spot:''):'wires':selected?.name||''
+ const hash=guide.active?guide.hash:alarm.active?alarm.hash:bondNow?'part-'+numberList.focus.num+'-'+bondNow.id+'-'+bondPose+(bondNow.seat?'-'+(seatState.cut||seatState.stage):''):mapShown()&&['all','wood'].includes($('numberGroup').value)&&!$('numberSearch').value?'map-'+$('numberGroup').value+'-'+(1+numberList.start/4):tabNow==='hatch'?'hatch-'+station+'-'+Math.round(lidAngle):tabNow==='mounts'?'mounts':wireMode?wireId?wireId+(spot>=0?'-'+spot:''):'wires':selected?.name||''
  const href=location.href.split('#')[0]+(hash?'#'+hash:'')
  const web=/^https?:/.test(location.protocol)
  try{
@@ -746,6 +760,7 @@ function renderLeaders(){
  let ids=activeRoute?[activeRoute.from,activeRoute.to,...(activeRoute.via?[activeRoute.via]:[])]:selected?[selected.name,compareId].filter(Boolean):
     (tabNow==='hatch'&&station!=='all'?station[0]==='H'?[station,station+'b']:[station,station+'b','B'+station[1]]:lidAngle>25&&index===0?['can','BAT','RX','FL','FR','ER']:callouts[index])
  if(map)ids=numberList.page.map(p=>p.id)
+ if(guide.active&&tabNow==='simulate')ids=[]
  if(wireMode&&spot>=0)ids=[]
  if(small||tiny)ids=ids.slice(0,4)
  const items=ids.filter(k=>byId[k]?.alarm||dict[byId[k]?.anchor||k]?.visible||(map&&k.startsWith('link'))).map((k,i)=>{
@@ -774,7 +789,7 @@ function renderLeaders(){
  }
  items.forEach((a,j)=>a.button=layer.children[j])
  const topY=Math.max(...Array.from($('top').children,b=>b.offsetHeight+b.offsetTop))+$('top').offsetTop+9
- const bottomY=document.querySelector('.tools').offsetTop-40
+ const bottomY=guide.active?H-44:document.querySelector('.tools').offsetTop-40
  const line=(pts,color,width=1.2,extra='')=>'<polyline points="'+pts.map(v=>v.join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" '+extra+'/>'
  if(selected){
   if(compareId){
@@ -1014,8 +1029,14 @@ function wireMarkers(project,w,h){
  return html
 }
 
+const guide=makeGuide({
+ ready:()=>!!renderer,
+ scene:id=>{restoreRoute(id,true);resize()},
+ normal:()=>{savedMap=null;switchTab('inspect');view(0);resize()}
+})
 initSteps(hash=>{
- if(renderer)restoreRoute(hash)
+ if(hash.startsWith('build'))guide.start(hash)
+ else if(renderer)restoreRoute(hash)
  else $('stepsOpen').click()
 })
 refresh()

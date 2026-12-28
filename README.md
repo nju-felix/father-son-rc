@@ -6,6 +6,10 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**[跟着做 · 继续第一项未完成的操作](https://nju-felix.github.io/father-son-rc/#build)**　[1.1 按轮廓认件](https://nju-felix.github.io/father-son-rc/#build-1-1) · [1.2 找机头和中线](https://nju-felix.github.io/father-son-rc/#build-1-2) · [1.3 干摆后缘](https://nju-felix.github.io/father-son-rc/#build-1-3)
+
+已完成 PP 试胶、裁板。新手第一轮只做前三步，约 35 分钟。点「细节图」看局部，点顶部的步骤号返回。[完整制作顺序](v0.4/README.md#guide-r6)
+
 **[R6 低电量报警器 · 可旋转试装图](https://nju-felix.github.io/father-son-rc/#alarm)**　[做托架](https://nju-felix.github.io/father-son-rc/#alarm-tray) · [固定在左壁](https://nju-felix.github.io/father-son-rc/#alarm-wall) · [平衡线](https://nju-felix.github.io/father-son-rc/#alarm-lead) · [辨认插头](https://nju-felix.github.io/father-son-rc/#alarm-plug) · [电池最后、合盖看净空](https://nju-felix.github.io/father-son-rc/#alarm-gap-aft-159-join-0-33)
 
 **[R5 整机编号与分解图](https://nju-felix.github.io/father-son-rc/#map)**　[只看木件](https://nju-felix.github.io/father-son-rc/#map-wood) · [01 电机](https://nju-felix.github.io/father-son-rc/#part-01) · [02 左舵机木座](https://nju-felix.github.io/father-son-rc/#part-02) · [03 右舵机木座](https://nju-felix.github.io/father-son-rc/#part-03) · [螺钉透视](https://nju-felix.github.io/father-son-rc/#part-02-depth) · [前座过线口](https://nju-felix.github.io/father-son-rc/#part-02-port)

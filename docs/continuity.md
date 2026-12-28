@@ -2,6 +2,8 @@
 
 ## 在新对话中从这里继续
 
+**2026-12-28 · [R6 制作进度](log.md#v04-build)**　用户确认只做了 PP 板试胶、裁好了板件。其余未动，未确认试胶条件和结果。下一步从 [1.1 清点 17 件](https://nju-felix.github.io/father-son-rc/#build-1-1) 开始，画中线、试拼后缘，约 35 分钟后拍照，暂不上胶。已增加[逐步制作入口](https://nju-felix.github.io/father-son-rc/#build)，与原 55 步勾选互通，浏览器内的记录不会自动更新此处。
+
 **2026-12-28 · [R6 报警器与平衡线](log.md#v04-r6)**　[91–94 分解试装](https://nju-felix.github.io/father-son-rc/#alarm) · [安装与尺寸](../v0.4/README.md#alarm-r6) · [最后位置合盖](https://nju-felix.github.io/father-son-rc/#alarm-gap-aft-159-join-0-33)。先试固定左壁后移 9 mm 方案。电池顶距翼面 30、插头底距翼面 33 时模型保留 X125–159，低位先限 X149。实物尺寸、线长、插头方向、承重、散热、听音和重量待核。尚未装机，不直接按模型下料。
 
 **[R5 低压报警器试摆](log.md#v04-r5-alarm)**　用户已有报警器。先量带插头的外形、重量与线长。电池后方左壁上层是候选位置，[假块尺寸与调重行程见图](../v0.4/views/alarm-fit.svg)。先不切板，未定安装位置，未计入整机重量。

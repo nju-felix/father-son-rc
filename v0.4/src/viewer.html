@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name=viewport content="width=device-width, initial-scale=1">
-<title>纸燕 840 · DD01 v0.4 R6 | 3D 装配图册 · 整机编号、低压报警器和可拆托架</title>
+<title>纸燕 840 · DD01 v0.4 R6 | 逐步制作与 3D 装配图册 · 整机编号、低压报警器和可拆托架</title>
 <meta name="description" content="旋转查看 DD01 纸燕 840，按泡沫胶、环氧 AB 胶与纤维胶带查看接头、侧翻舱盖、94 个中文编号、两套舵机木座试件、低电量报警器和 6 组走线路径。">
 <meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
 <style>
@@ -42,9 +42,10 @@ main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px
 @media(max-width:540px){header small{display:none}.stats{grid-template-columns:1fr 1fr}header>div{gap:6px}#top button,.tools button{font-size:11px;padding:3px 6px}#pick{top:78px}.bottom span:first-child{display:none}.bottom{justify-content:center}td,th{font-size:11px}}
 /*atlas*/
 </style>
-<header><div><svg viewBox="0 0 72 54" aria-hidden="true"><path fill="#7ad7ce" d="M1 29 33 2 31 49Z"/><path fill="#fff" d="M38 2 71 29 40 49Z"/><path fill="#ff7741" d="m31 49 5-17 4 17-4 4Z"/></svg><strong>纸燕 840</strong><small>DD01 · v0.4 R6</small></div><div><button id="stepsOpen">制作清单</button><button id="share">复制链接</button><button id="reset">复位</button></div></header>
+<header><div><svg viewBox="0 0 72 54" aria-hidden="true"><path fill="#7ad7ce" d="M1 29 33 2 31 49Z"/><path fill="#fff" d="M38 2 71 29 40 49Z"/><path fill="#ff7741" d="m31 49 5-17 4 17-4 4Z"/></svg><strong>纸燕 840</strong><small>DD01 · v0.4 R6</small></div><div><button id="guideOpen">跟着做</button><button id="stepsOpen">清单</button><button id="share">复制链接</button><button id="reset">复位</button></div></header>
 <main><section id="stage">
 <canvas id="model"></canvas><img id="fallback" alt="纸燕 840 默认模型预览">
+<div id="buildPlate" hidden></div>
 <nav id="top" aria-label="观察视角"></nav>
 <svg id="overlay" aria-hidden="true"></svg>
 <div id="alarmBadge"></div>
@@ -58,6 +59,9 @@ main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px
 <button id="fit" aria-label="放大查看区域" title="放大查看区域"><svg width="19" height="19" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9V3H9M13 3H19V9M19 13V19H13M9 19H3V13"/></svg></button>
 <div class="tools"><button id="labels" class="on">标注</button><button id="route">走线</button><button id="open">开舱</button><button id="xray">透视</button><button id="explode">分解</button><button id="mark">重心</button><button id="disk">桨盘</button></div>
 <div class="bottom"><span>拖动旋转 · 双指或滚轮缩放</span><span id="legend">840 × 525 mm　/　双板飞翼</span></div>
+</section>
+<section id="buildStep" aria-label="逐步制作" hidden>
+<div id="buildBar"></div><div id="buildBody" tabindex="0"></div><div id="buildFoot"></div>
 </section>
 <aside>
 <div id="tabs"><button data-tab="inspect" class="on">零件</button><button data-tab="bonding">粘贴</button><button data-tab="hatch">翻盖</button><button data-tab="mounts">固定</button><button data-tab="wiring">走线</button><button data-tab="simulate">试摆</button></div>
@@ -165,6 +169,7 @@ main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px
 <div class="provenance">DD01 v0.4　/　双板原型 · 未实飞<br>尺寸为设计值，器材外廓与线束路径待实机核对。</div>
 </div></aside></main>
 <div id="toast" hidden role="status"></div>
+<dialog id="buildMenu" aria-label="制作顺序"><div class="menuBar"><strong>制作顺序</strong><button id="menuClose">回到本步</button></div><div id="menuList"></div></dialog>
 <dialog id="tasks" aria-label="DD01 制作目录">
 <div class="taskHead"><div class="title"><strong>纸燕 840　制作清单</strong><span id="taskCount"></span><button id="taskClose">回模型</button></div>
 <progress id="taskProgress" value="0"></progress>

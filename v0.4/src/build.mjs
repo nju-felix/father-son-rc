@@ -10,5 +10,5 @@ const js=await build({entryPoints:['viewer.js'],bundle:true,write:false,minify:t
   __PLAN__:data,
   __GLB__:JSON.stringify(fs.readFileSync('../DD01-v04.glb').toString('base64')),
   __STILL__: JSON.stringify(fs.existsSync(png)?fs.readFileSync(png).toString('base64'):'')}})
-const html=fs.readFileSync('viewer.html','utf8').replace('/*atlas*/',()=>fs.readFileSync('atlas.css','utf8')).replace('/*app*/',()=>js.outputFiles[0].text.replace(/[ \t]+$/gm,'').replace(/<\/script/gi,'<\\/script'))
+const html=fs.readFileSync('viewer.html','utf8').replace('/*atlas*/',()=>fs.readFileSync('atlas.css','utf8')+'\n'+fs.readFileSync('guided.css','utf8')).replace('/*app*/',()=>js.outputFiles[0].text.replace(/[ \t]+$/gm,'').replace(/<\/script/gi,'<\\/script'))
 fs.writeFileSync('../DD01-v04-3D.html',html+'\n<!-- '+fs.readFileSync(modules+'/three/LICENSE','utf8')+' -->\n')

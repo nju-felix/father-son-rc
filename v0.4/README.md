@@ -1,5 +1,36 @@
 # 纸燕 840 · DD01 v0.4
 
+**[跟着做 · 继续第一项未完成的操作](https://nju-felix.github.io/father-son-rc/#build)**　[1.1 按轮廓认件](https://nju-felix.github.io/father-son-rc/#build-1-1) · [1.2 找机头和中线](https://nju-felix.github.io/father-son-rc/#build-1-2) · [1.3 干摆后缘](https://nju-felix.github.io/father-son-rc/#build-1-3)
+
+<a id="guide-r6"></a>
+
+## R6 · 从已裁板开始，逐步制作
+
+已做 PP 板试胶，板件轮廓已裁，其他工序尚未开始。先拿出裁件、纸签、铅笔、钢尺、直角尺和两片 1 mm 垫片。**第一轮只做 1.1–1.3，共约 35 分钟**。核对 17 件，标主翼方向和中线，干摆五块后缘，拍照收好。不倒角，不上胶，不接电。
+
+| [按轮廓找 17 件](https://nju-felix.github.io/father-son-rc/#build-1-1) | [检查后缘顺序](https://nju-felix.github.io/father-son-rc/#build-1-3) | [后面再做木座](https://nju-felix.github.io/father-son-rc/#build-8-4) |
+|---|---|---|
+| ![起步](views/guide-start.png) | ![五块试拼](views/guide-tail.png) | ![木座试件](views/guide-seat.png) |
+
+- 从首页点「跟着做」。每步有目标、材料、操作、图和验收条件。点「细节图」直达本步零件。点图中可选裁件或下方的安装按钮看特写，再点顶部「回 1.1」等按钮返回。图中轮廓用于认件，不能按屏幕尺寸裁板。
+- 「目录」可展开任意一章。「预览下步」只看图，不标记完成。实际核对通过后点「完成并继续」。带「核对条件」的步骤先确认试件或实测结果。位置与胶种以通过试验的实物为准。
+- 跟做和原有[清单](https://nju-felix.github.io/father-son-rc/#steps)共用勾选记录。点「记录实测值或问题」可逐步记数据。记录只保存在当前浏览器，换设备、无痕浏览或清除站点数据后可能无法恢复。单独保留测量原件和照片。
+- [11 章 55 步全文](steps.md)与既有纸质清单编号一致。55 步估计动手 18 小时 40 分钟，未含固化、等待和返工。试胶已覆盖的相同试片可直接复核。先在 4.1–4.5 做无桨、断电整机干摆，到第 5 章才给飞机上胶。最后停在地面检查。
+
+| 章节入口 | 本章做完后应该看到 | 约需 |
+|---|---|---:|
+| [01 清点与定位](https://nju-felix.github.io/father-son-rc/#build-1-1) | 17 件有编号、主翼有基准，后缘能摆齐 | 65 分 |
+| [02 椴木与碳杆](https://nju-felix.github.io/father-son-rc/#build-2-1) | 主要木件和两套托台备好，4 根杆按接头修好 | 145 分 |
+| [03 材料试件](https://nju-felix.github.io/father-son-rc/#build-3-1) | 核对原 PP 试胶，补齐木、杆、铰链和磁铁试件 | 105 分 |
+| [04 断电干摆](https://nju-felix.github.io/father-son-rc/#build-4-1) | 前座、假电池、接头、报警器和舵机线不互相挤压 | 100 分 |
+| [05 后缘与碳杆](https://nju-felix.github.io/father-son-rc/#build-5-1) | 固定后缘贴平，翼底斜杆和盖片贴实，双横杆对正 | 110 分 |
+| [06 腹脊与滑靴](https://nju-felix.github.io/father-son-rc/#build-6-1) | 腹脊竖直，滑靴接地平整 | 80 分 |
+| [07 机头与机舱](https://nju-felix.github.io/father-son-rc/#build-7-1) | 前座和托板固定，两道绑带独立承力，舱口敞开 | 100 分 |
+| [08 操纵面与木座](https://nju-felix.github.io/father-son-rc/#build-8-1) | 舵面活动自如，舵机能拆装，连杆预留长度 | 120 分 |
+| [09 电装与回中](https://nju-felix.github.io/father-son-rc/#build-9-1) | 无桨接线和回中完成，四向舵向正确 | 110 分 |
+| [10 舱盖与换电](https://nju-felix.github.io/father-son-rc/#build-10-1) | 铰链、托台牢靠，舱内能拔头换电 | 100 分 |
+| [11 地面检查](https://nju-felix.github.io/father-son-rc/#build-11-1) | 实称、重心、纸盘净空、遥控检查结果已记录 | 85 分 |
+
 **[R6 低电量报警器 · 可旋转试装图](https://nju-felix.github.io/father-son-rc/#alarm)**　[做托架](https://nju-felix.github.io/father-son-rc/#alarm-tray) · [固定在左壁](https://nju-felix.github.io/father-son-rc/#alarm-wall) · [平衡线](https://nju-felix.github.io/father-son-rc/#alarm-lead) · [辨认插头](https://nju-felix.github.io/father-son-rc/#alarm-plug) · [电池最后、合盖看净空](https://nju-felix.github.io/father-son-rc/#alarm-gap-aft-159-join-0-33)
 
 **[R5 整机编号与分解图](https://nju-felix.github.io/father-son-rc/#map)**　[只看木件](https://nju-felix.github.io/father-son-rc/#map-wood) · [01 电机](https://nju-felix.github.io/father-son-rc/#part-01) · [02 左舵机木座](https://nju-felix.github.io/father-son-rc/#part-02) · [03 右舵机木座](https://nju-felix.github.io/father-son-rc/#part-03) · [螺钉透视](https://nju-felix.github.io/father-son-rc/#part-02-depth) · [前座过线口](https://nju-felix.github.io/father-son-rc/#part-02-port)
@@ -183,6 +214,7 @@ node check_animation.mjs
 python3 screens.py
 node build.mjs
 python3 check_stations.py
+python3 check_guided.py
 python3 steps_pdf.py
 python3 guide.py
 python3 ../review/verify.py
@@ -193,6 +225,8 @@ python3 ../review/build.py
 plugs.js 在网页中单独绘制可插拔的三芯线、接收机端面、备用分叉线和拉杆快调器。端面视图和按键动画只在网页内提供。整机 GLB 原有三组相邻的 PWM 插接位和五条线束，通道及可选接头位置写入 extras.dd01.wiring。未把延长线假定为必装件。
 
 alarm-spec.js 给网页、GLB 和 check_alarm.py 提供同一套几何。build.mjs 将报警器、托板、背板和平衡线加入 GLB，默认电池 X137。网页另可调位、开盖、模拟走线和展开托架。
+
+guide-data.js 以相同编号补充每步目标、默认视角及相关零件。guide-plates.js 读取 plan.json 的 F1 裁件轮廓。check_guided.py 用独立浏览器环境检查 55 步、零件详情和勾选恢复，默认启动临时本地 HTTP 服务。
 
 steps.js 是手机清单、steps.md 和打印清单的共同来源。build.mjs 构建网页和文字目录，并核对工序链接覆盖所有接头。steps_pdf.py 用 ReportLab 生成二维码，按同一数据排版并检查每章页数与链接。
 
