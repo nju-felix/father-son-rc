@@ -2,6 +2,8 @@
 
 ## 在新对话中从这里继续
 
+**[R5 低压报警器试摆](log.md#v04-r5-alarm)**　用户已有报警器。先量带插头的外形、重量与线长。电池后方左壁上层是候选位置，[假块尺寸与调重行程见图](../v0.4/views/alarm-fit.svg)。先不切板，未定安装位置，未计入整机重量。
+
 **2026-12-28 · [R5 整机编号与可调木座](log.md#v04-r5)**　[90 项整机索引](https://nju-felix.github.io/father-son-rc/#map) · [19 处木件](https://nju-felix.github.io/father-son-rc/#map-wood) · [螺钉透视](https://nju-felix.github.io/father-son-rc/#part-02-depth) · [线口](https://nju-felix.github.io/father-son-rc/#part-02-port)。仍为板件已裁、未装。木座示例不可照抄下料。先实测两侧安装耳和插头，重新试摆 X334 一带线路，验证抗拔、增重和重心。
 
 **2026-12-28 · [R4 工作台图解](log.md#v04-r4-bench)**　[先设飞翼混控](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#mix) · [木件分布](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#map)。已定尺寸的木件共 23 件，舵机木座另按实物量。回中、舵向和装机强度尚未验证。

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 942" width="1120" height="942" lang="zh-CN">
+ <title>DD01 低压报警器固定位置试摆</title>
+ <desc>机头朝上。电池后方左舱壁试放一个包含接头、轻托片和固定带的 48 × 28 × 16 毫米假块。右图为从机尾朝前看的 X230 断面。仅供断电试摆。</desc>
+ <defs>
+  <style>
+   text{font:20px 'Noto Sans CJK SC',sans-serif;fill:#14384a}
+   .small{font-size:18px}.title{font-size:32px;font-weight:700}.h{font-size:23px;font-weight:700}
+   .teal{fill:#056960}.hot{fill:#a4470b}.light{fill:#fff}.mute{fill:#486779}
+   .wall{fill:#dcebeb;stroke:#527783;stroke-width:2}
+   .leader{stroke:#496b77;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+   .dim{stroke:#456c75;stroke-width:1.5;fill:none}
+   .probe{fill:#ffe7c0;stroke:#ad5113;stroke-width:2.5}
+  </style>
+ </defs>
+ <rect width="1120" height="942" fill="#f1f6f6"/>
+ <rect width="1120" height="99" fill="#10374a"/>
+ <text x="34" y="44" class="light title">低压报警器放哪里？</text>
+ <text x="34" y="78" class="light">DD01 纸燕 840　/　v0.4 R5　　单位 mm　　位置试算，勿按图下料</text>
+ <rect x="862" y="25" width="225" height="48" rx="7" fill="#ffe8be"/>
+ <text x="974" y="57" class="hot h" text-anchor="middle">先断电试摆</text>
+ <rect x="24" y="119" width="526" height="690" rx="12" fill="white"/>
+ <text x="45" y="159" class="h">01　打开舱盖，从上往下看</text>
+ <text x="45" y="191" class="small mute">机头朝上 · X 从主翼前端中心向后量</text>
+ <!-- Plan uses x = 214 + 3.2Y and y = 232 + 3.2(X-84). -->
+ <g transform="translate(214 232) scale(3.2) translate(0 -84)" stroke-width=".55">
+  <path d="M-29 82V253H29V82" fill="#f3f9f9"/>
+  <path d="M-29 82V253H-24V82M29 82V253H24V82" fill="#dcebeb" stroke="#527783"/>
+  <rect x="-19" y="84" width="38" height="136" fill="#f3dfba" stroke="#a38e6c"/>
+  <rect x="-17.5" y="84" width="35" height="106" rx="2" fill="#19485e"/>
+  <path d="M-20 115H20V125H-20ZM-20 161H20V171H-20Z" fill="#6e9ba9"/>
+  <rect x="-13.5" y="246" width="27" height="7" fill="#1c8381"/>
+  <path d="M-12 246V239H12V246" fill="#587988"/>
+  <path d="M-22 176V212L-19 217L-9 218L-2 222L3 226V246" fill="none" stroke="#ab6419" stroke-width="1.6"/>
+  <path d="M-19 253V232L-14 222L-9 220L5 223L6 226V246 M19 253V232L14 222L9 220L10 223L9 226V246" fill="none" stroke="#3584c3" stroke-width="1.5"/>
+  <rect x="10" y="220" width="14" height="20" fill="#dbc4a5" stroke="#88612e"/>
+  <circle cx="17" cy="230" r="5" fill="#536773" stroke="#fff"/>
+  <rect x="-24" y="196" width="28" height="48" fill="#ffe7c0" stroke="#ad5113" stroke-width=".9"/>
+  <path d="M-24 215H4V244H-24Z" fill="#c7eee1" stroke="#087b6c" stroke-dasharray="2,1"/>
+  <path d="M-34 230H34" stroke="#365b6b" fill="none" stroke-dasharray="2,1"/>
+ </g>
+ <text x="214" y="222" class="teal small" text-anchor="middle">↑ 机头</text>
+ <text x="214" y="391" class="light h" text-anchor="middle">电池</text>
+ <text x="214" y="421" class="light" text-anchor="middle">X137</text>
+ <text x="214" y="455" class="light small" text-anchor="middle">106 × 35</text>
+ <text x="40" y="240" class="small mute">X84</text><path class="dim" d="M84 232H154"/>
+ <text x="40" y="577" class="small mute">X190</text><path class="dim" d="M93 571H154"/>
+ <text x="40" y="610" class="small hot">X196</text><path class="dim" d="M93 604H105L114 590H135"/>
+ <text x="40" y="659" class="small teal">X215</text><path class="dim" d="M93 651H137"/>
+ <text x="40" y="701" class="small mute">X230</text>
+ <text x="40" y="750" class="small hot">X244</text><path class="dim" d="M93 744H138"/>
+ <text x="328" y="273" class="h teal">先找左舱壁</text>
+ <text x="328" y="308">沿固定壁的上段</text>
+ <text x="328" y="338">试放可拆轻托片</text>
+ <text x="328" y="368">不往盖子上挂线</text>
+ <text x="328" y="450" class="h hot">橙框含绿区</text>
+ <text x="328" y="484">长 48，宽 28</text>
+ <text x="328" y="514">距电池后端 6</text>
+ <path class="leader" d="M188 615H287L321 534"/>
+ <circle cx="188" cy="615" r="4" fill="#ad5113"/>
+ <text x="328" y="580" class="teal">绿框内长 29</text><text x="328" y="610" class="teal small">保留电池全行程</text>
+ <path class="leader" d="M197 671H289L321 622"/>
+ <circle cx="197" cy="671" r="4" fill="#087b6c"/>
+ <path class="leader" d="M272 699H319"/><text x="328" y="706" class="small">右后磁铁托台</text>
+ <path class="leader" d="M261 763H319"/><text x="328" y="770" class="small">接收机前端</text>
+ <rect x="565" y="119" width="531" height="690" rx="12" fill="white"/>
+ <text x="587" y="159" class="h">02　沿 X230 从机尾往前看</text>
+ <text x="587" y="191" class="small mute">左侧铰链，右侧磁铁。托片底距翼面 23.5。</text>
+ <!-- Section uses x = 825 + 6Y and y = 591 - 6Z. -->
+ <g transform="translate(825 591) scale(6 -6)" stroke-width=".33">
+  <rect x="-38" y="-2.5" width="76" height="5" fill="#e6f1f0" stroke="#527783"/>
+  <path d="M-29 2.5H-24V45.5H-29Z M29 2.5H24V45.5H29Z" fill="#dcebeb" stroke="#527783"/>
+  <rect x="-29" y="45.5" width="58" height="5" fill="#e3f1f0" stroke="#527783"/>
+  <circle cx="-30.2" cy="51.7" r="1.3" fill="#647584"/>
+  <path d="M10 40.8H24V23.8H21V37.8H10Z" fill="#e1bd86" stroke="#81623d"/>
+  <rect x="12" y="40.8" width="10" height="4.7" fill="#586d79"/>
+  <rect x="-24" y="26" width="28" height="16" fill="#ffe7c0" stroke="#a4470b"/>
+  <path d="M-24 42V26H4" stroke="#9e510f" stroke-width=".8" fill="none"/>
+  <circle cx="-18" cy="19.4" r="1" fill="#3584c3"/><circle cx="18" cy="19.4" r="1" fill="#3584c3"/>
+  <circle cx="3" cy="10" r="1" fill="#ab6419"/>
+ </g>
+ <text x="581" y="248" class="small">合页</text><path class="leader" d="M614 255L643 278"/>
+ <text x="827" y="310" class="small teal" text-anchor="middle">侧翻舱盖</text>
+ <text x="760" y="397" class="hot h" text-anchor="middle">报警器试放区</text>
+ <text x="760" y="424" class="hot small" text-anchor="middle">总高 16</text>
+ <path class="leader" d="M784 328H862L899 262"/>
+ <text x="841" y="243" class="small teal">上方余 3.5</text>
+ <path class="leader" d="M962 335L1011 303"/><text x="999" y="289" class="small">磁铁</text>
+ <text x="993" y="387" class="small">后托台</text><path class="leader" d="M964 361L988 376"/>
+ <text x="823" y="508" text-anchor="middle" class="small mute">下层留给舵机线和电调线</text>
+ <text x="825" y="598" text-anchor="middle" class="small teal">主翼</text>
+ <path class="dim" d="M681 622V640M969 622V640M681 630H969"/>
+ <rect x="751" y="615" width="147" height="31" fill="white"/><text x="825" y="638" text-anchor="middle">舱内净宽 48</text>
+ <text x="591" y="692" class="h">假块要把这些都算进去</text>
+ <text x="591" y="730">报警器、插上的平衡头、固定带和托片。</text>
+ <text x="591" y="767">另给导线留缓弯，蜂鸣孔朝上，不能封住。</text>
+ <rect x="24" y="824" width="1072" height="97" rx="10" fill="#11394a"/>
+ <text x="48" y="864" class="light h">先合盖，再试换电池。压线、碰电芯、听不清报警声就换位置。</text>
+ <text x="48" y="898" class="light">图中为模型净空试算。未实测报警器、线长和固定强度，不据此开孔或缩减调重行程。</text>
+</svg>
