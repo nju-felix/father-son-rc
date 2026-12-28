@@ -12,7 +12,7 @@ function replace(name,body){
  assert(page.includes(start)&&page.includes(end))
  page=page.slice(0,page.indexOf(start)+start.length)+'\n'+body.join('\n')+'\n'+page.slice(page.indexOf(end))
 }
-const lines=['### 模型路径与固定点','','下表按电池中心 X137 计算。各点表示线束中心，点坐标可放大。折线长度含穿板段，主电源含 XT60 内部 30 mm 占位。未计实际弯折、插拔或检修余量，不能据此裁线。','','| 查看线路 | 约长 mm | 过板 | 固定点 |','|---|---:|---|---|']
+const lines=['### 模型路径与固定点','','**采用 R5 舵机座试件时**，原线第四固定点 X334 和出线末段附近有前脚。先试摆 6 宽线口、护套弯曲和上横杆净空，再重新定位胶带。下表保留 R4 标称线路。','','下表按电池中心 X137 计算。各点表示线束中心，点坐标可放大。折线长度含穿板段，主电源含 XT60 内部 30 mm 占位。未计实际弯折、插拔或检修余量，不能据此裁线。','','| 查看线路 | 约长 mm | 过板 | 固定点 |','|---|---:|---|---|']
 for(const r of routes()){
  const length=r.pts.slice(1).reduce((n,p,i)=>n+Math.hypot(...p.map((v,j)=>v-r.pts[i][j])),0)
  const port=r.port?link(r.id+'-0',r.wall+' '+xyz(r.port)):'舱内'
@@ -37,6 +37,7 @@ const guide=['# DD01 v0.4 R3 · 粘贴与装配特写','',
  '从已裁好的 PP 件开始。点接头名称进入手机 3D。「分开看」显示相贴的两件，「合拢」看对位，「看贴带」显示胶带走向，「翻面」看另一面，「定位」回到整机看位置。编号供检索，装配先后按制作步骤。','',
  '| [分开看 T0](https://nju-felix.github.io/father-son-rc/#bond-T0) | [跨缝补强](https://nju-felix.github.io/father-son-rc/#bond-T0-tape) | [舵面铰链](https://nju-felix.github.io/father-son-rc/#bond-EL) | [后盖片](https://nju-felix.github.io/father-son-rc/#bond-QL) |',
  '|---|---|---|---|','| ![胶接](views/bond-T0.png) | ![贴带](views/bond-tape.png) | ![铰链](views/bond-EL.png) | ![木片和碳杆](views/bond-QL.png) |','',
+ '**R5 木座试件**　[02 左](https://nju-felix.github.io/father-son-rc/#part-02) · [03 右](https://nju-felix.github.io/father-son-rc/#part-03)。叠片用环氧 AB 胶，脚底对主翼用试验通过的泡沫胶，机壳、耳片、摆臂免胶。各段尺寸按实物复核。','',
  '**注意**　[BF、BR 已升级为 20×14 竖背板＋双 10×10 三角撑加强托台（贴壁 328 mm²）](../docs/log.md#v04-r3)。舵机木座、绑带锚点、紧固件和过线口仍需按实物复核。尺寸用 mm。','',
  ...rules.map((s,i)=>(i+1)+'. '+s),'','[采购原始记录](https://github.com/nju-felix/father-son-rc/blob/main/planning/Su-27-Twin-90cm-purchases.md) · [装舱与走线](assembly.md) · [F1 图纸及手册](print/README.md)','','## 目录','']
 for(const [i,title] of families.entries()){

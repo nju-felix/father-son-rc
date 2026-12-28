@@ -6,6 +6,10 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**[R5 整机编号与分解图](https://nju-felix.github.io/father-son-rc/#map)**　[只看木件](https://nju-felix.github.io/father-son-rc/#map-wood) · [01 电机](https://nju-felix.github.io/father-son-rc/#part-01) · [02 左舵机木座](https://nju-felix.github.io/father-son-rc/#part-02) · [03 右舵机木座](https://nju-felix.github.io/father-son-rc/#part-03) · [螺钉透视](https://nju-felix.github.io/father-son-rc/#part-02-depth) · [前座过线口](https://nju-felix.github.io/father-son-rc/#part-02-port)
+
+点中文编号就能分解，按「回整机」回到之前的角度。两套舵机木座是可调试件，暂缓正式下料。先看[量法、固定顺序与过线检查](v0.4/README.md#seat-r5)。
+
 **[舵机回中和混控图解](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#pilot)** · [点选翼顶和翼底木件](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#map) · [A4 图解 11 页](v0.4/bench/DD01-v04-bench.pdf) · [舵机木座量法](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#seat)
 
 **[R4 接线图与实测表](v0.4/wiring.md)**　[直延长线对插](https://nju-felix.github.io/father-son-rc/#plug-extension) · [接收机针脚](https://nju-felix.github.io/father-son-rc/#plug-rx) · [分叉线辨认](https://nju-felix.github.io/father-son-rc/#plug-spare) · [钢丝快调](https://nju-felix.github.io/father-son-rc/#plug-link)

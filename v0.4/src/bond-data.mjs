@@ -1,5 +1,6 @@
 // Carry the same instructions in GLB extras. No change to meshes or animation buffers.
 import fs from 'node:fs'
+import {stations,byId} from './station-list.js'
 import {bonds,materials,forPart,primary,rules,applyNote,adhesive} from './bonds.js'
 import {parts,channels,routes} from './details.js'
 import assert from 'node:assert/strict'
@@ -7,6 +8,7 @@ const site='https://nju-felix.github.io/father-son-rc/#bond-'
 export function installBondData(file){
  const old=fs.readFileSync(file)
  const end=20+old.readUInt32LE(12),root=JSON.parse(old.subarray(20,end))
+ const link=num=>site.replace('#bond-','#part-')+num
  const ids=new Set()
  for(const b of bonds){
   assert(!ids.has(b.id)&&materials[b.kind]&&b.how&&b.tape&&b.check)
@@ -20,10 +22,13 @@ export function installBondData(file){
   nodes.add(n.name)
   const contacts=forPart(n.name).map(b=>b.id)
   assert(contacts.length,n.name)
-  n.extras={...n.extras,dd01Contacts:contacts,dd01Link:site+contacts[0]}
+  n.extras={...n.extras,dd01Contacts:contacts,dd01Link:site+contacts[0],dd01Number:byId[n.name].num,dd01Install:link(byId[n.name].num)}
  }
  assert.equal(nodes.size,Object.keys(parts).length)
- root.extras={...root.extras,dd01:{wiring:{
+ root.extras={...root.extras,dd01:{
+  numberIndex:stations.map(({num,id,title,joint,wood,list})=>({num,id,title,wood,joint,contacts:list.map(b=>b.id),link:link(num)})),
+  seatPrototype:'02、03 为在线及离线 HTML 的可调安装试件，未计入 GLB 占位实体、质量与重心。按实物复量，并调整 X334 附近出线。',
+  wiring:{
   channels, order:'S / + / −，按实物丝印核对。拆桨，断电插拔。颜色仅举例，左右由本机混控确定。',
   leads:routes().map(({id,ends,fix,joinAt})=>({id,ends,fix,joinAt})),
   extension:'舵机三孔 → 30 cm 直延长线带针端，另一端三孔 → 同侧独立 PWM 通道。原线够长直插，不接 Y 线或 XT60 并联线。',

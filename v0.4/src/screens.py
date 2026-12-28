@@ -152,7 +152,7 @@ def shoot():
     shot('bond-EL')
     p.select_option('#bondSelect','QL')
     shot('bond-QL')
-    for key,count in [('foam',43),('ab',15),('hardware',7),('tape',15),('all',67)]:
+    for key,count in [('foam',43),('ab',17),('hardware',7),('tape',15),('all',67)]:
         p.locator(f'[data-supply="{key}"]').click()
         assert p.locator('#bondSelect option').count()==count
         click('nextBond')

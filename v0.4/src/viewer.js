@@ -1,3 +1,6 @@
+import {numberList,resolveStation,representative,jointFor} from './stations.js'
+import {byId} from './station-list.js'
+import {buildSeat,seatLabels,seatControls,seatAim,seatState} from './seat.js'
 import {showPlug} from './plugs.js'
 import {lessons} from './steps.js'
 import {initSteps,stepsRoute} from './checklist.js'
@@ -104,7 +107,10 @@ function init(gltf){
   }
   const hits=picker.intersectObjects(meshes.filter(m=>m.visible&&!m.userData.p.paint),false)
   const hit=hits.find(h=>h.object.material.opacity>.35)||hits[0]
-  if(hit)inspect(hit.object.name,false);else if(!wireMode)clearPart()
+  const foot=seatSample?.visible&&mapShown()&&picker.intersectObjects(seatSample.children,true).find(h=>h.object.isMesh)
+  if(foot&&(!hit||foot.distance<hit.distance))openStation(foot.object.parent.name)
+  else if(hit&&mapShown())openStation(hit.object.name)
+  else if(hit)inspect(hit.object.name,false);else if(!wireMode)clearPart()
  })
  new ResizeObserver(resize).observe(stage)
  restoreRoute()
@@ -123,6 +129,7 @@ function draw(){
  frame=requestAnimationFrame(()=>{
   frame=0
   shadow.visible=!bondNow&&camera.position.y>80&&index!==1&&index!==2
+  if(seatSample)seatSample.visible=mapShown()&&!state.explode&&!state.mark
   renderer.render(scene,camera)
   renderLeaders()
  })
@@ -219,6 +226,8 @@ function refresh(){
  draw()
 }
 $('reset').onclick=()=>{
+ savedMap=null
+ if(numberList.filter)numberList.filter()
  $('magMass').checked=true;resetStacks();$('bat').value=s.bat
  for(const k of ['tail','pitch','elev','roll'])$(k).value=0
  switchTab('inspect');$('query').value='';catalog();labels=true;$('labels').classList.add('on');view(0);refresh()
@@ -277,6 +286,42 @@ function pos(k){
  const m=dict[k], p=m.geometry.boundingBox.getCenter(new T.Vector3())
  return m.localToWorld(p)
 }
+let savedMap=null,seatSample
+function mapShown(){
+ return !selected&&!bondNow&&tabNow==='inspect'&&index<=4
+}
+function enableNumbers(){
+ if(!mapShown()){switchTab('inspect');view(0)}
+ labels=true;$('labels').classList.add('on')
+}
+function openStation(id,joint,pose){
+ const item=resolveStation(id)
+ if(!item)return
+ if(mapShown())savedMap={index,camera:camera.position.clone(),target:orbit.target.clone(),zoom:camera.zoom,
+  state:{...state},angle:lidAngle,group:$('numberGroup').value,query:$('numberSearch').value,start:numberList.start}
+ if(document.body.classList.contains('large'))$('fit').click()
+ numberList.focusRow(item)
+ showBond(jointFor(item,joint).id,pose||"apart",false,item)
+}
+function homeStation(){
+ if(document.body.classList.contains('large'))$('fit').click()
+ const old=savedMap
+ switchTab('inspect')
+ view(old?.index||0)
+ if(old){
+  orbit.target.copy(old.target);camera.position.copy(old.camera);camera.zoom=old.zoom
+  Object.assign(state,old.state);lidAngle=old.angle
+  $('numberGroup').value=old.group;$('numberSearch').value=old.query
+  numberList.update(old.start,false)
+  orbit.update();resize()
+ }
+ savedMap=null
+ enableNumbers()
+ refresh();details()
+ $('numberIndex').hidden=false
+ numberList.align()
+ $('panel').scrollTop=0
+}
 function switchTab(t){
  tabNow=t
  for(const b of document.querySelectorAll('[data-tab]')){
@@ -301,6 +346,7 @@ function bondLinks(k){
  return '<div class="jointLinks"><b>粘贴与装配特写</b>'+bondButtons(list)+'</div>'
 }
 function details(){
+ $('numberIndex').hidden=!mapShown()
  const el=$('detail')
  for(const b of $('catalog').querySelectorAll('[data-part]'))b.classList.toggle('active',b.dataset.part===selected?.name)
  if(!selected){
@@ -318,6 +364,7 @@ function details(){
  const connections=routes().filter(r=>[r.from,r.to,r.wall,r.via].includes(k)||k==='can'&&r.id==='phase')
  el.innerHTML='<div class="title"><h2><span>'+k+'</span>'+p.title+'</h2><button id="backTo">整机</button></div>'+
   '<div class="size">'+(p.size||bits(dims)).replace(' 占位','')+' <span class="unit">mm · '+p.material+(p.size?.endsWith('占位')&&!p.material.includes('占位')?' · 占位':'')+'</span></div>'+
+  '<div class="numQuick"><button data-station-id="'+k+'">'+byId[k].num+' 安装分解与用胶 ›</button></div>'+
   '<div class="pair"><button id="focus" class="'+(focusOn?'on':'')+'">'+(focusOn?'全局位置':'局部放大')+'</button><button id="only" class="'+(solo?'on':'')+'">'+(solo?'显示周边':'单独看')+'</button><button id="find">目录</button></div>'+
   '<div class="coords">'+bounds.map(([a,b],i)=>'<div><b>'+['X 向后','Y 向右','Z 向上'][i]+'</b><span>'+num(a)+' 至 '+num(b)+'</span><small>中心 '+num(c[i])+'</small></div>').join('')+'</div>'+
   '<div class="unit">合盖外框 · mm　机头 X0 / 中线 Y0 / 翼中面 Z0</div>'+
@@ -527,10 +574,23 @@ function initAtlas(){
  wires=new T.Group();craft.add(wires)
  $('query').oninput=catalog;catalog()
  initBonds()
+ // Keep the educational mock-ups separate from the mass model and the GLB.
+ seatSample=new T.Group();craft.add(seatSample)
+ for(const side of ['L','R']){
+  const sample=new T.Group();sample.name='seat'+side
+  buildSeat(sample,{id:'servo'+side},false,true)
+  seatSample.add(sample)
+ }
+ $('overlay').addEventListener('click',e=>{
+  const id=e.target.closest('[data-install]')?.dataset.install
+  if(id)openStation(id)
+ })
+ numberList.init(openStation,homeStation,enableNumbers,draw)
  initAssembly()
  $('panel').addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
+  if(b.dataset.stationId)return
   if(b.dataset.scene)restoreRoute(b.dataset.scene)
   else if(b.dataset.bond)showBond(b.dataset.bond)
   else if(b.dataset.jump==='hatch'){
@@ -576,6 +636,23 @@ function restoreRoute(override){
  if(hash.startsWith('steps'))view(0)
  if($('plugs').open&&!hash.startsWith('plug-'))$('plugs').close()
  if(stepsRoute(hash))return
+ const [mode,stationNo,joint,poseKey,step]=hash.split('-')
+ if(mode==='part'&&resolveStation(stationNo)){
+  openStation(stationNo,joint,poseKey)
+  if(bondNow?.seat){
+   const tab=[...$('seatControls').querySelectorAll('[data-seat-step]')].find(t=>t.dataset.seatStep===(step||joint))
+   if(tab){tab.click();if(poseKey)setPose(poseKey)}
+   const cut=[...$('seatControls').querySelectorAll('[data-cut]')].find(t=>t.dataset.cut===(step||joint))
+   if(cut){cut.click();if(poseKey)setPose(poseKey)}
+  }
+  return
+ }
+ if(mode==='map'){
+  savedMap=null;homeStation()
+  numberList.filter(stationNo==='wood'?'wood':'all')
+  if(/^\d+$/.test(joint))numberList.update(4*Math.max(0,+joint-1))
+  return
+ }
  if(/^plug-(extension|rx[123]?|spare|link)$/.test(hash)){
   haltMotion();showPlug(hash.slice(5),restoreRoute);return
  }
@@ -596,7 +673,7 @@ function restoreRoute(override){
 }
 let toastTimer
 $('share').onclick=async()=>{
- const hash=bondNow?'bond-'+bondNow.id+'-'+bondPose:tabNow==='hatch'?'hatch-'+station+'-'+Math.round(lidAngle):tabNow==='mounts'?'mounts':wireMode?wireId?wireId+(spot>=0?'-'+spot:''):'wires':selected?.name||''
+ const hash=bondNow?'part-'+numberList.focus.num+'-'+bondNow.id+'-'+bondPose+(bondNow.seat?'-'+(seatState.cut||seatState.stage):''):mapShown()&&['all','wood'].includes($('numberGroup').value)&&!$('numberSearch').value?'map-'+$('numberGroup').value+'-'+(1+numberList.start/4):tabNow==='hatch'?'hatch-'+station+'-'+Math.round(lidAngle):tabNow==='mounts'?'mounts':wireMode?wireId?wireId+(spot>=0?'-'+spot:''):'wires':selected?.name||''
  const href=location.href.split('#')[0]+(hash?'#'+hash:'')
  const web=/^https?:/.test(location.protocol)
  try{
@@ -629,6 +706,8 @@ const callouts=[
 const short={XT60:'插头',HFp:'前合页',HRp:'后合页',BF:'前托台',BR:'后托台',HF:'上叶',HR:'上叶',HFb:'下叶',HRb:'下叶',MF:'盖磁铁',MR:'盖磁铁',MFb:'台磁铁',MRb:'台磁铁',can:'电机',PROP:'前桨',P0:'前座',servoL:'左舵机',servoR:'右舵机',ER:'右舵面',EL:'左舵面',H:'舱盖',B0:'腹脊',BAT:'电池',RX:'接收机',ESC:'电调',FL:'左翼尖',FR:'右翼尖',K:'折片',D1:'滑靴'}
 let prevTags='', compareId=''
 function renderLeaders(){
+ const map=mapShown()
+ $('numberIndex').hidden=!map
  const W=stage.clientWidth,H=stage.clientHeight,small=W<650,tiny=H<400
  const svg=$('overlay'), layer=$('tags')
  if(!labels&&!bondNow){svg.innerHTML='';layer.innerHTML='';prevTags='';return}
@@ -638,21 +717,29 @@ function renderLeaders(){
  const activeRoute=wireMode&&routes(+$('bat').value).find(r=>r.id===wireId)
  let ids=activeRoute?[activeRoute.from,activeRoute.to,...(activeRoute.via?[activeRoute.via]:[])]:selected?[selected.name,compareId].filter(Boolean):
     (tabNow==='hatch'&&station!=='all'?station[0]==='H'?[station,station+'b']:[station,station+'b','B'+station[1]]:lidAngle>25&&index===0?['can','BAT','RX','FL','FR','ER']:callouts[index])
+ if(map)ids=numberList.page.map(p=>p.id)
  if(wireMode&&spot>=0)ids=[]
  if(small||tiny)ids=ids.slice(0,4)
- const items=ids.filter(k=>dict[k]?.visible).map((k,i)=>{
-   const anchor=activeRoute&&i<2?craft.localToWorld(v3(...(i===0?activeRoute.pts[0]:activeRoute.pts[activeRoute.pts.length-1]))):pos(k)
+ const items=ids.filter(k=>dict[byId[k]?.anchor||k]?.visible||(map&&k.startsWith('link'))).map((k,i)=>{
+   const anchor=activeRoute&&i<2?craft.localToWorld(v3(...(i===0?activeRoute.pts[0]:activeRoute.pts[activeRoute.pts.length-1]))):pos(byId[k]?.anchor||k)
+   if(seatSample?.visible&&k.startsWith('seat'))anchor.x-=16
    const [x,y]=project(anchor)
    return {k,x,y}
  }).filter(a=>a.x>=0&&a.x<=W&&a.y>0&&a.y<=H)
- const idsKey=items.map(a=>a.k).join('/')+'-'+!!selected+'-'+wireId
+ const idsKey=(map?'map:':'')+items.map(a=>a.k).join('/')+'-'+!!selected+'-'+wireId
  if(prevTags!==idsKey){
   layer.replaceChildren()
   for(const {k} of items){
    const b=document.createElement('button')
-   b.className=selected?'active':''
-   b.innerHTML='<em>'+k+'</em>'+(selected?parts[k].title:short[k]||parts[k].title)
-   b.onclick=()=>{if(document.body.classList.contains('large'))$('fit').click();inspect(k)}
+   const station=byId[k]
+   b.className=selected?'active':map?'pinNumber'+(station.wood?' wood':''):''
+   b.innerHTML='<em>'+k+'</em>'+(selected?parts[k].title:short[k]||station.title)
+   if(!selected&&station){
+    b.innerHTML='<em>'+station.num+'</em><span>'+station.short+'</span>'
+    b.dataset.number=station.num
+    b.title=station.title+' · 安装与用胶'
+    b.onclick=()=>openStation(k)
+   }else b.onclick=()=>{if(document.body.classList.contains('large'))$('fit').click();inspect(k)}
    layer.append(b)
   }
   prevTags=idsKey
@@ -700,7 +787,7 @@ function renderLeaders(){
    const y0=isTop?topY:bottomY
    button.style.left=left+'px';button.style.top=y0+'px'
    const end=[left+w/2,y0+(isTop?h:0)]
-   const col=k===compareId?'#087c83':selected?'#c64c19':activeRoute?.color||'#116d73'
+   const col=map&&byId[k].wood?'#9a5a16':k===compareId?'#087c83':selected?'#c64c19':activeRoute?.color||'#116d73'
    html+=line([[x,y],[x+(end[0]-x)*.56,end[1]+(isTop?9:-9)],end],col,1.2,'opacity=".8"')
    html+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+col+'" stroke="#fff" stroke-width="1.7"/>'
   })
@@ -865,7 +952,8 @@ function zoomSpot(i){
   else frameArea([83,0,30],[.12,1,.58],46)
  }else frameArea(item.point,eye,onWing?18:route.id==='phase'?32:42)
  for(const button of $('spots').children)button.classList.toggle('on',+button.dataset.spot===i)
- $('spotRead').textContent=item.label+'　'+pointText(item.point)+' mm'
+ $('spotRead').textContent=item.label+'　'+pointText(item.point)+' mm'+
+  (route.cross&&item.point[0]===334?'　木座试件前脚靠近此处。先穿线，重排末段和固定点，勿照旧贴死。':'')
 }
 function wireMarkers(project,w,h){
  let html=''
@@ -912,7 +1000,7 @@ function bondButtons(list){
 let supply='all',shown=bonds
 function changeSupply(key){
  supply=key
- shown=bonds.filter(b=>key==='all'||(key==='tape'?tapeArea(b):adhesive(b)===key))
+ shown=bonds.filter(b=>key==='all'||(key==='ab'&&b.seat)||(key==='tape'?tapeArea(b):adhesive(b)===key))
  $('supplyPick').innerHTML=Object.entries({all:'全部',...names}).map(([k,v])=>
   '<button data-supply="'+k+'" aria-pressed="'+(supply===k)+'">'+v+'</button>').join('')
  $('bondSelect').innerHTML=families.map((name,g)=>{
@@ -943,10 +1031,20 @@ function initBonds(){
  for(const b of document.querySelectorAll('[data-pose]'))b.onclick=()=>setPose(b.dataset.pose)
  $('flipBond').onclick=()=>{flipped=!flipped;aimBond()}
 }
-function showBond(id,pose,filtered=false){
+function showBond(id,pose,filtered=false,choice=null){
  view(11,true)
  switchTab('bonding')
  const b=bondNow=bonds.find(b=>b.id===id)||bonds[0]
+ const chosen=choice||representative(b)
+ numberList.focusRow(chosen)
+ $('partInfo').innerHTML=numberList.info(chosen,b,k=>bits(ranges(k).map(([a,z])=>z-a)))
+ $('bonding').classList.toggle('numbered',!!choice)
+ $('seatControls').hidden=!b.seat
+ if(b.seat)seatControls($('seatControls'),b,step=>{
+  if(step==='join'){flipped=false;setPose('join')}
+  else if(step||bondPose==='locate')setPose('apart')
+  else setPose(bondPose)
+ })
  flipped=false
  stage.classList.add('bondScene')
  if(!filtered&&supply!=='all')changeSupply('all')
@@ -982,7 +1080,7 @@ function setPose(next){
   el.setAttribute('aria-pressed',el.dataset.pose===bondPose)
  }
  const tape=bondPose==='tape', locate=bondPose==='locate'
- const description=locate?'整机位置':tape?(b.group===0?'纤维胶带 · 上下两面':b.id==='RX'?'魔术贴':'纤维胶带'):b.seat?'只粘另制木座':b.glue.length||b.kit?names[adhesive(b)]:b.bands.length?'免液体胶':'机械固定'
+ const description=locate?'整机位置':b.seat&&bondPose==='join'&&seatState.cut?(seatState.cut==='depth'?'螺钉透视 · mm':'前座线口 · mm'):tape?(b.group===0?'纤维胶带 · 上下两面':b.id==='RX'?'魔术贴':'纤维胶带'):b.seat?'木座试件 · 免胶锁耳':b.glue.length||b.kit?names[adhesive(b)]:b.bands.length?'免液体胶':'机械固定'
  const shade=locate?'steel':tape?(b.id==='RX'?'steel':'teal'):b.seat||(!b.glue.length&&!b.kit)?'steel':adhesive(b)==='ab'?'violet':'amber'
  $('bondKey').innerHTML='<b class="'+shade+'">'+description+'</b><span>'+b.name+'</span>'
  refresh()
@@ -1055,19 +1153,49 @@ function shelfLabels(b,project,w,h){
   return '<g><path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="#215166" stroke-width="1.5"/><circle cx="'+x+'" cy="'+y+'" r="3" stroke="white" fill="#154054"/><rect x="'+(X-53)+'" y="'+(Y-12)+'" width="106" height="24" rx="5" fill="#11394d"/><text x="'+X+'" y="'+(Y+4)+'" font-size="12" text-anchor="middle" fill="white">'+p.name+'</text></g>'
  }).join('')
 }
+// Added offsets only illustrate assembly order. Never dismantle the motor.
+const motorGap={mount:12,can:24,head:34,hub:45,PROP:56,nut:69}
+function motorLabels(project,w,h){
+ const ids=['nut','PROP','hub','head','can','mount','P0']
+ const names=['桨帽','前桨','桨夹','端盖','电机','电机架','防火墙']
+ const spots=ids.map((id,i)=>({id,title:byId[id].num+' '+names[i],pt:project(pos(id))})).sort((a,b)=>a.pt[0]-b.pt[0])
+ return spots.map(({id,title,pt:[x,y]},i)=>{
+  if(x<0||x>w||y<0||y>h)return ''
+  const X=(i+1)/8*w
+  const Y=i%2===0?56:h-92
+  const fill=numberList.focus.id===id?'#a94b06':'#103447'
+  return '<g data-install="'+id+'"><path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="#15485b" stroke-width="1.1"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="'+fill+'" stroke="white"/><rect x="'+(X-36)+'" y="'+(Y-12)+'" width="72" height="24" rx="5" fill="'+fill+'"/><text x="'+X+'" y="'+(Y+4)+'" fill="white" text-anchor="middle" font-size="12">'+title+'</text></g>'
+ }).join('')
+}
 function poseParts(){
  const b=bondNow,apart=bondPose==='apart',locate=bondPose==='locate'
  const move=v3(...b.delta)
  clearPatches()
  for(const m of meshes){
+  m.material.emissive.setHex(0)
   const moving=b.lift.includes(m.name)
   const part=moving||b.base.includes(m.name)
   m.visible=locate||(!b.kit&&(part||!!b.context?.includes(m.name)))
-  if(apart&&moving)m.position.addScaledVector(move,.001)
+  if(apart&&moving){
+   if(b.id==='motor')m.position.x-=motorGap[m.name]*.001
+   else{
+    m.position.addScaledVector(move,.001)
+    // Separate the two straps from the pack, but leave each continuous loop intact.
+    if(m.name.startsWith('strap'))m.position.y+=.013
+    if(m.name.startsWith('link'))m.position.y+=.009
+    if(m.name.startsWith('padM'))m.position.y+=Math.sign(move.y)*.003
+   }
+  }
   if(m.visible&&!part&&!locate){m.material.transparent=true;m.material.opacity=.31;m.material.depthWrite=false}
   if(m.visible&&part&&locate)m.material.emissive.setHex(0x873a07)
+  if(!locate&&part&&m.name===numberList.focus.id&&m.name!=='A')m.material.emissive.setHex(0x381805)
  }
  if(locate)return
+ if(b.seat){
+  for(const m of meshes)m.visible=false
+  buildSeat(patches,b,apart)
+  return
+ }
  if(b.kit){drawShelf(b,apart);return}
  const tape=bondPose==='tape'
  for(const p of tape?b.bands:b.glue){
@@ -1085,35 +1213,45 @@ function poseParts(){
 function aimBond(){
  if(!bondNow)return
  const b=bondNow,locate=bondPose==='locate'
+ if(b.seat&&!locate){seatAim(camera,orbit,b,bondPose==='apart',flipped);draw();return}
+ const motor=b.id==='motor'&&!locate
  const c=v3(...b.at)
- if(bondPose==='apart')c.addScaledVector(v3(...b.delta),.5)
- const dir=locate?new T.Vector3(-.7,b.eye[2]<0?-1:1,.88):v3(...b.eye)
+ if(motor)c.x=bondPose==='apart'?-53:-19
+ else if(bondPose==='apart')c.addScaledVector(v3(...b.delta),.5)
+ const dir=locate?new T.Vector3(-.7,b.eye[2]<0?-1:1,.88):motor?v3(-.43,-1,.56):v3(...b.eye)
  if(flipped)dir.negate()
  if(locate)c.set(256,0,0)
  orbit.target.copy(c)
  camera.position.copy(dir.normalize().multiplyScalar(1800).add(c))
- camera.zoom=Math.min(camera.right*(locate?.92:.79),camera.top*(locate?.72:.63))/(locate?500:b.radius)
+ camera.zoom=motor?Math.min(camera.right*.84/82,camera.top*.63/80):
+  Math.min(camera.right*(locate?.92:.79),camera.top*(locate?.72:.63))/(locate?500:b.radius)
  camera.updateProjectionMatrix();camera.lookAt(c);orbit.update();draw()
 }
 function bondLabels(project,w,h){
  const b=bondNow,a=v3(...b.at),d=v3(...b.delta)
  const [x,y]=project(a)
  if(bondPose==='locate')return '<circle cx="'+x+'" cy="'+y+'" r="15" fill="#ff892b60" stroke="#c5510b" stroke-width="3"/>'
+ if(b.seat)return seatLabels(project,w,h,b)
+ if(b.id==='motor'&&bondPose==='apart')return motorLabels(project,w,h)
  if(b.kit)return shelfLabels(b,project,w,h)
  const apart=bondPose==='apart'
  const anchor=(ids,moved)=>{
-  const m=dict[ids[0]],p=pos(m.name),q=a.clone()
+  const id=ids.includes(numberList.focus.id)?numberList.focus.id:ids[0]
+  const m=dict[id],p=pos(m.name),q=a.clone()
   if(apart&&moved)q.add(d)
   // Keep leaders near the joint even if the host wing is much larger than the viewport.
   const diff=p.sub(q).clampLength(0,b.radius*.27)
   const [u,v]=project(q.add(diff))
-  return {u,v,id:ids[0],title:ids.length>1&&ids[1].startsWith('pad')?ids[0]+' '+parts[ids[0]].title:ids.length>1&&ids.length<=4?ids.join(' + '):ids[0]+' '+parts[ids[0]].title}
+  const s=byId[id]
+  const title=ids.length>1&&ids.length<=4&&!ids[1].startsWith('pad')&&!ids.includes(numberList.focus.id)?
+    ids.map(k=>byId[k].num+' '+k).join(' / '):s.num+' '+s.short+(s.wood?' · '+s.info.size.replace(/ /g,''):'')
+  return {u,v,id,title}
  }
  const ends=[anchor(b.base,false),anchor(b.lift,true)].sort((p,q)=>p.v-q.v)
- return ends.map(({u,v,title},i)=>{
+ return ends.map(({u,v,id,title},i)=>{
   if(u<0||u>w||v<0||v>h)return ''
-  const ww=Math.min(w-28,Math.max(96,title.length*12+12)),xx=Math.max(ww/2+10,Math.min(w-ww/2-10-(i?36:0),u<w*.5?w*.25:w*.75)),yy=i?h-86:56
+  const ww=Math.min(w-28,Math.max(96,[...title].reduce((v,c)=>v+(c.charCodeAt(0)>255?12:7),18))),xx=Math.max(ww/2+10,Math.min(w-ww/2-10,u<w*.5?w*.25:w*.75)),yy=i?h-106:56
   const s=i?-1:1
-  return '<g><path d="M'+u+' '+v+' L'+xx+' '+(yy+20*s)+' V'+yy+'" fill="none" stroke="#175369" stroke-width="1.4"/><circle cx="'+u+'" cy="'+v+'" r="3.6" fill="#164254" stroke="white" stroke-width="1.5"/><rect x="'+(xx-ww/2)+'" y="'+(yy-13)+'" width="'+ww+'" height="26" rx="5" fill="#103447"/><text x="'+xx+'" y="'+(yy+4)+'" font-size="12" text-anchor="middle" fill="white">'+title+'</text></g>'
+  return '<g'+(title.includes(' / ')?'':' data-install="'+id+'"')+'><path d="M'+u+' '+v+' L'+xx+' '+(yy+20*s)+' V'+yy+'" fill="none" stroke="#175369" stroke-width="1.4"/><circle cx="'+u+'" cy="'+v+'" r="3.6" fill="#164254" stroke="white" stroke-width="1.5"/><rect x="'+(xx-ww/2)+'" y="'+(yy-13)+'" width="'+ww+'" height="26" rx="5" fill="#103447"/><text x="'+xx+'" y="'+(yy+4)+'" font-size="12" text-anchor="middle" fill="white">'+title+'</text></g>'
  }).join('')
 }

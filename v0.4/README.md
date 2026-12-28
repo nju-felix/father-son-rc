@@ -1,5 +1,7 @@
 # 纸燕 840 · DD01 v0.4
 
+**[R5 整机编号与分解图](https://nju-felix.github.io/father-son-rc/#map)**　[只看木件](https://nju-felix.github.io/father-son-rc/#map-wood) · [01 电机](https://nju-felix.github.io/father-son-rc/#part-01) · [02 左舵机木座](https://nju-felix.github.io/father-son-rc/#part-02) · [03 右舵机木座](https://nju-felix.github.io/father-son-rc/#part-03) · [螺钉透视](https://nju-felix.github.io/father-son-rc/#part-02-depth) · [前座过线口](https://nju-felix.github.io/father-son-rc/#part-02-port)
+
 **[舵机回中和混控图解](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#pilot)** · [点选翼顶和翼底木件](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#map) · [A4 图解 11 页](bench/DD01-v04-bench.pdf) · [舵机木座量法](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#seat)
 
 **[R4 接线图与实测表](wiring.md)**　[直延长线对插](https://nju-felix.github.io/father-son-rc/#plug-extension) · [接收机针脚](https://nju-felix.github.io/father-son-rc/#plug-rx) · [分叉线辨认](https://nju-felix.github.io/father-son-rc/#plug-spare) · [钢丝快调](https://nju-felix.github.io/father-son-rc/#plug-link)
@@ -17,6 +19,32 @@
 ![纸燕 840 斜俯视](views/hero.png)
 
 **2026-12-27 · 双板方案提案，未实飞。** 用户选定 840 × 525 mm 方案。沿用蛋蛋折纸的窄机头、斜前缘、宽直后缘、上折翼尖、向下中央折脊及小三角折片。照片没有标尺，尺寸依据手头器材重新设计。结构和操控仍须实物验证。六页图册里的排样图只供看布局。
+
+<a id="seat-r5"></a>
+
+## R5 · 从整机查装配
+
+[整机](https://nju-felix.github.io/father-son-rc/#map)有 90 个编号，包含 88 个原模型零件和左右两套舵机木座试件。金色标木件，左右按飞行方向。一次显示 4 条引线，可翻组、搜中文或图号、直接点模型。点击「这件与哪里拼接」下的接头切换贴合面。「相邻零件与尺寸」可跳到邻件或量距。「回整机」恢复原来的视角和筛选。线束另从「走线」查看。
+
+| [01 电机](https://nju-felix.github.io/father-son-rc/#part-01) | [02 左舵机木座](https://nju-felix.github.io/father-son-rc/#part-02) | [叠木片](https://nju-felix.github.io/father-son-rc/#part-02-stack) |
+|---|---|---|
+| ![电机前座的装配次序](views/motor-apart.png) | ![舵机耳座和翼顶](views/seat-apart.png) | ![木片分层与局部涂胶](views/seat-stack.png) |
+| [贴主翼](https://nju-felix.github.io/father-son-rc/#part-02-foot) | [看过线口](https://nju-felix.github.io/father-son-rc/#part-02-port) | [螺钉透视](https://nju-felix.github.io/father-son-rc/#part-02-depth) |
+| ![前后座底面足印](views/seat-foot.png) | ![从机头看前座开口](views/seat-port.png) | ![合拢查看螺钉入木深度](views/seat-depth.png) |
+
+**将 19 个木件安装位置与下料数分开数。** [05 防火墙](https://nju-felix.github.io/father-son-rc/#part-05)、11–16 机头侧片和底件、19–22 杆端垫块和盖片、38–39 滑靴条、45–46 电池托板共 15 件。[04 前托台](https://nju-felix.github.io/father-son-rc/#part-04)及[44 后托台](https://nju-felix.github.io/father-son-rc/#part-44)每套 4 片，共 8 件。合计 23 件。02、03 的用料另计。
+
+### 舵机木座怎么做
+
+**下面是单侧余料试件，单位 mm。** 机壳暂用 23 × 12 × 22 的占位外形。整机示意中心 X351、距中线 223.5。主翼前端中心为 X0，沿机身向后量。还没有实测安装耳、螺钉和出线尺寸，先照[量法图](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#seat)量。不要照截图钻孔。
+
+1. **拆桨、断电、试摆。** 量耳孔中心距 D、耳下面至壳底 H、实际木厚 t、螺钉头下长度 L，另量耳厚、机壳和插头。点「调整示例尺寸」分左右试算。开孔按实物转印。滑杆仅本页有效，复制链接只保留视图。
+2. **叠两座。** 例用 D 28、H 14、t 3、L 6。X 方向厚 8，横向宽 18，两座内侧间距 24。前座 X331–339，两脚各叠 3 片 8 × 6 × 3，中间留宽 6、高 9 的口，顶跨 2 片 8 × 18 × 3。后座 X363–371，叠 5 片 8 × 18 × 3。木对木薄涂环氧 AB 胶，夹平到完全固化，两座同高。示例高 15，壳底余 1。
+3. **先离机试锁。** 夹好木座，按所配螺钉试导孔并做抗拔试件。若耳厚 2，螺钉入木约 4，前座跨片总厚 6，螺钉尖到线口上沿理论余 2。沉头、压缩和公差都会改变余量。螺钉太长、孔边劈裂或抗拔不足就停。
+4. **先过线再粘。** 插头能穿过，线束有缓弯，才可继续。R4 的末段线可能撞前脚，X334 的第 4 个固线点和贴带位置需重排。线从 RT 上方越过，加软护套，不切杆。试摆过线、锁耳和拆出舵机全过程。移开舵机后，用同批试片验证过的泡沫胶粘橙色座底与裸翼顶，胶不进线口。纤维带只作理线和规定部位的补强。
+5. **固化后装回。** 两耳分别用配套螺钉锁在木座，机壳免胶。拆桨并隔离三相线，先空载回中，断电再装摆臂。复核连杆角度、混控四角、线皮和木座晃动。复称新增木件、胶及紧固件，装机后实测重心。
+
+网页版和离线 HTML 包含分解、试算和整机木座预览。GLB 保持原占位几何和翻盖动画，附带编号、接头说明及网页入口。整机和走线原坐标、质量及重心估算均未按试件重算。原模型的几何检查不覆盖这两套试件，尚无装机或试飞结论。
 
 ## F1 · 双板制作和断电试装
 
@@ -117,6 +145,7 @@ node build.mjs
 node check_animation.mjs
 python3 screens.py
 node build.mjs
+python3 check_stations.py
 python3 steps_pdf.py
 python3 guide.py
 python3 ../review/verify.py

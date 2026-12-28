@@ -2,6 +2,8 @@
 
 ## 在新对话中从这里继续
 
+**2026-12-28 · [R5 整机编号与可调木座](log.md#v04-r5)**　[90 项整机索引](https://nju-felix.github.io/father-son-rc/#map) · [19 处木件](https://nju-felix.github.io/father-son-rc/#map-wood) · [螺钉透视](https://nju-felix.github.io/father-son-rc/#part-02-depth) · [线口](https://nju-felix.github.io/father-son-rc/#part-02-port)。仍为板件已裁、未装。木座示例不可照抄下料。先实测两侧安装耳和插头，重新试摆 X334 一带线路，验证抗拔、增重和重心。
+
 **2026-12-28 · [R4 工作台图解](log.md#v04-r4-bench)**　[先设飞翼混控](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#mix) · [木件分布](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#map)。已定尺寸的木件共 23 件，舵机木座另按实物量。回中、舵向和装机强度尚未验证。
 
 **2026-12-28 · [v0.4 R4 接线](log.md#v04-r4)**　[看接线与实测表](../v0.4/wiring.md) · [手机模拟插拔](https://nju-felix.github.io/father-son-rc/#plug-extension)。17 件 PP 已裁，实装尚未验证。第 4 章断电量左右原线，短的那侧试一根 30 cm 直延长线。Y 线和 XT60 并联线不用。暂按 CH1 右、CH2 左、CH3 电调布线，核实丝印和 PWM。第 9 章拆桨、隔离电机后回中，断电装拉杆，实测舵向、线束重量和装机重心。

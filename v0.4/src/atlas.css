@@ -308,3 +308,82 @@ main{display:grid;grid-template-columns:1fr;grid-template-rows:clamp(305px,49dvh
  #plugReset{font-size:10px}
 }
 #plugFace{left:6px;right:auto}
+
+/* Numbered parts on the full aircraft and neighbouring installation joints. */
+#numberIndex{border-bottom:1px solid #bed2d8;padding-bottom:12px;margin-bottom:15px}
+.numberHead,.turnPage,.numQuick,.stationTitle,.seatAdjust,.seatLegend,.seatTabs{display:flex;align-items:center;gap:5px}
+.numberHead strong{margin-right:2px;font-size:16px;color:var(--ink)}
+.turnPage{margin-left:auto;gap:3px}
+#numberPage{min-width:48px;font-size:13px;text-align:center;font-weight:600}
+#numberIndex button{padding:4px 8px;min-height:33px;font-weight:600}
+#numberIndex .turnPage button{font-size:21px;line-height:1;min-width:31px}
+.numberFilter{display:grid;grid-template-columns:46% 1fr;gap:6px;margin:10px 0 4px}
+.numberFilter input,.numberFilter select{font:inherit;font-size:14px;width:100%;min-width:0;padding:7px;border:1px solid #aeccd0;border-radius:7px;background:white;color:var(--ink)}
+.numHint,.jointLabel{font-size:12px;color:#486776;margin:6px 0}
+#numberList{display:grid;position:relative;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:174px;overflow:auto;scrollbar-width:thin;scrollbar-color:#78a4ac transparent}
+#numberIndex #numberList button{display:flex;text-align:left;align-items:center;gap:6px;min-height:39px;padding:4px 5px;border-radius:6px;border-color:#d9e5e7;font-size:13px;font-weight:500}
+#numberList span{min-width:0;white-space:normal;line-height:1.2}
+#numberIndex #numberList .listed{border-color:#60a7a8;background:#edfaf8}
+#numberList em,#tags .pinNumber em,.stationTitle>b{font-style:normal;font-weight:bold;font-size:12px;color:white;background:#116e70;padding:3px 5px;border-radius:4px}
+#numberList .wood em,#tags .wood em,.stationTitle.wood>b{background:#91500d;color:#fff}
+#tags .pinNumber{display:flex;align-items:center;gap:2px;max-width:calc(50% - 16px);border-radius:9px;font-size:13px;padding:4px 8px 4px 4px;min-height:32px}
+#tags button span{overflow:hidden;text-overflow:ellipsis}
+#tags .pinNumber.wood{border-color:#cc9656}
+#numberIndex .numQuick button,.numQuick button,.benchJump,.numQuick a{color:#006962;font-size:13px;font-weight:600}
+.numQuick{flex-wrap:wrap;margin-top:9px}
+.numQuick a,.benchJump{margin-left:auto;text-decoration:none}
+.stationTitle{flex-wrap:wrap}
+.stationTitle small{color:#507280}
+.stationDims{color:#155969;font-weight:600;font-size:14px;margin:4px 0 7px}
+.stationNote{font-size:14px;line-height:1.6;border-left:3px solid #b97529;padding:8px;background:#fff6e8}
+.jointPick{display:flex;flex-wrap:wrap;gap:4px;max-height:100px;overflow:auto}
+#panel .jointPick button,#panel .seatTabs button,#panel .seatAdjust button{padding:4px 7px;font-size:13px;min-height:32px}
+.jointPick button[aria-pressed=true],.seatTabs button[aria-pressed=true]{background:#106e6b;color:white;border-color:#106e6b}
+.neighbours{margin:7px 0;font-size:13px;color:#3c5869}
+#panel .neighbours summary{font-size:13px;color:#0f6061;cursor:pointer;font-weight:600;padding:4px 0}
+#seatControls{padding:5px 0 10px}
+.seatTabs,.seatLegend,.seatAdjust{flex-wrap:wrap}
+.seatLegend{margin:7px 0;font-size:12px;color:#71528d}
+.seatLegend span{border-bottom:3px solid #9851c0;padding:2px 4px;font-weight:600}
+.seatLegend span:nth-child(2){color:#a34b13;border-color:#eb7625}
+.seatLegend span:last-child{color:#34566a;border-color:#456679}
+#seatGuide,#seatMeasures{font-size:14px}
+#seatGuide p{margin:7px 0}
+.seatMath,#seatMeasures{background:#eaf7f4;color:#0f555b;padding:10px;border-radius:7px;margin:6px 0}
+.seatAlert{font-size:13px;color:#9b3d12;margin:5px 0}
+#seatMeasures label{display:grid;grid-template-columns:6em minmax(0,1fr) 3em;align-items:center;min-height:39px}
+#seatMeasures input{width:100%;min-width:0}
+#seatMeasures output{text-align:right;font-weight:700}
+.bondScene #numberHome{background:#0e374b;color:white;border-color:#0e374b}
+@media(max-width:760px){
+ #numberList{max-height:130px}
+ .bondScene #bondTools{gap:3px;left:2px;right:2px}
+ .bondScene #bondTools button{font-size:12px;padding:3px 6px}
+ #tags .pinNumber{font-size:12px;min-height:29px;padding:3px 5px 3px 3px}
+ .numberFilter{margin:6px 0}
+ .numberFilter input,.numberFilter select{font-size:14px;padding:6px}
+ #numberIndex button{padding:3px 6px}
+}
+@media(max-width:370px){
+ #numberIndex .numberHead button{font-size:12px;padding:3px 4px}
+ .numberHead strong{font-size:14px}
+ #tags .pinNumber{max-width:calc(50% - 24px)}
+ .bondScene #bondTools button{font-size:11.5px;padding:3px 4px}
+ #numberIndex #numberList button{font-size:12px}
+}
+/* When arriving from the aircraft, put the chosen part ahead of catalogue filters. */
+#bonding.numbered:not([hidden]){display:flex;flex-direction:column}
+#bonding.numbered>*{flex-shrink:0}
+.numbered #partInfo,.numbered #seatControls,.numbered #bondCard{order:-1}
+.numbered #bondCard{margin-bottom:12px;border-bottom:1px solid #ccdcdf}
+.numbered .stationNote{margin-bottom:6px}
+#panel .seatTabs button{flex:1 auto}
+.bondScene #fit{bottom:55px}
+@media(max-width:760px){
+ #panel .seatTabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+ #panel .seatTabs button{grid-column:span 2;padding:4px 1px}
+ #panel .seatTabs button:nth-child(n+4){grid-column:span 3}
+}
+#overlay [data-install] rect{pointer-events:all;cursor:pointer}
+#panel .seatAdjust button[aria-pressed=true]{background:#116e70;color:white}
+#panel .seatAdjust button{font-size:12px;padding:4px 5px;flex:1 auto}

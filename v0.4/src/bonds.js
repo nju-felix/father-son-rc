@@ -23,7 +23,7 @@ export const rules=[
 export const adhesive=b=>['pp','wp','rod','leaf','mag'].includes(b.kind)?'foam':b.kind==='none'?(/^E[LR]$/.test(b.id)?'tape':'hardware'):'ab'
 export const names={foam:'泡沫胶',ab:'环氧 AB 胶',tape:'纤维胶带',hardware:'免胶固定'}
 export const tapeArea=b=>b.bands.length>0&&b.id!=='RX'
-export const applyNote=b=>/^[VQ][LR]$/.test(b.id)?materials.wood+' 圆杆接触线也用这款 AB 胶，须同时适配碳纤维复材。':b.seat?'泡沫胶只试粘另做的木座底面与 PP。舵机、摆臂均用螺钉，机壳不沾胶。':materials[b.kind]
+export const applyNote=b=>/^[VQ][LR]$/.test(b.id)?materials.wood+' 圆杆接触线也用这款 AB 胶，须同时适配碳纤维复材。':b.seat?'环氧 AB 胶薄涂木片重合面，夹平到完全固化。泡沫胶只试粘木座底面与 PP。舵机、摆臂均用螺钉，机壳不沾胶。':materials[b.kind]
 const rect=(a,b,c,d)=>({p:[a,b,c,d]})
 const xy=(x,X,y,Y,z)=>rect([x,y,z],[X,y,z],[X,Y,z],[x,Y,z])
 const yz=(x,y,Y,z,Z)=>rect([x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z])
@@ -162,11 +162,11 @@ for(const [k,x,n] of [['F',60,'前'],['R',230,'后']]){
 add('BAT',7,'电池用双绑带','W0 W1/BAT strap00 strap01 strap02 strap10 strap11 strap12','none','防滑垫置于 W0、W1 上，电池用两道独立闭合带约束。先用等重假块验证不滑移和锚点强度。','用电池配套绑带，不能用纤维胶带缠死电池。图中带底部锚点待实测。','带扣错开接头，不挤压电芯，盖磁铁不承担电池固定。',[137,0,12],top,80,[0,0,34])
 add('motor',7,'电机与桨靠紧固件','P0/mount can head hub PROP nut','none','原装架用匹配螺钉锁电机固定端，再用适配穿板螺栓、垫片和防松件锁 P0。桨夹、桨帽按说明装配。','不贴带固定。三相线过板用绝缘护边，在固定舱壁用线夹分担拉力。','装调拆桨，勿让螺钉顶绕组或线束。P0 与电调前沿相隔 8 mm，若紧固件凸出 5–7 mm，只余 1–3 mm。XT60 在第一道绑带前方试摆，避开散热片。',[0,0,22],front,56,[-31,0,0],[],[],{wire:'phase'})
 for(const [k,s,cn] of sides){
- add('servo'+k,7,cn+'舵机木座','A/servo'+k+' arm'+k,'wp','只在另做的薄木托座底面与翼顶之间试胶，中心暂取 X351，距中线 223.5。先按实物耳距试做托座，再用配套螺钉锁两耳和摆臂。','舵机外壳不涂胶。舵机线用能无损揭下的短纤维带横跨，带尾落在翼面，点下方线路看四处固定点。','木座未定尺寸，图中只显示舵机位置。不能把机壳直接粘翼上。杆顶加软套，留足摆臂行程。',[351,223.5*s,10],[.7,s,.72],32,[0,0,15],[],[],{wire:'lead'+k,seat:true})
+ add('servo'+k,7,cn+'舵机木座','A/servo'+k+' arm'+k,'wp','舵机中心暂取 X351，距中线 223.5。先按实物量耳距和耳下高，试叠前后两座，前脚留过线口。离机试导孔与抗拔。干摆无干涉，再粘翼顶，固化后用配套螺钉锁两耳。','舵机外壳不涂胶。舵机线用能无损揭下的短纤维带横跨，带尾落在翼面，下方线路是初始路径，第四处 X334 的带和末段线可能碰前脚，先重新试摆。','双木座按实物耳高与孔距试做。机壳不粘。前脚留过线口，螺钉不得碰线或穿入翼板。',[351,223.5*s,10],[.7,s,.72],32,[0,0,15],[],[],{wire:'lead'+k,seat:true})
  add('horn'+k,7,cn+'舵角与连杆','E'+k+'/horn'+k+' link'+k,'none','用套件舵角和背板对夹 E'+k+'，配套紧固件锁紧。连杆用弯头、快调器和防脱件连接。','不贴带锁死转动点。舵面铰链胶带不得被舵角掀起。','背板和孔位以实物为准，先试抗拔，避免压塌舵面。',[477,223.5*s,5],[.5,s,.9],31,[0,0,16])
 }
 add('ESC',7,'电调与固定线束','A/ESC heat0 heat1 heat2 heat3 heat4 heat5','none','电调 X8–66，实测 M3 螺母突出量与三相出线。防滑垫配可拆束带，不封散热面。','控制线沿 SL 内壁，用小线夹或能无损揭下的纤维带固定。电源从 X66 向上折至 XT60。','螺母若占 5–7，前间隙仅 1–3。后侧距 W0 仅 4。检查弯折、绝缘和温升。',[37,0,8],top,47,[0,0,18],[],[],{wire:'control'})
 add('XT60',7,'XT60 插头试摆','SL/XT60','none','插头 X74–104、Y−15 至 +1、Z34–44 为插合占位。提起后握外壳插拔，不能拉导线。','用可揭开的轻束带从左壁限位。先解束带，再移开插头换电。','插头不贴电芯、不顶盖。计入热缩套和弯折空间，位置待实试。',[89,-7,39],top,39,[0,0,16],[],[],{wire:'power',context:['BAT','ESC','strap00']})
 add('RX',7,'接收机与魔术贴','A/RX pin0 pin1 pin2 pin3 pin4 pin5','none','接收机外壳 X246–294，水平插口朝机头。后下方薄魔术贴固定，另加保险带。','魔术贴只贴平底，另加可拆保险带。纤维胶带不绕机壳，不封端子和天线。插头与转弯朝前，斜盖留到最后。','后上侧竖直约余 5.9。掀盖确认三组线可拔插。',[262,0,8],[-1,.46,.8],45,[0,0,18],[],[xy(254,286,-8,8,2.6)],{wire:'control'})
 export const forPart=k=>bonds.filter(b=>[...b.base,...b.lift,...(b.context||[])].includes(k))
-export const primary=b=>b.seat?'木座试泡沫胶 · 机壳免胶':b.id==='RX'?'魔术贴＋保险带':names[adhesive(b)]+(b.glue.length&&tapeArea(b)?'＋纤维胶带':'')
+export const primary=b=>b.seat?'木片用 AB 胶 · 贴翼试泡沫胶 · 两耳用螺钉':b.id==='RX'?'魔术贴＋保险带':names[adhesive(b)]+(b.glue.length&&tapeArea(b)?'＋纤维胶带':'')

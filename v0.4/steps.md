@@ -1,4 +1,4 @@
-# DD01 · 纸燕 840 v0.4 R4 从裁好板到地面检查
+# DD01 · 纸燕 840 v0.4 R5 从裁好板到地面检查
 
 [A4 逐章清单](DD01-v04-steps.pdf) · [手机上勾选制作清单](https://nju-felix.github.io/father-son-rc/#steps) · [从第 1.1 步开始](https://nju-felix.github.io/father-son-rc/#steps-1-1) · [粘贴特写](bonding.md) · [接线与钢丝拉杆](wiring.md) · [布线和舱盖](assembly.md) · [试验记录](../docs/log.md)
 
@@ -473,11 +473,11 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 
 ### 8.4　试木座，固定两只舵机　·　约 35 分钟
 
-**准备**　两只 MG90S、薄椴木余料、配套耳螺钉、泡沫胶
+**准备**　两只 MG90S、椴木余料、配套耳螺钉、环氧 AB 胶、泡沫胶
 
-按实物耳距试做木座和抗拔小样。X351、距中线 223.5 只是机壳中心初值。用泡沫胶粘木座底面至翼，完全固化后用螺钉锁舵机安装耳，线口朝拟定路线。
+按实物耳高和孔距试做前后两座。木片用 AB 胶叠粘，前座留线口。固化后离机试导孔、试锁和抗拔。机壳中心暂取 X351、距中线 223.5。拆下舵机，用试验通过的泡沫胶贴座底到翼顶，完全固化后锁两耳。
 
-> **通过再继续**　木座无法抗拔或螺钉过长就停。不能只拧在 5 mm 泡沫里。保留拆卸空间。
+> **通过再继续**　先试穿插头。螺钉不得碰线或穿入翼板。机壳免胶，能拆下再继续。
 
 **看 3D**　[左舵机木座](https://nju-felix.github.io/father-son-rc/#bond-servoL) · [右舵机木座](https://nju-felix.github.io/father-son-rc/#bond-servoR)
 
@@ -535,7 +535,7 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 
 先拆桨断电。原线短就把舵机三孔接直延长线三针，逐芯对 S、+、−，握壳插到底并防脱。将通往接收机的三孔头从外穿入，对准同一竖列三针。右 CH1、左 CH2，不用 Y 线。
 
-**检查**　橙 S、红 +、棕 − 仅举例。X288、300、313、334 分别距中线 52、105、157、212 跨线贴带。X326 距中线 200 加软套越杆，不切槽。
+**检查**　橙 S、红 +、棕 − 仅举例。X288、300、313 分别距中线 52、105、157 试贴。X326 距中线 200 加软套越杆，不切槽。第 4 处 X334 靠近木座前脚，重排线和固定点，勿压线。
 
 **看 3D**　[延长线对插](https://nju-felix.github.io/father-son-rc/#plug-extension) · [CH1 右舵机](https://nju-felix.github.io/father-son-rc/#plug-rx1) · [CH2 左舵机](https://nju-felix.github.io/father-son-rc/#plug-rx2) · [左舵机线 · 可选接头](https://nju-felix.github.io/father-son-rc/#leadL-6) · [右舵机线 · 可选接头](https://nju-felix.github.io/father-son-rc/#leadR-6) · [左舵机线 · 过板](https://nju-felix.github.io/father-son-rc/#leadL-0) · [右舵机线 · 过板](https://nju-felix.github.io/father-son-rc/#leadR-0) · [左舵机线 · 跨杆](https://nju-felix.github.io/father-son-rc/#leadL-5)
 
