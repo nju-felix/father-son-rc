@@ -85,6 +85,8 @@
 
 **看 3D**　[上横碳杆](https://nju-felix.github.io/father-son-rc/#bond-RT) · [下横碳杆](https://nju-felix.github.io/father-son-rc/#bond-RB) · [左舱壁贴翼](https://nju-felix.github.io/father-son-rc/#bond-SL) · [前电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W0)
 
+**[打印 P1 · 涂装与留白 · A4 拼接](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf)**
+
 ### 1.5　称净件，整理余料　·　约 15 分钟
 
 **[跟做 1.5](https://nju-felix.github.io/father-son-rc/#build-1-5)**　得到裁后净重，留下足够的余料做不同材料的试件。 按图上 5 组核对。可在本步记录里写下分组重量。整板原重不参与求和。
@@ -264,6 +266,8 @@ W0/W1 放 X70–220。量实物，制作等重假块（同批 165.8 g，模型 1
 > **通过再继续**　试 X125、137、159，电调到电池余 6、18、40。含热缩套试弯，报警器连插头一起试。挤线、顶盖或压电芯就停，改位置或缩短行程。
 
 **看 3D**　[XT60 插头试摆](https://nju-felix.github.io/father-son-rc/#bond-XT60) · [电池主电源 · XT60](https://nju-felix.github.io/father-son-rc/#power-0) · [电池用双绑带](https://nju-felix.github.io/father-son-rc/#bond-BAT) · [前电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W0) · [后电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W1) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power) · [报警器净空](https://nju-felix.github.io/father-son-rc/#alarm-gap)
+
+**[打印 P1 · 托板原尺寸定位](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=5)**
 
 ### 4.3　摆两舱壁、接收机和舵机　·　约 15 分钟
 
@@ -481,6 +485,8 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 
 **看 3D**　[托板端面对接](https://nju-felix.github.io/father-son-rc/#bond-Wjoin) · [电池用双绑带](https://nju-felix.github.io/father-son-rc/#bond-BAT)
 
+**[打印 P1 · 托板原尺寸定位](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=5)**
+
 ### 7.4　托板贴翼顶　·　约 15 分钟
 
 **[跟做 7.4](https://nju-felix.github.io/father-son-rc/#build-7-4)**　把托板平贴到翼面，保持绑带可拆和电池可调。
@@ -492,6 +498,8 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 **检查**　两带能分别解开。固化后，用假块再次验证前后左右不滑，带扣不挤电芯。
 
 **看 3D**　[前电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W0) · [后电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W1) · [电池用双绑带](https://nju-felix.github.io/father-son-rc/#bond-BAT)
+
+**[打印 P1 · 托板原尺寸定位](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=5)**
 
 ### 7.5　贴两侧壁，暂不封斜盖　·　约 25 分钟
 

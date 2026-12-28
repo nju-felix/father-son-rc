@@ -32,6 +32,9 @@ for(const [i,c] of lessons.entries()){
   '**准备**　'+s.kit,'',s.work,'',
   (s.hold?'> **通过再继续**':'**检查**')+'　'+s.pass,'',
   '**看 3D**　'+links.join(' · '),'')
+  for(const [title,url] of job.links){
+   if(url.includes('DD01-v04-paint-'))guide.push('**[打印 P1 · '+title+']('+url+')**','')
+  }
  }
  guide.push('[返回目录](#目录)')
 }

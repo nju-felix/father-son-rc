@@ -6,6 +6,8 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**板已裁好，先定位再上色**　[打印 1:1 涂装与粘接定位图 · A4 共 32 页](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf)　[电池托板原尺寸图 · 第 5 页](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=5)　[看翼顶和翼底整图](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-map.pdf)　[拼接顺序与留白](v0.4/print/README.md#paint-p1)
+
 **[小机长涂装 · 旋转看整机](https://nju-felix.github.io/father-son-rc/#livery)**　[翼顶](https://nju-felix.github.io/father-son-rc/#livery-top) · [舱盖](https://nju-felix.github.io/father-son-rc/#livery-lid) · [鲨鱼嘴](https://nju-felix.github.io/father-son-rc/#livery-wallL) · [画画手册](https://nju-felix.github.io/father-son-rc/DD01-v04-livery.pdf) · [下载带贴图 GLB](v0.4/DD01-v04.glb)
 
 **[安装定位 · 看标线和尺寸](https://nju-felix.github.io/father-son-rc/#place)**　[翼底斜杆](https://nju-felix.github.io/father-son-rc/#place-bottom) · [机舱](https://nju-felix.github.io/father-son-rc/#place-cabin) · [左舵机](https://nju-felix.github.io/father-son-rc/#place-51) · [右舵机](https://nju-felix.github.io/father-son-rc/#place-52) · [94 件位置表](v0.4/DD01-v04-positions.csv) · [量法和限制](v0.4/README.md#placement-r6)

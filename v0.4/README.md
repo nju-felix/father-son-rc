@@ -4,6 +4,10 @@
 
 ## R6 · 涂装与安装定位
 
+**P1 纸样**　[1:1 A4 拼接图](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf) · [整幅对照](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-map.pdf) · [第 5 页电池托板](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=5) · [第 32 页卡通与机徽原稿](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=32) · [打印与转印说明](print/README.md#paint-p1)
+
+从主翼窄端中点起沿中线向后量。翼顶 W0 在 X70–145，W1 在 X145–220，左右各伸 19 mm。先试绑带与假电池，再决定托板粘接范围。纸样用现有 F1 外形和 R6 模型的 13 个涂装面，保留实物复量步骤。
+
 [旋转看小机长涂装](https://nju-felix.github.io/father-son-rc/#livery)　[机徽和 8 组线稿](livery/README.md)　[打开画画手册](https://nju-felix.github.io/father-son-rc/DD01-v04-livery.pdf)　[离线整机](DD01-v04-3D.html)　[带贴图 GLB](DD01-v04.glb)
 
 点「涂装特写」在整机和八个部位间切换。主翼左右各一枚 76 mm 方幅机徽，中心 X250、Y±161。两边蓝橙条纹配闪电，小机长和折纸飞机分列横杆后方，翼底保留深色识别带。舱盖小标方幅 32 mm，舱壁鲨鱼嘴朝前。线稿和机徽取自仓库，局部花纹按板件尺寸重排。画画手册的概念图不作量尺。

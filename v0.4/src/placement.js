@@ -56,6 +56,7 @@ export function makePlacement(api){
    '<h3>'+group.title+'</h3><div class="placeRows">'+keys.map(k=>jumpRow(rows[k])).join('')+'</div><p>'+group.hint+'</p>')+
    '<div class="placeSmall">从主翼窄端中点 X0 向后量，距中线左负右正。翼板中面 Z0，上表面 Z2.5。图上尺寸为设计值，单位 mm。'+(isBottom(group.id)?'腹面朝上时按飞机自身左右认件。':'')+'</div>'+
    '<div class="placeMore">'+other.map(s=>btn(s.id,stationTitle(s.id))).join('')+'</div>'+
+   '<a href="https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=5" target="_blank" rel="noopener">电池托板 1:1 · 拼接图第 5 页 ↗</a><br>'+
    '<a href="https://nju-felix.github.io/father-son-rc/DD01-v04-positions.csv" download>下载 94 件默认位置表 ↓</a>'
   tags.innerHTML=(focus?[focus]:keys.map(k=>rows[k])).map((r,i)=>
    '<button data-put="'+r.id+'" style="--accent:'+accents[i]+'"><b>'+r.num+' '+r.name+'</b><span>'+r.short+'</span></button>').join('')

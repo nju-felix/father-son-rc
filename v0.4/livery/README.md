@@ -1,5 +1,7 @@
 # DD-01「纸燕 840」亲子外观涂装包（粘胶前画画版）
 
+**在已裁的板上照图画**　[打开 P1 原尺寸 A4 拼接图](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf) · [整幅双面图](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-map.pdf) · [打印页码和操作顺序](../print/README.md#paint-p1)。P1 按 R6 模型图案和安装接触面定位。下面的四页手册可用于练笔，装机时以 P1 的分区及实物试摆为准。
+
 **[看 3D 涂装](https://nju-felix.github.io/father-son-rc/#livery)**　[左翼](https://nju-felix.github.io/father-son-rc/#livery-left) · [右翼](https://nju-felix.github.io/father-son-rc/#livery-right) · [舱盖](https://nju-felix.github.io/father-son-rc/#livery-lid) · [翼尖](https://nju-felix.github.io/father-son-rc/#livery-tip) · [机腹](https://nju-felix.github.io/father-son-rc/#livery-bottom) · [安装定位](https://nju-felix.github.io/father-son-rc/#place) · [带贴图 GLB](../DD01-v04.glb)
 
 主翼机徽中心 X250、左右各 161，贴图方幅 76。图案只作示范。实际先试摆、遮住接合处，尤其注意舵机线和固定带。纸样与通风口以 F1 为准。
@@ -23,7 +25,7 @@
 
 ## 粘胶前画画 4 条守则（爸爸先看）
 
-1. **先遮胶接区再动笔**：对照手册第 1 页红色斜线区，先用**美纹纸胶带**遮住所有粘胶与贴纤维带位置（主翼中线宽 68 mm、横碳杆槽 18 mm、两翼尖边 14 mm、舵缝 20 mm、舱壁/翼尖底边 8 mm、舱盖左侧 10 mm）。彻底画完晾干后撕掉美纹纸，再开始正式粘胶。
-2. **用笔推荐**：优先使用**水性丙烯马克笔**（如 POSCA / 晨光丙烯笔）或**油性记号笔**，色彩鲜艳、不腐蚀 PP 板、干透不掉色且几乎零增重；避免水彩或厚颜料。
+1. **先遮胶接区再动笔**：对照手册第 1 页红色斜线区，先用**美纹纸胶带**遮住所有粘胶与贴纤维带位置（主翼中线宽 68 mm、横碳杆沿轴线留宽 18 mm，无需开槽、两翼尖边 14 mm、舵缝前后各 20 mm、舱壁/翼尖底边 8 mm、舱盖左侧至少 10 mm，两处合页上叶按实物加宽，模型为 11.3 mm）。彻底画完晾干后撕掉美纹纸，再开始正式粘胶。
+2. **用笔推荐**：优先使用**水性丙烯马克笔**（如 POSCA / 晨光丙烯笔）或**油性记号笔**，先在余料上检查相容性、附着力和遮蔽效果，干透后复称；避免水彩或厚颜料。
 3. **机腹识别**：飞到高空时仰视看到的是主翼背面（机腹），建议在机腹后半段对称画两条深色宽条纹，方便空中分辨正反姿态。
 4. **左右对称与防尾重**：左右机翼图案尽量对称；后缘两片升降副翼 `EL`/`ER` 离重心远，只用马克笔涂色，不贴厚卡纸或大张重贴纸。

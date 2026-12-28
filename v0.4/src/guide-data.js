@@ -106,6 +106,8 @@ export const jobs=lessons.flatMap((ch,c)=>ch.items.map((s,j)=>{
  const [goal,scene,hint]=guideRows[c][j]
  const refs=[...new Set([...s.links,...(extra[key]?.split(' ')||[])])]
  const links=(bench[key]?.split(' ')||[]).map(id=>[topics[id],site+'DD01-v04-bench.html#'+id])
+ if(key==='1.4')links.push(['涂装与留白 · A4 拼接',site+'DD01-v04-paint-A4.pdf'])
+ if(['4.2','7.3','7.4'].includes(key))links.push(['托板原尺寸定位',site+'DD01-v04-paint-A4.pdf#page=5'])
  if(workshop[key])links.push(['操作图 0'+workshop[key],site+'DD01-v04-workshop.pdf#page='+workshop[key]])
  return {...s,chapter:c+1,step:j+1,goal,scene,hint,key,refs,links,hash:'build-'+(c+1)+'-'+(j+1)}
 }))

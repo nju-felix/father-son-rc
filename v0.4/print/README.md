@@ -1,5 +1,34 @@
 # DD01 纸燕 840 · v0.4 制作图纸 F1
 
+<a id="paint-p1"></a>
+
+## P1 · 在裁好的板上画图和定位
+
+[打印 A4 单面版 · 32 页](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf)　[查看翼顶和翼底整幅图](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-map.pdf)　[旋转对照 3D](https://nju-felix.github.io/father-son-rc/#livery)　[看安装位置](https://nju-felix.github.io/father-son-rc/#place)
+
+P1 以 F1 已裁好的板件为底。只剪纸，不再裁板。P1 的 T、B 两组分别表示翼顶、翼底，和 F1 的两张原料排样不能混拼。仓库也保留了 [A4 文件](DD01-v04-paint-A4.pdf)和[两页 870 × 530 mm 总图](DD01-v04-paint-map.pdf)。
+
+| A4 页码 | 纸样与用法 |
+|---|---|
+| [1](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=1) | 先印一页。A4，单面、自动横竖、实际大小 100%，关闭适配、缩小和无边距放大。量黑框中心距，横竖都在 99.5–100.5 mm 内再继续。换方向复量 50 mm 标尺。 |
+| 2–3 | 看正反面、色块、色号、图案中心和外框。第 2 页是缩略图，勿在这一页量尺寸。 |
+| 4–6 | 翼顶粘接表、[电池托板 1:1](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=5)、翼底接头、舵机木座试摆与走线坐标。 |
+| 7–16 | T01–T05 由左到右，T06–T10 依次在下面。机头向上。T03 有电调、托板和舱壁，T08 有接收机后段、横杆和 K。 |
+| 17–26 | B01–B05 在上，B06–B10 在下。绕机身中线翻到翼底，机头仍向上，画面左边是飞机右侧。不再镜像打印。 |
+| 27–31 | H 舱盖，SL、SR 直段和斜尾，K 两面，FL、FR 内外面。第 29 页两块斜尾的绿线各对准第 28 页红线 X275，保留 6 mm 搭边。 |
+| [32](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=32) | 两种大小的机徽和六幅卡通原尺寸单页。跨页处可直接用单页重复描，纸框和小虚线不转印。 |
+
+1. **先拼纸。** 在纸背写好页号。沿左、上红线剪，保留绿虚线外的 6 mm 重复图。新页红边压前页绿线，半菱形合拢，十字、轮廓和图案同时对齐，背面贴带。每格 174 × 265 mm。两组各拼五列两行。复量翼展 840、A 中线 484、含后缘 525 mm。任一误差超过 1 mm，先查打印比例与搭接。
+2. **先定位、称净重。** 按 [1.4](https://nju-felix.github.io/father-son-rc/#build-1-4) 转印中线和接触边。X 从 A 的窄端中点向后，D 从中线向对应翼尖量。第 5、6 页的局部图机头向左。绿色标接触面，粉斜纹要遮，紫虚线标胶带试位，蓝虚线标中线或可拆件试位，棕点划线是盖片投影。按 [1.5](https://nju-felix.github.io/father-son-rc/#build-1-5) 称净件，记下上色前重量。
+3. **先试摆托板。** W0、W1 各 75 × 38，木厚按 3 mm 试算。两片从 X70 铺到 X220，X145 对接，左右各 19。舱壁净宽 48，木板每侧余 5，距电调后端仅 4。绑带示意中心 X120、166。按 [4.2](https://nju-felix.github.io/father-son-rc/#build-4-2) 试两道带、假块和插头，先验证能锁紧、抽换、不垫高，再按 [7.3](https://nju-felix.github.io/father-son-rc/#build-7-3) 和 [7.4](https://nju-felix.github.io/father-son-rc/#build-7-4) 合板并贴翼。安装框不能直接当涂胶范围或钻孔样板。
+4. **最后遮蔽和转印。** 空白保留 PP 本色。按实物扩大胶、带和过线留白。H 盖左边全长至少留 10，X60、230 处的合页上叶模型伸到距边 11.3，蓝线从 12 起。若实物更宽，让出蓝线。先在余料试笔和低粘胶带，再轻描彩色与卡通实线。干透揭带，复称两侧，检查接触面与舵缝。刀具、电装和小磁铁由成人操作。
+
+### 如何复核 P1
+
+在 `v0.4/print/src` 运行 `python3 paint.py` 和 `python3 check_paint.py`。依赖 PyMuPDF、Shapely、fontTools、NumPy 和 Noto Sans CJK。脚本从当前 GLB 读取 13 个贴图面和 94 件位置表，沿用 F1 板件基准。测试对比总图、分图、搭边和安装框。色差、打印尺寸、胶带粘性和配件间隙仍需实测。
+
+## F1 · 原始下料与制作手册
+
 **已裁完 PP 轮廓**　从[清点 17 件](https://nju-felix.github.io/father-son-rc/#steps-1-1)开始。[打印逐章清单](../DD01-v04-steps.pdf)与[在线目录](../steps.md)对应原手册页码。清单没有切割模板，不用重新裁板。
 
 **第 9 页装舱前**　先看[侧翻盖、过线和 22 组固定说明](../assembly.md)及[交互模型](https://nju-felix.github.io/father-son-rc/#hatch)。板件轮廓不变。[R3 操作图第 2–4 页](../review/DD01-v04-workshop.pdf)列出两套磁铁托台的 8 件木料和电装试摆。托台用椴木余料试做，不在原 36 件中。SL、SR 和 P0 没有预切孔。斜后盖 C 固化前，先检查舵机插头能穿过侧壁并保留检修空间。

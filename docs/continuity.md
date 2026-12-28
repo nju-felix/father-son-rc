@@ -2,6 +2,8 @@
 
 ## 在新对话中从这里继续
 
+**2026-12-28 · [P1 涂装与粘接定位](log.md#v04-paint-p1)**　[A4 拼接图](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf) · [电池托板第 5 页](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=5) · [打印说明](../v0.4/print/README.md#paint-p1)。沿用 R6 和 F1。翼顶 7–16 页，翼底 17–26 页，分开拼。进度仍为 PP 试胶和裁板，先校准、标线、称净重，按实物遮蔽。两道绑带、前脚过线和合页侵入量必须先试摆。尚未实打或试飞。
+
 **2026-12-28 · [R6 涂装和安装定位](log.md#v04-art)**　[小机长机徽与卡通特写](https://nju-felix.github.io/father-son-rc/#livery) · [翼顶](https://nju-felix.github.io/father-son-rc/#place) · [翼底](https://nju-felix.github.io/father-son-rc/#place-bottom) · [机舱](https://nju-felix.github.io/father-son-rc/#place-cabin) · [94 件位置表](../v0.4/DD01-v04-positions.csv)。3D 已换新图案，实机仍只报试胶和裁板。先标接合线、试摆并遮好粘接和走线处，不用概念图代替 F1 纸样。涂装实重待测。
 
 **2026-12-28 · [R6 制作进度](log.md#v04-build)**　用户确认只做了 PP 板试胶、裁好了板件。其余未动，未确认试胶条件和结果。下一步从 [1.1 清点 17 件](https://nju-felix.github.io/father-son-rc/#build-1-1) 开始，画中线、试拼后缘，约 35 分钟后拍照，暂不上胶。已增加[逐步制作入口](https://nju-felix.github.io/father-son-rc/#build)，与原 55 步勾选互通，浏览器内的记录不会自动更新此处。
