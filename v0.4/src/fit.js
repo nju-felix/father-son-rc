@@ -71,9 +71,14 @@ group('BBrail',7,'4.2 9.2',trial,'38 × 16 × 3','背板贴 41 内壁，薄魔�
 group('BBlead',8,'9.2 10.4',mock,'四孔头 10×12×6','仅接 3S 平衡头。两夹 X130、176，左偏 20，夹间留可解松弯。','示例路径 156，按绳实量。核对负极与逐节抽头，不按线色盲插。')
 
 // Add cutting and dry-fit jobs to the installation steps listed on each wood card.
+const baseWood='P0 PL PR UL UR VL VR JL JR QL QR D0 D1 W0 W1 BF BR'
+const trialWood='seatL seatR BBtray BBrail'
+const sawSteps=['2.1','2.2','2.3']
 const woodSheets=[
- {name:'主体与磁铁托台',ids:'P0 PL PR UL UR VL VR JL JR QL QR D0 D1 W0 W1 BF BR',extra:['2.1','2.2','2.3','3.3','4.1']},
- {name:'舵机座与报警器试件',ids:'seatL seatR BBtray BBrail',extra:['4.3']}
+ {name:'A 六张切齐',ids:baseWood+' '+trialWood,extra:[...sawSteps,'3.3','4.1','4.3']},
+ {name:'核尺勿重复切',ids:trialWood,extra:['4.3']},
+ {name:'B 前六张',ids:baseWood+' seatL seatR',extra:[...sawSteps,'3.3','4.1']},
+ {name:'B 第七张与试锯',ids:trialWood,extra:[...sawSteps,'4.3']}
 ].map(({name,ids,extra},i)=>{
  const page=i+1,parts=ids.split(' ')
  return {title:'木板切割图 '+page+' · '+name,parts,

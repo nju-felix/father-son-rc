@@ -8,10 +8,13 @@
 
 ### 木板切割图
 
-[两页 A4 直接打印](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf) · [仓库 PDF](print/DD01-R7-wood-A4.pdf) · [用料与打印说明](print/README.md#wood-r7)
+[四页 A4 直接打印](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf) · [仓库 PDF](print/DD01-R7-wood-A4.pdf) · [逐板下料坐标](print/DD01-R7-wood-cuts.csv) · [用料与打印说明](print/README.md#wood-r7)
 
-- [第 1 页](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-1.png)　[2.1 核料](https://nju-felix.github.io/father-son-rc/#build-2-1)、[2.2 切 1–3 号板](https://nju-felix.github.io/father-son-rc/#build-2-2)、[2.3 切 4–6 号板和托台](https://nju-felix.github.io/father-son-rc/#build-2-3)。六张板共排 15 片主体和 8 片磁铁托台。原 F1 第 25 页已包含在这份排样里，勿重复切。
-- [第 2 页](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-2.png)　[8.4 舵机座](https://nju-felix.github.io/father-son-rc/#build-8-4)和[9.2 报警器托架](https://nju-felix.github.io/father-son-rc/#build-9-2)。26 片叠片和 2 片托架均为试件示例，先量实物。舵角背板另计。
+先在[第 2.1 步](https://nju-felix.github.io/father-son-rc/#build-2-1)测锯缝。按手头 6 张未切的 100 × 50 原板算，先核实板厚、方正度和配件，再按[第 2.2 步](https://nju-felix.github.io/father-son-rc/#build-2-2)切前三张，[第 2.3 步](https://nju-felix.github.io/father-son-rc/#build-2-3)切其余板。锯缝加修边余量超过 2 mm 时，先换锯或重排。两套只切一套，不要再切 F1 第 25 页。
+
+- **A 用六张**　每道预留 1 mm。按[第 1 页](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-1.png)一次排入 51 片。两条滑靴分别从第 5、6 张取。
+- **B 用七张**　每道预留 2 mm。按[第 3 页](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-3.png)取 35 片，再按[第 4 页](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-4.png)取 16 片。保留原来 23 片的位置。
+- **两套共用**　[第 2 页](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-2.png)是核尺图与 51 片清单。先量实物再定[8.4 舵机座](https://nju-felix.github.io/father-son-rc/#build-8-4)的 26 片和[9.2 报警器托架](https://nju-felix.github.io/father-son-rc/#build-9-2)的 2 片。舵角背板另计。
 
 在 3D「跟着做」的目标下或「制作清单」的小步骤标题下点木板切割图。若手机 PDF 总从首页打开，点旁边的「单页图」可直接看该页。
 
@@ -86,7 +89,7 @@ F1 轮廓和舵口不变。先做第 1 章。已有旧 P1 纸样时，取消左�
 | 章节入口 | 本章做完后应该看到 | 约需 |
 |---|---|---:|
 | [01 清点与定位](https://nju-felix.github.io/father-son-rc/#build-1-1) | 17 件有编号、主翼有基准，后缘能摆齐 | 65 分 |
-| [02 椴木与碳杆](https://nju-felix.github.io/father-son-rc/#build-2-1) | 主要木件和两套托台备好，4 根杆按接头修好 | 145 分 |
+| [02 椴木与碳杆](https://nju-felix.github.io/father-son-rc/#build-2-1) | 51 片木件按实物核料，4 根杆按接头修好 | 145 分 |
 | [03 材料试件](https://nju-felix.github.io/father-son-rc/#build-3-1) | 核对原 PP 试胶，补齐木、杆、铰链和磁铁试件 | 105 分 |
 | [04 断电干摆](https://nju-felix.github.io/father-son-rc/#build-4-1) | 前座、假电池、接头、报警器和舵机线不互相挤压 | 100 分 |
 | [05 后缘与碳杆](https://nju-felix.github.io/father-son-rc/#build-5-1) | 固定后缘贴平，翼底斜杆和盖片贴实，双横杆对正 | 110 分 |
@@ -145,7 +148,7 @@ F1 轮廓和舵口不变。先做第 1 章。已有旧 P1 纸样时，取消左�
 ### 怎么装和怎么拆
 
 1. **试位置。** 先放 50 号接收机，确认插口能拔、天线有空间。在 41 号固定左壁 SL 内面标出托板前缘 X215，底距翼面 23.5。报警板、托架和接头主体暂按 48 × 28 × 16，沿壁两端包带各另伸 8，底部防脱带另厚约 0.3。最高 Z42，合盖余 3.5。实测报警器含焊点、绝缘层和蜂鸣器的高度再定。
-2. **试做托架。** 用 3 厚椴木余料，背板 38 × 16，托板 38 × 23.5，长边顺机身。两件底面齐平，托板 38 × 3 窄边贴背板内侧下沿，薄刮相容环氧 AB 胶，夹成直角并固化。磨圆边角，托板上垫两片 11 × 17 × 1 绝缘防滑垫。报警板示例 38 × 22，蜂鸣孔朝上。5 宽绝缘带从托板底绕过无元件区贴回背板内侧，避开焊点、数码窗、按键及蜂鸣孔。没有安全空位便重做限位。
+2. **试做托架。** 用排样中的 92、93 号试件，厚 3，背板 38 × 16，托板 38 × 23.5，长边顺机身。两件底面齐平，托板 38 × 3 窄边贴背板内侧下沿，薄刮相容环氧 AB 胶，夹成直角并固化。磨圆边角，托板上垫两片 11 × 17 × 1 绝缘防滑垫。报警板示例 38 × 22，蜂鸣孔朝上。5 宽绝缘带从托板底绕过无元件区贴回背板内侧，避开焊点、数码窗、按键及蜂鸣孔。没有安全空位便重做限位。
 3. **可拆固定。** 背板用 38 × 16 薄魔术贴贴左壁，压合厚度暂取 1.5。前后端各用 10 宽纤维带从背板内侧贴 5，绕端面后贴左壁 8。先用同批余料验证背胶抗剥离和承重，再试装、晃动和反复拆装。勿挂到 H、合页或磁铁托台。松动或撕泡沫就停。
 4. **走平衡线。** 假定电池左前出线，绕开 XT60，沿左壁上方走，使用可揭短带固定可解线夹背面，夹口不封死。线夹中心 X130、176，线中心距翼面 35.5。两夹之间在绑带上方平放一个松 U 弯，避开合页、通风口和舱盖，不把线粘死。后移高插头示例在 X125、137、159 直走约 151、139、117。图用 156 的示例中心折线演示余线，未计插拔余量和附加接头。**先拿细绳试两端，勿照图裁线。** 线短时只试匹配且逐芯线序一致的 3S 平衡直延长线，另验接头空间。舵机线、Y 线不能代用。
 5. **核对接口。** 成人拆桨，断开主电。确认报警器兼容 3S。按实物说明核对负极与逐节抽头，四孔头对齐相应四针，勿按模型颜色、总针数或左右顺序盲插。主头 XT60 只接电调，平衡线不接接收机。检查识别 3 节、各节读数正常，合盖确认听得见、温升正常。继续保留计时提醒。
@@ -165,11 +168,11 @@ R5 发布时[整机](https://nju-felix.github.io/father-son-rc/#map)有 90 个�
 | [贴主翼](https://nju-felix.github.io/father-son-rc/#part-02-foot) | [看过线口](https://nju-felix.github.io/father-son-rc/#part-02-port) | [螺钉透视](https://nju-felix.github.io/father-son-rc/#part-02-depth) |
 | ![前后座底面足印](views/seat-foot.png) | ![从机头看前座开口](views/seat-port.png) | ![合拢查看螺钉入木深度](views/seat-depth.png) |
 
-**将 19 个木件安装位置与下料数分开数。** [05 防火墙](https://nju-felix.github.io/father-son-rc/#part-05)、11–16 机头侧片和底件、19–22 杆端垫块和盖片、38–39 滑靴条、45–46 电池托板共 15 件。[04 前托台](https://nju-felix.github.io/father-son-rc/#part-04)及[44 后托台](https://nju-felix.github.io/father-son-rc/#part-44)每套 4 片，共 8 件。合计 23 件。02、03 的用料另计。
+**将 21 个木件安装位置与下料数分开数。** [05 防火墙](https://nju-felix.github.io/father-son-rc/#part-05)、11–16 机头侧片和底件、19–22 杆端垫块和盖片、38–39 滑靴条、45–46 电池托板共 15 件。[04 前托台](https://nju-felix.github.io/father-son-rc/#part-04)及[44 后托台](https://nju-felix.github.io/father-son-rc/#part-44)每套 4 片，共 8 件。以上 23 片，加 02、03 各 13 片和 92、93 各 1 片，共 51 片。
 
 ### 舵机木座怎么做
 
-**下面是单侧余料试件，单位 mm。** 机壳暂用 23 × 12 × 22 的占位外形。整机示意中心 X351、距中线 223.5。主翼前端中心为 X0，沿机身向后量。还没有实测安装耳、螺钉和出线尺寸，先照[量法图](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#seat)量。不要照截图钻孔。
+**下面是单侧木座试件，单位 mm。** 机壳暂用 23 × 12 × 22 的占位外形。整机示意中心 X351、距中线 223.5。主翼前端中心为 X0，沿机身向后量。还没有实测安装耳、螺钉和出线尺寸，先照[量法图](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#seat)量。不要照截图钻孔。
 
 1. **拆桨、断电、试摆。** 量耳孔中心距 D、耳下面至壳底 H、实际木厚 t、螺钉头下长度 L，另量耳厚、机壳和插头。点「调整示例尺寸」分左右试算。开孔按实物转印。滑杆仅本页有效，复制链接只保留视图。
 2. **叠两座。** 例用 D 28、H 14、t 3、L 6。X 方向厚 8，横向宽 18，两座内侧间距 24。前座 X331–339，两脚各叠 3 片 8 × 6 × 3，中间留宽 6、高 9 的口，顶跨 2 片 8 × 18 × 3。后座 X363–371，叠 5 片 8 × 18 × 3。木对木薄涂环氧 AB 胶，夹平到完全固化，两座同高。示例高 15，壳底余 1。
@@ -183,7 +186,7 @@ R5 发布时[整机](https://nju-felix.github.io/father-son-rc/#map)有 90 个�
 
 [打印说明及备用补偿版](print/README.md) · [1:1 A4 图纸](print/DD01-v04-A4.pdf?raw=true) · [制作手册](print/DD01-v04-manual.pdf?raw=true) · [下料表](print/DD01-v04-cuts.csv) · [900 × 500 整板图](print/DD01-v04-boards.pdf?raw=true)
 
-先印第 1 页校准。第 2–4 页看拼法，第 5–14 页拼主翼，第 15–24 页拼附件。第 25–27 页横放核对椴木、碳杆与接头。切割模板沿用 v0.4 的坐标，原 X186.4 线仅作试摆参考，装机估值已更新。实物孔位与锚固仍需试件验证。
+先印第 1 页校准。第 2–4 页看拼法，第 5–14 页拼主翼，第 15–24 页拼附件。第 25 页是原 15 片的参考图，整套椴木用上方 R7 排样。第 26–27 页横放核对碳杆与接头。切割模板沿用 v0.4 的坐标，原 X186.4 线仅作试摆参考，装机估值已更新。实物孔位与锚固仍需试件验证。
 
 ## 按接触面选胶 · R3
 
@@ -248,7 +251,7 @@ R5 发布时[整机](https://nju-felix.github.io/father-son-rc/#map)有 90 个�
 | 项目 | 计划 | 质量依据 |
 |---|---|---|
 | PP 魔术板 | 900 × 500 × 5 共 2 张，17 件 | 整板实测 163 g，按面积折算约 156.50 g，舵面未扣倒角 |
-| 椴木层板 | 100 × 50 共 6 片，原 15 件加托台 8 件 | 暂按厚 3、每片 9 g，含托台约 41.43 g，待实测 |
+| 椴木层板 | 100 × 50 足尺板，A 用 6 张或 B 用 7 张，均含试件共 51 片 | 暂按厚 3、每张 9 g，前 23 片约 41.43 g，全套净木约 48.80 g。按实装复称，避免重复计重 |
 | Ø3 实心碳杆 | 按 1 m 杆 3 根排样。两主杆各 652，两斜杆各先取 401，按 U、J 修至中心距约 390.49 | 暂按每米 10.96 g，净重约 22.84 g。单根实际长度待核 |
 | 单机电装 | 3S 2200、A2208 KV1800 含支架螺丝、好盈 30A V2、iA6B 各 1，MG90S ×2 | 同批实测 165.8、47、38.1、15、17 ×2，合计 299.9 g |
 | 6040 单桨 | 拟用前拉适配桨，旋向、桨夹和电流未定 | 两支合称 13.5 g，暂取 6.75 g |

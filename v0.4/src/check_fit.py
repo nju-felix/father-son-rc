@@ -79,11 +79,34 @@ assert len(steps) == 55
 # The F1 plate alone does not include the eight shelf cuts. Verify R7 net
 # sizes, matching mobile previews and per-step PDF page targets together.
 wood_jobs = {
-    1: '2.1 2.2 2.3 3.3 3.5 4.1 4.2 4.5 5.3 5.4 6.5 7.1 7.2 7.3 7.4 7.5 10.3',
+    1: '2.1 2.2 2.3 3.3 3.5 4.1 4.2 4.3 4.5 5.3 5.4 6.5 7.1 7.2 7.3 7.4 7.5 8.4 9.2 10.3',
     2: '2.1 4.2 4.3 8.4 9.2',
+    3: '2.1 2.2 2.3 3.3 3.5 4.1 4.2 4.5 5.3 5.4 6.5 7.1 7.2 7.3 7.4 7.5 8.4 10.3',
+    4: '2.1 2.2 2.3 4.2 4.3 8.4 9.2',
 }
+# Independently match every 1:1 PDF outline to the top-left coordinates in the CSV.
+outlines = {1: Counter(), 3: Counter(), 4: Counter()}
+cut_lists = {'A': {}, 'B': {}}
+with (PRINT / 'DD01-R7-wood-cuts.csv').open(encoding='utf-8-sig') as file:
+    rows = csv.reader(file)
+    next(rows)
+    for plan, gap, sheet, num, code, name, *dims in rows:
+        i, n = int(sheet) - 1, int(num)
+        assert int(gap) == {'A': 1, 'B': 2}[plan]
+        assert n == (1 if plan == 'A' else 3 if i < 6 else 4)
+        assert 0 <= i < (6 if plan == 'A' else 7)
+        u, v, w, h, depth = map(float, dims[:5])
+        a, b = map(float, dims[6:8])
+        assert 0 <= u <= 100-w and 0 <= v <= 50-h and depth == 3
+        assert (w, h) == ((b, a) if dims[5] == '是' else (a, b))
+        assert code not in cut_lists[plan]
+        cut_lists[plan][code] = (a, b)
+        x, y = ((12, 30) if n == 4 else (12 + i%2*141, 29 + i//2*56))
+        outlines[n][(x+u, y+v, x+u+w, y+v+h)] += 1
+assert cut_lists['A'] == cut_lists['B'] and len(cut_lists['A']) == 51
+assert sum(w*h for w, h in cut_lists['A'].values()) == 27311
 with fitz.open(PRINT / 'DD01-R7-wood-A4.pdf') as wood:
-    assert len(wood) == 2
+    assert len(wood) == 4
     for n, page in enumerate(wood, 1):
         assert dist((page.rect.width / MM, page.rect.height / MM), (297, 210)) < .01
         preview = fitz.Pixmap(str(PRINT / f'DD01-R7-wood-{n}.png'))
@@ -92,7 +115,17 @@ with fitz.open(PRINT / 'DD01-R7-wood-A4.pdf') as wood:
                          for d in page.get_drawings())
         assert counts[(50, 0)] == 1  # calibration bar
         words = ''.join(page.get_text().split())
+        if n in outlines:
+            actual = Counter(tuple(round(v/MM, 2) for v in d['rect']) for d in page.get_drawings()
+                             if d['fill'] and d['color']
+                             and bytes(round(c*255) for c in d['color']).hex() == '192e3b')
+            assert actual == outlines[n], (n, actual - outlines[n], outlines[n] - actual)
         if n == 1:
+            assert counts[(100, 50)] == 6 and counts[(100, 22)] == 2
+        elif n == 4:
+            assert counts[(100, 50)] == 1 and '27＋1＋22＝50' in words
+        elif n == 3:
+            assert counts[(8, 6)] == 12
             assert '斜边约14.14' in words and '45°' in words and '90°' in words
             assert words.count('留') >= 4 and '10×10×3' in words
             # Verify the labels on both sets of shelf blanks, not just the side notes.
@@ -113,7 +146,9 @@ with fitz.open(PRINT / 'DD01-R7-wood-A4.pdf') as wood:
             sizes = [(50, 50), (45, 16), (75, 38), (11.5, 30), (100, 22),
                      (60, 27), (60, 19), (26, 30), (16, 14), (20, 14),
                      (10, 10), (8, 18), (8, 6), (38, 23.5), (38, 16)]
-            for i, ((width, height), qty) in enumerate(zip(sizes, [1]+[2]*9+[4, 14, 12, 1, 1])):
+            quantities = [1]+[2]*9+[4, 14, 12, 1, 1]
+            assert Counter(cut_lists['A'].values()) == dict(zip(sizes, quantities))
+            for i, ((width, height), qty) in enumerate(zip(sizes, quantities)):
                 assert ''.join(rows[3*i+1].split()) == f'{width}×{height}×3'
                 assert ''.join(rows[3*i+2].split()) == f'{qty}片'
             assert SITE + '#alarm-tray' in links(page) and SITE + '#build-8-4' in links(page)

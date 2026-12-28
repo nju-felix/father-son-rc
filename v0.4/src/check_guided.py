@@ -87,8 +87,8 @@ def run(p):
     p.locator('#noteField').fill('试片 A')
     click('#gAdvance')
     focus(5)
-    assert p.locator('#buildBody .woodLinks a[href$="wood-A4.pdf#page=1"]').count()==1
-    assert p.locator('#buildBody .woodLinks a[href$="wood-A4.pdf#page=2"]').count()==1
+    for n in range(1,5):
+        assert p.locator(f'#buildBody .woodLinks a[href$="wood-A4.pdf#page={n}"]').count()==1
     click('#gAdvance')
     focus(5)
     assert p.locator('#confirmHold').is_visible()
@@ -136,7 +136,7 @@ def run(p):
     click('#guideOpen')
     click('#guideOpen')
     focus(54)
-    for slug, n in [('2-2',1),('2-3',1),('8-4',2),('9-2',2),('10-3',1)]:
+    for slug, n in [('2-2',1),('2-2',3),('2-3',1),('2-3',4),('8-4',2),('9-2',2),('10-3',1)]:
         for mode, scope in [('build','#buildBody'),('steps','#tasks #job'+slug.split('-')[1])]:
             p.goto(url+'#'+mode+'-'+slug)
             sheet = scope+' .woodLinks a'
