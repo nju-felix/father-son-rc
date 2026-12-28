@@ -1,7 +1,7 @@
 """Paper Swallow 840 DD01 v0.4. X aft from wing root LE, Y pilot right, Z up.
 All dimensions in mm. Export GLB in metres with Y vertical."""
 from pathlib import Path
-import csv, json
+import csv, json, subprocess
 import hatch
 from itertools import combinations
 from math import sin, cos, atan2, radians, degrees, hypot, pi
@@ -147,14 +147,24 @@ weight('BAT','3S 2200 电池',165.8,BAT,19,EQUIP)
 for i,x in enumerate([115,161]):
     for j,m in enumerate([block(x,x+10,-19,19,32.5,34),block(x,x+10,-20,-19,2.5,34),block(x,x+10,19,20,2.5,34)]):
         add('strap'+str(i)+str(j),'固定绑带 · 锚固待试件',m,'fire','straps',(0,0,90))
-add('ESC','好盈 30A V2 电调',block(2,60,-13,13,2.5,18.5),'rubber','gear',(0,0,55))
-weight('ESC','好盈 30A V2',38.1,31,10.5,EQUIP)
+add('ESC','好盈 30A V2 电调',block(8,66,-13,13,2.5,18.5),'rubber','gear',(0,0,55))
+weight('ESC','好盈 30A V2',38.1,37,10.5,EQUIP)
 for j in range(6):
-    add('heat'+str(j),'散热示意',block(6+j*9,10+j*9,-12,12,18.5,20),'steel','gear',(0,0,55))
-add('RX','iA6B 接收机',block(226,274,-13.5,13.5,2.5,17.5),'blue','gear',(0,0,55))
-weight('RX','iA6B 接收机',15,250,10,EQUIP)
+    add('heat'+str(j),'散热示意',block(12+j*9,16+j*9,-12,12,18.5,20),'steel','gear',(0,0,55))
+# Loose, mated plug above the front part of the tray. Its envelope and cable
+# bends must be checked against the actual plug, strain relief and battery.
+plug=tm.boolean.union([block(74,104,-14.5,.5,34.4,43.6),
+                       block(87,90,-15,1,34,44)],engine='manifold')
+add('XT60','XT60 主插头 · 插合占位',plug,'honey','gear',(0,-37,71))
+add('RX','iA6B 接收机',block(246,294,-13.5,13.5,2.5,17.5),'blue','gear',(0,0,55))
+weight('RX','iA6B 接收机',15,270,10,EQUIP)
 for j in range(6):
-    add('pin'+str(j),'接线预留',block(265,271,-10+j*3.5,-8+j*3.5,17.5,22),'brass','gear',(0,0,55))
+    # Three illustrative plug sleeves at the -X end. No channel assignment.
+    y=(j-2.5)*3.5
+    pin=block(239,246,y-1,y+1,7.5,12.5)
+    if j in (0,2,5):
+        pin=tm.boolean.union([pin,block(231,239.05,y-1.45,y+1.45,6.5,13.5)],engine='manifold')
+    add('pin'+str(j),'朝前插接位 '+str(j+1),pin,'brass','gear',(-6,0,55))
 
 # Package and prop envelopes, no prescribed motor shim.
 
@@ -183,8 +193,30 @@ for k,n,g,x,z in [
  ('tail','后缘接头与铰链增量',5,475,2)]:
     weight(k,n,g,x,z,BU)
 
-# Keep F1 cutting sheets and 48-row balance baseline independent of optional hardware.
+# The original 15 plywood cuts are unchanged. Additional brackets use offcuts.
 hatch.fit_hatch(add, block, rod)
+for tag,x in zip("FR",hatch.STATIONS):
+    k="B"+tag
+    weight(k,parts[k]['name'],(16*14+20*14+10*10)*PLY,x,meshes[k].center_mass[2],WOOD)
+    for suffix in ('','b'):
+        k='M'+tag+suffix
+        weight(k,parts[k]['name'],3.6/4,x,meshes[k].center_mass[2],'四磁铁实测均分')
+
+def cable_routes(positions):
+    # One path definition drives GLB, mobile viewer, documentation and tests.
+    js="import {routes} from './details.js'; console.log(JSON.stringify("+json.dumps(positions)+".map(x=>[x,routes(x)])))"
+    return dict(json.loads(subprocess.check_output(['node','--input-type=module','-e',js],cwd=HERE)))
+
+def wire_models():
+    for r in cable_routes([BAT])[BAT]:
+        pts=np.array(r['pts'])
+        # Feed-throughs remain uncut. Do not render wire inside a connector or wall.
+        pieces=[rod(a,b,r['radius'],12) for i,(a,b) in enumerate(zip(pts,pts[1:]))
+                if i not in (r.get('gap'),r.get('inside'))]
+        pieces.extend(tm.creation.icosphere(subdivisions=1,radius=r['radius']).apply_translation(p)
+                      for i,p in enumerate(pts[1:-1],1) if i not in (r.get('inside'),r.get('inside',-2)+1))
+        yield 'wire_'+r['id'],tm.util.concatenate(pieces),r['color']
+
 
 def balance(bat=BAT,extra=0,omit=()):
     rows=[(r['g'],bat if r['id']=='BAT' else r['x'],r['z']) for r in ledger if r['id'] not in omit]
@@ -233,10 +265,11 @@ def overlap(ms,quiet=False):
 def export():
     # When viewed from the tail, starboard Y maps to screen right (-GLB Z).
     scene=tm.Scene()
-    for k,m in meshes.items():
+    geometry=[(k,m,parts[k]['color']) for k,m in meshes.items()]+list(wire_models())
+    for k,m,hex_color in geometry:
         obj=m.copy()
         obj.apply_transform([[.001,0,0,0],[0,0,.001,0],[0,-.001,0,0],[0,0,0,1]])
-        color=bytes.fromhex(parts[k]['color'][1:]) + bytes([255])
+        color=bytes.fromhex(hex_color[1:]) + bytes([255])
         obj.visual=tm.visual.TextureVisuals(material=tm.visual.material.PBRMaterial(
             baseColorFactor=list(color),metallicFactor=.32 if k in ['head','nut','can','mount'] else .04,
             roughnessFactor=.62,doubleSided=True))
@@ -246,7 +279,7 @@ def export():
     reload=tm.load_scene(OUT/'DD01-v04.glb')
     assert np.isclose(reload.geometry['A'].extents[2],.84)
     assert reload.geometry['ER'].centroid[2]<0<reload.geometry['EL'].centroid[2]
-    assert len(reload.geometry)==len(parts)
+    assert len(reload.geometry)==len(geometry)
 
 def gap(down):
     # Rigid nose-down rotation (positive) about transverse axis. Minimum height
@@ -297,7 +330,7 @@ def run():
         cx=(mass*x+2*PP*(alt.centroid.x*alt.area-fin.centroid.x*fin.area))/(mass+d)
         proxy=vv(cx)+2*(alt.area*(alt.centroid.x-cx)-fin.area*(fin.centroid.x-cx))/(outline.area*840)
         options.append([height,mass+d,cx,proxy])
-    result=dict(tips=options,mass=mass,x=x,z=z,bat=BAT,area=outline.area/10000,mac=mac,ar=840**2/outline.area,
+    result=dict(stack=hatch.STACK,tips=options,mass=mass,x=x,z=z,bat=BAT,area=outline.area/10000,mac=mac,ar=840**2/outline.area,
             neutral=np_x,vlm=grids,sm=100*(np_x-x)/mac,loading=mass/(outline.area/10000),
             side=vv(x),sideSlope=vv(1)-vv(0),roll=degrees(atan2(11,z+79)),
             rod=dl,clearance={d:gap(d) for d in (0,5,10,15,20)},

@@ -8,6 +8,8 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**[先看装配复核版 R2 · 4 张操作图和 55 步清单](v0.4/review/DD01-v04-workshop.pdf)**　[托台净空、电调线位与用胶](v0.4/review/README.md)。保留 F1 原裁片。查看[主电源](https://nju-felix.github.io/father-son-rc/#power)、[接收机端口](https://nju-felix.github.io/father-son-rc/#control-2)、[前托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0)和[后托台](https://nju-felix.github.io/father-son-rc/#hatch-MR-0)。
+
 **已裁好魔术板，从这里继续。**　[手机勾选制作清单](https://nju-felix.github.io/father-son-rc/#steps) · [11 章 55 步目录](v0.4/steps.md) · [打印清单 · 每章一页](v0.4/DD01-v04-steps.pdf)
 
 **[手机看粘贴特写](https://nju-felix.github.io/father-son-rc/#bond-T0)**　[胶与胶带对照](v0.4/bonding.md) · [后缘贴带](https://nju-felix.github.io/father-son-rc/#bond-T0-tape) · [舵面铰链](https://nju-felix.github.io/father-son-rc/#bond-EL) · [后盖片](https://nju-felix.github.io/father-son-rc/#bond-QL)
@@ -22,11 +24,11 @@
 
 先单面试印原尺寸图纸第 1 页。只有同一打印设置把横竖 100 mm 都印成 97 mm，才试用制作入口中的 P97 版。先核实木厚、有效杆长和试件胶合，再按图下料。
 
-[六页图册](v0.4/DD01-v04.pdf) · [下载离线 3D 试装台](v0.4/DD01-v04-3D.html?raw=true) · [带翻盖动画的 GLB](v0.4/DD01-v04.glb?raw=true) · [48 项质量表](v0.4/DD01-v04-mass.csv) · [方案、备料与复现](v0.4/README.md)
+[六页图册](v0.4/DD01-v04.pdf) · [下载离线 3D 试装台](v0.4/DD01-v04-3D.html?raw=true) · [带翻盖动画的 GLB](v0.4/DD01-v04.glb?raw=true) · [54 项质量表](v0.4/DD01-v04-mass.csv) · [方案、备料与复现](v0.4/README.md)
 
 ![纸燕 840](v0.4/views/hero.png)
 
-用户选定 **840 × 525 mm**。保留蛋蛋折纸特征，采用两张 PP 板，三个固定后缘接头与舵面铰链错开。估重 588.3 g，电池中心 X137 时重心约 X186.4。上述数值为断电试装参考。未验证承载、配平和动力，不按旧版手册直接下料或试飞。
+用户选定 **840 × 525 mm**。保留蛋蛋折纸特征，采用两张 PP 板，三个固定后缘接头与舵面铰链错开。估重 594.0 g，电池中心 X137 时重心约 X186.9。上述数值为断电试装参考。未验证承载、配平和动力，不按旧版手册直接下料或试飞。
 
 ## v0.3 · 纸燕 760（历史复核）
 

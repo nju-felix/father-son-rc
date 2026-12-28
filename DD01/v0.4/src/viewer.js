@@ -49,6 +49,8 @@ function init(gltf){
  body.traverse(m=>{if(m.isMesh)solids.push(m)})
  for(const m of solids){
   let k=m.name
+  // GLB readers see the nominal harness. The web view draws adjustable paths.
+  if(k.startsWith('wire_')){m.visible=false;continue}
   if(!m.isMesh||!plan.parts[k])throw Error('零件缺失 '+k)
   m.userData.p=plan.parts[k];m.userData.base=m.position.clone()
   m.material=m.material.clone();m.material.color.set(m.userData.p.color)
@@ -155,8 +157,8 @@ function view(n,quiet=false){
 }
 function refresh(){
  let b=+$('bat').value,g=+$('tail').value,d=+$('pitch').value,e=+$('elev').value,r=+$('roll').value
- const mag=$('magMass').checked?3.6:0
- let total=s.mass+g+mag,x=(s.x*s.mass+165.8*(b-s.bat)+475*g+145*mag)/total,z=(s.z*s.mass+mag*43.5)/total
+ const mag=$('magMass').checked?0:-3.6
+ let total=s.mass+g+mag,x=(s.x*s.mass+165.8*(b-s.bat)+475*g+145*mag)/total,z=(s.z*s.mass+mag*43.15)/total
  let ref=b+(186.4-x)*total/165.8
  let gap=24.8*Math.cos(rad*d)-48*Math.sin(rad*d)
  for(const [k,v] of Object.entries({
@@ -177,6 +179,8 @@ function refresh(){
    const [dx,dy,dz]=state.explode?p.move:[0,0,0]
    m.position.copy(m.userData.base).add(new T.Vector3(dx+(m.name==='BAT'?b-s.bat:0),dz,-dy).multiplyScalar(.001))
    m.rotation.z=0
+   m.scale.y=1
+   if(index===10)placeLatch(m)
    if(group.startsWith('elev')){
      const a=(e+(group==='elevR'?r:-r))*rad
      m.rotation.z=a
@@ -188,6 +192,10 @@ function refresh(){
    if (wireMode&&['bay','fins','hatch','latch'].includes(group))fade=true
    if (index===10 && station.startsWith('M') && ['bay','gear','battery','hatch'].includes(group) && !p.paint && parts[m.name].group!==7)fade=true
    if (selected && m!==selected && !p.paint)fade=true
+   if (index===10 && station.startsWith('M')){
+    if(m.name.startsWith('padM'))fade=false
+    if(['SL','PL','C'].includes(m.name))m.visible=false
+   }
    if (selected===m) {fade=false;m.visible=true}
    if (selected&&solo&&selected!==m)m.visible=false
    if ((selected||fade)&&p.paint)m.visible=false
@@ -209,7 +217,7 @@ function refresh(){
  draw()
 }
 $('reset').onclick=()=>{
- $('magMass').checked=false;$('bat').value=s.bat
+ $('magMass').checked=true;resetStacks();$('bat').value=s.bat
  for(const k of ['tail','pitch','elev','roll'])$(k).value=0
  switchTab('inspect');$('query').value='';catalog();labels=true;$('labels').classList.add('on');view(0);refresh()
 }
@@ -238,7 +246,7 @@ $('download').onclick=()=>{
 }
 $('list').onclick=()=>{
  const rows=plan.ledger.map(r=>r.id==='BAT'?{...r,x:+$('bat').value}:r)
- if($('magMass').checked)for(const x of [60,230])rows.push({name:'一对舱盖磁铁',g:1.8,x,z:43.5,source:'实测均分'})
+ if(!$('magMass').checked)for(let i=rows.length-1;i>=0;i--)if(/^M[FR]b?$/.test(rows[i].id))rows.splice(i,1)
  rows.push({name:'后缘额外增重',g:+$('tail').value,x:475,z:0,source:'当前模拟'})
  document.querySelector('#book tbody').innerHTML=rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.g.toFixed(2)+'</td><td>'+r.x.toFixed(1)+'</td><td>'+r.z.toFixed(1)+'</td><td>'+r.source+'</td></tr>').join('')
  $('book').showModal()
@@ -296,6 +304,7 @@ function details(){
  if(!selected){
   el.innerHTML='<div class="title"><h2>纸燕 840　<span>v0.4</span></h2><span>设计尺寸 · mm</span></div>'+
   '<div class="three"><div>主翼翼展<strong>840</strong></div><div>含舵面翼长<strong>525</strong></div><div>翼尖后伸<strong>20</strong></div></div>'+
+  '<div class="assemblyLinks"><button data-scene="power">电调与 XT60</button><button data-scene="control-2">接收机朝向</button><button data-scene="hatch-MF-0">调托台高度</button></div>'+
   '<div class="links"><button class="jump bondJump" data-bond="T0">粘贴特写</button><button class="jump" data-jump="hatch">侧翻电池舱</button><button data-jump="mounts">怎么固定</button><button data-wire="">进出线</button></div>'+
   '<p class="helper">点选零件查看固定方式、尺寸和量距。机头窄端为 X0，朝后为正。从机尾看，Y 向右，Z 从翼板中面向上。</p>'
   return
@@ -303,7 +312,7 @@ function details(){
  const k=selected.name, p=parts[k], bounds=ranges(k), c=center(k)
  const dims=bounds.map(([a,b])=>b-a)
  const w=plan.ledger.find(r=>r.id===(k==='PROP'?'prop':k))
- const connections=routes().filter(r=>[r.from,r.to,r.wall].includes(k)||k==='can'&&r.id==='phase')
+ const connections=routes().filter(r=>[r.from,r.to,r.wall,r.via].includes(k)||k==='can'&&r.id==='phase')
  el.innerHTML='<div class="title"><h2><span>'+k+'</span>'+p.title+'</h2><button id="backTo">整机</button></div>'+
   '<div class="size">'+(p.size||bits(dims)).replace(' 占位','')+' <span class="unit">mm · '+p.material+(p.size?.endsWith('占位')&&!p.material.includes('占位')?' · 占位':'')+'</span></div>'+
   '<div class="pair"><button id="focus" class="'+(focusOn?'on':'')+'">'+(focusOn?'全局位置':'局部放大')+'</button><button id="only" class="'+(solo?'on':'')+'">'+(solo?'显示周边':'单独看')+'</button><button id="find">目录</button></div>'+
@@ -317,6 +326,7 @@ function details(){
   [...new Set([...p.refs,...Object.keys(parts)])].filter(r=>r!==k).map(r=>'<option value="'+r+'">'+r+' · '+parts[r].title+'</option>').join('')+
   '</select></label><div id="distance" class="unit" aria-live="polite"></div>'+
   '<div class="refs">'+p.refs.map(r=>'<button data-part="'+r+'">'+parts[r].title+'</button>').join('')+'</div>'+
+  (k==='RX'?'<div class="refs"><button data-scene="control-2">看前向插口</button></div>':'')+
   (connections.length?'<div class="refs">'+connections.map(r=>'<button data-wire="'+r.id+'">查看'+r.name+'</button>').join('')+'</div>':'')+
   '<div class="unit">坐标为舵面回中、未分解时的轴向外框。外框中点不等于质量重心。</div>'
  $('other').value=compareId
@@ -387,6 +397,7 @@ function chooseWire(id){
  switchTab('wiring')
  wireDetails()
  if(!id)return
+ if(id==='power'){frameArea([79,0,26],[-.06,1,.56],74);return}
  const pts=routes(+$('bat').value).find(r=>r.id===id).pts
  const box=new T.Box3().setFromPoints(pts.map(p=>v3(...p)))
  const dest=box.getCenter(new T.Vector3())
@@ -400,6 +411,13 @@ function wireDetails(){
  $('lines').innerHTML=[{id:'',name:'全部线路',color:'#40586a'},...lines].map(p=>
  '<button data-wire="'+p.id+'" class="routeRow '+(p.id===wireId?'active':'')+'"><i class="swatch" style="background:'+p.color+'"></i>'+p.name+'</button>').join('')
  const active=lines.find(r=>r.id===wireId)
+ $('bayFit').hidden=wireId!=='power'
+ if(wireId==='power'){
+  const b=+$('bat').value
+  $('wireBat').value=b
+  $('wireX').textContent='X'+b+' mm'
+  $('wireGap').textContent='电调至电池外壳 '+(b-119)+' mm  ·  托板前间隔 4 mm'
+ }
  const warning='<b>开孔前</b>　先用废板试穿实物插头，计入护套和弯曲空间，核对边距与受力接头。圆滑护边，不能用裸切口磨线。若空间不足先改路径。'
  $('portHelp').innerHTML=active?'':'<div class="note">电池主线和电调控制线留在舱内。两条舵机线各穿一侧壁，电机线另走前座。橙圈只是过板中心建议，F1 图纸和模型均保留原板，孔形、孔径待实测。</div><p class="helper">'+warning+'</p>'
  $('paths').innerHTML=(active?[active]:lines).map(r=>{
@@ -411,25 +429,25 @@ function wireDetails(){
      marks.map((q,j)=>'<button data-spot="'+j+'">'+q.label+'</button>').join('')+'</div><div id="spotRead">'+(r.port?r.wall+' 候选点　'+pointText(r.port)+' mm':'点固定编号查看位置')+'</div>':''
   return zoom+caption+'<div class="fixblock"><h3>线束固定</h3>'+r.fix+'</div>'+
   (r.port?'<p class="helper">'+warning+' 线束标记不代表开孔尺寸。</p>':'')+
-  links([r.from,r.to,...(r.wall?[r.wall]:[])])+
-  '<h3>折线路径约 '+Math.round(span)+' mm</h3><p class="unit">含虚线段。未计接头、护套和余量，不作裁线长度。固线点以线束中心标记。</p>'+
+  links([r.from,...(r.via?[r.via]:[]),r.to,...(r.wall?[r.wall]:[])])+
+  '<h3>折线路径约 '+Math.round(span)+' mm</h3><p class="unit">含虚线过板或插头内段。另留弯折、护套和插拔余量，不作裁线长度。固线点以线束中心标记。</p>'+
   '<table><thead><tr><th>参考点</th><th>X</th><th>Y</th><th>Z</th></tr></thead><tbody class="points">'+r.pts.map((p,j)=>{
     const n=r.ties.findIndex(t=>t.every((v,l)=>Math.abs(v-p[l])<.001))
     return '<tr><td>'+(j===0?'起点':j===r.pts.length-1?'终点':n>=0?'固定 '+(n+1):j===r.gap||j===r.gap+1?'待核':j+1)+'</td>'+p.map(x=>'<td>'+num(x)+'</td>').join('')+'</tr>'
   }).join('')+'</tbody></table>'
- }).join('')+'<div class="note">线径放大示意。颜色只区分用途，实际极性、线序、通道以设备标识为准。天线、平衡头和实物插头尚未建模。固定带避开翻盖、绑带、舵臂和通风口。</div>'
+ }).join('')+'<div class="note">线径放大示意。颜色只区分用途，实际极性、线序、通道以设备标识为准。XT60 和接收机插头仅作占位。天线、平衡头尚未建模。固定带避开翻盖、绑带、舵臂和通风口。</div>'
 }
 function syncWires(b){
- wires.visible=wireMode
- const key=wireId+'-'+b
- if(!wireMode||lastWire===key)return
+ wires.visible=wireMode||((index===7||index===10||index===0)&&!selected&&!state.explode)
+ const key=(wireMode?'overlay':'solid')+wireId+'-'+b
+ if(!wires.visible||lastWire===key)return
  lastWire=key
  for(const m of wires.children){m.geometry.dispose();m.material.dispose()}
  wires.clear()
  for(const r of routes(b)){
   const active=!wireId||r.id===wireId
   function add(geom,loc,color=r.color){
-   const mat=new T.MeshBasicMaterial({color,transparent:true,opacity:active?1:.19,depthWrite:false,depthTest:false})
+   const mat=new T.MeshBasicMaterial({color,transparent:true,opacity:active?1:.25,depthWrite:!wireMode,depthTest:!wireMode})
    const m=new T.Mesh(geom,mat);m.position.copy(loc);m.renderOrder=active?20:18
    m.userData.id=r.id;wires.add(m);return m
   }
@@ -446,16 +464,18 @@ function syncWires(b){
    }
   }
   const points=r.pts.map(a=>v3(...a))
-  const thick=wireId?1.45:2.7
+  const thick=wireId||!wireMode?r.radius:2.35
   for(let i=0;i<points.length;i++){
    const point=points[i]
    const end=!i||i===points.length-1
    const gap=r.gap===i||r.gap+1===i
-   add(new T.SphereGeometry(end?thick*2.05:gap?thick*.48:thick,14,8),point,gap?'#c95511':r.color)
+   if(wireMode||(!end&&!gap&&r.inside!==i&&r.inside!==i-1))add(new T.SphereGeometry(end?thick*2.05:gap?thick*.48:thick,14,8),point,gap?'#c95511':r.color)
    if(!i)continue
    const start=points[i-1],dir=point.clone().sub(start)
    if(!dir.length())continue
+   if(i-1===r.inside)continue
    if(i-1===r.gap){
+    if(!wireMode)continue
     const m=new T.Line(new T.BufferGeometry().setFromPoints([start,point]),new T.LineDashedMaterial({color:'#c95511',dashSize:1,gapSize:1,transparent:true,opacity:active?1:.2,depthTest:false,depthWrite:false}))
     m.computeLineDistances();m.renderOrder=21;m.userData.id=r.id;wires.add(m)
    }else{
@@ -487,7 +507,8 @@ function initAtlas(){
  $('panel').addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
-  if(b.dataset.bond)showBond(b.dataset.bond)
+  if(b.dataset.scene)restoreRoute(b.dataset.scene)
+  else if(b.dataset.bond)showBond(b.dataset.bond)
   else if(b.dataset.jump==='hatch'){
    const k=b.dataset.target||''
    const target=parts[k]?.group===7?(k[0]==='H'?'H':'M')+k[1]:'all'
@@ -507,6 +528,12 @@ function initAtlas(){
   if(index===10)view(0)
   if(wireMode||t==='simulate'){view(0)}
   switchTab(t);if(t==='inspect')details()
+ }
+ $('wireBat').oninput=()=>{
+  $('bat').value=$('wireBat').value
+  const which=spot
+  refresh();wireDetails()
+  if(which>=0)zoomSpot(which)
  }
  $('route').onclick=()=>wireMode?view(0):chooseWire('')
  $('labels').onclick=()=>{labels=!labels;$('labels').classList.toggle('on',labels);draw()}
@@ -566,12 +593,12 @@ const callouts=[
  ['can','B0','FL','FR'],
  ['P0','VL','VR','B0'],
  ['JR','QR','RB','YR'],
- ['ESC','BAT','RX','W1'],
+ ['ESC','XT60','BAT','RX'],
  ['ER','hornR','servoR','TR'],
  ['can','ESC','BAT','RX','servoL','servoR'],
  ['HFp','HRp','BF','BR']
 ]
-const short={HFp:'前合页',HRp:'后合页',BF:'前托台',BR:'后托台',HF:'上叶',HR:'上叶',HFb:'下叶',HRb:'下叶',MF:'盖磁铁',MR:'盖磁铁',MFb:'台磁铁',MRb:'台磁铁',can:'电机',PROP:'前桨',P0:'前座',servoL:'左舵机',servoR:'右舵机',ER:'右舵面',EL:'左舵面',H:'舱盖',B0:'腹脊',BAT:'电池',RX:'接收机',ESC:'电调',FL:'左翼尖',FR:'右翼尖',K:'折片',D1:'滑靴'}
+const short={XT60:'插头',HFp:'前合页',HRp:'后合页',BF:'前托台',BR:'后托台',HF:'上叶',HR:'上叶',HFb:'下叶',HRb:'下叶',MF:'盖磁铁',MR:'盖磁铁',MFb:'台磁铁',MRb:'台磁铁',can:'电机',PROP:'前桨',P0:'前座',servoL:'左舵机',servoR:'右舵机',ER:'右舵面',EL:'左舵面',H:'舱盖',B0:'腹脊',BAT:'电池',RX:'接收机',ESC:'电调',FL:'左翼尖',FR:'右翼尖',K:'折片',D1:'滑靴'}
 let prevTags='', compareId=''
 function renderLeaders(){
  const W=stage.clientWidth,H=stage.clientHeight,small=W<650,tiny=H<400
@@ -581,12 +608,12 @@ function renderLeaders(){
  if(bondNow){layer.replaceChildren();prevTags='';svg.innerHTML=bondLabels(project,W,H);return}
  let html=''
  const activeRoute=wireMode&&routes(+$('bat').value).find(r=>r.id===wireId)
- let ids=activeRoute?[activeRoute.from,activeRoute.to]:selected?[selected.name,compareId].filter(Boolean):
+ let ids=activeRoute?[activeRoute.from,activeRoute.to,...(activeRoute.via?[activeRoute.via]:[])]:selected?[selected.name,compareId].filter(Boolean):
     (tabNow==='hatch'&&station!=='all'?station[0]==='H'?[station,station+'b']:[station,station+'b','B'+station[1]]:lidAngle>25&&index===0?['can','BAT','RX','FL','FR','ER']:callouts[index])
  if(wireMode&&spot>=0)ids=[]
  if(small||tiny)ids=ids.slice(0,4)
  const items=ids.filter(k=>dict[k]?.visible).map((k,i)=>{
-   const anchor=activeRoute?craft.localToWorld(v3(...(i===0?activeRoute.pts[0]:activeRoute.pts[activeRoute.pts.length-1]))):pos(k)
+   const anchor=activeRoute&&i<2?craft.localToWorld(v3(...(i===0?activeRoute.pts[0]:activeRoute.pts[activeRoute.pts.length-1]))):pos(k)
    const [x,y]=project(anchor)
    return {k,x,y}
  }).filter(a=>a.x>=0&&a.x<=W&&a.y>0&&a.y<=H)
@@ -650,6 +677,12 @@ function renderLeaders(){
    html+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+col+'" stroke="#fff" stroke-width="1.7"/>'
   })
  }
+ if(index===10&&station.startsWith('M')){
+  const h=+$('stack'+station[1]).value
+  const caption='台面 Z'+num(45.5-h)+(station==='MF'?' · 距 PR '+num(7-h):' · BR 后台')
+  const width=154
+  html+='<g transform="translate(10,'+(bottomY-30)+')"><rect width="'+width+'" height="24" rx="5" fill="#0e4052"/><text x="77" y="16" text-anchor="middle" font-size="12" fill="white">'+caption+'</text></g>'
+ }
  if(wireMode)html+=wireMarkers(project,W,H)
  svg.innerHTML=html
 }
@@ -670,8 +703,8 @@ function haltMotion(){
 }
 function frameMagnets(dir){
  const upper=pos(station), lower=pos(station+'b')
- const radius=13+upper.distanceTo(lower)*.56
- const c=upper.lerp(lower,.5)
+ const radius=21+upper.distanceTo(lower)*.54
+ const c=upper.lerp(lower,.5);c.y-=6
  frameArea([c.x,-c.z,c.y],dir,radius)
 }
 function setCover(degrees){
@@ -723,16 +756,16 @@ function hatchView(zone='all',angle=68){
  const id=zone[1]
  let text,refs
  if(zone==='all'){
-  text='左侧合页带盖转动，右侧两颗盖下磁铁随盖离开托台。点选上方四个位置查看局部，拖动滑杆可停在任意角度。'
+  text='左侧合页带盖转动，右侧两套托台共用 8 件木料，盖下两颗磁铁随盖离开托台。点选上方四个位置查看局部，拖动滑杆可停在任意角度。'
   refs=['H','SL','SR']
  }else if(zone[0]==='H'){
   text='X'+x+' · 合页展开 25 × 11。11 沿轴，两片叶各占约 12.5。轴心 Y−30.2、Z51.7。叶厚 0.8、轴销 Ø1 和孔形暂定。'
   refs=[zone,zone+'b',zone+'p']
   frameArea([x,-29,49],[.52,.65,1.1],15)
  }else{
-  text='X'+x+' · 两磁铁 Ø10 × 2，上下错色。圆心距盖右边 12，合盖接触面 Z43.5。加强托台＝16×14 平台＋20×14 竖背板＋双 10×10 三角撑（贴壁 328 mm²，原薄边 6.8 倍），实装按磁铁加胶带实厚定台面下沉约 4.6–4.8。'
+  text='X'+x+' · 两磁铁 Ø10 × 2，圆心距盖右边 12。吸合时两层包带相接。每套 1 台板、1 背板、2 三角撑。贴壁共 328 mm²，先用独立试件测试剥离。'
   refs=[zone,zone+'b','B'+id]
-  frameMagnets([.65,.44,-1.24])
+  frameMagnets([-.74,.32,1.36])
  }
  $('stationInfo').innerHTML='<p class="helper">'+text+'</p>'+links(refs)+bondButtons(bonds.filter(b=>refs.includes(b.id)))
  $('hardware').innerHTML= zone==='all'?
@@ -740,7 +773,41 @@ function hatchView(zone='all',angle=68){
  renderFix(fasten[zone])+renderFix(fasten[zone[0]==='H'?zone+'b':'B'+id])
  refresh()
 }
+// The model stores actual 2 mm discs plus equivalent films on their inside faces.
+// Scale about the top film plane, in local millimetres before the lid rotates.
+function placeLatch(m){
+ const match=/^(B|M|padM)(F|R)(b?)$/.exec(m.name)
+ if(!match)return
+ const [,part,side,lower]=match
+ const h=+$('stack'+side).value
+ if(part==='padM'){
+  const ratio=(h-4)/(s.stack-4)
+  m.visible=ratio>0
+  m.scale.y=ratio||1
+  m.position.y+=.0435*(1-ratio)
+ }else if(part==='B'||lower)m.position.y+=(s.stack-h)*.001
+}
+function readStacks(){
+ for(const side of ['F','R']){
+  const h=+$('stack'+side).value
+  $('out'+side).textContent='h '+num(h)+'  ·  台面 Z'+num(45.5-h)
+ }
+ const h=+$('stackF').value
+ $('gapPR').textContent='前台底 Z'+num(28.5-h)+'  ·  距 PR '+num(7-h)+' mm'
+ $('gapPR').classList.toggle('tight',7-h<2)
+}
+function resetStacks(){
+ for(const side of ['F','R'])$('stack'+side).value=s.stack
+ readStacks()
+}
 function initAssembly(){
+ resetStacks()
+ for(const side of ['F','R'])$('stack'+side).oninput=()=>{
+  readStacks()
+  if(station!=='M'+side){const y=$('panel').scrollTop;hatchView('M'+side,lidAngle);$('panel').scrollTop=y}
+  else refresh()
+ }
+ $('resetStacks').onclick=()=>{resetStacks();refresh()}
  for(const id in dict)if(!fasten[id])throw Error('缺少固定方法 '+id)
  $('methodList').innerHTML=methods.map(m=>'<details><summary>'+m.name+'</summary>'+renderFix(m)+bondButtons(bonds.filter(b=>b.lift.some(k=>m.ids.includes(k))||m.ids.includes(b.id)))+links(m.ids)+'</details>').join('')
  $('lid').oninput=e=>{haltMotion();setCover(+e.target.value)}
@@ -753,7 +820,7 @@ function initAssembly(){
  }
 }
 function pointList(route){
- return [...(route.port?[{point:route.port,label:route.wall+' 过线'}]:[]),...route.ties.map((point,i)=>({point,label:'固定 '+(i+1)})),...(route.cross?[{point:route.cross,label:'跨杆'}]:[])]
+ return [...(route.port?[{point:route.port,label:route.wall+' 过线'}]:[]),...route.ties.map((point,i)=>({point,label:'固定 '+(i+1)})),...(route.cross?[{point:route.cross,label:'跨杆'}]:[]),...(route.focus?[{point:route.focus,label:route.via||'接收机插口'}]:[])]
 }
 const pointText=p=>'X'+num(p[0])+'　Y'+num(p[1])+'　Z'+num(p[2])
 function zoomSpot(i){
@@ -765,7 +832,10 @@ function zoomSpot(i){
  const onWing=route.cross&&i>0
  const sign=route.id==='leadR'?-1:1
  const eye=route.id==='phase'?[-1,.62,-.68]:onWing?(i>=4?[-1,1.23,-.6*sign]:[.48,.63,sign]):[.38,.9,sign]
- frameArea(item.point,eye,onWing?18:route.id==='phase'?32:42)
+ if(item.point===route.focus){
+  if(route.id==='control')frameArea([249,0,12],[-.55,1.05,1.15],52)
+  else frameArea([83,0,30],[.12,1,.58],46)
+ }else frameArea(item.point,eye,onWing?18:route.id==='phase'?32:42)
  for(const button of $('spots').children)button.classList.toggle('on',+button.dataset.spot===i)
  $('spotRead').textContent=item.label+'　'+pointText(item.point)+' mm'
 }
@@ -779,6 +849,14 @@ function wireMarkers(project,w,h){
    const focus=spot===idx, isPort=mark.point===route.port
    if(spot>=0&&!focus)continue
    html+='<g transform="translate('+x+','+y+')" stroke-linejoin="round">'
+   if(mark.point===route.focus){
+    if(focus){
+     const label=route.id==='control'?'朝机头插接 · X231':'XT60 · X74–104'
+     const left=Math.max(81,Math.min(w-81,x-20))
+     html+='<path d="M0 0 L'+(left-x)+' '+(94-y)+'" fill="none" stroke="#0e4052" stroke-width="1.5"/><circle r="3" fill="#f58748" stroke="#fff"/><g transform="translate('+(left-x)+','+(80-y)+')"><rect x="-77" y="-14" width="154" height="28" rx="5" fill="#103447"/><text y="4" text-anchor="middle" font-size="12" fill="white">'+label+'</text></g>'
+    }
+    html+='</g>';continue
+   }
    if(isPort)html+='<circle r="9" fill="none" stroke="white" stroke-width="4.4"/><circle r="9" stroke="#bc4314" stroke-width="2.6" fill="none"/><circle r="2" fill="#bc4314"/>'
    else if(!focus)html+='<rect x="-6" y="-3.2" width="12" height="6.4" rx="1" fill="#065a60" stroke="white" stroke-width="1.5" transform="rotate(-20)"/>'
    if(focus){
