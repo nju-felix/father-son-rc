@@ -8,7 +8,7 @@
 
 点工序旁的 3D 按钮看局部，再按顶部「回清单」回到原位。勾选保存在当前浏览器，不写入仓库。实测数据另填[试验记录](../docs/log.md)。
 
-[**粘贴与装配详图**](bonding.md) · [**碳杆与防火墙安装特写**](closeups/README.md)（[A4 专项 PDF](closeups/DD01-v04-碳杆与防火墙安装特写.pdf)） · [**亲子涂装画画包（粘胶前）**](livery/README.md) · [A4 涂装手册 PDF](livery/DD01-v04-涂装画画手册.pdf)
+[**粘贴与装配详图**](bonding.md) · [**R7 碳杆与防火墙安装特写**](closeups/README.md)（[R7 两页 A4](closeups/DD01-v04-碳杆与防火墙安装特写.pdf)） · [**亲子涂装画画包（粘胶前）**](livery/README.md) · [A4 涂装手册 PDF](livery/DD01-v04-涂装画画手册.pdf)
 
 [在线旋转看模型](https://nju-felix.github.io/father-son-rc/) · [六页方案 PDF](DD01-v04.pdf) · [下载离线交互 3D](DD01-v04-3D.html?raw=true) · [带翻盖动画的 GLB](DD01-v04.glb?raw=true) · [分项质量 CSV](DD01-v04-mass.csv) · [模型参数与板件坐标](src/plan.json)
 
