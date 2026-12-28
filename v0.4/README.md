@@ -1,5 +1,7 @@
 # 纸燕 840 · DD01 v0.4
 
+**[装配复核版 · 四张图与 55 步清单](review/DD01-v04-workshop.pdf)**　[核查说明](review/README.md)。在线 3D 仍显示原位置。请按实测磁铁总厚定托台高度，移动电调后另定走线。
+
 **[从裁好板开始 · 11 章 55 步](steps.md)**　[手机勾选目录](https://nju-felix.github.io/father-son-rc/#steps) · [直接开始第 1 章](https://nju-felix.github.io/father-son-rc/#steps-1) · [A4 清单与二维码 · 12 页](DD01-v04-steps.pdf)
 
 点工序旁的 3D 按钮看局部，再按顶部「回清单」回到原位。勾选保存在当前浏览器，不写入仓库。实测数据另填[试验记录](../docs/log.md)。
