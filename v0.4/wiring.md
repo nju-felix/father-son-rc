@@ -2,6 +2,8 @@
 
 [看三孔和三针怎样插](https://nju-felix.github.io/father-son-rc/#plug-extension) · [找 CH1、CH2、CH3](https://nju-felix.github.io/father-son-rc/#plug-rx) · [辨认两种分叉线](https://nju-felix.github.io/father-son-rc/#plug-spare) · [装钢丝拉杆](https://nju-felix.github.io/father-son-rc/#plug-link) · [回第 9 章](https://nju-felix.github.io/father-son-rc/#steps-9)
 
+**[舵机回中和混控图解](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#pilot)** · [点选翼顶和翼底木件](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#map) · [A4 图解 11 页](bench/DD01-v04-bench.pdf) · [舵机木座量法](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#seat)
+
 **先取下电池、拆桨。** 在桌面放好两只 MG90S、iA6B 和一只好盈天行者 30A V2。站在机尾看机头，给两侧原线的两端贴上「右 1」「左 2」，给电调三芯线贴「油门 3」。本页用这套分配演示，实接前核对发射机模型记忆、接收机丝印和设备说明书。图中壳体、颜色和触点是教学示意。
 
 ## 1　从买过的线里挑出直线

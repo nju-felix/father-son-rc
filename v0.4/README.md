@@ -1,5 +1,7 @@
 # 纸燕 840 · DD01 v0.4
 
+**[舵机回中和混控图解](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#pilot)** · [点选翼顶和翼底木件](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#map) · [A4 图解 11 页](bench/DD01-v04-bench.pdf) · [舵机木座量法](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#seat)
+
 **[R4 接线图与实测表](wiring.md)**　[直延长线对插](https://nju-felix.github.io/father-son-rc/#plug-extension) · [接收机针脚](https://nju-felix.github.io/father-son-rc/#plug-rx) · [分叉线辨认](https://nju-felix.github.io/father-son-rc/#plug-spare) · [钢丝快调](https://nju-felix.github.io/father-son-rc/#plug-link)
 
 **[R4 操作图与 55 步清单](review/DD01-v04-workshop.pdf)**　[核查条件](review/README.md) · [电调后移与主线](https://nju-felix.github.io/father-son-rc/#power) · [接收机端口](https://nju-felix.github.io/father-son-rc/#control-2) · [前托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [后托台](https://nju-felix.github.io/father-son-rc/#hatch-MR-0)
