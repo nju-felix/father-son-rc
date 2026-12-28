@@ -1,5 +1,13 @@
 # DD01 试验记录
 
+<a id="v04-closeups"></a>
+
+## 2026-12-28 · v0.4 碳杆对接与前防火墙安装专项特写
+
+- 新增 [碳杆与防火墙安装特写目录](../v0.4/closeups/README.md) 与 [2 页 A4 打印版 PDF](../v0.4/closeups/DD01-v04-碳杆与防火墙安装特写.pdf)（另含两张 200 DPI 高清大图 [carbon-spars-closeup.png](../v0.4/closeups/carbon-spars-closeup.png)、[firewall-install-closeup.png](../v0.4/closeups/firewall-install-closeup.png)）。
+- **碳杆页**：从最新 R4 实体模型导出翼底 4 杆骨架、后节点 `JL + YL + RB → QL` 三处跨接、斜杆平切抵木 `YLAft`、前节点 `UL + YL → VL` 跨接、上主杆 `RT` 纤维胶带跨贴及 `Z = −5.5 mm` 齐平叠层纵剖面，明确木盖下严禁垫胶带与泡沫胶/环氧 AB 胶分面规则。
+- **防火墙页**：展示机头 7 件木前座 3D 透视、`P0` 背面 4 处 AB 胶木端面、`50 × 5` 主翼端面、`P0` 背面精确钻孔与三相线槽落位图及 R2 机头纵剖面（`P0` 至电调 `8 mm` 净空），强调粘 `P0` 前须先在桌面钻好 4 个 M3 孔与过线槽。本次未改动模型几何或质量表。
+
 <a id="v04-r4"></a>
 
 ## 2026-12-28 · v0.4 R4 舵机插头、延长线和钢丝快调
