@@ -2,6 +2,8 @@
 
 ## R7 · 先选需要打印的几页
 
+- **切椴木**　[木板切割图 · 两页 A4](DD01-R7-wood-A4.pdf) · [六张原板](DD01-R7-wood-1.png) · [木座和报警器试件](DD01-R7-wood-2.png) · [3D 核料](https://nju-felix.github.io/father-son-rc/#build-2-1)。[核对用料和锯缝](#wood-r7)。
+
 - **看碳杆接头和防火墙**　[R7 高清图与两页 A4 打印版](../closeups/README.md) · [手机放大看](https://nju-felix.github.io/father-son-rc/closeups/)。图示用于理解胶面，不按图量孔。P0 下沿比 UL、UR 底面低 0.5 mm。
 
 - **只切碳杆**　[下载 3 页专用图](DD01-v04-rods.pdf)。第 1 页的条形图只说明分料。第 2、3 页保留 F1 的 26、27 页原图与原页码。A4 单面、实际大小 100%、自动横竖，先用钢尺量 50 mm 校尺。横杆 M1–M3 在 220、440 处重合，斜杆 Y1–Y2 在 200 处重合。十字是拼纸标记，整杆不可分段。复量 652 和 390.49。两根斜杆各取 401 毛坯，按实物修端。[图解和分料表](../README.md#一米碳杆怎么分)
@@ -10,6 +12,17 @@
 - **工作台边做边查**　[12 页清单](../DD01-v04-steps.pdf)和[网页进度](https://nju-felix.github.io/father-son-rc/#build)按同一套 55 步编号。R7 是 F1 手册的装配补充。后续增加的舵机木座和报警器托架先量配件，再用余料做试件。
 
 在 v0.4/src 运行 `node build.mjs` 和 `python3 steps_pdf.py` 后，到 print/src 运行 `python3 paint.py`、`python3 fit_book.py`、`python3 check_paint.py`，再运行 `python3 ../../src/check_fit.py`。保留 F1 第 26、27 页供程序提取、比对。
+
+<a id="wood-r7"></a>
+
+### R7 木板切割图
+
+[在线 PDF](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf) 按 A4 横向、单面、实际大小 100% 打印，关闭适应页面，先量右下角 50 mm 标尺。PNG 只供查阅。所有尺寸单位为 mm，椴木层板名义厚 3，实厚待量。
+
+1. [六张原板](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-1.png)　绿色 15 片完全沿用 F1 第 25 页，橙色 8 片为两套磁铁托台。先用边料量锯缝，沿黑线废料侧锯。最小件距 2，锯缝不足时改用余料。切完 1–3 号板的 7 片主体，保留余料。第 2.3 步在 1 号板切四个三角撑，在 2、3 号板各取一块背板，在 5、6 号板各取一块台板。四个小方格各留橙色半片。
+2. [舵机座与报警器托架](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-2.png)　另取余料。每侧舵机座示例 13 片，先量实际舵机、耳孔、耳下高、板厚和插头。左下端面图放大 3 倍，不能当切割轮廓。选装报警器时先核实板宽、插针和线弯，再做托板、背板。51 片是含这些示例的合计，未含试锯、试胶、备件和可能需要的舵角背板。
+
+在 v0.4/print/src 运行 `python3 wood.py`，读取 F1 下料表并输出 PDF 和两张单页图，使用 Noto Sans CJK SC。运行 `python3 ../../src/check_fit.py` 核对纸张、净尺寸、单页图和各章链接。
 
 ### 如何更新两页安装特写
 

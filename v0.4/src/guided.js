@@ -4,6 +4,7 @@ import {lessons,minutes,effort} from './steps.js'
 import {checked,canSave,setCheck} from './checklist.js'
 import {illustration} from './guide-plates.js'
 import {byId} from './station-list.js'
+import {woodLinks} from './fit.js'
 const $=id=>document.getElementById(id)
 const pad=n=>String(n).padStart(2,'0')
 const pending=()=>jobs.find(j=>!checked(j.key))
@@ -34,7 +35,7 @@ function card(j,ready){
  const state=now?'已完成':preview?'预览':'第 '+orderOf(j)+' / '+jobs.length+' 步'
  return '<div class="gTitle"><div>'+state+'　·　约 '+j.time+' 分钟</div><h2 tabindex="-1">'+caption(j)+'</h2></div>'+
   (start?'<div class="started">✓　PP 板已试胶　　✓　板件已裁好</div>':'')+
-  '<div class="gGoal"><b>目标</b>'+j.goal+'</div>'+
+  '<div class="gGoal"><b>目标</b>'+j.goal+'</div>'+woodLinks(j.key)+
   (preview?'<button class="goPending" data-job="'+here.hash+'">前面还有未完成的步骤　·　回到 '+here.key+' ›</button>':'')+
   (j.hint?'<p class="gHint">'+j.hint+'</p>':'')+
   '<div class="readyKit"><b>准备</b>'+j.kit+'</div>'+

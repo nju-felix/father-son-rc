@@ -6,6 +6,15 @@
 
 选编号，点「放大局部」看外廓投影，再展开「量尺与固定」。根据卡片核实零件规格、固定面、可拆处和净空，点图号看原尺寸局部。图册第 9–20 页按整机编号查表。36 项设计、20 项试件、19 项硬件占位和 19 项随件共 94 个编号，包含同一零件的不同部分。用 F1 下料表清点裁件，别按模型编号重复备料。
 
+### 木板切割图
+
+[两页 A4 直接打印](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf) · [仓库 PDF](print/DD01-R7-wood-A4.pdf) · [用料与打印说明](print/README.md#wood-r7)
+
+- [第 1 页](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-1.png)　[2.1 核料](https://nju-felix.github.io/father-son-rc/#build-2-1)、[2.2 切 1–3 号板](https://nju-felix.github.io/father-son-rc/#build-2-2)、[2.3 切 4–6 号板和托台](https://nju-felix.github.io/father-son-rc/#build-2-3)。六张板共排 15 片主体和 8 片磁铁托台。原 F1 第 25 页已包含在这份排样里，勿重复切。
+- [第 2 页](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-2.png)　[8.4 舵机座](https://nju-felix.github.io/father-son-rc/#build-8-4)和[9.2 报警器托架](https://nju-felix.github.io/father-son-rc/#build-9-2)。26 片叠片和 2 片托架均为试件示例，先量实物。舵角背板另计。
+
+在 3D「跟着做」的目标下或「制作清单」的小步骤标题下点木板切割图。若手机 PDF 总从首页打开，点旁边的「单页图」可直接看该页。
+
 ### 碳杆和防火墙的安装特写
 
 [R7 高清安装图](closeups/README.md) · [两页 A4 打印版 PDF](closeups/DD01-v04-碳杆与防火墙安装特写.pdf) · [手机看碳杆接头](https://nju-felix.github.io/father-son-rc/closeups/#carbon) · [手机看前防火墙](https://nju-felix.github.io/father-son-rc/closeups/#firewall)

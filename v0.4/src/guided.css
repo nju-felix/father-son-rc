@@ -21,6 +21,12 @@
 .gGoal,.gPass{padding:10px 13px;border-left:3px solid #008473;background:#ecf7f4;color:#114d4c;border-radius:0 8px 8px 0}
 .gGoal b,.readyKit b,.gPass b{margin-right:10px;color:#006b67}
 .gGoal{font-size:16px;font-weight:500}
+.woodLinks{display:flex;align-items:stretch;gap:6px;margin:8px 0;font-size:14px}
+.woodLinks a{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:7px 9px;border-radius:7px;line-height:1.45;font-weight:600;color:white;background:#006d65}
+.woodLinks a+a{white-space:nowrap;background:#ecf7f4;color:#00625b;border:1px solid #afd4ce}
+.woodLinks a:first-child{text-wrap:balance}
+@media(max-width:410px){#tasks .woodLinks a{font-size:13px;padding-inline:6px}}
+.woodLinks a:hover{text-decoration:underline}
 .gHint,.readyKit{margin:10px 0}
 .gHint{color:#704212}
 .readyKit{font-size:14px;color:#4c626e}

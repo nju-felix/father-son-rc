@@ -1,4 +1,5 @@
 """Cross-check R7 installation drawings, the GLB position index and the guide."""
+from collections import Counter
 import csv
 import json
 from math import dist, atan2, degrees
@@ -74,6 +75,37 @@ assert guide_urls.count(SITE + 'DD01-v04-rods.pdf') == 5
 sections = re.split(r'^### (\d+\.\d+)　', (ROOT / 'steps.md').read_text(), flags=re.M)
 steps = dict(zip(sections[1::2], sections[2::2]))
 assert len(steps) == 55
+
+# The F1 plate alone does not include the eight shelf cuts. Verify R7 net
+# sizes, matching mobile previews and per-step PDF page targets together.
+wood_jobs = {
+    1: '2.1 2.2 2.3 3.3 3.5 4.1 4.2 4.5 5.3 5.4 6.5 7.1 7.2 7.3 7.4 7.5 10.3',
+    2: '2.1 4.2 4.3 8.4 9.2',
+}
+with fitz.open(PRINT / 'DD01-R7-wood-A4.pdf') as wood:
+    assert len(wood) == 2
+    for n, page in enumerate(wood, 1):
+        assert dist((page.rect.width / MM, page.rect.height / MM), (297, 210)) < .01
+        preview = fitz.Pixmap(str(PRINT / f'DD01-R7-wood-{n}.png'))
+        assert page.get_pixmap(matrix=fitz.Matrix(2, 2)).digest == preview.digest
+        counts = Counter((round(d['rect'].width / MM, 2), round(d['rect'].height / MM, 2))
+                         for d in page.get_drawings())
+        assert counts[(50, 0)] == 1  # calibration bar
+        if n == 1:
+            assert counts[(100, 50)] == 6 and counts[(50, 50)] == 1
+            assert all(counts[size] == 2 for size in [(45, 16), (75, 38), (11.5, 30), (100, 22),
+                                                     (60, 27), (60, 19), (26, 30), (20, 14), (16, 14)])
+            assert counts[(10, 10)] == 8  # four square outlines and four retained triangles
+        else:
+            assert counts[(8, 18)] == 14 and counts[(8, 6)] == 12
+            assert counts[(38, 16)] == counts[(38, 23.5)] == 1
+            assert SITE + '#alarm-tray' in links(page) and SITE + '#build-8-4' in links(page)
+        url = SITE + f'DD01-R7-wood-A4.pdf#page={n}'
+        expected = wood_jobs[n].split()
+        assert [key for key in steps if url in steps[key]] == expected
+        assert guide_urls.count(url) == len(expected)
+        for chapter, count in Counter(int(key.split('.')[0]) for key in expected).items():
+            assert links(guide[chapter]).count(url) == count
 
 # Keep the two R7 plates in sync with the installation notes and job links.
 sheets = ROOT / 'closeups'

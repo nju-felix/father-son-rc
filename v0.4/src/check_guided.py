@@ -87,6 +87,8 @@ def run(p):
     p.locator('#noteField').fill('试片 A')
     click('#gAdvance')
     focus(5)
+    assert p.locator('#buildBody .woodLinks a[href$="wood-A4.pdf#page=1"]').count()==1
+    assert p.locator('#buildBody .woodLinks a[href$="wood-A4.pdf#page=2"]').count()==1
     click('#gAdvance')
     focus(5)
     assert p.locator('#confirmHold').is_visible()
@@ -134,9 +136,15 @@ def run(p):
     click('#guideOpen')
     click('#guideOpen')
     focus(54)
+    for slug, n in [('2-2',1),('2-3',1),('8-4',2),('9-2',2),('10-3',1)]:
+        for mode, scope in [('build','#buildBody'),('steps','#tasks #job'+slug.split('-')[1])]:
+            p.goto(url+'#'+mode+'-'+slug)
+            sheet = scope+' .woodLinks a'
+            p.locator(sheet+f'[href$="wood-A4.pdf#page={n}"]').wait_for()
+            assert p.locator(sheet+f'[href$="wood-{n}.png"]').is_visible()
     for w,h in [(320,640),(390,844),(740,360),(1280,800)]:
         p.set_viewport_size({'width':w,'height':h})
-        for n in [0,2,3,23,38,47]:
+        for n in [0,2,3,5,23,38,47]:
             p.goto(url+'#'+jobs[n]['hash'])
             p.wait_for_function("id=>document.querySelector('#buildBody h2').textContent.startsWith(id+'　')",arg=jobs[n]['key'])
             assert p.evaluate("""()=>['body','header','#buildBar','#buildBody','#buildFoot'].every(s=>{

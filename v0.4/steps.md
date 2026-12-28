@@ -13,7 +13,7 @@
 
 每步的材料、操作和检查放在一起。点 3D 链接看零件与局部。可在「粘贴」页按用料筛选。胶种以具体接头和实物标签为准。带有“通过再继续”的工序未完成时暂停相关操作。
 
-[碳杆与防火墙特写](https://nju-felix.github.io/father-son-rc/closeups/) · [碳杆量规与修端](https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf) · [R7 安装图册](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf) · [P1 涂装与粘接定位](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf) · [图 01–04 和操作清单](https://nju-felix.github.io/father-son-rc/DD01-v04-workshop.pdf) · [亲子涂装留白](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/livery/DD01-v04-涂装画画手册.pdf) · [打印清单](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/DD01-v04-steps.pdf) · [F1 手册](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/print/DD01-v04-manual.pdf) · [F1 图纸](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/print/DD01-v04-A4.pdf) · [下料表](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/print/DD01-v04-cuts.csv) · [用胶表](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/bonding.md) · [布线图](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/assembly.md) · [采购清单](https://github.com/nju-felix/father-son-rc/blob/main/planning/Su-27-Twin-90cm-purchases.md)
+[木板切割图 · A4 两页](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf) · [碳杆与防火墙特写](https://nju-felix.github.io/father-son-rc/closeups/) · [碳杆量规与修端](https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf) · [R7 安装图册](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf) · [P1 涂装与粘接定位](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf) · [图 01–04 和操作清单](https://nju-felix.github.io/father-son-rc/DD01-v04-workshop.pdf) · [亲子涂装留白](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/livery/DD01-v04-涂装画画手册.pdf) · [打印清单](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/DD01-v04-steps.pdf) · [F1 手册](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/print/DD01-v04-manual.pdf) · [F1 图纸](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/print/DD01-v04-A4.pdf) · [下料表](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/print/DD01-v04-cuts.csv) · [用胶表](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/bonding.md) · [布线图](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/assembly.md) · [采购清单](https://github.com/nju-felix/father-son-rc/blob/main/planning/Su-27-Twin-90cm-purchases.md)
 
 ## 目录
 
@@ -115,21 +115,21 @@
 
 ## 2　下料椴木和碳杆
 
-按图 02 给托台留出 8 个木件的位置。先切 15 个原有木件和 4 段碳杆。　[打开本章手机清单](https://nju-felix.github.io/father-son-rc/#steps-2)
+木板切割图第 1 页排 15 片主体和 8 片托台。第 2 页是试件，量好舵机和报警器再切。碳杆取 4 段。　[打开本章手机清单](https://nju-felix.github.io/father-son-rc/#steps-2)
 
 ### 2.1　核原料和锯缝　·　约 15 分钟
 
-**[跟做 2.1](https://nju-felix.github.io/father-son-rc/#build-2-1)**　先在余料上量清锯缝，确认椴木、碳杆够用。 先核实三根杆和六片木板的实际余量。托台 8 片先留位，舵机座和报警器托架另找余料。
+**[跟做 2.1](https://nju-felix.github.io/father-son-rc/#build-2-1)**　先在余料上量清锯缝，确认椴木、碳杆够用。 A4 横向、实际大小 100% 打印。第 1 页用六张原板，第 2 页另找余料，先量实物再切。
 
 **准备**　卡尺、直角尺、6 片 100 × 50 椴木、3 根标称 1 m 的 Ø3 杆
 
-量木厚、杆径和可用长度。对照 F1 第 25 页和图 02，先画齐木件，留出托台余料。第 26–27 页拼好杆线。另取边料试锯。
+量木厚、杆径和可用长度。木板切割图按 100% 打印，复量 50 标尺。按第 1 页画齐 23 片，F1 第 26–27 页拼杆线。另取边料试锯。
 
 > **通过再继续**　木厚和杆径暂按 3。若不同导致盖片架空，先修订试件。锯缝过宽时另取余料，别缩小正式件。
 
 **看 3D**　[左后盖片三处跨接](https://nju-felix.github.io/father-son-rc/#bond-QL) · [左前盖片跨接](https://nju-felix.github.io/father-son-rc/#bond-VL)
 
-**尺寸与固定**　[R7 图 6 · 合页与磁吸](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=6) · [R7 图 7 · 托板与报警器](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=7)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [木板切割图 2 · 舵机座与报警器试件](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=2) · [R7 图 6 · 合页与磁吸](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=6) · [R7 图 7 · 托板与报警器](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=7)
 
 ### 2.2　切前座、托板和垫块　·　约 30 分钟
 
@@ -137,27 +137,27 @@
 
 **准备**　椴木 1–3、细锯、夹具、垫板
 
-按第 25 页，1 号片取 P0 50 × 50、UL 和 UR 各 45 × 16。2、3 号片各取 W 75 × 38、J 11.5 × 30。轻修毛刺。
+按木板切割图第 1 页绿色区，1 号片取 P0 50 × 50、UL 和 UR 各 45 × 16。2、3 号片各取 W 75 × 38、J 11.5 × 30。轻修毛刺。
 
 **检查**　共 7 件。U、J 左右成对，W0 与 W1 合长 150，P0 先不钻孔。
 
 **看 3D**　[防火墙贴主翼](https://nju-felix.github.io/father-son-rc/#bond-P0) · [左前承座贴翼](https://nju-felix.github.io/father-son-rc/#bond-UL) · [右后垫块贴翼](https://nju-felix.github.io/father-son-rc/#bond-JR) · [托板端面对接](https://nju-felix.github.io/father-son-rc/#bond-Wjoin)
 
-**尺寸与固定**　[R7 图 2 · 机头与防火墙](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=2) · [R7 图 3 · 翼底与滑靴](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=3) · [R7 图 7 · 托板与报警器](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=7)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 2 · 机头与防火墙](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=2) · [R7 图 3 · 翼底与滑靴](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=3) · [R7 图 7 · 托板与报警器](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=7)
 
 ### 2.3　切盖片、侧片、滑靴和托台　·　约 45 分钟
 
 **[跟做 2.3](https://nju-felix.github.io/father-son-rc/#build-2-3)**　完成 15 件主要木件，另给两套磁铁托台各备 4 片。 8 片托台木件包含 2 块台板、2 块背板和 4 个三角撑。
 
-**准备**　椴木 4–6、细锯、尺、细砂纸
+**准备**　椴木 4–6、1–3 号余料、细锯、尺、细砂纸
 
 4 号片取 D0、D1 各 100 × 22。5、6 号片各取 V 60 × 27、P 60 × 19、Q 26 × 30。逐件写 L、R，称重。
 
-**检查**　本步 8 件，累计 15 件。按图 02 再取 2 套托台，每套台板 16×14、背板 20×14、双直角撑 10×10。试件、舵机木座单独找余料。
+**检查**　主体累计 15 片。橙色区再取托台 8 片。1 号板取 4 个直角撑（直角边各 10），2、3 号板各取背板 20×14，5、6 号板各取台板 16×14。
 
 **看 3D**　[滑靴木端对接](https://nju-felix.github.io/father-son-rc/#bond-Djoin) · [右前盖片跨接](https://nju-felix.github.io/father-son-rc/#bond-VR) · [左木侧片贴翼](https://nju-felix.github.io/father-son-rc/#bond-PL) · [左后盖片三处跨接](https://nju-felix.github.io/father-son-rc/#bond-QL)
 
-**尺寸与固定**　[R7 图 3 · 翼底与滑靴](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=3) · [R7 图 6 · 合页与磁吸](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=6)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 3 · 翼底与滑靴](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=3) · [R7 图 6 · 合页与磁吸](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=6)
 
 ### 2.4　截两个横杆和两个斜杆毛坯　·　约 25 分钟
 
@@ -235,7 +235,7 @@
 
 **看 3D**　[左前承座贴翼](https://nju-felix.github.io/father-son-rc/#bond-UL) · [下横碳杆](https://nju-felix.github.io/father-son-rc/#bond-RB) · [左前盖片跨接](https://nju-felix.github.io/father-son-rc/#bond-VL) · [左后盖片三处跨接](https://nju-felix.github.io/father-son-rc/#bond-QL)
 
-**尺寸与固定**　[R7 图 3 · 翼底与滑靴](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=3)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 3 · 翼底与滑靴](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=3)
 
 ### 3.4　试舵面和舱盖铰链　·　约 20 分钟
 
@@ -263,7 +263,7 @@
 
 **看 3D**　[前托台四片木件](https://nju-felix.github.io/father-son-rc/#bond-BFwood) · [前加强磁铁托台贴壁](https://nju-felix.github.io/father-son-rc/#bond-BF) · [前盖下磁铁](https://nju-felix.github.io/father-son-rc/#bond-MF) · [前托台磁铁](https://nju-felix.github.io/father-son-rc/#bond-MFb)
 
-**尺寸与固定**　[R7 图 6 · 合页与磁吸](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=6)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 6 · 合页与磁吸](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=6)
 
 [返回目录](#目录)
 
@@ -285,7 +285,7 @@
 
 **看 3D**　[ESC 30A 电调](https://nju-felix.github.io/father-son-rc/#ESC) · [电机三相线](https://nju-felix.github.io/father-son-rc/#phase) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power) · [电调控制线](https://nju-felix.github.io/father-son-rc/#control) · [防火墙贴主翼](https://nju-felix.github.io/father-son-rc/#bond-P0) · [防火墙贴四个木端面](https://nju-felix.github.io/father-son-rc/#bond-P0wood) · [电机与桨靠紧固件](https://nju-felix.github.io/father-son-rc/#bond-motor) · [电机三相线 · 过板](https://nju-felix.github.io/father-son-rc/#phase-0)
 
-**尺寸与固定**　[R7 图 2 · 机头与防火墙](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=2) · [防火墙特写](https://nju-felix.github.io/father-son-rc/closeups/#firewall)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 2 · 机头与防火墙](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=2) · [防火墙特写](https://nju-felix.github.io/father-son-rc/closeups/#firewall)
 
 ### 4.2　试托板、假电池与两道带　·　约 20 分钟
 
@@ -299,7 +299,7 @@ W0/W1 放 X70–220。量实物，制作等重假块（同批 165.8 g，模型 1
 
 **看 3D**　[XT60 插头试摆](https://nju-felix.github.io/father-son-rc/#bond-XT60) · [电池主电源 · XT60](https://nju-felix.github.io/father-son-rc/#power-0) · [电池用双绑带](https://nju-felix.github.io/father-son-rc/#bond-BAT) · [前电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W0) · [后电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W1) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power) · [报警器净空](https://nju-felix.github.io/father-son-rc/#alarm-gap)
 
-**尺寸与固定**　[R7 图 7 · 托板与报警器](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=7)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [木板切割图 2 · 舵机座与报警器试件](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=2) · [R7 图 7 · 托板与报警器](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=7)
 
 **[打印 P1 · 托板原尺寸定位](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=5)**
 
@@ -315,7 +315,7 @@ W0/W1 放 X70–220。量实物，制作等重假块（同批 165.8 g，模型 1
 
 **看 3D**　[电调控制线 · 前向插口](https://nju-felix.github.io/father-son-rc/#control-2) · [RX iA6B 接收机](https://nju-felix.github.io/father-son-rc/#RX) · [servoL 左舵机](https://nju-felix.github.io/father-son-rc/#servoL) · [servoR 右舵机](https://nju-felix.github.io/father-son-rc/#servoR) · [左舵机线](https://nju-felix.github.io/father-son-rc/#leadL) · [右舵机线](https://nju-felix.github.io/father-son-rc/#leadR) · [延长线对插](https://nju-felix.github.io/father-son-rc/#plug-extension)
 
-**尺寸与固定**　[R7 图 5 · 舵机与后缘](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=5) · [R7 图 8 · 插头与走线](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=8)
+**尺寸与固定**　[木板切割图 2 · 舵机座与报警器试件](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=2) · [R7 图 5 · 舵机与后缘](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=5) · [R7 图 8 · 插头与走线](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=8)
 
 ### 4.4　用废板试穿，再定侧壁通路　·　约 20 分钟
 
@@ -343,7 +343,7 @@ W0/W1 放 X70–220。量实物，制作等重假块（同批 165.8 g，模型 1
 
 **看 3D**　[电机三相线 · 过板](https://nju-felix.github.io/father-son-rc/#phase-0) · [电机三相线 · 固定 1](https://nju-felix.github.io/father-son-rc/#phase-1) · [电机与桨靠紧固件](https://nju-felix.github.io/father-son-rc/#bond-motor)
 
-**尺寸与固定**　[R7 图 2 · 机头与防火墙](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=2) · [防火墙特写](https://nju-felix.github.io/father-son-rc/closeups/#firewall)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 2 · 机头与防火墙](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=2) · [防火墙特写](https://nju-felix.github.io/father-son-rc/closeups/#firewall)
 
 [返回目录](#目录)
 
@@ -393,7 +393,7 @@ W0/W1 放 X70–220。量实物，制作等重假块（同批 165.8 g，模型 1
 
 **看 3D**　[下横碳杆](https://nju-felix.github.io/father-son-rc/#bond-RB) · [左前承座贴翼](https://nju-felix.github.io/father-son-rc/#bond-UL) · [右前承座贴翼](https://nju-felix.github.io/father-son-rc/#bond-UR) · [左后垫块贴翼](https://nju-felix.github.io/father-son-rc/#bond-JL) · [右后垫块贴翼](https://nju-felix.github.io/father-son-rc/#bond-JR)
 
-**尺寸与固定**　[R7 图 3 · 翼底与滑靴](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=3) · [碳杆量规 · 3 页](https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf) · [碳杆接头特写](https://nju-felix.github.io/father-son-rc/closeups/#carbon)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 3 · 翼底与滑靴](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=3) · [碳杆量规 · 3 页](https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf) · [碳杆接头特写](https://nju-felix.github.io/father-son-rc/closeups/#carbon)
 
 ### 5.4　贴斜杆，再跨贴四块木盖　·　约 35 分钟
 
@@ -407,7 +407,7 @@ W0/W1 放 X70–220。量实物，制作等重假块（同批 165.8 g，模型 1
 
 **看 3D**　[左翼底斜杆](https://nju-felix.github.io/father-son-rc/#bond-YL) · [右翼底斜杆](https://nju-felix.github.io/father-son-rc/#bond-YR) · [左前盖片跨接](https://nju-felix.github.io/father-son-rc/#bond-VL) · [右前盖片跨接](https://nju-felix.github.io/father-son-rc/#bond-VR) · [左后盖片三处跨接](https://nju-felix.github.io/father-son-rc/#bond-QL) · [右后盖片三处跨接](https://nju-felix.github.io/father-son-rc/#bond-QR)
 
-**尺寸与固定**　[R7 图 3 · 翼底与滑靴](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=3) · [碳杆量规 · 3 页](https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf) · [碳杆接头特写](https://nju-felix.github.io/father-son-rc/closeups/#carbon)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 3 · 翼底与滑靴](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=3) · [碳杆量规 · 3 页](https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf) · [碳杆接头特写](https://nju-felix.github.io/father-son-rc/closeups/#carbon)
 
 ### 5.5　翻面装 RT　·　约 20 分钟
 
@@ -499,7 +499,7 @@ W0/W1 放 X70–220。量实物，制作等重假块（同批 165.8 g，模型 1
 
 **看 3D**　[滑靴木端对接](https://nju-felix.github.io/father-son-rc/#bond-Djoin) · [前滑靴贴托底](https://nju-felix.github.io/father-son-rc/#bond-D0) · [后滑靴贴托底](https://nju-felix.github.io/father-son-rc/#bond-D1)
 
-**尺寸与固定**　[R7 图 3 · 翼底与滑靴](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=3)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 3 · 翼底与滑靴](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=3)
 
 [返回目录](#目录)
 
@@ -521,7 +521,7 @@ W0/W1 放 X70–220。量实物，制作等重假块（同批 165.8 g，模型 1
 
 **看 3D**　[防火墙贴主翼](https://nju-felix.github.io/father-son-rc/#bond-P0) · [防火墙贴四个木端面](https://nju-felix.github.io/father-son-rc/#bond-P0wood)
 
-**尺寸与固定**　[R7 图 2 · 机头与防火墙](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=2) · [防火墙特写](https://nju-felix.github.io/father-son-rc/closeups/#firewall)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 2 · 机头与防火墙](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=2) · [防火墙特写](https://nju-felix.github.io/father-son-rc/closeups/#firewall)
 
 ### 7.2　粘上侧片与防火墙　·　约 25 分钟
 
@@ -535,7 +535,7 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 
 **看 3D**　[左木侧片贴翼](https://nju-felix.github.io/father-son-rc/#bond-PL) · [右木侧片贴翼](https://nju-felix.github.io/father-son-rc/#bond-PR) · [防火墙贴主翼](https://nju-felix.github.io/father-son-rc/#bond-P0) · [防火墙贴四个木端面](https://nju-felix.github.io/father-son-rc/#bond-P0wood)
 
-**尺寸与固定**　[R7 图 2 · 机头与防火墙](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=2) · [防火墙特写](https://nju-felix.github.io/father-son-rc/closeups/#firewall)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 2 · 机头与防火墙](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=2) · [防火墙特写](https://nju-felix.github.io/father-son-rc/closeups/#firewall)
 
 ### 7.3　验证两道绑带，再合托板　·　约 20 分钟
 
@@ -549,7 +549,7 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 
 **看 3D**　[托板端面对接](https://nju-felix.github.io/father-son-rc/#bond-Wjoin) · [电池用双绑带](https://nju-felix.github.io/father-son-rc/#bond-BAT)
 
-**尺寸与固定**　[R7 图 7 · 托板与报警器](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=7)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 7 · 托板与报警器](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=7)
 
 **[打印 P1 · 托板原尺寸定位](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=5)**
 
@@ -565,7 +565,7 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 
 **看 3D**　[前电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W0) · [后电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W1) · [电池用双绑带](https://nju-felix.github.io/father-son-rc/#bond-BAT)
 
-**尺寸与固定**　[R7 图 7 · 托板与报警器](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=7)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 7 · 托板与报警器](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=7)
 
 **[打印 P1 · 托板原尺寸定位](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=5)**
 
@@ -581,7 +581,7 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 
 **看 3D**　[左舱壁贴翼](https://nju-felix.github.io/father-son-rc/#bond-SL) · [右舱壁贴翼](https://nju-felix.github.io/father-son-rc/#bond-SR) · [左木侧片贴舱壁](https://nju-felix.github.io/father-son-rc/#bond-PSL) · [右木侧片贴舱壁](https://nju-felix.github.io/father-son-rc/#bond-PSR)
 
-**尺寸与固定**　[R7 图 2 · 机头与防火墙](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=2) · [R7 图 4 · 舱壁与斜盖](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=4)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 2 · 机头与防火墙](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=2) · [R7 图 4 · 舱壁与斜盖](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=4)
 
 [返回目录](#目录)
 
@@ -635,7 +635,7 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 
 ### 8.4　试木座，固定两只舵机　·　约 35 分钟
 
-**[跟做 8.4](https://nju-felix.github.io/father-son-rc/#build-8-4)**　用自测尺寸制作左右木座，舵机能拆卸，螺钉不穿翼。 先量安装耳和线头，再看叠片、线口、贴翼和螺钉。摆臂等第 9.5 步回中后再装。
+**[跟做 8.4](https://nju-felix.github.io/father-son-rc/#build-8-4)**　用自测尺寸制作左右木座，舵机能拆卸，螺钉不穿翼。 第 2 页每侧 13 片是示例，先量耳下高、木厚和插头。摆臂等第 9.5 步回中后再装。
 
 **准备**　两只 MG90S、椴木余料、配套耳螺钉、环氧 AB 胶、泡沫胶
 
@@ -645,7 +645,7 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 
 **看 3D**　[左舵机木座](https://nju-felix.github.io/father-son-rc/#bond-servoL) · [右舵机木座](https://nju-felix.github.io/father-son-rc/#bond-servoR)
 
-**尺寸与固定**　[R7 图 5 · 舵机与后缘](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=5)
+**尺寸与固定**　[木板切割图 2 · 舵机座与报警器试件](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=2) · [R7 图 5 · 舵机与后缘](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=5)
 
 ### 8.5　试舵角和钢丝连杆　·　约 20 分钟
 
@@ -695,7 +695,7 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 
 **看 3D**　[CH3 电调](https://nju-felix.github.io/father-son-rc/#plug-rx3) · [电调控制线 · 前向插口](https://nju-felix.github.io/father-son-rc/#control-2) · [接收机与魔术贴](https://nju-felix.github.io/father-son-rc/#bond-RX) · [电调控制线 · 固定 1](https://nju-felix.github.io/father-son-rc/#control-0) · [电调控制线 · 固定 2](https://nju-felix.github.io/father-son-rc/#control-1) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power) · [托架下料](https://nju-felix.github.io/father-son-rc/#alarm-tray) · [贴左壁](https://nju-felix.github.io/father-son-rc/#alarm-wall) · [平衡线](https://nju-felix.github.io/father-son-rc/#alarm-lead)
 
-**尺寸与固定**　[R7 图 7 · 托板与报警器](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=7) · [R7 图 8 · 插头与走线](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=8)
+**尺寸与固定**　[木板切割图 2 · 舵机座与报警器试件](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=2) · [R7 图 7 · 托板与报警器](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=7) · [R7 图 8 · 插头与走线](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=8)
 
 ### 9.3　处理电机三相线　·　约 15 分钟
 
@@ -787,7 +787,7 @@ H 四窗朝前，各窗 4 × 32。左上叶伸入约 11.3，先试贴再留白�
 
 **看 3D**　[前托台四片木件](https://nju-felix.github.io/father-son-rc/#bond-BFwood) · [后托台四片木件](https://nju-felix.github.io/father-son-rc/#bond-BRwood) · [前加强磁铁托台贴壁](https://nju-felix.github.io/father-son-rc/#bond-BF) · [后加强磁铁托台贴壁](https://nju-felix.github.io/father-son-rc/#bond-BR) · [前盖下磁铁](https://nju-felix.github.io/father-son-rc/#bond-MF) · [前托台磁铁](https://nju-felix.github.io/father-son-rc/#bond-MFb) · [后盖下磁铁](https://nju-felix.github.io/father-son-rc/#bond-MR) · [后托台磁铁](https://nju-felix.github.io/father-son-rc/#bond-MRb) · [前盖下磁铁 · 开合](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [后盖下磁铁 · 开合](https://nju-felix.github.io/father-son-rc/#hatch-MR-0)
 
-**尺寸与固定**　[R7 图 6 · 合页与磁吸](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=6)
+**尺寸与固定**　[木板切割图 1 · 主体与磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf#page=1) · [R7 图 6 · 合页与磁吸](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf#page=6)
 
 ### 10.4　检查舱内更换电池　·　约 10 分钟
 

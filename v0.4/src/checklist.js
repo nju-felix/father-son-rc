@@ -1,5 +1,6 @@
 import {lessons,start,minutes,effort,total,references} from './steps.js'
 import {linkText} from './step-links.js'
+import {woodLinks} from './fit.js'
 
 const $=id=>document.getElementById(id)
 const storage='DD01.v04.build.1'
@@ -34,7 +35,7 @@ function content(i){
  return '<h2>'+heading(i,ch)+'</h2><p class="taskMeta">5 个小步骤 · 约 '+minutes(ch)+' 分钟 · F1 手册第 '+ch.manual+' 页</p><p>'+ch.goal+'</p>'+
  ch.items.map((s,j)=>{
   const k=i+'.'+(j+1)
-  return '<article id="job'+(j+1)+'"><label><input type="checkbox" data-check="'+k+'" '+(done.has(k)?'checked':'')+'><b>'+k+'　'+s.title+'</b><small>约 '+s.time+' 分</small></label>'+
+  return '<article id="job'+(j+1)+'"><label><input type="checkbox" data-check="'+k+'" '+(done.has(k)?'checked':'')+'><b>'+k+'　'+s.title+'</b><small>约 '+s.time+' 分</small></label>'+woodLinks(k)+
    '<div class="toolLabels">'+labels(s.kit)+'</div><p class="taskKit"><b>准备　</b>'+s.kit+'</p><p>'+s.work+'</p><div class="'+(s.hold?'taskGate':'taskPass')+'"><b>'+(s.hold?'通过再继续':'检查')+'　</b>'+s.pass+'</div>'+
    '<div class="taskRefs"><button data-guided="build-'+i+'-'+(j+1)+'">跟做这一步 ›</button>'+s.links.map(id=>'<button data-atlas="'+id+'" data-step="'+(j+1)+'">'+linkText(id)+' ↗</button>').join('')+'</div></article>'
  }).join('')+'<div class="taskFoot"><button data-chapter="'+(i-1)+'">'+(i===1?'目录':'上一章')+'</button><button class="primary" data-chapter="'+(i===lessons.length?0:i+1)+'">'+(i===lessons.length?'回目录':'下一章')+'</button></div>'

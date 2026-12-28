@@ -3,8 +3,7 @@
 export const site='https://nju-felix.github.io/father-son-rc/'
 export const book=site+'DD01-v04-fit.pdf'
 export const rodBook=site+'DD01-v04-rods.pdf'
-// The two R4 sheets illustrate joints that remain in R7. Retain the R7
-// measurement notes alongside the source drawing, including on small screens.
+export const woodBook=site+'DD01-R7-wood-A4.pdf'
 export const closeups=[
  {title:'碳杆接头特写',url:site+'closeups/#carbon',
   ids:'UL UR VL VR YL YR JL JR QL QR RT RB'.split(' '),steps:['2.4','2.5','5.3','5.4','5.5']},
@@ -71,6 +70,23 @@ group('BBtray',7,'4.2 9.2',trial,'38 × 23.5 × 3','底面 Z26，沿 38 长边 A
 group('BBrail',7,'4.2 9.2',trial,'38 × 16 × 3','背板贴 41 内壁，薄魔术贴合厚试取 1.5，保险带两端各向外伸 8。','背板下边与托板下边齐。先验抗剥离和拆装，不压住出线。')
 group('BBlead',8,'9.2 10.4',mock,'四孔头 10×12×6','仅接 3S 平衡头。两夹 X130、176，左偏 20，夹间留可解松弯。','示例路径 156，按绳实量。核对负极与逐节抽头，不按线色盲插。')
 
+// Add cutting and dry-fit jobs to the installation steps listed on each wood card.
+const woodSheets=[
+ {name:'主体与磁铁托台',ids:'P0 PL PR UL UR VL VR JL JR QL QR D0 D1 W0 W1 BF BR',extra:['2.1','2.2','2.3','3.3','4.1']},
+ {name:'舵机座与报警器试件',ids:'seatL seatR BBtray BBrail',extra:['4.3']}
+].map(({name,ids,extra},i)=>{
+ const page=i+1,parts=ids.split(' ')
+ return {title:'木板切割图 '+page+' · '+name,parts,
+  steps:new Set([...extra,...parts.flatMap(id=>cards[id].steps)]),
+  url:woodBook+'#page='+page,image:site+'DD01-R7-wood-'+page+'.png'}
+})
+export const woodForStep=key=>woodSheets.filter(sheet=>sheet.steps.has(key))
+// Mobile PDF viewers may ignore page fragments. Offer the exact single-page image too.
+export function woodLinks(key){
+ return woodForStep(key).map(s=>'<div class="woodLinks"><a href="'+s.url+'" target="_blank" rel="noopener">'+s.title+' ↗</a>'+
+  '<a href="'+s.image+'" target="_blank" rel="noopener" aria-label="查看单页图，'+s.title+'">单页图 ↗</a></div>').join('')
+}
+
 export function fitFor(station){
  const data=cards[station.id]
  if(!data)throw Error('缺少安装数据 '+station.id)
@@ -83,7 +99,7 @@ export function fitPanel(s){
  '<div><a href="#place-'+s.num+'">定位 '+s.num+'</a>'+
  f.steps.map(k=>'<a href="#build-'+k.replace('.','-')+'">步骤 '+k+'</a>').join('')+
  (['RT','RB','YL','YR'].includes(s.id)?'<a href="'+rodBook+'" target="_blank" rel="noopener">碳杆下料与量规 ↗</a>':'')+
- closeups.filter(c=>c.ids.includes(s.id)).map(c=>'<a href="'+c.url+'" target="_blank" rel="noopener">'+c.title+' ↗</a>').join('')+
+ [...woodSheets.filter(sht=>sht.parts.includes(s.id)),...closeups.filter(c=>c.ids.includes(s.id))].map(c=>'<a href="'+c.url+'" target="_blank" rel="noopener">'+c.title+' ↗</a>').join('')+
  '<a href="'+book+'#page='+f.page+'" target="_blank" rel="noopener">局部图 '+f.page+' ↗</a>'+
  '<a href="'+book+'#page='+f.index+'" target="_blank" rel="noopener">明细 '+f.index+' ↗</a></div></details>'
 }

@@ -4,6 +4,8 @@
 
 **以后每次出设计图**　先看[共用设计要求](https://github.com/nju-felix/father-son-rc/blob/main/shared/aircraft-design.md)和[DD01 复盘与关键尺寸](design-review.md)。第一版主图就标各件中文编号、从何处起量、起止边距、实际接触面、固定方法、走线和净空。待实测的孔位给量法。设计更新时同步模型、纸样、位置表和制作步骤。
 
+**2026-12-28 · [R7 木板切割图](log.md#v04-wood-r7)**　[两页 A4](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf)已连到[跟做 2.1](https://nju-felix.github.io/father-son-rc/#build-2-1)等相关步骤。第 1 页含 F1 主体 15 片和磁铁托台 8 片。第 2 页的 28 片是试件示例，先量实物。未新增实测或装机记录。
+
 **2026-12-28 · [R7 安装特写](log.md#v04-closeups-r7)**　[两张高清图与 A4 打印版](../v0.4/closeups/README.md)已统一为 R7。用新版替换旧印件。P0 下沿比 UL、UR 底面低 0.5 mm，向下距主翼底面 3.5 mm。斜杆毛坯 401 mm，中心距 390.49 mm。未新增实物验证。
 
 **2026-12-28 · [R7 安装复核](log.md#v04-fit-r7)**　[碳杆分料与 1:1 量规](https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf) · [逐件图册](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf) · [手机跟做](https://nju-felix.github.io/father-son-rc/#build)。实物仍只报 PP 试胶、裁板。翼顶、翼底横杆各净长 652，翼底双斜杆各先截 401，中心距 390.49，按 U、J 实物划线。三根原杆先量有效长度和锯缝。F1 不变，P1 跟随 R7，每侧舵机取消 X334 固线带。木座和报警器用实物验证后再定孔和粘接。

@@ -1,4 +1,4 @@
-import {pagesFor,titles,book,rodBook,closeups} from './fit.js'
+import {pagesFor,titles,book,rodBook,closeups,woodForStep} from './fit.js'
 // Keep the printed chapter.step identifiers. Each row gives a goal and a default illustration.
 // Supplementary links cover jobs which span a pair of parts or more than one reference.
 import {lessons} from './steps.js'
@@ -13,7 +13,7 @@ const guideRows=[
   ['把上、下横杆、舱壁、托板和翼底垫块位置标在同一套基准线上。','marks','点图上「翻到翼底」看垫块。翼底 U 从 X0 到 45，距中线 9–25。J 从 X313 到 324.5，距中线 292–322。只画线，翻面后不要换左右名。'],
   ['得到裁后净重，留下足够的余料做不同材料的试件。','sheet','按图上 5 组核对。可在本步记录里写下分组重量。整板原重不参与求和。']
  ],[
-  ['先在余料上量清锯缝，确认椴木、碳杆够用。','bond-QL','先核实三根杆和六片木板的实际余量。托台 8 片先留位，舵机座和报警器托架另找余料。'],
+  ['先在余料上量清锯缝，确认椴木、碳杆够用。','bond-QL','A4 横向、实际大小 100% 打印。第 1 页用六张原板，第 2 页另找余料，先量实物再切。'],
   ['备齐 7 件木件，配对两组垫块，电池托板先不粘。','bond-P0wood','纸样孔位只作参考。到 4.5 实物比对后再钻。'],
   ['完成 15 件主要木件，另给两套磁铁托台各备 4 片。','bond-BFwood','8 片托台木件包含 2 块台板、2 块背板和 4 个三角撑。'],
   ['备好两根完整横杆和两段可精修的斜杆毛坯。','bond-RB','先确认锯掉的短端够做试件。成人做好碳粉防护。'],
@@ -52,7 +52,7 @@ const guideRows=[
   ['只削掉两片活动舵面前下角，保留完整的前上棱。','bevel','先用废条练习，确认上下方向再动正式件。成人用刀。'],
   ['让两片活动舵面绕顶面胶带自由上下转动。','bond-EL','只贴顶面。不要把第 5 章固定接缝的双面贴法用在这里。'],
   ['让两翼尖和中央折片竖直，活动舵面不碰立板。','bond-FL'],
-  ['用自测尺寸制作左右木座，舵机能拆卸，螺钉不穿翼。','part-02-stack','先量安装耳和线头，再看叠片、线口、贴翼和螺钉。摆臂等第 9.5 步回中后再装。'],
+  ['用自测尺寸制作左右木座，舵机能拆卸，螺钉不穿翼。','part-02-stack','第 2 页每侧 13 片是示例，先量耳下高、木厚和插头。摆臂等第 9.5 步回中后再装。'],
   ['试好舵角位置和连杆方向，暂时不截定钢丝。','bond-hornL','先看舵角背板，再看钢丝两端连接。']
  ],[
   ['固定电机和电调，保留主头插拔及散热空间。','bond-motor','从这里到地面验收都不装真桨。'],
@@ -117,7 +117,8 @@ export const jobs=lessons.flatMap((ch,c)=>ch.items.map((s,j)=>{
 }))
 // Printed and Markdown instructions use the same fitting references.
 export function installationLinks(job){
- return job.links.filter(([,url])=>url.startsWith(book+'#')||url===rodBook||closeups.some(c=>url===c.url))
+ const cuts=woodForStep(job.key).map(s=>[s.title,s.url])
+ return cuts.concat(job.links.filter(([,url])=>url.startsWith(book+'#')||url===rodBook||closeups.some(c=>url===c.url)))
 }
 export const bins=[
  ['主翼','A'],['后缘','TL EL T0 ER TR'],['立片','FL FR K'],['机舱','SL SR H C'],['机腹','B0 B1 GL GR']

@@ -8,6 +8,8 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**木板切割图**　[打印 R7 两页 A4](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf) · [主体和磁铁托台](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-1.png) · [舵机座与报警器试件](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-2.png) · [跟做 2.1 核原料和锯缝](https://nju-felix.github.io/father-son-rc/#build-2-1)。第 1 页用六张原板，第 2 页另取余料，先量实物。
+
 **安装特写**　[碳杆与木盖](https://nju-felix.github.io/father-son-rc/closeups/#carbon) · [防火墙与前座](https://nju-felix.github.io/father-son-rc/closeups/#firewall) · [R7 两页 A4 安装图与打印说明](v0.4/closeups/README.md)。斜杆先留 401 mm 毛坯。防火墙下沿比翼下承座底面低 0.5 mm。
 
 **R7 装配更新**　[94 个编号的安装图和尺寸 · A4 共 21 页](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf) · [只打印碳杆下料、量规和接头 · 3 页](https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf) · [按 2.4 下料](https://nju-felix.github.io/father-son-rc/#build-2-4) · [按 2.5 修斜口](https://nju-felix.github.io/father-son-rc/#build-2-5) · [制作清单](https://nju-felix.github.io/father-son-rc/DD01-v04-steps.pdf)
