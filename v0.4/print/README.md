@@ -1,10 +1,10 @@
 # DD01 纸燕 840 · v0.4 制作图纸 F1
 
-**[从这里开始 · 极简 11 木件版 3D 跟做](https://nju-felix.github.io/father-son-rc/lite/)**　[34 步文字版](../lite/README.md) · [打印图解 11 页](../lite/DD01-Lite-guide.pdf) · [只印木件 1:1](../lite/DD01-Lite-wood.pdf)
+**[修订 B · 48 步 3D 跟做](https://nju-felix.github.io/father-son-rc/lite/)**　[舵机和电机安装详图](../lite/DD01-Lite-mounts.pdf) · [图解 18 页](../lite/DD01-Lite-guide.pdf) · [木件两页 1:1](../lite/DD01-Lite-wood.pdf) · [逐步清单与复核](../lite/README.md)
 
 **先画基准**　[主翼 A 正反面定位图与魔术贴](../lite/DD01-Lite-marks.pdf) · [第 1.2 步切换翼顶和翼底](https://nju-felix.github.io/father-son-rc/lite/#1.2) · [可选 1:1 转印纸样](../lite/DD01-Lite-transfer.pdf)。按尺寸量画只需看单页图。需要等大转印时，单面 100% 打印 1–10 页正面，11–20 页反面，先量 50 mm 校准尺。
 
-PP 已裁，先把 17 件分成四组并画基准。已通过的 PP 试胶可沿用。全程拆桨。8 个阶段，动手约 5 小时 15 分，另计涂装、返工、测试与等胶完全固化。旧 R7 的 43／51 片木图和 55 步流程仅供查阅。
+沿用 17 件已裁 PP。先核实安装耳与十字架，别按旧 X351 直贴机壳。两套双耳木座占 26 片，主体仍为 11 片，共试排 4 张椴木。机壳中心 X359、D223.5 为试摆值。预计动手 9 小时 15 分，另计涂装、固化、返工和验证。本版到无桨地检为止。
 
 ## 旧 R7 完整版资料 · 仅供查阅
 

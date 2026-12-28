@@ -4,7 +4,7 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {base,chapters,steps,refs} from './lessons.js'
 import {views} from './views.js'
 const $=k=>document.getElementById(k),all=q=>[...document.querySelectorAll(q)]
-const path=base+'lite/',key='dd01-lite-11-v1',canvas=document.querySelector('canvas')
+const path=base+'lite/',key='dd01-lite-b-v2',canvas=document.querySelector('canvas')
 const num=x=>String(x).padStart(2,'0')
 let ok=new Set(),i=0,shot=false,mode='step',split=false,marks=true,renderer,camera,scene,controls,art,extra
 let objs={},points=[],selected='',v,sw,sh
@@ -30,12 +30,17 @@ function show(){
  $('info').textContent=''
  $('more').innerHTML=''
  if(s.ref==='marks'){
-  $('more').innerHTML=(s.id==='7.2'?'<p>背胶粘在物体上，勾和毛面对面。两道独立绑带仍须使用。</p>':'<p>查看第 1.2 步的「翼顶」「翼底」。沿中线向后量 X，再垂直向外量 D。蓝线标位置，橙色只试摆。X129 是电池中心试位，X186.9 是估算重心，先记在纸上。</p>')+
+  $('more').innerHTML=(s.id==='7.2'?'<p>背胶粘在物体上，勾和毛面对面。两道独立绑带仍须使用。</p>':'<p>查看第 1.2 步的「翼顶」「翼底」。沿中线向后量 X，再垂直向外量 D。蓝线标位置，橙色只试摆。X129 是电池中心试位，X188.8 是估算重心，先记在纸上。</p>')+
   '<a href="'+path+'DD01-Lite-marks.png" target="_blank" rel="noopener"><img class="pic" alt="放大主翼正反面定位图与粘扣带剖面" src="'+path+'DD01-Lite-marks.png"></a>'+
   (s.id==='7.2'?'':'<a class="tag" href="'+path+'DD01-Lite-transfer.pdf" target="_blank" rel="noopener">可选 1:1 转印纸样 · 每面 10 张 A4 ↗</a>')
  }
+ if(s.ref==='mount'||s.ref==='seat'){
+  const page=['3.5','3.6','7.1','7.1a','7.1b'].includes(s.id)?'motor':'servo'
+  $('more').innerHTML='<div class="check">B 版试装图。螺孔、出线口、耳距、螺钉长度须按实物复核。点「分解」查看各层。</div><a href="'+path+'DD01-Lite-'+page+'.png" target="_blank" rel="noopener"><img class="pic" alt="点开安装图" src="'+path+'DD01-Lite-'+page+'.png"></a>'
+ }
+ if(s.ref==='seat')$('more').innerHTML+='<a class="tag" href="'+path+'DD01-Lite-seat.png" target="_blank" rel="noopener">木座排料图 · 第 4 张板</a>'
  if(s.ref==='wood')$('more').innerHTML='<a href="'+path+'DD01-Lite-wood.pdf" target="_blank" rel="noopener"><img class="pic" alt="点开原尺寸下料 PDF" src="'+path+'DD01-Lite-wood.png"></a>'
- if(s.id==='8.3')$('more').innerHTML='<p class="kit">估算 570.1 g。电池中心前移 1 mm，整机重心约前移 0.29 mm。选装报警器和新增胶带要跟实机一起称。</p>'
+ if(s.id==='8.3')$('more').innerHTML='<p class="kit">估算 574.7 g。电池中心前移 1 mm，整机重心约前移 0.29 mm。选装报警器和新增胶带要跟实机一起称。</p>'
  if(s.id==='8.3'){
   $('more').innerHTML+='<form id="weights"><b>两支承重心计算</b><div>填写去皮后的读数，X 从机头量起。</div>'+['前 X / mm','前秤 / g','后 X / mm','后秤 / g'].map((t,n)=>'<label>'+t+'<input type="number" inputmode="decimal" min="0" step="any" id="w'+n+'"></label>').join('')+'<output id="result">尚未测量</output></form>'
   const calc=()=>{
@@ -66,7 +71,7 @@ function parts(){
  $('cards').innerHTML=steps[i].parts.filter(k=>objs[k]).map(k=>'<button data-part="'+k+'">'+nameOf(k)+' ↗</button>').join('')
 }
 function menu(){
- $('list').innerHTML='<p>按实际制作进度勾选。预览不会改变进度。</p>'+chapters.map(c=>'<h2>'+num(c.n)+'　'+c.title+' · '+c.time+' 分</h2><p>'+c.goal+'</p>'+c.steps.map(s=>'<button class="'+(s===steps[i]?'active':'')+'" data-to="'+steps.indexOf(s)+'">'+(ok.has(s.id)?'✓':'○')+'　'+s.id+'　'+s.title+'</button>').join('')).join('')+'<p>地面记录不代表具备飞行条件。</p>'
+ $('list').innerHTML='<p>修订 B · 双耳木座。旧版勾选记录另存，按实物重新核对。</p>'+chapters.map(c=>'<h2>'+num(c.n)+'　'+c.title+' · '+c.time+' 分</h2><p>'+c.goal+'</p>'+c.steps.map(s=>'<button class="'+(s===steps[i]?'active':'')+'" data-to="'+steps.indexOf(s)+'">'+(ok.has(s.id)?'✓':'○')+'　'+s.id+'　'+s.title+'</button>').join('')).join('')+'<p>地面记录不代表具备飞行条件。</p>'
  $('dialog').showModal()
  $('list').querySelector('.active').scrollIntoView({block:'center'})
 }
@@ -105,7 +110,7 @@ function focus(k){
  const round=n=>+n.toFixed(1)
  const dist=b.min.z*b.max.z<=0?0:Math.min(Math.abs(b.min.z),Math.abs(b.max.z))
  const range='X '+round(b.min.x)+'–'+round(b.max.x)+'，D '+round(dist)+'–'+round(Math.max(Math.abs(b.max.z),Math.abs(b.min.z)))
- $('info').textContent=title+'　'+range+' mm。模型外廓（前后 × 左右 × 高）'+[sz.x,sz.z,sz.y].map(round).join(' × ')+' mm。斜件按木图或量规下料。点「本步」恢复。'
+ $('info').textContent=title+'　'+range+' mm。模型外廓（前后 × 左右 × 高）'+[sz.x,sz.z,sz.y].map(round).join(' × ')+' mm。五金占位不能作钻孔模板。点「本步」恢复。'
  $('info').scrollIntoView({block:'nearest'})
  marks=true;points=[[title,...p.toArray()]]
  let w=Math.max(102,sz.length()*1.55)
@@ -124,6 +129,14 @@ function frame(obj){
 }
 function offset(n){
  if(!split)return 0
+ if(['P0','inner','mount','bolts','washer','lock','can','head','grommet'].includes(n))return 0
+ if(/^M[0-9]+$/.test(n)){
+  const j=(Number(n.slice(1))-1)%7
+  return [10,14,0,3,6,9,12][j]
+ }
+ if(/^F[0-9]+$/.test(n))return (Number(n.slice(1))-1)%3*3
+ if(/^(ear|servo|arm|link)/.test(n))return 22
+ if(/^fix/.test(n))return 32
  if(n==='A'||n.startsWith('wire'))return 0
  if(['H','tab0','tab1','hinge','C','rear'].includes(n))return 50
  if(n==='QL'||n==='QR'||n==='VL'||n==='VR'||n==='B1'||n==='skid')return -21
@@ -152,8 +165,8 @@ function pencilGrid(){
    line(45,20*h,313,304*h,-1,blue,3.2)
    line(0,17*h,45,17*h,-1,blue,16)
    line(313,307*h,324.5,307*h,-1,blue,30)
-   line(335,223.5*h,367,223.5*h,1,orange,4)
-   line(351,207.5*h,351,239.5*h,1,orange,4)
+   line(343,223.5*h,375,223.5*h,1,orange,4)
+   line(359,207.5*h,359,239.5*h,1,orange,4)
    line(70,12.5*h,220,12.5*h,1,orange,3)
    line(320,417.5*h,484,417.5*h,1,blue,5)
    line(459,69*h,459,378*h,1,blue,10)
@@ -167,20 +180,21 @@ function compose(){
  for(const node of objs.A.children)if(node.userData.paintOn)node.visible=!bare
  $('explode').disabled=bare
  $('caption').textContent=bare?'主翼 A · '+(name==='markTop'?'正面，左翼在左':'反面，右翼在左')+' · 只画线，勿切板':'装配示意 · 无桨 · 拖动旋转 / 双指缩放'
+ if(['motorStack','servoStack'].includes(name))split=true
  v=views[name];points=v.marks
  const parts=v.parts.split(' '),allParts=parts[0]==='*'
  for(const [k,m] of Object.entries(objs)){
   m.visible=allParts||parts.includes(k)
   m.position.copy(m.userData.origin)
   m.position.y+=offset(k)/1000
-  if(split&&['can','head','mount','P0'].includes(k))m.position.x-=(k==='P0'?9:k==='mount'?16:22)/1000
+  if(split)m.position.x+=({head:-46,can:-46,mount:-31,inner:-20,P0:-9,bolts:-43,grommet:-9,washer:1,lock:10}[k]??0)/1000
  }
  for(const child of extra.children){child.geometry.dispose();child.material.dispose()}
  extra.clear();extra.visible=true
  if(bare)pencilGrid()
  if(name==='cg'){
   const line=new T.Mesh(new T.BoxGeometry(2,1,525),new T.MeshBasicMaterial({color:0xe96824,depthTest:false}))
-  line.renderOrder=8;line.position.set(186.9,54,0);extra.add(line)
+  line.renderOrder=8;line.position.set(188.8,54,0);extra.add(line)
  }
  if(name==='side'){
   let disk=new T.Mesh(new T.CircleGeometry(76.2,64),new T.MeshBasicMaterial({color:0xf58826,transparent:true,opacity:.5,side:T.DoubleSide}))
@@ -191,9 +205,11 @@ function compose(){
  }
  for(const b of all('[data-view]'))b.classList.toggle('on',b.dataset.view===mode)
  $('explode').classList.toggle('on',split)
- if(split)points=(mode==='step'?steps[i].parts:['P0','VL','QL','K','H','A']).filter(k=>objs[k].visible).slice(0,3).map(k=>[k+' '+objs[k].userData.title.split(' · ')[0],...center(objs[k]).toArray()])
+ if(split&&!shot)points=(mode==='step'?steps[i].parts:['P0','VL','QL','K','H','A']).filter(k=>objs[k].visible).slice(0,3).map(k=>[k+' '+objs[k].userData.title.split(' · ')[0],...center(objs[k]).toArray()])
  if(split&&!points.length)points=v.marks
- frame(v)
+ const motorDetail=split&&['motor','drill','innerFit','motorBack','frame'].includes(name)
+ const seatDetail=split&&['blocks','servo','port','seatPlan','feet'].includes(name)
+ frame(motorDetail?views.motorStack:seatDetail?views.servoStack:v)
 }
 function draw(){
  if(!renderer)return

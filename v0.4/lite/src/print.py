@@ -12,6 +12,7 @@ from reportlab.graphics.barcode import qrencoder
 from shots import capture
 from webtest import browser
 import wood11
+import mount_cards
 
 src=Path(__file__).resolve().parent
 out=src.parent
@@ -49,6 +50,7 @@ aside{background:#fff2df;color:#804113;margin-top:3mm;font-size:10pt;line-height
 .stats b{display:block;font-size:15pt;color:#a8e7d4;margin-top:3mm}
 .index a{display:grid;grid-template-columns:12mm 1fr 23mm 20mm;align-items:center;padding:2mm 0;border-bottom:.2mm solid #cededf;gap:1mm}
 .index span{font-size:9.5pt;color:#416475;text-align:right}.index b{color:#10384c}.heading{margin:4mm 0 1mm;font-size:12.5pt}
+.task{padding:1.8mm 0;border-bottom:.2mm solid #c9d9d8;font-size:10.1pt;line-height:1.39}.task b{color:#006f67}.tight .task{font-size:9.6pt;padding:1.4mm 0}.tighter .task{font-size:9.5pt;padding:1.2mm 0}
 .form{padding:3mm 1mm;line-height:2.1;color:#476575;font-size:10pt}
 """
 def qr(t):
@@ -86,18 +88,22 @@ drawings={
 'glue':svg('''<text x="26" y="34" font-weight="bold">胶面看材料，先试粘</text>'''+''.join(f'<rect x="23" y="{y}" width="394" height="45" rx="6" fill="white"/><rect x="23" y="{y}" width="6" height="45" fill="{col}"/><text x="44" y="{y+28}" font-weight="bold" fill="{col}">{t}</text><text x="160" y="{y+28}">{u}</text>' for y,col,t,u in [(55,'#00716a','泡沫胶','PP 贴 PP、木片或碳杆'),(112,'#6a4d94','环氧 AB','木贴木、木片跨贴碳杆'),(169,'#a34b12','纤维带','压紧、耐磨、柔性铰链')])),
 }
 labels=[
- ('markTop','正面 · 机头朝上，青色是基准','markBottom','反面 · 机头朝上，左右互换','点 1.2 右侧看正反面尺寸图。先画中线和横杆线。两侧斜杆各从 X45、离中线 20 连到 X313、离中线 304。'),
+ ('markTop','正面 · 机头朝上，青色是基准','markBottom','反面 · 机头朝上，左右互换','旧 X351 不用。木脚试位看 6.6。两侧斜杆各从 X45、离中线 20 连到 X313、离中线 304。'),
  ('glue','接头选胶速查','joint','示例 · 木盖 Q 要跨贴三处','两组试片约 10 分钟动手。开放时间、压合和完全固化时间分别按胶瓶说明，不能用手摸干代替固化。'),
- ('nose','P0 正面定位示意 · 不作钻模','motor','试摆螺母、护圈与电调净空','切割用末页 1:1 图。P0 暂按厚 3。电机支架、过线路径和后轴避让都要对实物再钻。'),
+ ('nose','P0 正面定位示意 · 不作钻模','motor','试摆螺母、护圈与电调净空','切割用末两页 1:1 图。P0 暂按厚 3。电机支架、过线路径和后轴避让都要对实物再钻。'),
+ ('innerFit','短钉从架背进入固定端','blocks','左侧两座 · 前座中间过线','孔距与紧固件看实物。主体和木座排料见末两页。前座线口试穿不过时，先改纸样。'),
  ('rods','翼底 · 四根杆上下布置','joint','左后节点 · Q 压 J、斜杆、RB','前盖 V 同时贴 U 和斜杆。盖片区留裸材，先确认接头贴合再施胶。'),
  ('strap','仅示带路 · 隐去主翼与舱壁','skid','B1 贴两层纤维带，无木条','穿带口不能照示意图开。先用绳和假块试出实际位置与长度，护好所有受压棱边。'),
  ('wall','左壁试穿点 · 孔径随插头','bevel','侧剖 · 只削橙色三角部分','两端各 1 是横向舵端间隙。贴带先固定上棱，确认四个方向都不卡，切勿粘死活动面。'),
- ('electric','机舱俯视 · 鼻向左','servo','美纹纸包壳，外加一道压带','图示线束只表示走向。电机三根线仍要断开，各自绝缘。舵机胶层未完全固化不得加载。'),
- ('pin','以接收机外壳标记为准','link','同侧摆臂、钢丝和舵角','通电顺序是先遥控、后接电调电池。断电先拔电池、再关遥控。调混控和回中时不要连接动力三相。'),
- ('lid','左铰链、右折耳、独立斜盖','cg','橙线是重心试位，机头朝左','试摆值约 570.1 g、X186.9。偏差按实物查明。地检通过仍需另核动力、结构和配平。')
+ ('seatPlan','左翼俯视 · 前两脚和后座底','port','沿线看前座 · 先试插头','先试件后装机。木座不粘横杆压带，线口和座钉下方要保留检修空间。'),
+ ('motorStack','两组螺钉 · 金色内圈、蓝色外圈','motorBack','从舱内检查螺母、护圈和电调','只有外圈紧固件穿 P0。所有孔位仍需复核。安装架或螺丝不同，先按实物改试板。'),
+ ('electric','机舱俯视 · 鼻向左','servo','双耳螺钉可拆，机壳免胶','图示线束只表示走向。电机三根线仍要断开，各自绝缘。舵机胶层未完全固化不得加载。'),
+ ('pin','以接收机外壳标记为准','wires','两侧舵机分别接入接收机','通电顺序是先遥控、后接电调电池。断电先拔电池、再关遥控。调混控和回中时不要连接动力三相。'),
+ ('servoStack','装臂前确认机壳与木座紧固','link','臂孔与舵角孔对线，杆长现场量','舵角底座不能压住铰带。上孔试对铰线，实际舵角形状不明时先做纸样试摆。'),
+ ('lid','左铰链、右折耳、独立斜盖','cg','橙线是重心试位，机头朝左','电池 X129 试摆时约 574.7 g、X188.8。偏差按实物查明。地检通过仍需另核动力、结构和配平。')
 ]
 def footer(p):
-    return f'<footer><b>DD01　/　纸燕 840　·　Lite 11</b><span>尺寸 mm　·　图为示意，末页 1:1</span><b>{p:02} / 11</b></footer>'
+    return f'<footer><b>DD01　/　纸燕 840　·　修订 B</b><span>尺寸 mm　·　图为示意，末两页 1:1</span><b>{p:02} / 18</b></footer>'
 
 def images(directory):
     def img(name):
@@ -107,18 +113,22 @@ def images(directory):
 
 def booklet(directory):
     img=images(directory)
-    index=''.join(f'<a href="{site}#{c["n"]}.1"><strong>{c["n"]:02}</strong><b>{c["title"]}</b><span>{c["time"]} 分</span><span>{n}</span></a>' for c,n in zip(chapters,['02','03','04','05','06','07','08–09','10']))
-    pages=[f'''<section><div class="main"><header>{qr(site)}<em>DD01　 /　 纸燕 840　 ·　 v0.4　 LITE</em>
-    <h1>从裁好板到地面检查</h1><p>8 个阶段，34 步。扫码打开可旋转模型，点页内步骤标题直接跟做。</p></header>
-    <div class="cover">{img('full')}<div class="stats">本次只备这些结构件<b>17 件 PP 板</b>沿用已裁轮廓<b>11 片椴木</b>3 张 100 × 50 原板<b>4 段碳杆</b>3 根 Ø3 实心米杆</div></div>
+    index=''.join(f'<a href="{site}#{c["n"]}.1"><strong>{c["n"]:02}</strong><b>{c["title"]}</b><span>{c["time"]} 分</span><span>{n}</span></a>' for c,n in zip(chapters,['02','03','04–05','06','07','08–09','10–13','14']))
+    pages=[f'''<section><div class="main"><header>{qr(site)}<em>DD01　 /　 纸燕 840　 ·　 v0.4　 修订 B</em>
+    <h1>从裁好板到地面检查</h1><p>8 个阶段，48 步。扫码打开可旋转模型，点页内步骤标题直接跟做。</p></header>
+    <div class="cover">{img('full')}<div class="stats">本次只备这些结构件<b>17 件 PP 板</b>沿用已裁轮廓<b>37 片椴木</b>试排 4 张 100 × 50 原板<b>4 段碳杆</b>3 根 Ø3 实心米杆</div></div>
     <div class="kit"><b>第一次只做第 1 阶段。</b>　窄鼻中点为 X0，沿中线向后量 X。D 是离中线的横向距离。从机尾看机头分左右。数字编号沿用整机图，L 为左、R 为右。</div>
-    <h2 class="heading">制作目录　·　动手估算 5 小时 15 分</h2><div class="index">{index}
-    <a href="{site}DD01-Lite-wood.pdf"><strong>附</strong><b>11 片椴木原尺寸下料图</b><span>横向</span><span>11</span></a></div>
-    <aside>不再按旧木图 A、B、C 切料。另留画画、固化、返工和测试时间。成人操作电气、胶和刀锯。全程拆桨，电机三相断开并分别绝缘。仅在规定检查环节接电。</aside></div>{footer(1)}</section>''']
+    <h2 class="heading">制作目录　·　动手估算 9 小时 15 分</h2><div class="index">{index}
+    <a href="{site}DD01-Lite-wood.pdf"><strong>附</strong><b>主体 11 片与木座 26 片 · 1:1</b><span>横向</span><span>17–18</span></a></div>
+    <aside>第 15–16 页是舵机和电机安装详图。另留画画、固化、返工和测试时间。成人操作电气、胶和刀锯。全程拆桨，电机三相断开并分别绝缘。仅在规定检查环节接电。</aside></div>{footer(1)}</section>''']
     groups=[]
     for ch in chapters:
-        if ch['n']==7:groups.extend([(ch,ch['steps'][:4],'安装与布置'),(ch,ch['steps'][4:],'接线与回中')])
-        else:groups.append((ch,ch['steps'],ch['title']))
+        plan={3:[(4,'主体备料、转印外孔'),(8,'桌上试锁、制作木座')],6:[(4,ch['title']),(8,'木座导孔、试摆和粘接')],7:[(3,'电机、穿板件和电调'),(6,'电池、接收机和舵机'),(9,'接线、混控和回中'),(11,'装臂、舵角与钢丝')]}
+        start=0
+        for end,title in plan.get(ch['n'],[(len(ch['steps']),ch['title'])]):
+            groups.append((ch,ch['steps'][start:end],title))
+            start=end
+    assert len(labels)==len(groups)==13
     for j,((ch,steps,title),(a,b,c,d,note)) in enumerate(zip(groups,labels)):
         rows=''
         for s in steps:
@@ -144,11 +154,12 @@ def booklet(directory):
             <b>可拆件</b>　电池、接收机、舱盖留出拆换空间，先试插拔再固定。</div>
             <h2 class="heading">记下完全固化后的结果</h2>"""
             extra+='<div class="form">泡沫胶　涂胶时间 __________　可检查时间 __________　结果 __________<br>环氧胶　涂胶时间 __________　可检查时间 __________　结果 __________</div>'
-        if j==8:extra='<div class="form">前 X ______　前重 ______ g　后 X ______　后重 ______ g　实测重心 X ______</div>'
+        if j==12:extra='<div class="form">前 X ______　前重 ______ g　后 X ______　后重 ______ g　实测重心 X ______</div>'
         pages.append(f'''<section><div class="main"><header>{qr(site+'#'+steps[0]['id'])}<em>阶段 {ch["n"]:02} / 08　 ·　 本页约 {sum(s["min"] for s in steps)} 分钟</em>
         <h1>{title}</h1><p>{ch['goal']}</p></header><div class="plates"><figure>{img(a)}<figcaption>{b}</figcaption></figure><figure>{img(c)}<figcaption>{d}</figcaption></figure></div>
         <div class="kit"><b>准备　</b>{ch['kit']}</div>{rows}<aside>{note}</aside>{extra}</div>{footer(j+2)}</section>''')
-    html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>纸燕 840 极简装配图解</title><style>'+css+'</style><body>'+''.join(pages)+'</body></html>'
+    pages.extend(mount_cards.page(card,qr,img,site) for card in mount_cards.cards)
+    html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>纸燕 840 修订 B 装配图解</title><style>'+css+'</style><body>'+''.join(pages)+'</body></html>'
     with browser() as (b,url):
         p=b.new_page()
         p.emulate_media(media='print')
@@ -162,11 +173,17 @@ def booklet(directory):
         assert min(k for _,k in gaps)>2
         raw=p.pdf(print_background=True,prefer_css_page_size=True)
     with fitz.open(stream=raw,filetype='pdf') as result:
-        assert len(result)==10
+        assert len(result)==16
+        with fitz.open() as details:
+            details.insert_pdf(result,from_page=14,to_page=15)
+            details.set_metadata({'title':'DD01 B · 舵机与电机安装图'})
+            details.save(out/'DD01-Lite-mounts.pdf',deflate=True,garbage=4)
+            for i,card in enumerate(mount_cards.cards):
+                details[i].get_pixmap(dpi=172).save(out/('DD01-Lite-'+card[0]+'.png'))
         with fitz.open(out/'DD01-Lite-wood.pdf') as wood:
             result.insert_pdf(wood)
-        result.set_toc([[1,'从裁好板到地面检查',1]]+[[1,f"{ch['n']:02}  {title}",j+2] for j,(ch,_,title) in enumerate(groups)]+[[1,"11 片木件原尺寸下料图",11]])
-        result.set_metadata({'title':'纸燕 840 · 极简版 34 步装配教程','author':'DD01'})
+        result.set_toc([[1,'从裁好板到地面检查',1]]+[[1,f"{ch['n']:02}  {title}",j+2] for j,(ch,_,title) in enumerate(groups)]+[[1,"舵机固定",15],[1,"电机固定",16],[1,"主体 11 片",17],[1,"木座 26 片",18]])
+        result.set_metadata({'title':'纸燕 840 · 修订 B 48 步装配教程','author':'DD01'})
         result.xref_set_key(result.pdf_catalog(),'ViewerPreferences','<</PrintScaling/None/Duplex/Simplex>>')
         result.save(out/'DD01-Lite-guide.pdf',deflate=True,garbage=4)
 if __name__=='__main__':

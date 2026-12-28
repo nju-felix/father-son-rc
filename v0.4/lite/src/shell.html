@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,"><title>纸燕 840 · DD01 极简版｜8 阶段 34 步装配</title>
+<link rel="icon" href="data:,"><title>纸燕 840 · DD01 修订 B｜8 阶段 48 步装配</title>
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{--ink:#123349;--t:#007469;--rule:#cbdfdf;font:15px/1.56 system-ui,"Noto Sans CJK SC",sans-serif;color:var(--ink);background:#eef5f4;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
 button,a{font:inherit;text-decoration:none;color:inherit}button,a.tag{font-weight:600;border:1px solid var(--rule);padding:7px 12px;background:white;border-radius:8px;cursor:pointer;touch-action:manipulation}
@@ -21,7 +21,7 @@ details{margin:12px 0;font-size:14px}summary{font-weight:bold;cursor:pointer}#re
 @media(max-width:365px){header strong i{display:none}nav button{padding:4px 5px}}@media(orientation:landscape) and (max-height:550px){main{grid-template-columns:1fr 49%}header{padding:4px 9px}section,footer{padding:5px 9px}nav button{font-size:11px;padding:4px}article{padding:10px 14px}h1{font-size:18px}}
 body.shot header,body.shot #panel,body.shot #caption,body.shot nav{display:none}body.shot,body.shot main{display:block;height:100%}body.shot #stage{height:100%;background:#edf5f6}body.shot #draw{inset:0}
 #weights{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#edf7f6;padding:12px;border-radius:10px}#weights label{font-size:13px}#weights input{display:block;width:100%;min-width:0;font-size:16px;padding:5px;border:1px solid var(--rule);border-radius:4px}#weights b,#weights div,#weights output{grid-column:1/-1}#weights div{font-size:13px}#weights output{font-weight:bold;color:var(--t)}</style></head>
-<body><header><strong>纸燕 840　<i>DD01 LITE</i></strong><span id="progress"></span><a data-file="DD01-Lite-guide.pdf">打印教程</a><button id="menu">目录</button></header>
+<body><header><strong>纸燕 840　<i>DD01 B</i></strong><span id="progress"></span><a data-file="DD01-Lite-guide.pdf">打印教程</a><button id="menu">目录</button></header>
 <main><div id="stage"><div id="draw"><div id="tip">正在展开模型…</div><canvas></canvas><svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg></div><div id="caption">装配示意 · 无桨 · 拖动旋转 / 双指缩放</div><nav><button data-view="step">本步</button><button data-view="full">整机</button><button data-view="top">翼顶</button><button data-view="bottom">翼底</button><button id="explode">分解</button><button id="label">标注</button></nav></div>
 <div id="panel"><section><div class="row"><span id="phase"></span><span id="ct"></span></div><div id="bars"></div></section><article>
 <div id="kicker"></div><h1></h1><div id="desc"></div><div id="refs"></div><div id="cards"></div><div id="info"></div><div id="more"></div>
@@ -29,13 +29,14 @@ body.shot header,body.shot #panel,body.shot #caption,body.shot nav{display:none}
 <details><summary>全部图纸与模型</summary>
 <a data-file="DD01-Lite-marks.pdf">主翼 A · 一页正反面定位图与魔术贴</a>
 <a data-file="DD01-Lite-transfer.pdf">主翼 A · 可选 1:1 转印纸样（每面 10 页）</a>
-<a data-file="DD01-Lite-wood.pdf">11 件木片 · 原尺寸 A4</a>
-<a data-file="DD01-Lite-guide.pdf">8 阶段 34 步 · 打印教程</a>
-<a data-file="DD01-Lite.glb">下载极简版 GLB · 地面装配状态</a>
-<a data-file="DD01-Lite-mass.csv">下载 44 项重量估算表</a>
+<a data-file="DD01-Lite-mounts.pdf">舵机、电机安装详图</a>
+<a data-file="DD01-Lite-wood.pdf">37 件木片 · 原尺寸 A4</a>
+<a data-file="DD01-Lite-guide.pdf">8 阶段 48 步 · 打印教程</a>
+<a data-file="DD01-Lite.glb">下载修订 B GLB · 地面装配状态</a>
+<a data-file="DD01-Lite-mass.csv">下载 46 项重量估算表</a>
 <a href="https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf" target="_blank" rel="noopener">碳杆量规</a>
-<p>本次按极简版装配。早期整机中的木托、磁铁、木滑靴和舵机木座不安装。</p></details>
+<p>B 版保留舵机双耳木座，取消磁吸盖、电池木托和木滑靴。</p></details>
 <p class="kit">成人负责刀锯、胶、电气操作。长度单位 mm，时间为动手估算，另等完全固化。勾选记录保存在本浏览器。</p></article>
 <footer><button id="prev">上一步</button><button id="done">检查通过，继续</button><button id="next">预览下步</button></footer></div></main>
-<dialog id="dialog"><div class="row"><b>极简版 · 制作目录</b><button id="resume">继续未完成</button><button id="close">关闭</button></div><div id="list"></div></dialog>
+<dialog id="dialog"><div class="row"><b>修订 B · 制作目录</b><button id="resume">继续未完成</button><button id="close">关闭</button></div><div id="list"></div></dialog>
 <script>/*APP*/</script></body></html>

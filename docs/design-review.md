@@ -1,5 +1,7 @@
 # DD01 从折纸到制作图的复盘
 
+**修订 B · 2026-12-28**　[跟做 48 步](https://nju-felix.github.io/father-son-rc/lite/) · [双耳与电机两组紧固件](../v0.4/lite/DD01-Lite-mounts.pdf) · [复核与待验记录](../v0.4/lite/README.md#修订-b-复核与实物验收)。用户要求复核并保留不能省的工序。沿用 17 件已裁 PP、非磁吸盖和 4 段杆。取消先前机壳包纸直贴，恢复可拆双耳木座试件。只确认已试 PP 胶和裁板，实物尺寸、紧固、强度与重心仍待验。下一步先量耳距、耳高、壳长、钉长和十字架，再试摆。以下历史条目中与本项冲突的木件、坐标和步骤不再沿用。
+
 [以后设计飞机的共用规则](https://github.com/nju-felix/father-son-rc/blob/main/shared/aircraft-design.md) · [整机查看位置](https://nju-felix.github.io/father-son-rc/#place) · [94 件坐标表](../v0.4/DD01-v04-positions.csv) · [P1 涂装与粘接定位纸样](../v0.4/print/README.md#paint-p1) · [跟着做](../v0.4/steps.md)
 
 2026-12-28，根据 DD01 分支截至 `71df7aa` 的用户反馈、变更和试验记录整理。这里保留 **v0.4 纸燕 840，R6 装配、F1 裁板、P1 定位** 的例子。已有实物进度为 PP 试胶和板件裁好。未确认装机、重心实测、打印校准或飞行表现。新版本以[最新记录](log.md)为准。

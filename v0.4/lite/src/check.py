@@ -6,21 +6,27 @@ import subprocess
 import fitz
 
 from webtest import browser
-from wood11 import layout, out
+from wood11 import layout, seat_layout, out
 
 
 def check_files(steps, base):
     with fitz.open(out/'DD01-Lite-guide.pdf') as pdf, fitz.open(out/'DD01-Lite-wood.pdf') as sheet:
-        assert len(pdf)==len(pdf.get_toc())==11 and len(sheet)==1
-        assert all(abs(p.rect.width*25.4/72-(297 if p.number==10 else 210))<.35 for p in pdf)
+        assert len(pdf)==len(pdf.get_toc())==18 and len(sheet)==2
+        assert all(abs(p.rect.width*25.4/72-(297 if p.number>=16 else 210))<.35 for p in pdf)
         links={l.get('uri') for p in pdf for l in p.get_links()}
         assert all(base+'lite/#'+s['id'] in links for s in steps)
-        assert pdf[-1].get_pixmap().digest==sheet[0].get_pixmap().digest
-        rects={tuple(round(v*25.4/72,2) for v in d['rect']) for d in pdf[-1].get_drawings()}
+        assert all(pdf[j-2].get_pixmap().digest==sheet[j].get_pixmap().digest for j in (0,1))
+        rects={tuple(round(v*25.4/72,2) for v in d['rect']) for d in pdf[-2].get_drawings()}
         assert (234,199,284,199) in rects
         for c in layout():
             x,y=12+c.u,30+(c.board-1)*55+c.v
             assert (x,y,x+c.wh[0],y+c.wh[1]) in rects
+        feet={tuple(round(v*25.4/72,2) for v in d['rect']) for d in pdf[-1].get_drawings()}
+        for c in seat_layout():
+            x,y=12+c.u,34+c.v
+            assert (x,y,x+c.wh[0],y+c.wh[1]) in feet
+        with fitz.open(out/'DD01-Lite-mounts.pdf') as cards:
+            assert all(cards[n].get_pixmap().digest==pdf[14+n].get_pixmap().digest for n in [0,1])
     with fitz.open(out/'DD01-Lite-marks.pdf') as overview, fitz.open(out/'DD01-Lite-transfer.pdf') as tiles:
         assert len(overview)==1 and len(tiles)==20 and base+'lite/DD01-Lite-marks.pdf' in links
         for n,page in enumerate(tiles):
@@ -32,31 +38,33 @@ def check_files(steps, base):
         rows=list(csv.reader(f))[1:]
     mass=sum(float(r[2]) for r in rows)
     x=sum(float(r[2])*float(r[3]) for r in rows)/mass
-    assert (len(rows),round(mass,1),round(x,1))==(44,570.1,186.9)
+    assert (len(rows),round(mass,1),round(x,1))==(46,574.7,188.8)
     b=(out/'DD01-Lite.glb').read_bytes()
     nodes={p['name'] for p in json.loads(b[20:20+int.from_bytes(b[12:16],'little')])['nodes']}
-    assert all(c.code in nodes for c in layout())
-    assert not nodes.intersection('PROP W0 W1 D0 D1 MF MR BF BR HF HR BBtray'.split())
-    print('11 pages, all step links, ruler, cut sizes, GLB and mass passed')
+    assert all(c.code in nodes for c in layout()+seat_layout())
+    assert not nodes.intersection('wrapL wrapR PROP W0 W1 D0 D1 MF MR BF BR HF HR BBtray'.split())
+    assert set('earL earR fixL fixR inner bolts washer lock grommet'.split())<=nodes
+    print('18 pages, all step links, ruler, cut sizes, GLB and mass passed')
 
 
 def check_ui(b,url,steps,width,height):
     errors=[]
     p=b.new_page(viewport=dict(width=width,height=height),is_mobile=width<500,has_touch=width<500)
-    p.set_default_timeout(10000)
+    p.route('https://nju-felix.github.io/father-son-rc/lite/*',lambda r:r.fulfill(path=str(out/r.request.url.split('/')[-1])))
+    p.set_default_timeout(15000)
     p.on('pageerror',lambda err:errors.append(str(err)))
     def ready():
         p.goto(url)
         p.wait_for_function("document.body.dataset.ready==='yes'")
     ready()
     p.click('#next')
-    assert p.url.endswith('#1.2') and p.inner_text('#progress')=='0 / 34'
+    assert p.url.endswith('#1.2') and p.inner_text('#progress')=='0 / 48'
     p.click('#prev')
     p.click('#done')
     ready()
-    assert '1.2' in p.inner_text('#kicker') and p.inner_text('#progress')=='1 / 34'
+    assert '1.2' in p.inner_text('#kicker') and p.inner_text('#progress')=='1 / 48'
     p.click('#menu')
-    assert p.locator('#list [data-to]').count()==34
+    assert p.locator('#list [data-to]').count()==48
     p.click('#resume')
     for step in steps:
         p.evaluate('id => location.hash=id',step['id'])
@@ -75,6 +83,11 @@ def check_ui(b,url,steps,width,height):
             p.locator('#cards button').first.click()
             assert 'P0' in p.inner_text('#info') or '防火墙' in p.inner_text('#info')
             p.click('[data-view=step]')
+        if step['id'] in ('7.1a','6.6','7.4','3.8'):
+            p.click('#explode')
+            assert p.locator('#explode').evaluate("b=>b.classList.contains('on')")
+            p.click('[data-view=step]')
+            assert not p.locator('#explode').evaluate("b=>b.classList.contains('on')")
         if step['id']=='8.3':
             for j,w in enumerate(['100','200','250','100']):
                 p.fill('#w'+str(j),w)
@@ -86,13 +99,13 @@ def check_ui(b,url,steps,width,height):
     assert '1.2' in p.inner_text('#kicker')
     assert not errors, errors
     p.close()
-    print(width,height,'34 views, parts, progress, menu, CG and validation passed')
+    print(width,height,'48 views, parts, progress, menu, CG and validation passed')
 
 
 if __name__=='__main__':
     code="import {steps,base,chapters} from './lessons.js'; console.log(JSON.stringify([steps,base,chapters.length]))"
     steps,base,count=json.loads(subprocess.check_output(['node','--input-type=module','-e',code],cwd=out/'src'))
-    assert (count,len(steps),sum(s['min'] for s in steps))==(8,34,315)
+    assert (count,len(steps),sum(s['min'] for s in steps))==(8,48,555)
     check_files(steps,base)
     with browser() as (b,url):
         for size in [(375,812),(1366,850)]:
