@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>纸燕 840 · DD01 极简版｜8 阶段 34 步装配</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{--ink:#123349;--t:#007469;--rule:#cbdfdf;font:15px/1.56 system-ui,"Noto Sans CJK SC",sans-serif;color:var(--ink);background:#eef5f4;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+button,a{font:inherit;text-decoration:none;color:inherit}button,a.tag{font-weight:600;border:1px solid var(--rule);padding:7px 12px;background:white;border-radius:8px;cursor:pointer;touch-action:manipulation}
+button:hover,a.tag:hover{background:#e1f1ed}button:disabled{opacity:.5;cursor:auto}header,footer,.row,nav{display:flex;align-items:center;gap:8px}header{background:#0e3044;padding:10px 16px;color:#fff}header strong{font-size:18px}header strong i{color:#98e0cc;font-size:.8em;font-style:normal;letter-spacing:.08em}header a{font-size:13px;border-bottom:1px solid #96bebc}header button{background:#d5f7ed;color:#013e39;padding:5px 11px}#progress{margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(385px,35%,525px);min-height:0}
+#stage{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at center,#fff,#e4f0f2)}
+#draw{position:absolute;inset:0;overflow:hidden}canvas,#overlay{position:absolute;width:100%;height:100%;inset:0;display:block;touch-action:none}#overlay{pointer-events:none}
+#stage nav{justify-content:center;flex-wrap:wrap;position:absolute;left:8px;right:8px;bottom:12px;z-index:4;gap:5px}
+nav button{font-size:13px;padding:6px 10px}nav button.on{color:white;background:var(--t);border-color:var(--t)}
+#caption{font-size:12px;position:absolute;left:13px;top:9px;color:#436677;letter-spacing:.04em;pointer-events:none}#panel{background:white;display:grid;grid-template-rows:auto 1fr auto;min-height:0;border-left:1px solid var(--rule)}
+section{padding:17px 20px 12px;background:#f6faf9}section .row{justify-content:space-between}#phase{font-weight:bold;color:var(--t)}#bars{margin-top:11px;display:flex;gap:5px}#bars button{padding:0;border-radius:4px;height:7px;flex:1;background:#d2e3e1;border:0}#bars button.current{background:#f28a43}#bars button.ok{background:var(--t)}
+article{overflow:auto;padding:20px 23px;scrollbar-width:thin}h1{font-size:23px;line-height:1.36;margin:4px 0 12px}h2{font-size:17px;margin:12px 0 6px}p{margin:6px 0 13px}#kicker,.tiny{font-size:13px;font-weight:600;color:var(--t)}.check{color:#104c47;background:#e7f6f0;border-left:4px solid var(--t);padding:10px 13px;margin:14px 0}.check b{display:block;font-size:13px;letter-spacing:.04em}
+.kit{color:#496675;font-size:14px}#cards{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#cards button{font-size:13px;border-color:#aed4d0;padding:5px 8px}a.tag{display:inline-block;color:#974910;background:#fff6e7;border-color:#f2c282;font-size:14px}
+details{margin:12px 0;font-size:14px}summary{font-weight:bold;cursor:pointer}#refs{display:flex;gap:6px;flex-wrap:wrap}details a{display:block;color:var(--t);margin:7px 0;text-decoration:underline}footer{padding:11px 15px calc(11px + env(safe-area-inset-bottom));border-top:1px solid var(--rule);justify-content:space-between}
+#done{flex:1;background:var(--t);color:#fff}#done.undo{background:#e3f2ed;color:var(--t)}dialog{width:min(94%,570px);max-height:86dvh;border:none;border-radius:14px;background:white;color:var(--ink);padding:0}dialog::backdrop{background:#0823319c}dialog .row{background:white;justify-content:space-between;position:sticky;top:0;padding:10px 15px;border-bottom:1px solid var(--rule)}#list{padding:0 17px 18px}#list button{font-size:14px;display:block;text-align:left;width:100%;margin-bottom:4px}#list h2{color:var(--t);margin:14px 0 3px}#list p{font-size:13px;color:#486475;margin-bottom:7px}#list .active{border-color:var(--t);background:#e1f3ee}
+#info{font-size:14px;background:#f0f5f8;padding:8px 12px}#info:empty{display:none}#tip{position:absolute;top:40%;left:10%;right:10%;text-align:center;color:var(--t)}
+.pic{margin:10px auto;width:100%;border:1px solid var(--rule);border-radius:9px;display:block}.heroText{font-size:15px;font-weight:600;color:#af4b19}
+@media(max-width:760px) and (orientation:portrait),(max-width:580px){header{padding:7px 9px;gap:7px}header strong{font-size:15px}header a,header button,#progress{font-size:12px}header button{padding:4px 8px}main{grid-template-columns:1fr;grid-template-rows:36% minmax(0,1fr)}body{height:100dvh}#stage nav{bottom:4px;left:1px;right:1px;gap:3px}nav button{font-size:12px;padding:4px 7px}#caption{font-size:10px;top:3px;left:7px}section{padding:7px 13px}#phase,#ct{font-size:13px}#bars{margin-top:5px}#bars button{height:5px}article{padding:12px 15px}h1{font-size:20px;margin:2px 0 8px}footer{padding:7px 10px calc(7px + env(safe-area-inset-bottom))}footer button{padding:7px 9px;font-size:14px}#panel{border:0;border-top:1px solid var(--rule)}}
+@media(max-width:365px){header strong i{display:none}nav button{padding:4px 5px}}@media(orientation:landscape) and (max-height:550px){main{grid-template-columns:1fr 49%}header{padding:4px 9px}section,footer{padding:5px 9px}nav button{font-size:11px;padding:4px}article{padding:10px 14px}h1{font-size:18px}}
+body.shot header,body.shot #panel,body.shot #caption,body.shot nav{display:none}body.shot,body.shot main{display:block;height:100%}body.shot #stage{height:100%;background:#edf5f6}body.shot #draw{inset:0}
+#weights{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#edf7f6;padding:12px;border-radius:10px}#weights label{font-size:13px}#weights input{display:block;width:100%;min-width:0;font-size:16px;padding:5px;border:1px solid var(--rule);border-radius:4px}#weights b,#weights div,#weights output{grid-column:1/-1}#weights div{font-size:13px}#weights output{font-weight:bold;color:var(--t)}</style></head>
+<body><header><strong>纸燕 840　<i>DD01 LITE</i></strong><span id="progress"></span><a data-file="DD01-Lite-guide.pdf">打印教程</a><button id="menu">目录</button></header>
+<main><div id="stage"><div id="draw"><div id="tip">正在展开模型…</div><canvas></canvas><svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg></div><div id="caption">装配示意 · 无桨 · 拖动旋转 / 双指缩放</div><nav><button data-view="step">本步</button><button data-view="full">整机</button><button data-view="top">翼顶</button><button data-view="bottom">翼底</button><button id="explode">分解</button><button id="label">标注</button></nav></div>
+<div id="panel"><section><div class="row"><span id="phase"></span><span id="ct"></span></div><div id="bars"></div></section><article>
+<div id="kicker"></div><h1></h1><div id="desc"></div><div id="refs"></div><div id="cards"></div><div id="info"></div><div id="more"></div>
+<details><summary>本阶段目标与工具</summary><div id="tools"></div></details>
+<details><summary>全部图纸与模型</summary>
+<a data-file="DD01-Lite-wood.pdf">11 件木片 · 原尺寸 A4</a>
+<a data-file="DD01-Lite-guide.pdf">8 阶段 34 步 · 打印教程</a>
+<a data-file="DD01-Lite.glb">下载极简版 GLB · 地面装配状态</a>
+<a data-file="DD01-Lite-mass.csv">下载 44 项重量估算表</a>
+<a href="https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf" target="_blank" rel="noopener">碳杆量规</a>
+<p>本次按极简版装配。早期整机中的木托、磁铁、木滑靴和舵机木座不安装。</p></details>
+<p class="kit">成人负责刀锯、胶、电气操作。长度单位 mm，时间为动手估算，另等完全固化。勾选记录保存在本浏览器。</p></article>
+<footer><button id="prev">上一步</button><button id="done">检查通过，继续</button><button id="next">预览下步</button></footer></div></main>
+<dialog id="dialog"><div class="row"><b>极简版 · 制作目录</b><button id="resume">继续未完成</button><button id="close">关闭</button></div><div id="list"></div></dialog>
+<script>/*APP*/</script></body></html>

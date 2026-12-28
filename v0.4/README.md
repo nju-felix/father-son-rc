@@ -1,8 +1,12 @@
 # 纸燕 840 · DD01 v0.4
 
+**[从这里开始 · 极简 11 木件版 3D 跟做](https://nju-felix.github.io/father-son-rc/lite/)**　[34 步文字版](lite/README.md) · [打印图解 11 页](lite/DD01-Lite-guide.pdf) · [只印木件 1:1](lite/DD01-Lite-wood.pdf)
+
+PP 已裁，先把 17 件分成四组并画基准。已通过的 PP 试胶可沿用。全程拆桨。8 个阶段，动手约 5 小时 15 分，另计涂装、返工、测试与等胶完全固化。旧 R7 的 43／51 片木图和 55 步流程仅供查阅。
+
 **[★ 当前执行方案：极简 11 木件周末版（Lite Build）](lite-build.md)**　[一页 A4 装机清单 PDF](DD01-v04-极简11木件装机清单.pdf) · [同步记录](../docs/log.md#v04-lite-build)（保留 17 件已裁 PP，仅切 11 块核心承力木件，取消磁铁托台/电池木托/滑靴木条/舵机木座/报警器木架，估重 `570.1 g`，电池中心 `X129`）
 
-## R7 · 对着编号量位置、试装与检查
+## 旧 R7 完整版参考 · 对着编号量位置、试装与检查
 
 [94 件的装配图册](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf) · [安装定位](https://nju-felix.github.io/father-son-rc/#place) · [零件表](DD01-v04-positions.csv) · [逐步跟做](https://nju-felix.github.io/father-son-rc/#build) · [打印 55 步](DD01-v04-steps.pdf)
 
@@ -10,7 +14,7 @@
 
 ### 木板切割图
 
-**当前进度，磁吸舱盖暂缓**　用[木图 C 单页](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-C.pdf)排 6 张足尺板。先备 15 片主体、26 片舵机座和 2 片报警器托架，共 43 片。[试切与核料](print/README.md#wood-c)。下方 A、B 供制作两套托台时参考，3D 保留完整 R7 供以后恢复制作。
+**旧版选项，磁吸舱盖暂缓**　用[木图 C 单页](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-C.pdf)排 6 张足尺板。先备 15 片主体、26 片舵机座和 2 片报警器托架，共 43 片。[试切与核料](print/README.md#wood-c)。下方 A、B 供制作两套托台时参考，3D 保留完整 R7 供以后恢复制作。
 
 [四页 A4 直接打印](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf) · [仓库 PDF](print/DD01-R7-wood-A4.pdf) · [逐板下料坐标](print/DD01-R7-wood-cuts.csv) · [用料与打印说明](print/README.md#wood-r7)
 

@@ -41,8 +41,12 @@ td,th{text-align:right;padding:6px 4px;border-bottom:1px solid #dce7e9}td:first-
 main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px)}aside{overflow:visible;padding:18px;border:none}.stats{grid-template-columns:repeat(4,1fr)}.stats div{padding:6px}.stats b{font-size:17px}.tools,#top,.bottom,#pick{left:10px;right:10px}.tools{bottom:36px}#top{top:10px}#top button,.tools button{font-size:12px;min-height:30px;padding:3px 7px}.bottom{font-size:10px;bottom:9px}#pick{top:54px;font-size:11px}.tools,#top{gap:4px}}
 @media(max-width:540px){header small{display:none}.stats{grid-template-columns:1fr 1fr}header>div{gap:6px}#top button,.tools button{font-size:11px;padding:3px 6px}#pick{top:78px}.bottom span:first-child{display:none}.bottom{justify-content:center}td,th{font-size:11px}}
 /*atlas*/
+#liteEntry{display:inline-block;white-space:nowrap;border-radius:7px;background:#ffe7b6;color:#663405;padding:7px 10px;font-size:15px;font-weight:bold;text-decoration:none}
+@media(max-width:910px){header small{display:none}#liteEntry{padding:6px;font-size:13px}}
+@media(max-width:605px){header strong{display:none}header>div{gap:4px}#liteEntry{font-size:12px}}
+@media(max-width:360px){header #crest{display:none}}
 </style>
-<header><div><img src="<!--badge-->" id="crest" alt="DD-01 小机长"><strong>纸燕 840</strong><small>DD01 · v0.4 R7</small></div><div><button id="guideOpen">跟着做</button><button id="stepsOpen">清单</button><button id="share">复制链接</button><button id="reset">复位</button></div></header>
+<header><div><img src="<!--badge-->" id="crest" alt="DD-01 小机长"><strong>纸燕 840</strong><small>DD01 · v0.4 R7</small><a id="liteEntry" href="https://nju-felix.github.io/father-son-rc/lite/">极简 34 步 ↗</a></div><div><button id="guideOpen">跟着做</button><button id="stepsOpen">清单</button><button id="share">复制链接</button><button id="reset">复位</button></div></header>
 <main><section id="stage">
 <canvas id="model"></canvas><img id="fallback" alt="纸燕 840 默认模型预览">
 <div id="buildPlate" hidden></div>

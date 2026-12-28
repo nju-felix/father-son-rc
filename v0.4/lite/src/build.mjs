@@ -1,0 +1,21 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import {build} from '../../../src/node_modules/esbuild/lib/main.js'
+import {steps,chapters,base,refs} from './lessons.js'
+import {views} from './views.js'
+process.chdir(import.meta.dirname)
+const model=fs.readFileSync('../DD01-Lite.glb')
+const gltf=JSON.parse(model.subarray(20,20+model.readUInt32LE(12)).toString())
+const keys=new Set(gltf.nodes.map(n=>n.name))
+for(const s of steps){
+ if(!views[s.view])throw Error(s.view)
+ for(const k of s.parts)if(!keys.has(k))throw Error(k)
+}
+for(const view of Object.values(views))for(const k of view.parts.split(' '))if(k!=='*'&&!keys.has(k))throw Error(k)
+const nodepath=path.resolve('../../../src/node_modules')
+const app=await build({entryPoints:['viewer.js'],nodePaths:[nodepath],write:false,minify:true,bundle:true,format:'iife',target:'es2020',define:{__GLB__:JSON.stringify(model.toString('base64'))}})
+const html=fs.readFileSync('shell.html','utf8').replace('/*APP*/',()=>app.outputFiles[0].text.replace(/[ \t]+$/gm,'').replace(/<\/script/gi,'<\\/script'))
+fs.writeFileSync('../index.html',html+'\n<!-- '+fs.readFileSync(nodepath+'/three/LICENSE','utf8')+' -->\n')
+const intro='# DD01 纸燕 840 · 极简 11 木件版\n\n[手机逐步跟做]('+base+'lite/) · [A4 图解](DD01-Lite-guide.pdf) · [木片 1:1](DD01-Lite-wood.pdf) · [无桨模型](DD01-Lite.glb) · [质量估算](DD01-Lite-mass.csv)\n\n已裁好 PP 板，从核对开始。8 个阶段、34 步，约 5 小时 15 分，另留涂装、完全固化、返修和验证时间。成人负责刀锯、胶和电气，全程不装桨。X 从主翼窄端中点向后，D 从中线向外，单位 mm。\n\n'
+const md=chapters.map(c=>'## '+c.n+'　'+c.title+' · '+c.time+' 分钟\n\n'+c.goal+'\n\n准备 '+c.kit+'。\n\n'+c.steps.map(s=>'### ['+s.id+'　'+s.title+']('+base+'lite/#'+s.id+') · '+s.min+' 分钟\n\n'+s.action+'\n\n**检查**　'+s.check+(s.ref?'　['+refs[s.ref][0]+']('+base+refs[s.ref][1]+')':'')).join('\n\n')).join('\n\n')
+fs.writeFileSync('../README.md',intro+md+'\n\n'+fs.readFileSync('notes.md','utf8'))
