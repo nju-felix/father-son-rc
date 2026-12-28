@@ -1,5 +1,7 @@
 # 纸燕 840 · DD01 v0.4
 
+**[★ 当前执行方案：极简 11 木件周末版（Lite Build）](lite-build.md)**　[一页 A4 装机清单 PDF](DD01-v04-极简11木件装机清单.pdf) · [同步记录](../docs/log.md#v04-lite-build)（保留 17 件已裁 PP，砍掉 `BF/BR` 磁铁托台、`W0/W1`、`D0/D1` 与舵机木座，减重 `24 g` 至 `570.1 g`，电池中心 `X129`）
+
 **[R4 接线图与实测表](wiring.md)**　[直延长线对插](https://nju-felix.github.io/father-son-rc/#plug-extension) · [接收机针脚](https://nju-felix.github.io/father-son-rc/#plug-rx) · [分叉线辨认](https://nju-felix.github.io/father-son-rc/#plug-spare) · [钢丝快调](https://nju-felix.github.io/father-son-rc/#plug-link)
 
 **[R4 操作图与 55 步清单](review/DD01-v04-workshop.pdf)**　[核查条件](review/README.md) · [电调后移与主线](https://nju-felix.github.io/father-son-rc/#power) · [接收机端口](https://nju-felix.github.io/father-son-rc/#control-2) · [前托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [后托台](https://nju-felix.github.io/father-son-rc/#hatch-MR-0)

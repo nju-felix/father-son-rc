@@ -8,6 +8,8 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**[★ 当前执行方案：极简 11 木件周末版（Lite Build）](v0.4/lite-build.md)**　[一页 A4 打印清单 PDF](v0.4/DD01-v04-极简11木件装机清单.pdf) · [变更记录](docs/log.md#v04-lite-build)。保留已裁好的 17 件 PP 魔术板，取消磁铁托台 `BF/BR`、电池木托 `W0/W1`、滑靴木条 `D0/D1` 与舵机木座，仅切 11 块核心承力木件（估重 **`570.1 g`**，减重 `24 g`，电池移至 **`X129`** 保持重心 `X186.9`）。以下完整 R4/R7 档案保留作细节参考。
+
 **[R4 接线图与实测表](v0.4/wiring.md)**　[直延长线对插](https://nju-felix.github.io/father-son-rc/#plug-extension) · [接收机针脚](https://nju-felix.github.io/father-son-rc/#plug-rx) · [分叉线辨认](https://nju-felix.github.io/father-son-rc/#plug-spare) · [钢丝快调](https://nju-felix.github.io/father-son-rc/#plug-link)
 
 **[先看装配操作图 R4 · 4 张操作图和 55 步清单](v0.4/review/DD01-v04-workshop.pdf)**　[托台净空、电调线位与用胶](v0.4/review/README.md)。保留 F1 原裁片。查看[主电源](https://nju-felix.github.io/father-son-rc/#power)、[接收机端口](https://nju-felix.github.io/father-son-rc/#control-2)、[前托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0)和[后托台](https://nju-felix.github.io/father-son-rc/#hatch-MR-0)。
