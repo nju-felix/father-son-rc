@@ -8,9 +8,9 @@
 
 ### 碳杆和防火墙的安装特写
 
-[高清图与校注](closeups/README.md) · [两页 A4 原版 PDF](closeups/DD01-v04-碳杆与防火墙安装特写.pdf) · [手机看碳杆接头](https://nju-felix.github.io/father-son-rc/closeups/#carbon) · [手机看前防火墙](https://nju-felix.github.io/father-son-rc/closeups/#firewall)
+[R7 高清安装图](closeups/README.md) · [两页 A4 打印版 PDF](closeups/DD01-v04-碳杆与防火墙安装特写.pdf) · [手机看碳杆接头](https://nju-felix.github.io/father-son-rc/closeups/#carbon) · [手机看前防火墙](https://nju-felix.github.io/father-son-rc/closeups/#firewall)
 
-图中 390.5 mm 是斜杆中心距的近似值。[5.4](https://nju-felix.github.io/father-son-rc/#build-5-4) 看木盖如何跨接。[4.5](https://nju-felix.github.io/father-son-rc/#build-4-5) 先按实物核孔、护边和紧固件空间，[7.1](https://nju-felix.github.io/father-son-rc/#build-7-1) 核对四个木端面齐 X0。P0 下沿比 UL、UR 底面低 0.5 mm。原图第 2 页第 ③ 格的“平齐”按此修正。
+斜杆各先取 401 mm 毛坯，斜口中心距 390.49 mm。[5.4](https://nju-felix.github.io/father-son-rc/#build-5-4) 看木盖如何跨接。[4.5](https://nju-felix.github.io/father-son-rc/#build-4-5) 先按实物核孔、护边和紧固件空间，[7.1](https://nju-felix.github.io/father-son-rc/#build-7-1) 核对四个木端面齐 X0。P0 下沿比 UL、UR 底面低 0.5 mm。从主翼底面向下量 3.5 mm 到墙底。见第 2 页 1:1 背面图与 4 倍剖面。
 
 ### 一米碳杆怎么分
 

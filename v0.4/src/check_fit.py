@@ -75,8 +75,7 @@ sections = re.split(r'^### (\d+\.\d+)　', (ROOT / 'steps.md').read_text(), flag
 steps = dict(zip(sections[1::2], sections[2::2]))
 assert len(steps) == 55
 
-# Imported R4 drawings are references. Their QR destinations and the current
-# installation notes must remain reachable from the R7 job list.
+# Keep the two R7 plates in sync with the installation notes and job links.
 sheets = ROOT / 'closeups'
 overview = (sheets / 'index.html').read_text()
 with fitz.open(sheets / 'DD01-v04-碳杆与防火墙安装特写.pdf') as original:
@@ -87,8 +86,23 @@ with fitz.open(sheets / 'DD01-v04-碳杆与防火墙安装特写.pdf') as origin
     ]):
         url = SITE + 'closeups/#' + name
         joint = SITE + '#bond-' + bond
-        assert joint in links(original[n]) and joint in overview
-        assert (sheets / (image + '-closeup.png')).is_file() and image + '-closeup.png' in overview
+        page = original[n]
+        assert dist((page.rect.width / MM, page.rect.height / MM), (210, 297)) < .01
+        words = ''.join(page.get_text().split())
+        assert 'v0.4R7' in words and not re.search(r'\bR[24]\b', page.get_text())
+        if name == 'carbon':
+            expected = ('390.49', '393.67', '401', '652', 'X326')
+        else:
+            expected = ('P0下沿比U底面低0.5mm', 'P0背面齐X0', 'Z−6', 'Z−5.5', '3.5', '4:1')
+            # Rear view at 1:1 and the lower joint at 4:1, in printed mm.
+            rects = {tuple(round(v / MM, 2) for v in d['rect']) for d in page.get_drawings()}
+            assert {(28, 197, 78, 247), (28, 243.5, 44, 246.5), (62, 243.5, 78, 246.5),
+                    (101, 197, 113, 231), (113, 217, 147, 229)} <= rects
+        assert all(t in words for t in expected), name
+        assert joint in links(page) and joint in overview
+        assert image + '-closeup.png' in overview
+        pix = fitz.Pixmap(str(sheets / (image + '-closeup.png')))
+        assert (pix.width, pix.height) == (2481, 3508)
         assert f'id="{name}"' in overview and guide_urls.count(url) == len(jobs)
         for job in jobs:
             assert url in steps[job] and url in links(guide[int(job.split('.')[0])])

@@ -8,7 +8,7 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
-**安装特写**　[碳杆与木盖](https://nju-felix.github.io/father-son-rc/closeups/#carbon) · [防火墙与前座](https://nju-felix.github.io/father-son-rc/closeups/#firewall) · [两页 A4 原图与 R7 尺寸说明](v0.4/closeups/README.md)。斜杆先留 401 mm 毛坯。防火墙下沿比翼下承座底面低 0.5 mm。
+**安装特写**　[碳杆与木盖](https://nju-felix.github.io/father-son-rc/closeups/#carbon) · [防火墙与前座](https://nju-felix.github.io/father-son-rc/closeups/#firewall) · [R7 两页 A4 安装图与打印说明](v0.4/closeups/README.md)。斜杆先留 401 mm 毛坯。防火墙下沿比翼下承座底面低 0.5 mm。
 
 **R7 装配更新**　[94 个编号的安装图和尺寸 · A4 共 21 页](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf) · [只打印碳杆下料、量规和接头 · 3 页](https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf) · [按 2.4 下料](https://nju-felix.github.io/father-son-rc/#build-2-4) · [按 2.5 修斜口](https://nju-felix.github.io/father-son-rc/#build-2-5) · [制作清单](https://nju-felix.github.io/father-son-rc/DD01-v04-steps.pdf)
 

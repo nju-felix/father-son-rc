@@ -2,7 +2,7 @@
 
 ## R7 · 先选需要打印的几页
 
-- **看碳杆接头和防火墙**　[两页 A4 原图与 R7 校注](../closeups/README.md) · [手机放大看](https://nju-felix.github.io/father-son-rc/closeups/)。图示用于理解胶面，不按图量孔。P0 下沿比 UL、UR 底面低 0.5 mm。
+- **看碳杆接头和防火墙**　[R7 高清图与两页 A4 打印版](../closeups/README.md) · [手机放大看](https://nju-felix.github.io/father-son-rc/closeups/)。图示用于理解胶面，不按图量孔。P0 下沿比 UL、UR 底面低 0.5 mm。
 
 - **只切碳杆**　[下载 3 页专用图](DD01-v04-rods.pdf)。第 1 页的条形图只说明分料。第 2、3 页保留 F1 的 26、27 页原图与原页码。A4 单面、实际大小 100%、自动横竖，先用钢尺量 50 mm 校尺。横杆 M1–M3 在 220、440 处重合，斜杆 Y1–Y2 在 200 处重合。十字是拼纸标记，整杆不可分段。复量 652 和 390.49。两根斜杆各取 401 毛坯，按实物修端。[图解和分料表](../README.md#一米碳杆怎么分)
 - **查某件怎么装**　[安装图册 21 页](DD01-v04-fit.pdf)。第 1 页校准，第 2–8 页依次是机头、翼底、舱壁、操纵机构、舱盖、托板和接线。只量注明 1:1 的局部。第 9–20 页包含 94 个编号，点编号看三维位置，点步骤跟做。第 21 页是碳杆分料说明。
@@ -10,6 +10,10 @@
 - **工作台边做边查**　[12 页清单](../DD01-v04-steps.pdf)和[网页进度](https://nju-felix.github.io/father-son-rc/#build)按同一套 55 步编号。R7 是 F1 手册的装配补充。后续增加的舵机木座和报警器托架先量配件，再用余料做试件。
 
 在 v0.4/src 运行 `node build.mjs` 和 `python3 steps_pdf.py` 后，到 print/src 运行 `python3 paint.py`、`python3 fit_book.py`、`python3 check_paint.py`，再运行 `python3 ../../src/check_fit.py`。保留 F1 第 26、27 页供程序提取、比对。
+
+### 如何更新两页安装特写
+
+在 v0.4/print/src 运行 `python3 closeups.py`。依赖本目录 requirements.txt、Noto Sans CJK SC 和 Poppler 的 pdftoppm。程序读取 R7 GLB 的装配坐标，核对斜杆轴距、胶面和下沿高差。closeup-views 中的 9 幅无字三维图源自 [3441173 的 PDF](https://github.com/nju-felix/father-son-rc/tree/3441173/DD01/v0.4/closeups)，按原页顺序提取。文字、二维码和剖面由程序排版，两张 300 dpi PNG 从同一 PDF 导出。运行 `python3 ../../src/check_fit.py` 复查链接与打印尺寸。
 
 <a id="paint-p1"></a>
 
