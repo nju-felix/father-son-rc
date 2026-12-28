@@ -1,5 +1,6 @@
+import {lessons} from './steps.js'
 import {initSteps,stepsRoute} from './checklist.js'
-import {bonds,families,forPart,rules,primary,materials} from './bonds.js'
+import {bonds,families,forPart,rules,primary,applyNote,adhesive,names,tapeArea} from './bonds.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
@@ -305,7 +306,7 @@ function details(){
   el.innerHTML='<div class="title"><h2>纸燕 840　<span>v0.4</span></h2><span>设计尺寸 · mm</span></div>'+
   '<div class="three"><div>主翼翼展<strong>840</strong></div><div>含舵面翼长<strong>525</strong></div><div>翼尖后伸<strong>20</strong></div></div>'+
   '<div class="assemblyLinks"><button data-scene="power">电调与 XT60</button><button data-scene="control-2">接收机朝向</button><button data-scene="hatch-MF-0">调托台高度</button></div>'+
-  '<div class="links"><button class="jump bondJump" data-bond="T0">粘贴特写</button><button class="jump" data-jump="hatch">侧翻电池舱</button><button data-jump="mounts">怎么固定</button><button data-wire="">进出线</button></div>'+
+  '<div class="links"><button class="jump bondJump" data-bond="T0">按胶选接头</button><button class="jump" data-jump="hatch">侧翻电池舱</button><button data-jump="mounts">怎么固定</button><button data-wire="">进出线</button></div>'+
   '<p class="helper">点选零件查看固定方式、尺寸和量距。机头窄端为 X0，朝后为正。从机尾看，Y 向右，Z 从翼板中面向上。</p>'
   return
  }
@@ -459,7 +460,7 @@ function syncWires(b){
     const section=new T.Shape()
     section.moveTo(-w,0)
     for(const [u,v] of [[-4,0],[-2,3.7],[2,3.7],[4,0],[w,0],[w,.22],[4.12,.22],[2.12,3.92],[-2.12,3.92],[-4.12,.22],[-w,.22]])section.lineTo(u,v)
-    const strap=add(new T.ExtrudeGeometry(section,{depth:5,bevelEnabled:false}),v3(x,y+2.5,z-2),'#ef972f')
+    const strap=add(new T.ExtrudeGeometry(section,{depth:5,bevelEnabled:false}),v3(x,y+2.5,z-2),'#008e89')
     strap.material.opacity=.68;strap.material.depthTest=true;strap.renderOrder=22
    }
   }
@@ -878,38 +879,67 @@ new GLTFLoader().parseAsync(data.buffer,'').then(init).catch(fallback)
 
 // Contact overlays use the installed airframe, not new physical parts.
 function bondButtons(list){
- return '<div class="refs">'+list.map(b=>'<button data-bond="'+b.id+'">'+b.name+' ›</button>').join('')+'</div>'
+ return '<div class="refs">'+list.map(b=>'<button data-bond="'+b.id+'" data-mat="'+adhesive(b)+'">'+b.name+' · '+(b.seat?'木座试胶':b.id==='RX'?'魔术贴':names[adhesive(b)])+' ›</button>').join('')+'</div>'
+}
+let supply='all',shown=bonds
+function changeSupply(key){
+ supply=key
+ shown=bonds.filter(b=>key==='all'||(key==='tape'?tapeArea(b):adhesive(b)===key))
+ $('supplyPick').innerHTML=Object.entries({all:'全部',...names}).map(([k,v])=>
+  '<button data-supply="'+k+'" aria-pressed="'+(supply===k)+'">'+v+'</button>').join('')
+ $('bondSelect').innerHTML=families.map((name,g)=>{
+  const options=shown.filter(b=>b.group===g).map(b=>'<option value="'+b.id+'">'+b.name+' · '+(b.lift[0]||b.base[0])+'</option>').join('')
+  return options?'<optgroup label="'+name+'">'+options+'</optgroup>':''
+ }).join('')
+}
+function pickSupply(key){
+ changeSupply(key)
+ showBond((shown.includes(bondNow)?bondNow:shown[0]).id,key==='tape'?'tape':undefined,true)
+}
+function supplyLinks(b){
+ const roles=b.kit||/^B[FR]$/.test(b.id)||/^M[FR]b?$/.test(b.id)
+ if(!roles)return ''
+ const t=b.id[1],base='B'+t,m='M'+t
+ const chain=[[base+'wood','拼木件'],[m+'b','台上磁铁'],[m,'盖下磁铁'],[base,'贴右壁']]
+ return '<div class="kitLinks">'+chain.map(([id,name],i)=>'<button data-bond="'+id+'" aria-pressed="'+(id===b.id)+'">'+(i+1)+' '+name+'</button>').join('')+'</div>'
 }
 function initBonds(){
  patches=new T.Group();craft.add(patches)
- $('bondSelect').innerHTML=families.map((name,g)=>'<optgroup label="'+name+'">'+bonds.filter(b=>b.group===g).map(b=>'<option value="'+b.id+'">'+b.name+' · '+b.lift[0]+'</option>').join('')+'</optgroup>').join('')
+ changeSupply('all')
+ $('supplyPick').onclick=e=>{const k=e.target.closest('button')?.dataset.supply;if(k)pickSupply(k)}
  $('bondRules').innerHTML+=rules.map(s=>'<p>'+s+'</p>').join('')
- $('bondSelect').onchange=e=>showBond(e.target.value)
+ $('bondSelect').onchange=e=>showBond(e.target.value,undefined,true)
  for(const [id,n] of [['prevBond',-1],['nextBond',1]]){
-  $(id).onclick=()=>showBond(bonds[(bonds.indexOf(bondNow)+n+bonds.length)%bonds.length].id)
+  $(id).onclick=()=>showBond(shown[(shown.indexOf(bondNow)+n+shown.length)%shown.length].id,undefined,true)
  }
  for(const b of document.querySelectorAll('[data-pose]'))b.onclick=()=>setPose(b.dataset.pose)
  $('flipBond').onclick=()=>{flipped=!flipped;aimBond()}
 }
-function showBond(id,pose){
+function showBond(id,pose,filtered=false){
  view(11,true)
  switchTab('bonding')
  const b=bondNow=bonds.find(b=>b.id===id)||bonds[0]
  flipped=false
  stage.classList.add('bondScene')
+ if(!filtered&&supply!=='all')changeSupply('all')
+ if(filtered&&supply==='tape')pose='tape'
  $('bondSelect').value=b.id
- $('bondCount').textContent=families[b.group]+' · '+(bonds.indexOf(b)+1)+' / '+bonds.length
+ $('bondCount').textContent=families[b.group]+' · '+(shown.indexOf(b)+1)+' / '+shown.length
  $('bondRules').open=false
  const related=bonds.filter(q=>q!==b&&q.group===b.group)
+ const jobs=lessons.flatMap((ch,i)=>ch.items.flatMap((step,j)=>step.links.some(t=>t.split('-').slice(0,2).join('-')==='bond-'+id)?
+  ['<button data-scene="steps-'+(i+1)+'-'+(j+1)+'">'+(i+1)+'.'+(j+1)+' '+step.title+' ›</button>']:[]))
  $('relatedBonds').innerHTML='<h3>同组特写</h3>'+bondButtons(related)
  const partIds=[...b.base,...b.lift]
  const caption=ids=>ids.map(k=>k+' '+parts[k].title).join('、')
  const wire=b.wire?'<div class="refs"><button data-wire="'+b.wire+'">查看走线与固定点 ›</button></div>':''
  const row=(key,label,txt)=>'<div class="bondStep '+key+'"><b>'+label+'</b><div>'+txt+'</div></div>'
- const who=b.id==='BAT'?['电池与两道绑带','W0、W1 托板']:b.id==='motor'?['电机与安装架','P0 前座']:b.id==='RX'||b.id==='ESC'?[caption(b.lift.slice(0,1)),caption(b.base)]:[caption(b.lift),caption(b.base)]
- $('bondCard').innerHTML='<div class="bondPair"><strong>'+primary(b)+'</strong>'+who[0]+'　↔　'+who[1]+'</div>'+
+ const who=/^M[FR]b?$/.test(b.id)?[caption([b.id]),caption(b.base)]:b.kit?[b.base[0]+' 台板、背板','两片三角撑']:b.seat?['另制木座','A 主翼']:b.id==='BAT'?['电池与两道绑带','W0、W1 托板']:b.id==='motor'?['电机与安装架','P0 前座']:b.id==='RX'||b.id==='ESC'?[caption(b.lift.slice(0,1)),caption(b.base)]:[caption(b.lift),caption(b.base)]
+ $('bondCard').dataset.material=adhesive(b)
+ $('bondCard').innerHTML=supplyLinks(b)+'<div class="bondPair"><strong>'+primary(b)+'</strong>'+who[0]+'　↔　'+who[1]+'</div>'+
   (b.trial?'<div class="trial">托台抗剥离未验证。只做余料试件，正式件暂缓粘接。</div>':'')+
-  row('g','用胶',materials[b.kind])+row('p','对位',b.how)+row('t','用带',b.tape)+row('c','检查',b.check)+wire+
+  row('g','用胶',applyNote(b))+row('p','对位',b.how)+row('t','用带',b.tape)+row('c','检查',b.check)+wire+
+  '<div class="refs">'+jobs.join('')+'</div>'+
   '<div class="unit">接触面标记不表示涂胶厚度或双面必涂。先试胶，按产品说明晾置、压合和固化。单位 mm。</div>'+links(partIds)
  setPose(pose||(!b.glue.length&&b.bands.length?'tape':'apart'))
  $('panel').scrollTop=0
@@ -924,8 +954,9 @@ function setPose(next){
   el.setAttribute('aria-pressed',el.dataset.pose===bondPose)
  }
  const tape=bondPose==='tape', locate=bondPose==='locate'
- const description=locate?'整机位置':tape?(b.group===0?'上下两面 · 翻面查看':b.id==='RX'?'魔术贴位置':'贴带位置'):b.glue.length?(b.trial?'试件接触面':'胶接范围'):b.seat?'木座待实测':b.bands.length?'不用液体胶':'机械固定'
- $('bondKey').innerHTML='<b class="'+(tape?'teal':!b.glue.length||locate?'steel':'amber')+'">'+description+'</b><span>'+b.name+'</span>'
+ const description=locate?'整机位置':tape?(b.group===0?'纤维胶带 · 上下两面':b.id==='RX'?'魔术贴':'纤维胶带'):b.seat?'只粘另制木座':b.glue.length||b.kit?names[adhesive(b)]:b.bands.length?'免液体胶':'机械固定'
+ const shade=locate?'steel':tape?(b.id==='RX'?'steel':'teal'):b.seat||(!b.glue.length&&!b.kit)?'steel':adhesive(b)==='ab'?'violet':'amber'
+ $('bondKey').innerHTML='<b class="'+shade+'">'+description+'</b><span>'+b.name+'</span>'
  refresh()
  aimBond()
 }
@@ -934,7 +965,7 @@ function clearPatches(){
  patches.clear()
 }
 function patchMesh(p,tape,offset){
- const mat=new T.MeshBasicMaterial({color:tape?0x008e89:0xff641e,transparent:true,opacity:tape?.78:.86,side:T.DoubleSide,depthTest:false,depthWrite:false})
+ const mat=new T.MeshBasicMaterial({color:tape?(bondNow.id==='RX'?0x465f75:0x008e89):adhesive(bondNow)==='ab'?0x8b40dd:0xff641e,transparent:true,opacity:tape?.78:.86,side:T.DoubleSide,depthTest:false,depthWrite:false})
  mat.forceSinglePass=true
  if(tape&&bondNow.group===0)mat.depthTest=true
  let m
@@ -965,6 +996,37 @@ function patchMesh(p,tape,offset){
  m.position.add(offset)
  m.renderOrder=32;patches.add(m)
 }
+// Draw a separate workshop copy so the flight model and its mass stay unchanged.
+function drawShelf(b,apart){
+ const {pieces,seams}=b.kit
+ const offsets=pieces.map(p=>apart?v3(...p.move):new T.Vector3())
+ for(const [i,p] of pieces.entries()){
+  const [lo,hi]=p.span
+  const g=new T.ExtrudeGeometry(new T.Shape(p.section.map(([y,z])=>new T.Vector2(y,z))),{depth:hi-lo,bevelEnabled:false})
+  g.rotateY(Math.PI/2);g.translate(lo,0,0)
+  const part=new T.Mesh(g,new T.MeshStandardMaterial({color:[0xf4cd88,0xd6a369,0xeab777,0xeab777][i],roughness:.88}))
+  part.position.copy(offsets[i]);patches.add(part)
+  const lines=new T.LineSegments(new T.EdgesGeometry(g),new T.LineBasicMaterial({color:0x795336}))
+  lines.position.copy(offsets[i]);patches.add(lines)
+ }
+ for(const s of seams){
+  patchMesh(s.face,false,offsets[s.a])
+  if(apart)patchMesh(s.face,false,offsets[s.b])
+ }
+}
+function shelfLabels(b,project,w,h){
+ return b.kit.pieces.map((p,i)=>{
+  const pt=v3(...p.pin)
+  if(bondPose==='apart')pt.add(v3(...p.move))
+  const [x,y]=project(pt)
+  if(x<0||x>w||y<0||y>h)return ''
+  const far=i===3?2:i===2?3:1-i
+  const other=b.kit.pieces[far],ref=v3(...other.pin)
+  if(bondPose==='apart')ref.add(v3(...other.move))
+  const diff=x-project(ref)[0],left=Math.abs(diff)<.01?i<far:diff<0,X=left?62:w-62,Y=i<2?58:h-109
+  return '<g><path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="#215166" stroke-width="1.5"/><circle cx="'+x+'" cy="'+y+'" r="3" stroke="white" fill="#154054"/><rect x="'+(X-53)+'" y="'+(Y-12)+'" width="106" height="24" rx="5" fill="#11394d"/><text x="'+X+'" y="'+(Y+4)+'" font-size="12" text-anchor="middle" fill="white">'+p.name+'</text></g>'
+ }).join('')
+}
 function poseParts(){
  const b=bondNow,apart=bondPose==='apart',locate=bondPose==='locate'
  const move=v3(...b.delta)
@@ -972,12 +1034,13 @@ function poseParts(){
  for(const m of meshes){
   const moving=b.lift.includes(m.name)
   const part=moving||b.base.includes(m.name)
-  m.visible=locate?true:part||!!b.context?.includes(m.name)
+  m.visible=locate||(!b.kit&&(part||!!b.context?.includes(m.name)))
   if(apart&&moving)m.position.addScaledVector(move,.001)
   if(m.visible&&!part&&!locate){m.material.transparent=true;m.material.opacity=.31;m.material.depthWrite=false}
   if(m.visible&&part&&locate)m.material.emissive.setHex(0x873a07)
  }
  if(locate)return
+ if(b.kit){drawShelf(b,apart);return}
  const tape=bondPose==='tape'
  for(const p of tape?b.bands:b.glue){
   patchMesh(p,tape,new T.Vector3())
@@ -1008,6 +1071,7 @@ function bondLabels(project,w,h){
  const b=bondNow,a=v3(...b.at),d=v3(...b.delta)
  const [x,y]=project(a)
  if(bondPose==='locate')return '<circle cx="'+x+'" cy="'+y+'" r="15" fill="#ff892b60" stroke="#c5510b" stroke-width="3"/>'
+ if(b.kit)return shelfLabels(b,project,w,h)
  const apart=bondPose==='apart'
  const anchor=(ids,moved)=>{
   const m=dict[ids[0]],p=pos(m.name),q=a.clone()
@@ -1015,7 +1079,7 @@ function bondLabels(project,w,h){
   // Keep leaders near the joint even if the host wing is much larger than the viewport.
   const diff=p.sub(q).clampLength(0,b.radius*.27)
   const [u,v]=project(q.add(diff))
-  return {u,v,id:ids[0],title:ids.length>1&&ids.length<=4?ids.join(' + '):ids[0]+' '+parts[ids[0]].title}
+  return {u,v,id:ids[0],title:ids.length>1&&ids[1].startsWith('pad')?ids[0]+' '+parts[ids[0]].title:ids.length>1&&ids.length<=4?ids.join(' + '):ids[0]+' '+parts[ids[0]].title}
  }
  const ends=[anchor(b.base,false),anchor(b.lift,true)].sort((p,q)=>p.v-q.v)
  return ends.map(({u,v,title},i)=>{

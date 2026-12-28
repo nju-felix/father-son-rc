@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name=viewport content="width=device-width, initial-scale=1">
-<title>纸燕 840 · DD01 v0.4 | 3D 装配图册 · 电装与托台修订</title>
-<meta name="description" content="旋转查看 DD01 纸燕 840，逐处查看胶接与贴带、侧翻舱盖、88 个部件的固定方式和 5 组走线路径。">
+<title>纸燕 840 · DD01 v0.4 R3 | 3D 装配图册 · 泡沫胶、环氧 AB 胶与纤维胶带</title>
+<meta name="description" content="旋转查看 DD01 纸燕 840，按泡沫胶、环氧 AB 胶与纤维胶带查看接头、侧翻舱盖、88 个部件的固定方式和 5 组走线路径。">
 <meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.55 "Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:#f5f7f8;color:#173749;font-variant-numeric:tabular-nums}
@@ -42,7 +42,7 @@ main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px
 @media(max-width:540px){header small{display:none}.stats{grid-template-columns:1fr 1fr}header>div{gap:6px}#top button,.tools button{font-size:11px;padding:3px 6px}#pick{top:78px}.bottom span:first-child{display:none}.bottom{justify-content:center}td,th{font-size:11px}}
 /*atlas*/
 </style>
-<header><div><svg viewBox="0 0 72 54" aria-hidden="true"><path fill="#7ad7ce" d="M1 29 33 2 31 49Z"/><path fill="#fff" d="M38 2 71 29 40 49Z"/><path fill="#ff7741" d="m31 49 5-17 4 17-4 4Z"/></svg><strong>纸燕 840</strong><small>DD01 · v0.4 R2</small></div><div><button id="stepsOpen">制作清单</button><button id="share">复制链接</button><button id="reset">复位</button></div></header>
+<header><div><svg viewBox="0 0 72 54" aria-hidden="true"><path fill="#7ad7ce" d="M1 29 33 2 31 49Z"/><path fill="#fff" d="M38 2 71 29 40 49Z"/><path fill="#ff7741" d="m31 49 5-17 4 17-4 4Z"/></svg><strong>纸燕 840</strong><small>DD01 · v0.4 R3</small></div><div><button id="stepsOpen">制作清单</button><button id="share">复制链接</button><button id="reset">复位</button></div></header>
 <main><section id="stage">
 <canvas id="model"></canvas><img id="fallback" alt="纸燕 840 默认模型预览">
 <nav id="top" aria-label="观察视角"></nav>
@@ -67,6 +67,7 @@ main{display:block;height:auto;min-height:0}#stage{height:clamp(370px,68vw,580px
 </div></section>
 <section id="bonding" hidden>
 <div class="title"><h2>粘贴与装配</h2><span id="bondCount"></span></div>
+<div id="supplyPick" role="group" aria-label="按用料筛选"></div>
 <div class="bondNav"><button id="prevBond" aria-label="上一个接头">‹</button><select id="bondSelect" aria-label="选择接头"></select><button id="nextBond" aria-label="下一个接头">›</button></div>
 <div id="bondCard"></div>
 <details id="bondRules"><summary>先试胶 · 胶种与固化说明</summary></details>

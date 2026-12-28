@@ -239,3 +239,25 @@ main{display:grid;grid-template-columns:1fr;grid-template-rows:clamp(305px,49dvh
 #gapPR.tight{color:#a43b16}
 .assemblyLinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .assemblyLinks button{color:#005e60;background:#ebf8f5;border-color:#abd6cd;font-weight:600}
+/* Adhesive and tape colours match the 3D mating surfaces. */
+#bondKey .violet{background:#6e37ad}
+#supplyPick,.kitLinks{display:flex;gap:4px;margin-top:8px}
+#panel [data-supply],#panel .kitLinks button{flex:auto;min-height:33px;font-size:.8rem;padding:3px 4px;border-radius:6px;font-weight:600;line-height:1.35}
+[data-supply=foam],[data-mat=foam]{--tone:#aa4113}
+[data-supply=ab],[data-mat=ab]{--tone:#7134a3}
+[data-supply=tape],[data-mat=tape]{--tone:#00766f}
+[data-supply=hardware],[data-mat=hardware]{--tone:#40596a}
+#supplyPick button{color:var(--tone,#173b4b);box-shadow:inset 0 -3px var(--tone,#173b4b)}
+#panel [data-supply][aria-pressed=true],#panel .kitLinks [aria-pressed=true]{background:var(--tone,#133d51);border-color:transparent;color:white}
+#panel [data-mat]{border-left:3px solid var(--tone);color:var(--tone)}
+[data-material=ab] .bondPair strong{background:#f0e4ff;color:#613198}
+[data-material=ab] .bondStep.g b{color:#7134a3}
+[data-material=tape] .bondPair strong{background:#daf3ec;color:#006e68}
+[data-material=hardware] .bondPair strong{background:#e8edf2;color:#375064}
+@media(max-width:365px){#panel [data-supply],#panel .kitLinks button{font-size:.74rem;padding:3px 2px}}
+.toolLabels:empty{display:none}
+.toolLabels{display:flex;gap:5px;margin:7px 0 2px}
+.toolLabel{border-radius:4px;font-size:.8rem;font-weight:600;padding:2px 7px}
+.toolLabel.foam{color:#933706;background:#ffecda}
+.toolLabel.ab{color:#642898;background:#f0e6ff}
+.toolLabel.tape{color:#00655f;background:#d9f6ee}

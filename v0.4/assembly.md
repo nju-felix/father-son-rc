@@ -1,12 +1,12 @@
 # DD01 纸燕 840 · v0.4 侧翻电池舱与装机补充
 
-**[粘贴特写](https://nju-felix.github.io/father-son-rc/#bond-T0)**　[65 处胶接、贴带与机械固定对照](bonding.md)。橙色标两件相贴的范围，青色标胶带或魔术贴。
+**[粘贴特写](https://nju-felix.github.io/father-son-rc/#bond-T0)**　[67 项胶接、贴带与机械固定对照](bonding.md)。在粘贴特写里，橙色标泡沫胶，紫色标环氧 AB 胶，青色标纤维胶带，灰色标免胶固定。
 
 [模拟开合](https://nju-felix.github.io/father-son-rc/#hatch) · [看五条线路](https://nju-felix.github.io/father-son-rc/#wires) · [查零件固定](https://nju-felix.github.io/father-son-rc/#mounts) · [F1 手册与切割图](print/README.md) · [小件称量记录](../docs/log.md#v04-hatch-mass)
 
 **板子已裁好，先别粘死斜后盖 C。** 先断电、拆桨，摆好电调、接收机、舵机和等尺寸电池假块，再拿实际插头试穿余料。电池主插头从打开的 H 舱口插拔，主电源线和平衡头都留在舱内。舱盖上不加线孔，六个通风口保持通畅。
 
-这是 F1 手册第 9 页的试装补充。保留已裁轮廓。电装及两套托台按 R2 试摆，使用更新的[54 项质量表](DD01-v04-mass.csv)。橙圈、虚线和线夹仅供试摆，未从板件扣孔。尺寸用 mm，X 从主翼窄端中心或 H 前端向后量，Y 从中线向右量（站在机尾面向机头），Z 从主翼中面向上量。翼面高度为 Z2.5。
+这是 F1 手册第 9 页的试装补充。保留已裁轮廓。电装及两套托台保留 R2 坐标，按 R3 用胶，使用更新的[54 项质量表](DD01-v04-mass.csv)。橙圈、虚线和线夹仅供试摆，未从板件扣孔。尺寸用 mm，X 从主翼窄端中心或 H 前端向后量，Y 从中线向右量（站在机尾面向机头），Z 从主翼中面向上量。翼面高度为 Z2.5。
 
 ## 一　先找出线位置
 
@@ -32,7 +32,7 @@
 | ![SL 试摆位置](views/port.png) | ![胶带两端贴在翼面](views/tape.png) | ![线束加软套越过横杆](views/cross.png) |
 
 1. 左右舵机分别放在 X351、离中线 223.5 附近，摆臂朝连杆方向。先把插头从翼面向内穿过对应舱壁，接收机端留缓弯，别让插针承受拉力。左右分别接独立通道，按实机验证混控。
-2. 翼面外侧用短条、可揭且对该 PP 有粘力的胶带横跨线束，胶带两端压在干净的翼面上。先用同材余料试粘。每侧试贴 4 处，前 3 处在碳杆前方，最后 1 处在碳杆和舵机之间。最后一处空间小，按实物挪开舵机耳座，别把胶粘到摆臂上。
+2. 翼面外侧用试过能无损揭下的短纤维胶带横跨线束护套，若伤板改用线夹，胶带两端压在干净的翼面上。先用同材余料试粘。每侧试贴 4 处，前 3 处在碳杆前方，最后 1 处在碳杆和舵机之间。最后一处空间小，按实物挪开舵机耳座，别把胶粘到摆臂上。
 3. 在 X326、离中线约 200 的跨杆位置，加一小段柔软绝缘护套。线从 RT 上方通过。碳杆顶 Z5.5，模型线中心 Z9，两者差 3.5，仍须扣除实际线径、护套与包带厚度。**不锯杆、不开槽穿杆。** 胶带贴在护套两侧的翼面上，勿拉紧线束压在杆上。
 4. 用细绳走一次实物路线，另留两端松弯、插拔和检修余量。原线若短，使用线序、插头和载流能力匹配的舵机延长线，连接处防脱并留在可检修的位置。先确认延长后的插头能放进舱。不要把余线绕在碳杆或拉杆上。
 5. 拆桨检查左右全行程、回中、混控四角、失控停机和地面遥控距离。确认线不会拉紧、磨损或被运动件勾住，固定件不松脱，再确定斜后盖 C 的安装。出现异常先断电。
@@ -63,9 +63,15 @@ H 长 275、宽 58、厚 5，四窗端朝前。合盖时底面 Z45.5，顶面 Z5
 
 | 零件 | 数量与尺寸 | 合盖定位 |
 |---|---|---|
-| [前合页](https://nju-felix.github.io/father-son-rc/#hatch-HF) · [后合页](https://nju-felix.github.io/father-son-rc/#hatch-HR) | 2 只，展开 25 × 11，11 沿轴（或改全长 20 mm 纤维胶带） | 上叶贴 H 左侧顶面，下叶贴 SL 外侧（有效贴高约 6.3 mm）。轴线沿 X，暂取 Y−30.2、Z51.7。若塑料合页试件易剥离，优先改用全长 20 mm 纤维胶带铰链。 |
-| [前磁吸](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [后磁吸](https://nju-felix.github.io/father-son-rc/#hatch-MR-0) | 4 颗 Ø10 × 2 | 圆心距 H 右边 12，即 Y+17。先标极性。保护镀层，按基材选胶，薄带跨贴防脱。分开量每对磁铁、胶层与包带吸合后的总厚 h。在翻盖页分别调前后厚度。演示 h=4.7，等效接触面 Z43.15。 |
+| [前合页](https://nju-felix.github.io/father-son-rc/#hatch-HF) · [后合页](https://nju-felix.github.io/father-son-rc/#hatch-HR) | 2 只，展开 25 × 11，11 沿轴（或改全长 20 mm 纤维胶带） | 上叶贴 H 左侧顶面，下叶贴 SL 外侧（有效贴高约 6.3 mm）。轴线沿 X，暂取 Y−30.2、Z51.7。确认胶适用后先试泡沫胶粘合页，固化再跨贴纤维带。若剥离，另做全长 20 mm 纤维胶带转角试件，合格再用。 |
+| [前磁吸](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [后磁吸](https://nju-felix.github.io/father-son-rc/#hatch-MR-0) | 4 颗 Ø10 × 2 | 圆心距 H 右边 12，即 Y+17。先标极性。盖下试泡沫胶，台上用适配镀层的环氧 AB 胶。背面涂胶，固化后分别跨贴纤维胶带防脱。分开量每对磁铁、胶层与包带吸合后的总厚 h。在翻盖页分别调前后厚度。演示 h=4.7，等效接触面 Z43.15。 |
 | [前 BF](https://nju-felix.github.io/father-son-rc/#BF) · [后 BR](https://nju-felix.github.io/father-son-rc/#BR) | 3 厚椴木，16×14 平台＋20×14 背板＋双 10×10 三角撑 | 背板 X50–70、220–240。用各自实测 h 从 SR 上沿向下量至台面，Z=45.5−h。前背板底距 PR 约 7−h。示例台面 Z40.8、底 Z23.8、前余 2.3。先夹住合盖，不能碰 PR、顶盖或靠压弯板件吸合。 |
+
+[前托台四片分解](https://nju-felix.github.io/father-son-rc/#bond-BFwood) · [后托台四片分解](https://nju-felix.github.io/father-son-rc/#bond-BRwood) · [第 10.3 步](https://nju-felix.github.io/father-son-rc/#steps-10-3)
+
+1. **环氧 AB 胶拼木件**　台板下面靠壁的 16 × 3 贴背板顶端，背板居中。两片撑的直角边各贴台板底、背板内面。夹直至完全固化，背面无溢胶。
+2. **分面粘磁铁**　确认两面分别适配。台上用环氧 AB 胶，盖下试泡沫胶。先标极性，只涂背面，分开放至完全固化，纤维胶带跨贴防脱。舱内不要留下松动的小磁铁。
+3. **泡沫胶贴右壁**　合测前后每对磁铁总厚，夹住试合。清理贴壁面，按胶说明把背板外面及台板窄边共 328 mm² 贴 SR，定位至完全固化。上下盖独立，两颗磁铁不得互粘。反复开合 20 次，检查盖边、台板根部和磁铁包带。
 
 先用余料搭一个直角，按 5 mm 盖厚试合页。下叶贴到舱壁的有效高度在模型中仅约 **6.3 mm**。检查背衬与包带能否抗剥离，轴节留空。再做托台剥离试件，连同双三角撑一起试，重新核对插头空间。确认磁铁极性，分别胶接并包覆防脱。防止小磁铁被儿童误吞，远离电池端子。合盖要靠舱壁承托，盖不翘、线不受压、磁铁不脱出。磁铁只扣舱盖，电池另用两道独立绑带。未通过抗振检查时增加独立保险扣。
 
@@ -78,7 +84,7 @@ H 长 275、宽 58、厚 5，四窗端朝前。合盖时底面 Z45.5，顶面 Z5
 
 [RT](https://nju-felix.github.io/father-son-rc/#RT) · [RB](https://nju-felix.github.io/father-son-rc/#RB)
 
-X326 上下对齐。先把同批碳杆与 PP 余料做胶接试件，验证后沿杆连续贴合，按试件结果加跨杆包带。不要靠零星热熔胶点固定。
+X326 上下对齐。先把同批碳杆与 PP 余料做胶接试件，泡沫胶通过碳杆与 PP 试件后沿杆连续薄涂，固化后按试件结果加跨杆纤维胶带。避开木盖和过线位置。
 
 **检查**　核对全长没有脱空，做弯曲、扭转和剥离检查。上横杆保持完整，舵机线从上方跨过。
 
@@ -86,7 +92,7 @@ X326 上下对齐。先把同批碳杆与 PP 余料做胶接试件，验证后�
 
 [YL](https://nju-felix.github.io/father-son-rc/#YL) · [YR](https://nju-felix.github.io/father-son-rc/#YR)
 
-先在翼底干摆。前端抵 U，后端抵 J，沿翼底胶接。V、Q 分别跨接两端，按实物锯口修配。
+先干摆。沿翼底用泡沫胶，杆端抵 U、J 用适配木材和复材的环氧 AB 胶。V、Q 用 AB 胶跨接两端，按实物锯口修配。
 
 **检查**　盖片要同时接触圆杆和垫块。先验证木片、杆与 PP 的组合试件，不能只靠端面点胶。
 
@@ -94,7 +100,7 @@ X326 上下对齐。先把同批碳杆与 PP 余料做胶接试件，验证后�
 
 [P0](https://nju-felix.github.io/father-son-rc/#P0) · [PL](https://nju-felix.github.io/father-son-rc/#PL) · [PR](https://nju-felix.github.io/father-son-rc/#PR)
 
-P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载荷。先做同材角接头试件，验证后用夹具校正胶合。
+P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载荷。先试同材角接头。P0 对四个木端用环氧 AB 胶，对翼鼻用泡沫胶。两侧片贴翼顶与舱壁也用试过的泡沫胶，分面薄涂夹正。
 
 **检查**　先在纸样上叠放支架、线束和紧固件。孔位跟实物走，不能为过线削弱螺孔边缘、墙根或接头。
 
@@ -118,7 +124,7 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 [BAT](https://nju-felix.github.io/father-son-rc/#BAT) · [W0](https://nju-felix.github.io/father-son-rc/#W0) · [W1](https://nju-felix.github.io/father-son-rc/#W1) · [strap00](https://nju-felix.github.io/father-son-rc/#strap00) · [strap01](https://nju-felix.github.io/father-son-rc/#strap01) · [strap02](https://nju-felix.github.io/father-son-rc/#strap02) · [strap10](https://nju-felix.github.io/father-son-rc/#strap10) · [strap11](https://nju-felix.github.io/father-son-rc/#strap11) · [strap12](https://nju-felix.github.io/father-son-rc/#strap12)
 
-两段托板对接，先验证两道独立闭合绑带能绕过托板和电池，再将托板贴牢在主翼。托板与电池间用防滑垫，带扣与引线错开。
+先验证两道绑带能独立绕过托板和电池。木端面用环氧 AB 胶对接，固化后用泡沫胶薄粘木底至主翼。留空绑带通路，电池和带子不涂胶。托板与电池间用防滑垫，带扣与引线错开。
 
 **检查**　用等重假块检查前后左右都不滑。若绑带垫起托板，先改锚固试件。舱盖磁铁只扣盖，禁止挤压电芯。
 
@@ -126,7 +132,7 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 [servoL](https://nju-felix.github.io/father-son-rc/#servoL) · [servoR](https://nju-felix.github.io/father-son-rc/#servoR)
 
-先按实物安装耳做薄木托座，扩大与翼面粘接的面积。托座试件合格后再胶接，舵机两耳用配套螺钉锁在木座上，保留拆卸空间。
+先按实物安装耳做薄木托座，扩大与翼面粘接的面积。木贴 PP 抗拔合格后用泡沫胶薄粘木座底面，舵机两耳用配套螺钉锁在木座上，保留拆卸空间。
 
 **检查**　模型只示意机壳。实测耳距、托座厚度和螺钉长度，复核抬高后的连杆角度。不得只拧入 5 mm 泡沫或只靠魔术贴。
 
@@ -182,7 +188,7 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 [H](https://nju-felix.github.io/father-son-rc/#H) · [HF](https://nju-felix.github.io/father-son-rc/#HF) · [HR](https://nju-felix.github.io/father-son-rc/#HR)
 
-先对齐两根轴，使盖完全贴平。上叶贴在 H 左侧顶面，验证塑料与 PP 粘接后用短纤维带压住叶片平面。若塑料合页试件易剥离，另试全长 20 mm 胶带绕盖边，盖厚 5 会占用带宽。
+先对齐两根轴，使盖完全贴平。上叶贴在 H 左侧顶面，合页塑料与 PP 试件合格后用泡沫胶薄粘，固化后短纤维胶带跨贴叶片。孔、轴不涂胶。若塑料合页试件易剥离，另试全长 20 mm 纤维胶带绕盖边，盖厚 5 会占用带宽。
 
 **检查**　先在废板做转角试件。用实际合页复查 90° 折装及展开角度，轴节留空。
 
@@ -190,7 +196,7 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 [HFb](https://nju-felix.github.io/father-son-rc/#HFb) · [HRb](https://nju-felix.github.io/father-son-rc/#HRb) · [HFp](https://nju-felix.github.io/father-son-rc/#HFp) · [HRp](https://nju-felix.github.io/father-son-rc/#HRp)
 
-下叶贴在 SL 外面，轴销保留原件。先校两轴同直线，包带只盖叶片。因 5 mm 盖厚使下叶可贴高度仅约 6.3 mm，如试件抗剥离不足，先做同厚胶带转角试件，反复弯折合格后再改。
+下叶下段用已验证的泡沫胶贴 SL 外面。先校两轴同直线，固化后纤维胶带跨下叶，留空转轴。因 5 mm 盖厚使下叶可贴高度仅约 6.3 mm，如试件抗剥离不足，先做同厚胶带转角试件，反复弯折合格后再改。
 
 **检查**　不得让胶渗进轴节或把盖边粘在下叶上。反复开合检查是否起皮、窜轴。
 
@@ -198,7 +204,7 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 [MF](https://nju-felix.github.io/father-son-rc/#MF) · [MR](https://nju-felix.github.io/father-son-rc/#MR) · [MFb](https://nju-felix.github.io/father-son-rc/#MFb) · [MRb](https://nju-felix.github.io/father-son-rc/#MRb) · [padMF](https://nju-felix.github.io/father-son-rc/#padMF) · [padMFb](https://nju-felix.github.io/father-son-rc/#padMFb) · [padMR](https://nju-felix.github.io/father-son-rc/#padMR) · [padMRb](https://nju-felix.github.io/father-son-rc/#padMRb)
 
-确认极性和镀层。分别选适配镀层与 PP、镀层与木材的胶。只粘背面，完全固化后用薄绝缘带兜包防脱，保护镀层。青白层是胶与带的等效厚度，勿另加垫片。
+先标极性并确认胶适配镀层。MF、MR 背面用试过的泡沫胶贴盖下，MFb、MRb 背面用环氧 AB 胶贴木台。完全固化后用纤维胶带兜包防脱，保护镀层。青白层是胶与带的等效厚度，勿另加垫片。
 
 **检查**　前后分开量吸合总厚。磁铁只扣盖，电池另用双带。小磁铁由成人保管，远离儿童和电池端子。
 
@@ -206,7 +212,7 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 [BF](https://nju-felix.github.io/father-son-rc/#BF) · [BR](https://nju-felix.github.io/father-son-rc/#BR)
 
-每套台板 16×14、竖背板 20×14 和两个直角边 10 的三角撑，木厚按 3。用结构环氧粘成直角。贴壁面齐平，用适配发泡 PP 和木材的胶将背板大面及台板边共 328 mm² 贴右壁。
+每套台板 16×14、竖背板 20×14 和两个直角边 10 的三角撑，木厚按 3。环氧 AB 胶薄涂背板上端重合面和两片撑的直角边，夹成直角。固化后用已通过木贴 PP 试件的泡沫胶将背板大面及台板边共 328 mm² 贴右壁。
 
 **检查**　分别从右壁顶向下量实测 h。示例 h=4.7，台面 Z40.8、底 Z23.8。仅前台与 PR 上下重叠，余 2.3。两套木料约 2.17 g。先用独立试件检验抗剥离。
 
@@ -214,7 +220,7 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 [SL](https://nju-felix.github.io/father-son-rc/#SL) · [SR](https://nju-felix.github.io/father-son-rc/#SR) · [C](https://nju-felix.github.io/father-son-rc/#C)
 
-用 48 mm 宽的临时垫块校正左右壁，沿底边与主翼胶接。先试插头和出线，再固定斜盖 C，H 单独活动。
+用 48 mm 宽的临时垫块校正左右壁，底边与翼、前段内面与 PL/PR 均用试过的泡沫胶。先试出线和检修，再决定是否用泡沫胶贴 C 两条斜边，H 单独活动。
 
 **检查**　SL 和 SR 的穿线位置先试纸样和护边，避开斜盖接缝。不得把走线粘在活动舱盖上。
 
@@ -222,7 +228,7 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 [A](https://nju-felix.github.io/father-son-rc/#A) · [TL](https://nju-felix.github.io/father-son-rc/#TL) · [T0](https://nju-felix.github.io/father-son-rc/#T0) · [TR](https://nju-felix.github.io/father-son-rc/#TR)
 
-在平板上对齐 X484 接缝，试胶通过后薄胶平接、平压固化。可在余料验证上下两面短纤维胶带跨缝补强，纤维垂直接缝。
+在平板上对齐 X484 接缝，试件通过后泡沫胶薄涂平接、平压固化。可在余料验证上下两面短纤维胶带跨缝补强，纤维垂直接缝。
 
 **检查**　后缘对齐 X525，给翼尖和折片留出贴合面，任何胶带都不能封住舵端 1 mm 间隙。
 
@@ -230,7 +236,7 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 [EL](https://nju-felix.github.io/father-son-rc/#EL) · [ER](https://nju-felix.github.io/father-son-rc/#ER)
 
-仅舵面前缘底面退 5 mm 削斜，保留上棱。用试件验证过的 20 mm 胶带在顶面沿 X464 居中作铰链。
+仅舵面前缘底面退 5 mm 削斜，保留上棱。用试件验证过的 20 mm 纤维胶带在顶面沿 X464 居中作铰链。
 
 **检查**　两端各留 1 mm。反复弯折检查无卡滞、起皮和裂纹，不能粘死。舱盖小合页不用于这里。
 
@@ -238,7 +244,7 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 [FL](https://nju-felix.github.io/father-son-rc/#FL) · [FR](https://nju-felix.github.io/father-son-rc/#FR) · [K](https://nju-felix.github.io/father-son-rc/#K)
 
-用直角靠模校正。翼尖沿外侧立起跨过 TL、TR 接缝，K 沿中线跨过 T0。薄胶贴合底边后对称固定到完全固化。
+用直角靠模校正。翼尖沿外侧立起跨过 TL、TR 接缝，K 沿中线跨过 T0。用泡沫胶薄涂底边后对称固定到完全固化。
 
 **检查**　确认左右角度一致，接缝不翘，薄板根部不会因侧向轻载剥离。
 
@@ -246,7 +252,7 @@ P0 背面贴合 X0。PL、PR 接防火墙和舱壁，翼下由 U、V 分担载�
 
 [UL](https://nju-felix.github.io/father-son-rc/#UL) · [UR](https://nju-felix.github.io/father-son-rc/#UR) · [VL](https://nju-felix.github.io/father-son-rc/#VL) · [VR](https://nju-felix.github.io/father-son-rc/#VR) · [JL](https://nju-felix.github.io/father-son-rc/#JL) · [JR](https://nju-felix.github.io/father-son-rc/#JR) · [QL](https://nju-felix.github.io/father-son-rc/#QL) · [QR](https://nju-felix.github.io/father-son-rc/#QR)
 
-U、J 和 Ø3 斜杆同层。V 压住 U 与杆前端，Q 同时覆盖斜杆后端、J 和下横杆。试合接触面后压合固化。
+U、J 和 Ø3 斜杆同层，各用泡沫胶贴翼底。木件之间及木对杆用相容的环氧 AB 胶。V 压住 U 与杆前端，Q 同时覆盖斜杆后端、J 和下横杆。试合接触面后压合固化。
 
 **检查**　核对实际木厚与杆径，不能靠加厚胶层填补架空。加载后检查剥离、松动和回弹。
 
@@ -254,7 +260,7 @@ U、J 和 Ø3 斜杆同层。V 压住 U 与杆前端，Q 同时覆盖斜杆后�
 
 [B0](https://nju-felix.github.io/father-son-rc/#B0) · [B1](https://nju-felix.github.io/father-son-rc/#B1) · [GL](https://nju-felix.github.io/father-son-rc/#GL) · [GR](https://nju-felix.github.io/father-son-rc/#GR) · [D0](https://nju-felix.github.io/father-son-rc/#D0) · [D1](https://nju-felix.github.io/father-son-rc/#D1)
 
-B0 沿翼底中线竖直胶接，GL、GR 分贴两侧加强。B1 居中贴于腹脊平底，D0、D1 在下方前后平接。
+泡沫胶薄粘 B0 顶边至翼底中线。GL、GR 各粘腹脊与翼底。B1 居中粘腹脊平底。D0、D1 木端用环氧 AB 胶平接，大面用泡沫胶粘 B1 底。
 
 **检查**　保持滑靴平直，检查落地受力方向的接缝，不得与前座、横杆接头相撞。
 

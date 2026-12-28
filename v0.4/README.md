@@ -1,6 +1,6 @@
 # 纸燕 840 · DD01 v0.4
 
-**[R2 操作图与 55 步清单](review/DD01-v04-workshop.pdf)**　[核查条件](review/README.md) · [电调后移与主线](https://nju-felix.github.io/father-son-rc/#power) · [接收机端口](https://nju-felix.github.io/father-son-rc/#control-2) · [前托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [后托台](https://nju-felix.github.io/father-son-rc/#hatch-MR-0)
+**[R3 操作图与 55 步清单](review/DD01-v04-workshop.pdf)**　[核查条件](review/README.md) · [电调后移与主线](https://nju-felix.github.io/father-son-rc/#power) · [接收机端口](https://nju-felix.github.io/father-son-rc/#control-2) · [前托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [后托台](https://nju-felix.github.io/father-son-rc/#hatch-MR-0)
 
 **[从裁好板开始 · 11 章 55 步](steps.md)**　[手机勾选目录](https://nju-felix.github.io/father-son-rc/#steps) · [直接开始第 1 章](https://nju-felix.github.io/father-son-rc/#steps-1) · [A4 清单与二维码 · 12 页](DD01-v04-steps.pdf)
 
@@ -19,6 +19,19 @@
 [打印说明及备用补偿版](print/README.md) · [1:1 A4 图纸](print/DD01-v04-A4.pdf?raw=true) · [制作手册](print/DD01-v04-manual.pdf?raw=true) · [下料表](print/DD01-v04-cuts.csv) · [900 × 500 整板图](print/DD01-v04-boards.pdf?raw=true)
 
 先印第 1 页校准。第 2–4 页看拼法，第 5–14 页拼主翼，第 15–24 页拼附件。第 25–27 页横放核对椴木、碳杆与接头。切割模板沿用 v0.4 的坐标，原 X186.4 线仅作试摆参考，装机估值已更新。实物孔位与锚固仍需试件验证。
+
+## 按接触面选胶 · R3
+
+[手机特写](https://nju-felix.github.io/father-son-rc/#bond-T0)有 67 项。在「粘贴」里按用料筛选，点「分开看」找两个接触面。「看贴带」显示跨缝或防脱带。下方直接跳到相关步骤。青色带和橙色、紫色胶面可以出现在同一接头的不同工序。灰色标机械固定或魔术贴。3D 颜色用于粘贴特写，实际胶种和材料须核查后再用。
+
+| 实际接触面 | 先拿哪种材料 | 贴合顺序 |
+|---|---|---|
+| [托台四件](https://nju-felix.github.io/father-son-rc/#bond-BFwood)与[台上磁铁](https://nju-felix.github.io/father-son-rc/#bond-MFb) | 紫 · 环氧 AB 胶 | 先在背板顶边重合区和两片撑各两条直角边薄涂。夹正固化，再粘台上磁铁背面。确认胶适配木和镀层。 |
+| [盖下磁铁](https://nju-felix.github.io/father-son-rc/#bond-MF)和[托台贴右壁](https://nju-felix.github.io/father-son-rc/#bond-BF) | 橙 · 泡沫胶 | 镀层贴 PP、木贴 PP 分别试。先粘盖下磁铁背面，固化后两磁铁各自包带，再量 h 贴壁。 |
+| [后缘](https://nju-felix.github.io/father-son-rc/#bond-T0-tape)和[舵面](https://nju-felix.github.io/father-son-rc/#bond-EL) | 青 · 20 mm 纤维胶带 | 固定后缘用泡沫胶，固化再按试件上下跨贴。活动舵面顶面贴带作铰链，转动缝禁胶。 |
+| [防火墙贴翼](https://nju-felix.github.io/father-son-rc/#bond-P0)与[四木端面](https://nju-felix.github.io/father-son-rc/#bond-P0wood) | 按面分胶 | P0 对翼鼻试泡沫胶，对木端用环氧 AB 胶。碳杆贴翼和抵木也分开试。电机只用紧固件。 |
+
+[余料试件和验收方法](https://nju-felix.github.io/father-son-rc/#steps-3) · [第 10.3 步装托台](https://nju-felix.github.io/father-son-rc/#steps-10-3)。品牌、具体配方和各类接头的强度待核。实物不能通过时暂停对应工序。原 17 片 PP 不用重裁。
 
 ## 看模型
 
@@ -109,7 +122,7 @@ python3 ../review/build.py
 
 steps.js 是手机清单、steps.md 和打印清单的共同来源。build.mjs 构建网页和文字目录，并核对工序链接覆盖所有接头。steps_pdf.py 用 ReportLab 生成二维码，按同一数据排版并检查每章页数与链接。
 
-check_bonds.py 对 67 处接触标记取样，核对两侧名义几何。build.mjs 将 65 项接头说明和跳转链接写入 GLB 的 extras，保留原网格及动画。局部拆分和着色在网页中显示。check_wires.py 按主电源、三相、信号线半径 2、1.4、1 mm 检查五条示意线束，实物线径和最小弯曲半径待量。仅允许明确标出的过板段穿过各自的板。check_animation.mjs 在 6 个时刻读取 GLB 的活动和固定部件坐标。assembly-guide.mjs 根据线路和固定说明同步补充手册中的表格和固定方法。
+check_bonds.py 对 67 处装机接触标记和两个托台内部共 10 处胶面取样，核对两侧名义几何。build.mjs 将 67 项接头说明和跳转链接写入 GLB 的 extras，保留原网格及动画。局部拆分和着色在网页中显示，通用 GLB 阅读器可能不显示 extras。check_wires.py 按主电源、三相、信号线半径 2、1.4、1 mm 检查五条示意线束，实物线径和最小弯曲半径待量。仅允许明确标出的过板段穿过各自的板。check_animation.mjs 在 6 个时刻读取 GLB 的活动和固定部件坐标。assembly-guide.mjs 根据线路和固定说明同步补充手册中的表格和固定方法。
 
 第二次打包将默认 3D 视图内嵌为不支持 WebGL 时的后备图。design.py 按三维包围盒筛选，再计算实体交叠体积，忽略装饰面与小于等于 0.002 mm³ 的数值误差。舵面检查抽样为 −12°、0°、+12°，偏转检查排除连杆，不能证明实际机构行程。用机翼几何检查三套平板涡格网格，只估计裸翼小扰动趋势，不包含机身、桨流、粘性、形变和分离。结构材料、胶厚、锚固、接线、通风和动力外廓都需实物确认。
 

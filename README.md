@@ -6,9 +6,11 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
-**[先看装配复核版 R2 · 4 张操作图和 55 步清单](v0.4/review/DD01-v04-workshop.pdf)**　[托台净空、电调线位与用胶](v0.4/review/README.md)。保留 F1 原裁片。查看[主电源](https://nju-felix.github.io/father-son-rc/#power)、[接收机端口](https://nju-felix.github.io/father-son-rc/#control-2)、[前托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0)和[后托台](https://nju-felix.github.io/father-son-rc/#hatch-MR-0)。
+**[先看装配操作图 R3 · 4 张操作图和 55 步清单](v0.4/review/DD01-v04-workshop.pdf)**　[托台净空、电调线位与用胶](v0.4/review/README.md)。保留 F1 原裁片。查看[主电源](https://nju-felix.github.io/father-son-rc/#power)、[接收机端口](https://nju-felix.github.io/father-son-rc/#control-2)、[前托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0)和[后托台](https://nju-felix.github.io/father-son-rc/#hatch-MR-0)。
 
 **已裁好魔术板，从这里继续。**　[手机勾选制作清单](https://nju-felix.github.io/father-son-rc/#steps) · [11 章 55 步目录](v0.4/steps.md) · [打印清单 · 每章一页](v0.4/DD01-v04-steps.pdf)
+
+**[按泡沫胶、环氧 AB 胶、纤维胶带选接头](https://nju-felix.github.io/father-son-rc/#bond-T0)**　[托台四木件分解](https://nju-felix.github.io/father-son-rc/#bond-BFwood) · [托台贴壁](https://nju-felix.github.io/father-son-rc/#bond-BF) · [先做余料试件](https://nju-felix.github.io/father-son-rc/#steps-3)
 
 **[手机看粘贴特写](https://nju-felix.github.io/father-son-rc/#bond-T0)**　[胶与胶带对照](v0.4/bonding.md) · [后缘贴带](https://nju-felix.github.io/father-son-rc/#bond-T0-tape) · [舵面铰链](https://nju-felix.github.io/father-son-rc/#bond-EL) · [后盖片](https://nju-felix.github.io/father-son-rc/#bond-QL)
 
