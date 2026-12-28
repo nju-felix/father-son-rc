@@ -4,9 +4,24 @@ import assert from 'node:assert/strict'
 import {AnimationMixer, Box3, Vector3} from '../../src/node_modules/three/build/three.module.js'
 import {GLTFLoader} from '../../src/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
 
+// The Node test only needs texture metadata. The browser checks the real bitmaps.
+globalThis.self=globalThis
+globalThis.createImageBitmap=async blob=>{
+ const data=Buffer.from(await blob.arrayBuffer())
+ assert.equal(data.subarray(1,4).toString(),'PNG')
+ return {width:data.readUInt32BE(16),height:data.readUInt32BE(20)}
+}
 const data=fs.readFileSync('../DD01-v04.glb')
 const {scene, animations,parser}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'')
 assert.equal(animations.length,1)
+const paint=parser.json.extras.dd01.livery
+assert.equal(Object.keys(paint).length,13)
+for(const [key,{parent}] of Object.entries(paint)){
+ const mesh=scene.getObjectByName('livery_'+key)
+ assert.equal(mesh.parent.name,parent)
+ assert(mesh.material.map.image.width>0)
+ assert.equal(mesh.geometry.attributes.uv.count,6)
+}
 for(const [i,id] of ['BB','BBtray','BBrail','BBlead'].entries()){
  const node=scene.getObjectByName(id)
  assert.equal(node.userData.dd01Number,String(91+i))

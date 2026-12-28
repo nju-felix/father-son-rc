@@ -1,4 +1,5 @@
 // Draw the actual F1 outlines. The thumbnails deliberately use different scales.
+import {boardArt,pieceArt} from './livery-web.js'
 import {bins,partName} from './guide-data.js'
 const shapes=Object.assign({},...__PLAN__.sheets.slice(0,2))
 const path=id=>shapes[id].map(ring=>'M'+ring.map(pt=>pt.join(',')).join(' ')+'Z').join('')
@@ -8,7 +9,9 @@ export function inventory(){
   const xs=shapes[id][0].map(p=>p[0]),ys=shapes[id][0].map(p=>p[1])
   const [x,y]=[Math.min(...xs),Math.min(...ys)]
   const w=Math.max(...xs)-x,h=Math.max(...ys)-y
-  return '<button data-picture="'+id+'" aria-label="'+id+' '+partName(id)+'"><svg viewBox="'+[x-2,y-2,w+4,h+4].join(' ')+'" aria-hidden="true"><path fill-rule="evenodd" vector-effect="non-scaling-stroke" d="'+path(id)+'"/></svg><b>'+id+'</b><small>'+partName(id)+'</small></button>'
+  // Rotate/flip the outlines and art together for a readable face-up thumbnail.
+  const turn=/^(S[LR]|F[LR]|K)$/.test(id)?'translate(0 '+(2*y+h)+') scale(1 -1)':''
+  return '<button data-picture="'+id+'" aria-label="'+id+' '+partName(id)+'"><svg viewBox="'+[x-2,y-2,w+4,h+4].join(' ')+'" aria-hidden="true"><g transform="'+turn+'"><path fill-rule="evenodd" vector-effect="non-scaling-stroke" d="'+path(id)+'"/>'+pieceArt(id,x,y,w,h)+'</g></svg><b>'+id+'</b><small>'+partName(id)+'</small></button>'
  }).join('')+'</section>').join('')+'</div>'
 }
 const text=(x,y,s,c='')=>'<text x="'+x+'" y="'+y+'" class="'+c+'">'+s+'</text>'
@@ -20,7 +23,7 @@ function plan(marks,belly=false){
  const dim=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="3.4" fill="#dc541c"/>'
  return frame('主翼俯视，窄端向上',
  '<path class="board" transform="translate(33.25 41.68) scale(.415)" d="'+path('A')+'"/>'+
- stroke('M220 36V261','center')+dim(220,45)+dim(220,Y(484))+
+ boardArt(belly)+stroke('M220 36V261','center')+dim(220,45)+dim(220,Y(484))+
  text(220,24,'机头 · X0','hot')+
  text(150,165,belly?'R　右':'L　左')+text(290,165,belly?'L　左':'R　右')+
  (belly?

@@ -6,6 +6,10 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**[小机长涂装 · 旋转看整机](https://nju-felix.github.io/father-son-rc/#livery)**　[翼顶](https://nju-felix.github.io/father-son-rc/#livery-top) · [舱盖](https://nju-felix.github.io/father-son-rc/#livery-lid) · [鲨鱼嘴](https://nju-felix.github.io/father-son-rc/#livery-wallL) · [画画手册](https://nju-felix.github.io/father-son-rc/DD01-v04-livery.pdf) · [下载带贴图 GLB](v0.4/DD01-v04.glb)
+
+**[安装定位 · 看标线和尺寸](https://nju-felix.github.io/father-son-rc/#place)**　[翼底斜杆](https://nju-felix.github.io/father-son-rc/#place-bottom) · [机舱](https://nju-felix.github.io/father-son-rc/#place-cabin) · [左舵机](https://nju-felix.github.io/father-son-rc/#place-51) · [右舵机](https://nju-felix.github.io/father-son-rc/#place-52) · [94 件位置表](v0.4/DD01-v04-positions.csv) · [量法和限制](v0.4/README.md#placement-r6)
+
 **[跟着做 · 继续第一项未完成的操作](https://nju-felix.github.io/father-son-rc/#build)**　[1.1 按轮廓认件](https://nju-felix.github.io/father-son-rc/#build-1-1) · [1.2 找机头和中线](https://nju-felix.github.io/father-son-rc/#build-1-2) · [1.3 干摆后缘](https://nju-felix.github.io/father-son-rc/#build-1-3)
 
 已完成 PP 试胶、裁板。新手第一轮只做前三步，约 35 分钟。点「细节图」看局部，点顶部的步骤号返回。[完整制作顺序](v0.4/README.md#guide-r6)

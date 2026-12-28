@@ -137,7 +137,7 @@
     64
    ],
    "paint": false,
-   "color": "#087f83"
+   "color": "#f9faf6"
   },
   "H": {
    "name": "侧翻舱盖 · 六道通风口",
@@ -148,72 +148,6 @@
     138
    ],
    "paint": false,
-   "color": "#087f83"
-  },
-  "type0": {
-   "name": "舱盖标记",
-   "group": "hatch",
-   "move": [
-    0,
-    0,
-    138
-   ],
-   "paint": true,
-   "color": "#f9faf6"
-  },
-  "type1": {
-   "name": "舱盖标记",
-   "group": "hatch",
-   "move": [
-    0,
-    0,
-    138
-   ],
-   "paint": true,
-   "color": "#f9faf6"
-  },
-  "type2": {
-   "name": "舱盖标记",
-   "group": "hatch",
-   "move": [
-    0,
-    0,
-    138
-   ],
-   "paint": true,
-   "color": "#f9faf6"
-  },
-  "type3": {
-   "name": "舱盖标记",
-   "group": "hatch",
-   "move": [
-    0,
-    0,
-    138
-   ],
-   "paint": true,
-   "color": "#f9faf6"
-  },
-  "slash0": {
-   "name": "标记",
-   "group": "hatch",
-   "move": [
-    0,
-    0,
-    138
-   ],
-   "paint": true,
-   "color": "#ff622f"
-  },
-  "slash1": {
-   "name": "标记",
-   "group": "hatch",
-   "move": [
-    0,
-    0,
-    138
-   ],
-   "paint": true,
    "color": "#f9faf6"
   },
   "C": {
@@ -225,7 +159,7 @@
     49
    ],
    "paint": false,
-   "color": "#087f83"
+   "color": "#f9faf6"
   },
   "B0": {
    "name": "中央腹脊 · 末端 X314",
@@ -236,7 +170,7 @@
     -85
    ],
    "paint": false,
-   "color": "#087f83"
+   "color": "#143449"
   },
   "B1": {
    "name": "滑靴托底 200 × 24",
@@ -357,7 +291,7 @@
     30
    ],
    "paint": false,
-   "color": "#143449"
+   "color": "#f9faf6"
   },
   "SR": {
    "name": "右舱壁 · 净宽 48",
@@ -380,138 +314,6 @@
    ],
    "paint": false,
    "color": "#d9ebe9"
-  },
-  "leadR": {
-   "name": "涂装示意",
-   "group": "wing",
-   "move": [
-    0,
-    0,
-    0
-   ],
-   "paint": true,
-   "color": "#143449"
-  },
-  "aquaR": {
-   "name": "涂装示意",
-   "group": "wing",
-   "move": [
-    0,
-    0,
-    0
-   ],
-   "paint": true,
-   "color": "#47c4b7"
-  },
-  "pinR": {
-   "name": "涂装示意",
-   "group": "wing",
-   "move": [
-    0,
-    0,
-    0
-   ],
-   "paint": true,
-   "color": "#ff622f"
-  },
-  "hingeR": {
-   "name": "涂装示意",
-   "group": "wing",
-   "move": [
-    0,
-    0,
-    0
-   ],
-   "paint": true,
-   "color": "#087f83"
-  },
-  "badgeR0": {
-   "name": "涂装示意",
-   "group": "elevR",
-   "move": [
-    50,
-    0,
-    0
-   ],
-   "paint": true,
-   "color": "#ff622f"
-  },
-  "badgeR1": {
-   "name": "涂装示意",
-   "group": "elevR",
-   "move": [
-    50,
-    0,
-    0
-   ],
-   "paint": true,
-   "color": "#ff622f"
-  },
-  "flagR0a": {
-   "name": "翼尖涂装",
-   "group": "fins",
-   "move": [
-    0,
-    65,
-    30
-   ],
-   "paint": true,
-   "color": "#47c4b7"
-  },
-  "flagR0b": {
-   "name": "翼尖涂装",
-   "group": "fins",
-   "move": [
-    0,
-    65,
-    30
-   ],
-   "paint": true,
-   "color": "#47c4b7"
-  },
-  "flagR1a": {
-   "name": "翼尖涂装",
-   "group": "fins",
-   "move": [
-    0,
-    65,
-    30
-   ],
-   "paint": true,
-   "color": "#ff622f"
-  },
-  "flagR1b": {
-   "name": "翼尖涂装",
-   "group": "fins",
-   "move": [
-    0,
-    65,
-    30
-   ],
-   "paint": true,
-   "color": "#ff622f"
-  },
-  "flagR2a": {
-   "name": "翼尖涂装",
-   "group": "fins",
-   "move": [
-    0,
-    65,
-    30
-   ],
-   "paint": true,
-   "color": "#f9faf6"
-  },
-  "flagR2b": {
-   "name": "翼尖涂装",
-   "group": "fins",
-   "move": [
-    0,
-    65,
-    30
-   ],
-   "paint": true,
-   "color": "#f9faf6"
   },
   "PR": {
    "name": "前座上侧片 60 × 19",
@@ -654,7 +456,7 @@
     30
    ],
    "paint": false,
-   "color": "#143449"
+   "color": "#f9faf6"
   },
   "SL": {
    "name": "左舱壁 · 净宽 48",
@@ -677,138 +479,6 @@
    ],
    "paint": false,
    "color": "#d9ebe9"
-  },
-  "leadL": {
-   "name": "涂装示意",
-   "group": "wing",
-   "move": [
-    0,
-    0,
-    0
-   ],
-   "paint": true,
-   "color": "#143449"
-  },
-  "aquaL": {
-   "name": "涂装示意",
-   "group": "wing",
-   "move": [
-    0,
-    0,
-    0
-   ],
-   "paint": true,
-   "color": "#47c4b7"
-  },
-  "pinL": {
-   "name": "涂装示意",
-   "group": "wing",
-   "move": [
-    0,
-    0,
-    0
-   ],
-   "paint": true,
-   "color": "#ff622f"
-  },
-  "hingeL": {
-   "name": "涂装示意",
-   "group": "wing",
-   "move": [
-    0,
-    0,
-    0
-   ],
-   "paint": true,
-   "color": "#087f83"
-  },
-  "badgeL0": {
-   "name": "涂装示意",
-   "group": "elevL",
-   "move": [
-    50,
-    0,
-    0
-   ],
-   "paint": true,
-   "color": "#ff622f"
-  },
-  "badgeL1": {
-   "name": "涂装示意",
-   "group": "elevL",
-   "move": [
-    50,
-    0,
-    0
-   ],
-   "paint": true,
-   "color": "#ff622f"
-  },
-  "flagL0a": {
-   "name": "翼尖涂装",
-   "group": "fins",
-   "move": [
-    0,
-    -65,
-    30
-   ],
-   "paint": true,
-   "color": "#47c4b7"
-  },
-  "flagL0b": {
-   "name": "翼尖涂装",
-   "group": "fins",
-   "move": [
-    0,
-    -65,
-    30
-   ],
-   "paint": true,
-   "color": "#47c4b7"
-  },
-  "flagL1a": {
-   "name": "翼尖涂装",
-   "group": "fins",
-   "move": [
-    0,
-    -65,
-    30
-   ],
-   "paint": true,
-   "color": "#ff622f"
-  },
-  "flagL1b": {
-   "name": "翼尖涂装",
-   "group": "fins",
-   "move": [
-    0,
-    -65,
-    30
-   ],
-   "paint": true,
-   "color": "#ff622f"
-  },
-  "flagL2a": {
-   "name": "翼尖涂装",
-   "group": "fins",
-   "move": [
-    0,
-    -65,
-    30
-   ],
-   "paint": true,
-   "color": "#f9faf6"
-  },
-  "flagL2b": {
-   "name": "翼尖涂装",
-   "group": "fins",
-   "move": [
-    0,
-    -65,
-    30
-   ],
-   "paint": true,
-   "color": "#f9faf6"
   },
   "PL": {
    "name": "前座上侧片 60 × 19",

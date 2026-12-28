@@ -64,28 +64,18 @@ panel('A','主翼 · 固定段延至 X484',base,-2.5)
 panel('T0','中段后缘 136 × 41',rect(484,-68,525,68),-2.5)
 fin=P([(320,0),(389,94),(520,94),(545,65),(545,0)])
 crest=P([(374,0),(488,50),(525,0)])
-panel('K','中央折片 K · 高 50',crest,0,'teal','fins',(0,0,64),vert(crest,0))
+panel('K','中央折片 K · 高 50',crest,0,'paper','fins',(0,0,64),vert(crest,0))
 spine=P([(0,0),(0,43),(275,43),(312,0)])
 h=rect(0,-29,275,29)
 for x in (14,25,36,47,247,258):
     h=h.difference(rect(x,-16,x+4,16))
-panel('H','侧翻舱盖 · 六道通风口',h,45.5,'teal','hatch',(0,0,138))
-# White stencil on the hatch; small decals are included in the finish budget.
-D=P([(0,0),(14,0),(18,4),(18,20),(14,24),(0,24)],
-    holes=[[(5,5),(11,5),(13,7),(13,17),(11,19),(5,19)]])
-zero=rect(0,0,18,24).difference(rect(5,5,13,19))
-one=P([(2,3),(8,0),(13,0),(13,24),(8,24),(8,6),(2,8)])
-for i,p in enumerate([D,D,zero,one]):
-    add('type'+str(i),'舱盖标记',plate(af.translate(p,93+i*23,-12),50.53,.05),
-        'paper','hatch',(0,0,138),True)
-for i,col in enumerate(['fire','paper']):
-    add('slash'+str(i),'标记',plate(af.translate(P([(0,0),(6,0),(14,24),(8,24)]),191+i*10,-12),50.53,.05),col,'hatch',(0,0,138),True)
-
+panel('H','侧翻舱盖 · 六道通风口',h,45.5,'paper','hatch',(0,0,138))
+# Visual-only livery is added to the corresponding parts in build.mjs.
 rl=hypot(37,43)
 prof=P([(275,45.5),(312,2.5),(312+215/rl,2.5+185/rl),(275+215/rl,45.5+185/rl)])
-panel('C','斜后盖',rect(0,0,rl,58),0,'teal','bay',(36,0,49),slab(prof,0,58))
+panel('C','斜后盖',rect(0,0,rl,58),0,'paper','bay',(36,0,49),slab(prof,0,58))
 keel=P([(0,0),(6,68.5),(206,68.5),(314,0)])
-panel('B0','中央腹脊 · 末端 X314',keel,0,'teal','keel',(0,0,-85),belly(keel,0))
+panel('B0','中央腹脊 · 末端 X314',keel,0,'navy','keel',(0,0,-85),belly(keel,0))
 panel('B1','滑靴托底 200 × 24',rect(6,-12,206,12),-76,'ice','keel',(0,0,-85))
 for i in range(2):
     wood('D'+str(i),'滑靴耐磨条 100 × 22',block(6+100*i,106+100*i,-11,11,-79,-76),100,22,'keel',(0,0,-85))
@@ -102,24 +92,9 @@ for s,l,cn in [(1,'R','右'),(-1,'L','左')]:
     cross=P([(464,2.5),(525,2.5),(525,-2.5),(469,-2.5)])
     panel('E'+l,cn+'升降副翼 309 × 61',side(rect(464,69,525,378),s),-2.5,
           'ice','elev'+l,(50,0,0),slab(cross,s*223.5,309))
-    panel('F'+l,cn+'上折翼尖 · 高 94',fin,0,'navy','fins',mv,vert(fin,s*417.5))
+    panel('F'+l,cn+'上折翼尖 · 高 94',fin,0,'paper','fins',mv,vert(fin,s*417.5))
     panel('S'+l,cn+'舱壁 · 净宽 48',spine,0,'paper','bay',(0,s*56,24),vert(spine,s*26.5))
     panel('G'+l,'腹脊根部补片',gus,0,'ice','keel',(0,0,-85),belly(gus,s*5))
-    for k,pts,c in [
-        ('lead',[(2,40),(317,413),(365,413),(40,40)],'navy'),
-        ('aqua',[(48,42),(375,413),(386,413),(66,49)],'aqua'),
-        ('pin',[(168,171),(222,235),(244,235),(191,171)],'fire'),
-        ('hinge',[(454,69),(464,69),(464,378),(454,378)],'teal')]:
-        add(k+l,'涂装示意',plate(side(P(pts),s),2.62 if k=='pin' else 2.51,.09),c,'wing',decal=True)
-    for i,(y,w) in enumerate([(322,13),(344,5)]):
-        add('badge'+l+str(i),'涂装示意',plate(side(rect(474,y,525,y+w),s),2.51,.09),'fire','elev'+l,(50,0,0),True)
-    for j,(pts,col) in enumerate([
-       ([(356,14),(406,76),(425,76),(375,14)],'aqua'),
-       ([(416,14),(464,76),(514,76),(537,53),(537,14)],'fire'),
-       ([(424,14),(454,51),(472,51),(443,14)],'paper')]):
-        for face in [1,-1]:
-            add('flag'+l+str(j)+('a' if face>0 else 'b'),'翼尖涂装',
-                slab(P(pts),s*417.5+face*(2.59+.12*j),.1),col,'fins',mv,True)
     # Flat axial contact at X45 and X313. Cap plates under the joints.
     def twin(x1,x2,y1,y2,z1,z2):
         return block(x1,x2,*sorted([s*y1,s*y2]),z1,z2)

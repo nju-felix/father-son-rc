@@ -1,5 +1,9 @@
 # DD-01「纸燕 840」亲子外观涂装包（粘胶前画画版）
 
+**[看 3D 涂装](https://nju-felix.github.io/father-son-rc/#livery)**　[左翼](https://nju-felix.github.io/father-son-rc/#livery-left) · [右翼](https://nju-felix.github.io/father-son-rc/#livery-right) · [舱盖](https://nju-felix.github.io/father-son-rc/#livery-lid) · [翼尖](https://nju-felix.github.io/father-son-rc/#livery-tip) · [机腹](https://nju-felix.github.io/father-son-rc/#livery-bottom) · [安装定位](https://nju-felix.github.io/father-son-rc/#place) · [带贴图 GLB](../DD01-v04.glb)
+
+主翼机徽中心 X250、左右各 161，贴图方幅 76。图案只作示范。实际先试摆、遮住接合处，尤其注意舵机线和固定带。纸样与通风口以 F1 为准。
+
 专为 7 岁小机长设计的外观涂装与画画模板。**所有尺寸与禁画区均按 `DD01 v0.4` 已裁好的 17 件 F1 PP 魔术板制作，不改动任何裁切轮廓与结构。**
 
 👉 **[点击下载 A4 打印版《DD01-v04-涂装画画手册.pdf》（共 4 页）](DD01-v04-涂装画画手册.pdf)**

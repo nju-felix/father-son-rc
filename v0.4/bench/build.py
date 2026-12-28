@@ -1,6 +1,6 @@
 """Build the illustrated DD01 workshop insert from the R4 aircraft drawings."""
 from pathlib import Path
-import sys, shutil
+import sys, shutil, base64, json
 import fitz
 from playwright.sync_api import sync_playwright
 
@@ -162,6 +162,19 @@ page('throw','断电装摆臂，再做四个动作','右杆松手后能反复回
  ('plug-link','3D 快调器'),(neutral,'中位与连杆'),(rod,'摆臂角度'),('steps-11','地面检查'))
 
 # Use the same XY convention on both plans to prevent left/right reversal.
+# Reuse the actual GLB texture, keeping wood and dimension lines in front.
+def uri(data,kind='png'):
+    return f'data:image/{kind};base64,'+base64.b64encode(data).decode()
+def paint_layer(under):
+    glb=(here.parent/'DD01-v04.glb').read_bytes()
+    end=20+int.from_bytes(glb[12:16],'little')
+    doc=json.loads(glb[20:end])
+    face=doc['extras']['dd01']['livery']['bottom' if under else 'top']
+    view=doc['bufferViews'][doc['images'][face['image']]['bufferView']]
+    start=end+8+view['byteOffset']
+    data=uri(glb[start:start+view['byteLength']])
+    return f'<image x="102" y="38" width="546" height="314.6" opacity=".46" href="{data}"/>'
+
 def plan(under):
     b=''
     def xy(x,y):
@@ -169,6 +182,7 @@ def plan(under):
     def rectxy(x,y,length,width):
         return r(*xy(x,y),width*.65,length*.65,wood,edge,1.5,0)
     b+=path('M349 38 H401 L648 246 V379 H102 V246 Z','#e4f2f5',blue,2)
+    b+=paint_layer(under)
     for sign in (-1,1):
         u=375+sign*145.275
         b+=r(375+(68 if sign==1 else -378)*.65,340,310*.65,39,'#d0e4e8',blue,1,1)
@@ -369,7 +383,8 @@ assert len(chapters)==11
 assert sum(len(row) for row in sheets)==23
 assert sum(extra for row in sheets for _,_,_,_,_,extra in row)==8
 output=here/'DD01-v04-bench'
-nav='<nav><label for="chapter">DD01　</label><select id="chapter">'+''.join(f'<option value="{key}">{i:02}　{name}</option>' for i,(key,name,_) in enumerate(chapters,1))+'</select><button onclick="window.print()">打印</button></nav>'
+badge=uri((here.parent/'livery/dd01-logo-badge.jpg').read_bytes(),'jpeg')
+nav=f'<nav><label for="chapter"><img src="{badge}" width="33" height="33" style="display:block;border-radius:50%;margin-right:6px" alt="DD-01"></label><select id="chapter">'+''.join(f'<option value="{key}">{i:02}　{name}</option>' for i,(key,name,_) in enumerate(chapters,1))+'</select><button onclick="window.print()">打印</button></nav>'
 doc="""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DD01 · 纸燕 840　舵机回中、飞翼混控和木件安装</title><style>"""+(here/'bench.css').read_text()+'</style><body>'+nav+''.join(s for k,n,s in chapters)+"""
 <script>

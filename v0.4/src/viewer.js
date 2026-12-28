@@ -1,3 +1,5 @@
+import {makePlacement} from './placement.js'
+let placement,placeBack=''
 import {numberList,resolveStation,representative,jointFor} from './stations.js'
 import {Alarm} from './alarm.js'
 import {alarmIds} from './alarm-spec.js'
@@ -15,6 +17,23 @@ import {parts, groups, routes} from './details.js'
 import {methods, fasten} from './fasten.js'
 const plan=__PLAN__, s=plan.info, $=id=>document.getElementById(id), rad=Math.PI/180
 const data=Uint8Array.from(atob(__GLB__),a=>a.charCodeAt(0))
+import {readArt,artControls} from './livery-web.js'
+readArt(data)
+let painted=true
+const art=artControls({
+ start(i){
+  if(!painted)$('paintToggle').click()
+  switchTab('inspect');view(i)
+ },frame:frameArea
+})
+$('paintToggle').onclick=()=>{
+ if(art.hash)view(0)
+ painted=!painted
+ document.body.classList.toggle('plain',!painted)
+ $('paintToggle').textContent=painted?'隐藏涂装':'显示涂装'
+ $('paintToggle').setAttribute('aria-pressed',painted)
+ draw()
+}
 const canvas=$('model'), stage=$('stage')
 let scene, craft, body, renderer, camera, orbit, marker, ring, grid, floor, shadow, picker, selected
 const meshes=[], state={mark:false,disk:false,explode:false,xray:false}
@@ -60,6 +79,14 @@ function init(gltf){
  body.traverse(m=>{if(m.isMesh)solids.push(m)})
  for(const m of solids){
   let k=m.name
+  if(m.userData.finish){
+   m.material=m.material.clone()
+   m.material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
+   m.material.depthWrite=false
+   m.material.polygonOffset=true;m.material.polygonOffsetFactor=-1
+   m.material.polygonOffsetUnits=-1
+   continue
+  }
   // GLB readers see the nominal harness. The web view draws adjustable paths.
   if(k.startsWith('wire_')){m.visible=false;continue}
   if(!m.isMesh||!plan.parts[k])throw Error('零件缺失 '+k)
@@ -115,6 +142,12 @@ function init(gltf){
   const hit=hits.find(h=>h.object.material.opacity>.35)||hits[0]
   const foot=seatSample?.visible&&mapShown()&&picker.intersectObjects(seatSample.children,true).find(h=>h.object.isMesh)
   const bb=alarm.group.visible&&picker.intersectObjects(alarm.group.children.filter(m=>m.visible),false)[0]
+  if(placement.active){
+   const id=bb&&(!hit||bb.distance<hit.distance)?bb.object.name:
+    foot&&(!hit||foot.distance<hit.distance)?foot.object.parent.name:hit?.object.name
+   if(id)placement.jump(id)
+   return
+  }
   if(bb&&(!hit||bb.distance<hit.distance))openStation(bb.object.name)
   else if(foot&&(!hit||foot.distance<hit.distance))openStation(foot.object.parent.name)
   else if(hit&&mapShown())openStation(hit.object.name)
@@ -138,6 +171,10 @@ function draw(){
   frame=0
   shadow.visible=!alarm?.active&&!bondNow&&camera.position.y>80&&index!==1&&index!==2
   if(seatSample)seatSample.visible=mapShown()&&!state.explode&&!state.mark
+  for(const m of meshes)for(const child of m.children)if(child.userData.finish){
+   child.visible=painted
+   child.material.opacity=m.material.opacity**1.4
+  }
   renderer.render(scene,camera)
   renderLeaders()
  })
@@ -150,9 +187,13 @@ function resize(){
  const reserve= h<500 ? 140 : 162
  const adjusted=Math.max(size, (v[4]*(state.explode?1.21:1))*h/Math.max(160,h-reserve))
  camera.top=adjusted/2;camera.bottom=-adjusted/2
- camera.right=adjusted*w/h/2;camera.left=-camera.right;camera.updateProjectionMatrix();if(bondNow)aimBond();if(alarm?.active)alarm.api.aim();draw()
+ camera.right=adjusted*w/h/2;camera.left=-camera.right;camera.updateProjectionMatrix();if(bondNow)aimBond();if(alarm?.active)alarm.api.aim();placement?.aim();art.aim();draw()
 }
 function view(n,quiet=false){
+ if(placement?.active)placement.hide()
+ if(art.hash)art.close()
+ placeBack=''
+ $('numberHome').textContent=$('alarmBack').textContent='回整机'
  if(!renderer)return
  haltMotion()
  if(alarm?.active){alarm.close();for(const m of meshes)m.material.emissive.setHex(0)}
@@ -175,6 +216,7 @@ function view(n,quiet=false){
 }
 function refresh(){
  let b=+$('bat').value,g=+$('tail').value,d=+$('pitch').value,e=+$('elev').value,r=+$('roll').value
+ if(placement?.active)e=r=0
  const mag=$('magMass').checked?0:-3.6
  const ag=+$('alarmG').value,ax=(alarm?.x??215)+19
  $('alarmMass').textContent=ag+' g · X'+ax
@@ -226,7 +268,7 @@ function refresh(){
    if ((selected||fade)&&p.paint)m.visible=false
    const mat=m.material
    mat.transparent=fade;mat.opacity=fade?(selected?.15:.23):1;mat.depthWrite=!fade;m.castShadow=!fade&&!p.paint
-   if(m.children[0])m.children[0].material.opacity=fade?.16:.32
+   for(const edge of m.children)if(edge.isLineSegments)edge.material.opacity=fade?.16:.32
  }
  // Nose down positive. The forward bottom edge (X6, Z -79) stays on ground.
  craft.rotation.z=d*rad
@@ -240,10 +282,14 @@ function refresh(){
  syncWires(b)
  if(bondNow)poseParts()
  alarm?.pose(meshes,!bondNow&&(wireMode?!wireId:true),state.explode,selected)
+ if(placement?.active&&placement.cabin){
+  for(const m of meshes)if(m.userData.p.group==='hatch'||m.name==='C')m.visible=false
+ }
  draw()
 }
 $('reset').onclick=()=>{
  if(guide.active||guide.detail)guide.exit()
+ if(!painted)$('paintToggle').click()
  savedMap=null
  if(numberList.filter)numberList.filter()
  $('magMass').checked=true;$('alarmG').value=0;if(alarm){alarm.shifted=true;alarm.h=33}resetStacks();$('bat').value=s.bat
@@ -330,6 +376,7 @@ function openAlarm(...args){
  alarm.open(...args)
 }
 function homeStation(){
+ if(placeBack){const key=placeBack;savedMap=null;placement.open(key);return}
  if(document.body.classList.contains('large'))$('fit').click()
  const old=savedMap
  switchTab('inspect')
@@ -349,6 +396,7 @@ function homeStation(){
  $('panel').scrollTop=0
 }
 function switchTab(t){
+ if(t!=='inspect'&&art.hash)art.close()
  tabNow=t
  for(const b of document.querySelectorAll('[data-tab]')){
   b.classList.toggle('on',b.dataset.tab===t);b.setAttribute('aria-pressed',b.dataset.tab===t)
@@ -613,6 +661,39 @@ function initAtlas(){
   const id=e.target.closest('[data-install]')?.dataset.install
   if(id&&!guide.active)openStation(id)
  })
+ placement=makePlacement({
+  vector:v3,
+  home(){savedMap=null;homeStation()},
+  base(under){switchTab('inspect');view(under?2:1,true)},
+  detail(id,key){
+   placement.hide();openStation(id)
+   placeBack=key
+   $('numberHome').textContent=$('alarmBack').textContent='回定位'
+  },
+  rows(make){
+   const boxes=Object.fromEntries(Object.keys(dict).map(id=>[id,ranges(id)]))
+   alarm.build()
+   for(const id of alarmIds){
+    const box=new T.Box3()
+    for(const m of alarm.group.children)if(m.name===id){
+     m.geometry.computeBoundingBox();box.union(m.geometry.boundingBox)
+    }
+    const {min:a,max:b}=box
+    boxes[id]=[[a.x,b.x],[-b.z,-a.z],[a.y,b.y]]
+   }
+   return make(boxes,+$('bat').value,alarm.x)
+  },
+  refresh,
+  aim([x,y,z,w,h],under,tilt){
+   const d=under?-1:1
+   const eye=tilt?new T.Vector3(-.57,d,.57):new T.Vector3(.0001*d,d,0)
+   orbit.target.copy(v3(x,y,z))
+   camera.position.copy(orbit.target).add(eye.normalize().multiplyScalar(1800))
+   const room=Math.max(.42,1-175/stage.clientHeight)
+   camera.zoom=T.MathUtils.clamp(Math.min(camera.right*1.94/w,camera.top*2*room/h)*(tilt?.88:1),.35,24)
+   camera.updateProjectionMatrix();orbit.update();draw()
+  }
+ })
  numberList.init(openStation,homeStation,enableNumbers,draw)
  initAssembly()
  $('panel').addEventListener('click',e=>{
@@ -648,7 +729,10 @@ function initAtlas(){
   if(which>=0)zoomSpot(which)
  }
  $('route').onclick=()=>wireMode?view(0):chooseWire('')
- $('labels').onclick=()=>{labels=!labels;$('labels').classList.toggle('on',labels);draw()}
+ $('labels').onclick=()=>{
+  if(art.hash){art.close();labels=false}
+  labels=!labels;$('labels').classList.toggle('on',labels);draw()
+ }
  $('fit').onclick=()=>{
   const big=document.body.classList.toggle('large')
   $('fit').classList.toggle('on',big)
@@ -666,6 +750,8 @@ function restoreRoute(override,inGuide=false){
  if($('plugs').open&&!hash.startsWith('plug-'))$('plugs').close()
  if(stepsRoute(hash))return
  const [mode,stationNo,joint,poseKey,step]=hash.split('-')
+ if(mode==='livery'){art.show(stationNo);return}
+ if(mode==='place'){placement.open(stationNo);return}
  if(['balance','throws','clearance'].includes(mode)){
   switchTab('simulate')
   view(mode==='clearance'?3:mode==='throws'?8:1)
@@ -714,7 +800,7 @@ function restoreRoute(override,inGuide=false){
 }
 let toastTimer
 $('share').onclick=async()=>{
- const hash=guide.active?guide.hash:alarm.active?alarm.hash:bondNow?'part-'+numberList.focus.num+'-'+bondNow.id+'-'+bondPose+(bondNow.seat?'-'+(seatState.cut||seatState.stage):''):mapShown()&&['all','wood'].includes($('numberGroup').value)&&!$('numberSearch').value?'map-'+$('numberGroup').value+'-'+(1+numberList.start/4):tabNow==='hatch'?'hatch-'+station+'-'+Math.round(lidAngle):tabNow==='mounts'?'mounts':wireMode?wireId?wireId+(spot>=0?'-'+spot:''):'wires':selected?.name||''
+ const hash=art.hash?art.hash:placement?.active?placement.hash:guide.active?guide.hash:alarm.active?alarm.hash:bondNow?'part-'+numberList.focus.num+'-'+bondNow.id+'-'+bondPose+(bondNow.seat?'-'+(seatState.cut||seatState.stage):''):mapShown()&&['all','wood'].includes($('numberGroup').value)&&!$('numberSearch').value?'map-'+$('numberGroup').value+'-'+(1+numberList.start/4):tabNow==='hatch'?'hatch-'+station+'-'+Math.round(lidAngle):tabNow==='mounts'?'mounts':wireMode?wireId?wireId+(spot>=0?'-'+spot:''):'wires':selected?.name||''
  const href=location.href.split('#')[0]+(hash?'#'+hash:'')
  const web=/^https?:/.test(location.protocol)
  try{
@@ -751,7 +837,8 @@ function renderLeaders(){
  $('numberIndex').hidden=!map
  const W=stage.clientWidth,H=stage.clientHeight,small=W<650,tiny=H<400
  const svg=$('overlay'), layer=$('tags')
- if(!labels&&!bondNow&&!alarm.active){svg.innerHTML='';layer.innerHTML='';prevTags='';return}
+ if(placement?.active){layer.replaceChildren();prevTags='';svg.innerHTML=placement.render(project,W,H);return}
+ if((art.hash||!labels)&&!bondNow&&!alarm.active){svg.innerHTML='';layer.innerHTML='';prevTags='';return}
  function project(v){const q=v.clone().project(camera);return [(q.x+1)*W/2,(1-q.y)*H/2]}
  if(alarm.active){layer.replaceChildren();prevTags='';svg.innerHTML=alarm.labels(project,W,H);return}
  if(bondNow){layer.replaceChildren();prevTags='';svg.innerHTML=bondLabels(project,W,H);return}

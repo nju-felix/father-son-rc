@@ -1,0 +1,52 @@
+#crest{width:43px;height:43px;border-radius:50%;display:block;background:white}
+.art{pointer-events:none}
+.learnDrawing .art{opacity:.57}
+.plain .art{display:none}
+#modelLinks{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+#modelLinks button,#modelLinks a{flex:1;display:grid;place-items:center;min-height:37px;font-weight:bold;border-radius:8px;font-size:14px;text-decoration:none}
+#modelLinks #placeOpen{flex:1.35;color:white;background:#007571;border-color:#007571}
+#modelLinks a{color:#874413;background:#fff2da}
+#modelLinks #paintToggle{color:#15456b;background:#eef7ff;border-color:#b6d9ea}
+@media(max-width:870px){#crest{width:31px;height:31px}}
+@media(max-width:480px){#crest{width:27px;height:27px}header strong{display:none}header>div{gap:4px}}
+@media(max-width:358px){header{padding:0 5px}header button{padding:3px 4px}}
+#placeLabels,#placeTools,.placing aside,.placing #top,.placing .tools,.placing #tags,.placing #pick,.placing .bottom,.placing #fit{display:none}
+.placing #placeLabels,.placing #placeTools{display:flex;position:absolute;inset:0;pointer-events:none;z-index:2}
+#placeLabels button{position:absolute;left:0;top:0;background:#fffffff5;color:var(--ink);font-size:14px;line-height:1.4;max-width:46%;padding:6px 11px;display:grid;text-align:left;border:1px solid var(--accent);border-left-width:4px;box-shadow:0 2px 6px #14374710;pointer-events:auto}
+#placeLabels b,#placeLabels span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#placeLabels span{font-size:13px;color:var(--accent)}
+.placing #placeTools{inset:auto 0 8px;gap:6px;justify-content:center}
+#placeTools button{pointer-events:auto;font-size:14px;font-weight:bold;min-height:35px;background:white;color:var(--ink);border-color:#adc5cc;padding:5px 10px}
+#placeTools #placeExit,.placeActions button:first-child{background:#00716d;color:white}
+#placePanel{min-height:0;overflow:auto;padding:18px;background:white;color:var(--ink);border-left:1px solid #cfdee2;font-size:15px;line-height:1.55}
+#placeTabs,.placeAxes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#placePanel button{font-size:14px;padding:6px 5px;font-weight:600;border-color:#bfd7df}
+#placeTabs [aria-pressed=true]{background:#16384c;color:white}
+#placeSelect{width:100%;height:40px;font:inherit;border:1px solid #8dafba;color:#16384c;background:white;border-radius:7px;margin:12px 0}
+#placeRead h3,#placeRead p{margin:7px 0 10px}
+.placeRows,.placeActions{display:grid;gap:6px}
+.placeRows button,.placeName{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.placeRows button{text-align:left;background:#f4faf9}
+.placeRows b{color:#006866;white-space:nowrap}
+.placeName{font-size:17px;margin-bottom:6px}
+.placeName button{min-width:34px}
+.placeAxes,.placeActions{grid-template-columns:repeat(3,1fr);margin:9px 0}
+.placeAxes div{padding:7px 4px;background:#edf6f5;border-radius:5px;text-align:center;color:#436175;font-size:13px}
+.placeAxes b{display:block;color:#0a5653;font-size:14px;overflow-wrap:anywhere}
+.placeActions{grid-template-columns:1fr 1fr}
+.placeSmall{font-size:14px;color:#456477}
+.placeMore{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
+#placeRead a{color:#005f68}
+@media(max-width:870px){
+ #placePanel{padding:12px 14px 40px}
+ #placeLabels button{font-size:13px;padding:3px 6px}
+ #placeLabels span{font-size:12px}
+ #placeTools button{font-size:13px;padding:3px 7px}
+}
+#paintQuick{padding:10px;border:1px solid #eac99c;background:#fffbf4;margin:8px 0 14px;border-radius:9px}
+#paintQuick div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#paintQuick p{margin:8px 0}
+#paintQuick small{display:block;color:#536976;margin-top:5px}
+#paintQuick a{font-weight:700;color:#8c4614}
+#modelLinks #paintOpen{background:#fff2da;color:#88410b;border-color:#efc88e}
+@media(min-width:380px) and (max-width:480px){header strong{display:inline}}

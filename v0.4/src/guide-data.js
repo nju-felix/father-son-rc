@@ -74,7 +74,7 @@ const guideRows=[
  ]
 ]
 const extra={
- '1.3':'bond-ER','1.4':'bond-UL bond-JL bond-SR','2.2':'bond-UR bond-JL bond-W0 bond-W1',
+ '1.3':'bond-ER','1.4':'place-top place-bottom bond-UL bond-JL bond-SR','2.2':'bond-UR bond-JL bond-W0 bond-W1',
  '2.3':'bond-D0 bond-D1 bond-VL bond-PR bond-QR bond-BFwood bond-BRwood','2.5':'bond-VL bond-VR bond-QL',
  '3.4':'bond-ER','3.5':'bond-BRwood bond-BR bond-MR bond-MRb',
  '4.2':'alarm alarm-lead alarm-plug','4.3':'part-02-port part-03-port alarm-wall',
@@ -93,7 +93,7 @@ const topics={pilot:'遥控按键',cut:'木件排样',map:'木件总图',shelf:'
 const workshop={'2.1':2,'2.3':2,'3.5':3,'1.2':1,'1.3':1,'1.4':1,'4.1':4,'4.2':4,'4.3':4,'9.1':4,'10.3':3}
 const site='https://nju-felix.github.io/father-son-rc/'
 export function detailTitle(id){
- const special={balance:'试摆重心',clearance:'桨盘净空',throws:'模拟舵向',whole:'整机'}
+ const special={'place-top':'翼顶定位','place-bottom':'翼底定位',balance:'试摆重心',clearance:'桨盘净空',throws:'模拟舵向',whole:'整机'}
  if(special[id])return special[id]
  if(id.startsWith('part-')){
   const [,n,k]=id.split('-')

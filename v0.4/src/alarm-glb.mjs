@@ -7,6 +7,7 @@ export function alarmBinary(root,old){
  const scene=root.scenes[root.scene??0],prev=root.extras?.dd01?.alarm?.base
  if(prev){
   for(const k of keys)root[k].length=prev[k]
+  for(const n of root.nodes)if(n.children)n.children=n.children.filter(i=>i<prev.nodes)
   scene.nodes.length=prev.scene
   old=old.subarray(0,prev.binary)
  }

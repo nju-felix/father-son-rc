@@ -1,3 +1,5 @@
+import {paint} from './livery-glb.mjs'
+import {exportPositions} from './placement-export.mjs'
 import {alarmBinary} from './alarm-glb.mjs'
 import fs from 'node:fs'
 import {stations,byId} from './station-list.js'
@@ -25,8 +27,8 @@ export function installBondData(file){
   n.extras={...n.extras,dd01Contacts:contacts,dd01Link:site+contacts[0],dd01Number:byId[n.name].num,dd01Install:link(byId[n.name].num)}
  }
  assert.equal(nodes.size,Object.keys(parts).length)
- const {binary,alarm}=alarmBinary(root,old.subarray(end+8))
- root.extras={...root.extras,dd01:{alarm,
+ const {binary:base,alarm}=alarmBinary(root,old.subarray(end+8))
+ root.extras={...root.extras,dd01:{alarm,positions:exportPositions(root),
   numberIndex:stations.map(({num,id,title,joint,wood,list})=>({num,id,title,wood,joint,contacts:list.map(b=>b.id),link:link(num)})),
   seatPrototype:'02、03 为在线及离线 HTML 的可调安装试件，未计入 GLB 占位实体、质量与重心。按实物复量，并调整 X334 附近出线。',
   wiring:{
@@ -38,6 +40,7 @@ export function installBondData(file){
   id:b.id,title:b.name,method:primary(b),fixed:b.base,moving:b.lift,material:b.kind,
   supply:adhesive(b),instruction:applyNote(b),how:b.how,tape:b.tape,check:b.check,link:site+b.id,workshopExploded:b.kit
  }))}}
+ const binary=paint(root,base)
  let j=JSON.stringify(root)
  j+=' '.repeat((4-Buffer.byteLength(j)%4)%4)
  const out=Buffer.concat([old.subarray(0,20),Buffer.from(j),binary])

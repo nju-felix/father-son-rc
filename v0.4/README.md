@@ -1,5 +1,26 @@
 # 纸燕 840 · DD01 v0.4
 
+<a id="placement-r6"></a>
+
+## R6 · 涂装与安装定位
+
+[旋转看小机长涂装](https://nju-felix.github.io/father-son-rc/#livery)　[机徽和 8 组线稿](livery/README.md)　[打开画画手册](https://nju-felix.github.io/father-son-rc/DD01-v04-livery.pdf)　[离线整机](DD01-v04-3D.html)　[带贴图 GLB](DD01-v04.glb)
+
+点「涂装特写」在整机和八个部位间切换。主翼左右各一枚 76 mm 方幅机徽，中心 X250、Y±161。两边蓝橙条纹配闪电，小机长和折纸飞机分列横杆后方，翼底保留深色识别带。舱盖小标方幅 32 mm，舱壁鲨鱼嘴朝前。线稿和机徽取自仓库，局部花纹按板件尺寸重排。画画手册的概念图不作量尺。
+
+点「隐藏涂装」就能在素板上核对接头。先在裁件上定基准，并断电干摆线束、胶带、合页和木座。按手册遮住禁画区，另给实际走线、软护套、贴带、孔和通风口留空。在同材余料上试笔，画完晾干后揭遮蔽，再按制作清单试接头。涂装没有单独实测重量，贴纸、颜料和胶带都要随实机复称。
+
+| 要找什么 | 在板上怎么量（mm） |
+|---|---|
+| [翼顶机舱](https://nju-felix.github.io/father-son-rc/#place-top) · [左壁](https://nju-felix.github.io/father-son-rc/#place-41) · [右壁](https://nju-felix.github.io/father-son-rc/#place-42) | 主翼窄端中点 X0，沿中线向后至 X312。两壁内侧左右各 24，外侧各 29。 |
+| [上横杆](https://nju-felix.github.io/father-son-rc/#place-23) · [下横杆](https://nju-felix.github.io/father-son-rc/#place-24) | 上下两面都以 X326 为轴，左右各 326。 |
+| [翼底斜杆](https://nju-felix.github.io/father-son-rc/#place-bottom) · [前后接头](https://nju-felix.github.io/father-son-rc/#place-foot) | 从 X45、左右各 20 连到 X313、左右各 304。量实际接头后修端。 |
+| [左舵机](https://nju-felix.github.io/father-son-rc/#place-51) · [右舵机](https://nju-felix.github.io/father-son-rc/#place-52) | 机壳中心 X351，向左右各量 223.5。输出轴示意 X357，先实量安装耳、座高和出线口。 |
+| [机舱电装](https://nju-felix.github.io/father-son-rc/#place-cabin) · [翻盖](https://nju-felix.github.io/father-son-rc/#place-lid) | 舱内视图暂隐盖板。电池初摆中心 X137，接收机端子朝前。报警器按占位示例。 |
+| [机头](https://nju-felix.github.io/father-son-rc/#place-nose) · [后缘](https://nju-felix.github.io/father-son-rc/#place-tail) | X0 前方为负，电机轴 Z22。活动舵铰线 X464，固定后缘接缝 X484。 |
+
+从首页打开「安装定位」，也可从 [1.4 转印装配定位线](https://nju-felix.github.io/father-son-rc/#build-1-4) 点进翼顶、翼底。选编号或点模型，读定位基准、外廓和安装说明。点「看安装细节」可拆开看，再点「回定位」。[94 件坐标 CSV](DD01-v04-positions.csv) 与 GLB 的 extras.dd01.positions 使用合盖、回中、X137 初摆。网页试摆会随电池和报警器位置更新。Y 左负右正，翼板中面 Z0，向上为正。翻面时按飞机自身认左右。外廓包含突出物，不能直接当作开孔尺寸。02 / 03 的坐标为可调木座示例。
+
 **[跟着做 · 继续第一项未完成的操作](https://nju-felix.github.io/father-son-rc/#build)**　[1.1 按轮廓认件](https://nju-felix.github.io/father-son-rc/#build-1-1) · [1.2 找机头和中线](https://nju-felix.github.io/father-son-rc/#build-1-2) · [1.3 干摆后缘](https://nju-felix.github.io/father-son-rc/#build-1-3)
 
 <a id="guide-r6"></a>
@@ -199,6 +220,8 @@ R5 发布时[整机](https://nju-felix.github.io/father-son-rc/#map)有 90 个�
 
 ## 复现与限制
 
+涂装构建需要 Inkscape 1.x、Noto Sans CJK SC 与 livery 目录的原图。livery.mjs 用毫米绘制每个面，livery-glb.mjs 将贴图作为板件子节点嵌入 GLB。网页、跟做图和工作台图解读取同一批贴图。design.py 导出的基础几何还要经 node build.mjs 补全。改动涂装时在重建 GLB 后再生成工作台图解和截图，最后再运行一次网页构建嵌回新预览图。
+
 在本目录的 src 下运行。Python 3.12，依赖见 requirements.txt。Node 依赖复用项目根目录的 src/package-lock.json。渲染使用本机 Chromium 和思源黑体或 Noto Sans CJK SC。
 
 ~~~sh
@@ -211,6 +234,8 @@ python3 check_bonds.py
 node assembly-guide.mjs
 node build.mjs
 node check_animation.mjs
+python3 check_livery.py
+python3 ../bench/build.py
 python3 screens.py
 node build.mjs
 python3 check_stations.py
@@ -237,4 +262,4 @@ check_bonds.py 对 67 处装机接触标记和两个托台内部共 10 处胶面
 
 ### 更新 GitHub Pages
 
-在项目目录重建并检查 `DD01-v04-3D.html` 后，将它原样复制到 `gh-pages` 分支独立工作树的 `index.html`，保留 `.nojekyll`。同步根目录同名的 DD01-v04.glb 和 review/DD01-v04-workshop.pdf（直接放 PDF），提交并正常推送，等待 GitHub Pages 部署成功。匿名获取站点根目录并逐字节对照该 HTML。发布分支与设计分支独立，更新设计资料不会自动替换在线模型。
+在项目目录重建并检查 `DD01-v04-3D.html` 后，将它原样复制到 `gh-pages` 分支独立工作树的 `index.html`，保留 `.nojekyll`。同步根目录同名的 DD01-v04.glb 、DD01-v04-positions.csv、bench 下的 HTML 与 PDF、review/DD01-v04-workshop.pdf，并把 livery 下的手册原件复制为 DD01-v04-livery.pdf，提交并正常推送，等待 GitHub Pages 部署成功。匿名获取站点根目录并逐字节对照该 HTML。发布分支与设计分支独立，更新设计资料不会自动替换在线模型。
