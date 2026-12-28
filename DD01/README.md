@@ -8,7 +8,9 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
-**[先看装配操作图 R3 · 4 张操作图和 55 步清单](v0.4/review/DD01-v04-workshop.pdf)**　[托台净空、电调线位与用胶](v0.4/review/README.md)。保留 F1 原裁片。查看[主电源](https://nju-felix.github.io/father-son-rc/#power)、[接收机端口](https://nju-felix.github.io/father-son-rc/#control-2)、[前托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0)和[后托台](https://nju-felix.github.io/father-son-rc/#hatch-MR-0)。
+**[R4 接线图与实测表](v0.4/wiring.md)**　[直延长线对插](https://nju-felix.github.io/father-son-rc/#plug-extension) · [接收机针脚](https://nju-felix.github.io/father-son-rc/#plug-rx) · [分叉线辨认](https://nju-felix.github.io/father-son-rc/#plug-spare) · [钢丝快调](https://nju-felix.github.io/father-son-rc/#plug-link)
+
+**[先看装配操作图 R4 · 4 张操作图和 55 步清单](v0.4/review/DD01-v04-workshop.pdf)**　[托台净空、电调线位与用胶](v0.4/review/README.md)。保留 F1 原裁片。查看[主电源](https://nju-felix.github.io/father-son-rc/#power)、[接收机端口](https://nju-felix.github.io/father-son-rc/#control-2)、[前托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0)和[后托台](https://nju-felix.github.io/father-son-rc/#hatch-MR-0)。
 
 **已裁好魔术板，从这里继续。**　[手机勾选制作清单](https://nju-felix.github.io/father-son-rc/#steps) · [11 章 55 步目录](v0.4/steps.md) · [打印清单 · 每章一页](v0.4/DD01-v04-steps.pdf)
 

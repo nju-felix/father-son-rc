@@ -75,7 +75,7 @@ def section(i,title,caption,content):
     label=f'第 {i:02} 章' if i else '制作目录'
     memo='<div class="memo"><b>本章记录</b>日期 __________　　实测 / 待处理 ______________________________________________</div>' if i else ''
     return f"""<section id="ch{i}"><header>{qr(url)}
-    <div>DD01　/　纸燕 840　·　v0.4 R3　　 {label}</div><h1>{title}</h1><p>{caption}</p></header>
+    <div>DD01　/　纸燕 840　·　v0.4 R4　　 {label}</div><h1>{title}</h1><p>{caption}</p></header>
     <main>{content}</main>{memo}
     <footer><a href="#ch0">返回目录</a><span>扫码进入手机清单　·　单位 mm　·　仅供制作和地面检查</span>
     <b>{i+1:02} / {len(chapters)+1:02}</b></footer></section>"""
@@ -101,7 +101,7 @@ for i,ch in enumerate(chapters,1):
         <p class="{color}"><b>{label}　</b>{s['pass']}</p><div class="refs">3D　{links}</div></article>"""
     pages.append(section(i,ch['title'],f"5 个小步骤　 /　约 {ch['mins']} 分钟　 /　F1 手册第 {ch['manual']} 页",content))
 
-html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>DD01 纸燕 840 · v0.4 R3 从裁好板到地面检查</title><style>'+style+'</style><body>'+''.join(pages)+'</body></html>'
+html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>DD01 纸燕 840 · v0.4 R4 从裁好板到地面检查</title><style>'+style+'</style><body>'+''.join(pages)+'</body></html>'
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('google-chrome'),args=['--no-sandbox'])
     pg=browser.new_page()

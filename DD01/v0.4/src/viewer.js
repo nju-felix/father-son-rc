@@ -1,3 +1,4 @@
+import {showPlug} from './plugs.js'
 import {lessons} from './steps.js'
 import {initSteps,stepsRoute} from './checklist.js'
 import {bonds,families,forPart,rules,primary,applyNote,adhesive,names,tapeArea} from './bonds.js'
@@ -305,6 +306,7 @@ function details(){
  if(!selected){
   el.innerHTML='<div class="title"><h2>纸燕 840　<span>v0.4</span></h2><span>设计尺寸 · mm</span></div>'+
   '<div class="three"><div>主翼翼展<strong>840</strong></div><div>含舵面翼长<strong>525</strong></div><div>翼尖后伸<strong>20</strong></div></div>'+
+  '<div class="plugJumps"><button data-scene="plug-extension">舵机线怎么接？</button><button data-scene="plug-rx">认接收机插针</button><button data-scene="plug-link">接拉杆</button></div>'+
   '<div class="assemblyLinks"><button data-scene="power">电调与 XT60</button><button data-scene="control-2">接收机朝向</button><button data-scene="hatch-MF-0">调托台高度</button></div>'+
   '<div class="links"><button class="jump bondJump" data-bond="T0">按胶选接头</button><button class="jump" data-jump="hatch">侧翻电池舱</button><button data-jump="mounts">怎么固定</button><button data-wire="">进出线</button></div>'+
   '<p class="helper">点选零件查看固定方式、尺寸和量距。机头窄端为 X0，朝后为正。从机尾看，Y 向右，Z 从翼板中面向上。</p>'
@@ -327,6 +329,8 @@ function details(){
   [...new Set([...p.refs,...Object.keys(parts)])].filter(r=>r!==k).map(r=>'<option value="'+r+'">'+r+' · '+parts[r].title+'</option>').join('')+
   '</select></label><div id="distance" class="unit" aria-live="polite"></div>'+
   '<div class="refs">'+p.refs.map(r=>'<button data-part="'+r+'">'+parts[r].title+'</button>').join('')+'</div>'+
+  (/^(servo|arm|link|horn)[LR]$/.test(k)?'<div class="plugJumps"><button data-scene="plug-extension">接延长线</button><button data-scene="plug-rx'+(k.endsWith('R')?1:2)+'">插接收机</button><button data-scene="plug-link">接钢丝</button></div>':'')+
+  (/^(pin|RX|ESC)/.test(k)?'<div class="plugJumps"><button data-scene="plug-rx'+(k==='ESC'?3:/^pin[0-2]$/.test(k)?1+Number(k[3]):1)+'">看三针插法和极性</button></div>':'')+
   (k==='RX'?'<div class="refs"><button data-scene="control-2">看前向插口</button></div>':'')+
   (connections.length?'<div class="refs">'+connections.map(r=>'<button data-wire="'+r.id+'">查看'+r.name+'</button>').join('')+'</div>':'')+
   '<div class="unit">坐标为舵面回中、未分解时的轴向外框。外框中点不等于质量重心。</div>'
@@ -423,12 +427,21 @@ function wireDetails(){
  $('portHelp').innerHTML=active?'':'<div class="note">电池主线和电调控制线留在舱内。两条舵机线各穿一侧壁，电机线另走前座。橙圈只是过板中心建议，F1 图纸和模型均保留原板，孔形、孔径待实测。</div><p class="helper">'+warning+'</p>'
  $('paths').innerHTML=(active?[active]:lines).map(r=>{
   const span=r.pts.slice(1).reduce((n,p,i)=>n+v3(...p).distanceTo(v3(...r.pts[i])),0)
+  let lengthNote=''
+  if(r.joinAt){
+   const mid=r.pts.findIndex(p=>p.every((v,k)=>v===r.ties[1][k]))
+   const front=[...r.pts.slice(0,mid+1),r.joinAt]
+   const rx=front.slice(1).reduce((n,p,i)=>n+v3(...p).distanceTo(v3(...front[i])),0)
+   lengthNote='<div class="note"><b>用细绳比一比 · 约 '+Math.round(span)+' mm</b><br>舵机 → '+Math.round(span-rx)+' mm → 可选接头 → '+Math.round(rx)+' mm → 接收机。<br>另留插拔和缓弯。原线够长就直插，图中黑壳和防脱带仅供延长时试摆。</div>'
+  }
   const caption='<div class="step" style="--c:'+r.color+'"><strong>'+r.ends+'</strong><small>'+r.note+'</small></div>'
   if(!active)return caption
   const marks=pointList(r)
   const zoom=marks.length?'<div class="refs" id="spots"><button data-spot="-1" class="on">全线</button>'+
      marks.map((q,j)=>'<button data-spot="'+j+'">'+q.label+'</button>').join('')+'</div><div id="spotRead">'+(r.port?r.wall+' 候选点　'+pointText(r.port)+' mm':'点固定编号查看位置')+'</div>':''
-  return zoom+caption+'<div class="fixblock"><h3>线束固定</h3>'+r.fix+'</div>'+
+  const ch=({leadR:1,leadL:2,control:3})[r.id]
+  const jump=ch?'<button data-scene="plug-rx'+ch+'">插 CH'+ch+' ›</button>':'<button data-scene="plug-spare">XT60 和并联线 ›</button>'
+  return zoom+'<div class="plugJumps">'+(r.joinAt?'<button data-scene="plug-extension">演示延长线对插 ›</button>':'')+jump+'</div>'+lengthNote+caption+'<div class="fixblock"><h3>线束固定</h3>'+r.fix+'</div>'+
   (r.port?'<p class="helper">'+warning+' 线束标记不代表开孔尺寸。</p>':'')+
   links([r.from,...(r.via?[r.via]:[]),r.to,...(r.wall?[r.wall]:[])])+
   '<h3>折线路径约 '+Math.round(span)+' mm</h3><p class="unit">含虚线过板或插头内段。另留弯折、护套和插拔余量，不作裁线长度。固线点以线束中心标记。</p>'+
@@ -454,6 +467,16 @@ function syncWires(b){
   }
   // Illustrate the tape bridging each cable, with both ends on the foam.
   // These overlays have no manufacturing dimensions or mass.
+  if(r.joinAt&&wireId===r.id){
+   // Optional connector and retention strap, centred between tie points 2 and 3.
+   const [x,y,z]=r.joinAt,s=Math.sign(y)
+   const axis=v3(13,52*s,0).normalize()
+   for(const [offset,length,width,height,tint] of [[-6,12,9,4,'#263746'],[6,12,9,4,'#40586a'],[0,4,9.4,4.4,'#008e89']]){
+    const casing=add(new T.BoxGeometry(width,height,length),v3(x,y,z+.2).addScaledVector(axis,offset),tint)
+    casing.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),axis)
+    casing.renderOrder=offset?23:24
+   }
+  }
   if(r.cross&&wireId===r.id){
    for(const [x,y,z] of r.ties){
     const w=x>326?5.8:9
@@ -551,7 +574,11 @@ function initAtlas(){
 function restoreRoute(override){
  const hash=typeof override==='string'?override:location.hash.slice(1)
  if(hash.startsWith('steps'))view(0)
+ if($('plugs').open&&!hash.startsWith('plug-'))$('plugs').close()
  if(stepsRoute(hash))return
+ if(/^plug-(extension|rx[123]?|spare|link)$/.test(hash)){
+  haltMotion();showPlug(hash.slice(5),restoreRoute);return
+ }
  if(Object.prototype.hasOwnProperty.call(dict,hash)){inspect(hash);return}
  const door=/^hatch(?:-(all|HF|HR|MF|MR))?(?:-(\d{1,2}))?$/.exec(hash)
  if(door){hatchView(door[1]||'all',door[2]===undefined?68:+door[2]);return}
@@ -821,7 +848,7 @@ function initAssembly(){
  }
 }
 function pointList(route){
- return [...(route.port?[{point:route.port,label:route.wall+' 过线'}]:[]),...route.ties.map((point,i)=>({point,label:'固定 '+(i+1)})),...(route.cross?[{point:route.cross,label:'跨杆'}]:[]),...(route.focus?[{point:route.focus,label:route.via||'接收机插口'}]:[])]
+ return [...(route.port?[{point:route.port,label:route.wall+' 过线'}]:[]),...route.ties.map((point,i)=>({point,label:'固定 '+(i+1)})),...(route.cross?[{point:route.cross,label:'跨杆'}]:[]),...(route.joinAt?[{point:route.joinAt,label:'可选接头'}]:[]),...(route.focus?[{point:route.focus,label:route.via||'接收机插口'}]:[])]
 }
 const pointText=p=>'X'+num(p[0])+'　Y'+num(p[1])+'　Z'+num(p[2])
 function zoomSpot(i){
@@ -858,7 +885,8 @@ function wireMarkers(project,w,h){
     }
     html+='</g>';continue
    }
-   if(isPort)html+='<circle r="9" fill="none" stroke="white" stroke-width="4.4"/><circle r="9" stroke="#bc4314" stroke-width="2.6" fill="none"/><circle r="2" fill="#bc4314"/>'
+   if(mark.point===route.joinAt&&!focus)html+='<circle r="6" fill="#17344a" stroke="#fff" stroke-width="2"/>'
+   else if(isPort)html+='<circle r="9" fill="none" stroke="white" stroke-width="4.4"/><circle r="9" stroke="#bc4314" stroke-width="2.6" fill="none"/><circle r="2" fill="#bc4314"/>'
    else if(!focus)html+='<rect x="-6" y="-3.2" width="12" height="6.4" rx="1" fill="#065a60" stroke="white" stroke-width="1.5" transform="rotate(-20)"/>'
    if(focus){
     const txt=mark.label+' · '+pointText(mark.point)

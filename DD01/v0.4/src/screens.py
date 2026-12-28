@@ -31,6 +31,29 @@ def shoot():
     p.set_viewport_size({'width':390,'height':844})
     assert p.evaluate('document.body.scrollWidth<=innerWidth')
     shot('phone')
+    p.locator('#detail [data-scene="plug-extension"]').click()
+    assert p.locator('#plugs').is_visible()
+    for mode in ('extension','rx','link','spare'):
+        p.locator(f'#plugTabs [data-mode="{mode}"]').click()
+        assert p.evaluate('["plugs","plugNotes","plugTabs"].every(k=>{const el=document.getElementById(k);return el.scrollWidth<=el.clientWidth})')
+        if mode=='rx':
+            for j,part in enumerate(['右舵机','左舵机','电调'],1):
+                p.locator(f'[data-channel="{j}"]').click()
+                assert part in p.inner_text('#plugNotes h2')
+            p.locator('[data-channel="1"]').click()
+        p.wait_for_timeout(280)
+        p.locator('#plugs').screenshot(path=v/('connect-'+mode+'.png'))
+        if mode in ('extension','rx'):
+            click('plugFace')
+            p.wait_for_timeout(200)
+            assert p.input_value('#plugSlide')=='0'
+            click('plugAct')
+            p.wait_for_function("document.querySelector('#plugSlide').value==='100'")
+            assert p.inner_text('#plugAct')=='拔开'
+    p.locator('[data-mode="extension"]').click()
+    p.locator('[data-route="leadL-6"]').click()
+    assert 'Y−131' in p.inner_text('#spotRead') or 'Y-131' in p.inner_text('#spotRead')
+    click('reset')
     p.locator('[data-scene="power"]').click()
     for x in (125,159,137):
         setval('wireBat',x)
@@ -93,7 +116,10 @@ def shoot():
         for n in range(p.locator('#spots [data-spot]').count()-1):
             p.locator(f'#spots [data-spot="{n}"]').evaluate('e=>e.click()')
             assert 'mm' in p.inner_text('#spotRead')
-            if wire=='leadL' and n in (0,2,5):shot({0:'port',2:'tape',5:'cross'}[n])
+            if n==6 and wire in ('leadL','leadR'):
+                info=p.inner_text('#paths')
+                assert '104 mm' in info and ('210 mm' if wire=='leadL' else '201 mm') in info
+            if wire=='leadL' and n in (0,2,5,6):shot({0:'port',2:'tape',5:'cross',6:'extension-location'}[n])
     click('reset')
     p.locator('[data-tab="hatch"]').click()
     assert p.inner_text('#angleNow')=='68°'
