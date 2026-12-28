@@ -1,5 +1,7 @@
 # DD01 纸燕 840 · 修订 B · 双耳木座版
 
+[可选 S 试件 · 单托板双扎带](https://nju-felix.github.io/father-son-rc/lite/side/)　[安装图、1:1 纸样和实作依据](side/README.md)　独立试摆，不与 B 版木座混装。
+
 [手机逐步跟做](https://nju-felix.github.io/father-son-rc/lite/) · [A4 图解](DD01-Lite-guide.pdf) · [舵机与电机安装](DD01-Lite-mounts.pdf) · [主翼正反面定位图](DD01-Lite-marks.pdf) · [可选 1:1 转印纸样](DD01-Lite-transfer.pdf) · [木片 1:1](DD01-Lite-wood.pdf) · [无桨模型](DD01-Lite.glb) · [质量估算](DD01-Lite-mass.csv)
 
 已裁好 PP 板，从核对开始。8 个阶段、48 步，约 9 小时 15 分，另留涂装、完全固化、返修和验证时间。成人负责刀锯、胶和电气，全程不装桨。X 从主翼窄端中点向后，D 从中线向外，单位 mm。

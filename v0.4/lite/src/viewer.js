@@ -27,6 +27,9 @@ function show(){
  $('desc').innerHTML=(i===0?'<p class="heroText">从已裁好的 PP 板开始。先不切木板、不装桨。</p>':'')+'<p>'+s.action+'</p><div class="check"><b>通过再继续</b>'+s.check+'</div>'
  $('tools').innerHTML='<p>'+c.goal+'</p><p>'+c.kit+'</p>'
  $('refs').innerHTML=s.ref?'<a class="tag" href="'+base+refs[s.ref][1]+'" rel="noopener" target="_blank">'+refs[s.ref][0]+' ↗</a>':''
+ if(['1.2','1.3','2.3','3.7','3.8','6.5','6.6','6.7','6.8','7.4','7.8'].includes(s.id)){
+  $('desc').insertAdjacentHTML('afterbegin','<a class="tag" style="display:inline-block;margin-bottom:7px" href="./side/">另看 S 试件 · 一片托板绑舵机 ↗</a>')
+ }
  $('info').textContent=''
  $('more').innerHTML=''
  if(s.ref==='marks'){

@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DD01 纸燕 840 · 侧卧舵机试装</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.58 system-ui,"Noto Sans CJK SC",sans-serif;color:#113447;background:#f4f8f7;--green:#006f64;--line:#c9dfdd}
+header,nav,.buttons,.bar{display:flex;align-items:center;gap:8px}header{background:#0e3445;padding:12px 3%;color:white}header b{margin-right:auto}header a{color:#dafff3}
+a{color:var(--green);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+button{cursor:pointer;border:1px solid var(--line);padding:7px 11px;border-radius:8px;font:inherit;font-size:14px;color:inherit;font-weight:600;background:white}
+button.on{background:var(--green);color:white;border-color:var(--green)}button:hover:not(.on){background:#e5f4ef}
+main{display:grid;grid-template-columns:1fr clamp(365px,35%,532px);background:white;min-height:calc(100dvh - 50px)}
+#left{min-width:0;position:sticky;top:0;height:calc(100dvh - 50px);align-self:start;display:flex;flex-direction:column;background:radial-gradient(white,#e1eeef)}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden}canvas,svg{position:absolute;inset:0;display:block;width:100%;height:100%}svg{pointer-events:none}nav,.buttons{flex-wrap:wrap}nav{justify-content:center;padding:13px 6px 6px}.bar{justify-content:center;padding:5px 8px 12px;font-size:13px;color:#365c69}.bar button{font-size:13px;padding:5px 10px}
+#status{position:absolute;left:8%;top:50%;background:white}article{padding:24px;border-left:1px solid var(--line)}
+small{color:var(--green);font-weight:bold}h1{font-size:23px;margin:5px 0 12px}h2{font-size:17px}p{margin:8px 0 13px}
+ol{padding-left:22px;margin:8px 0}li{margin-bottom:8px}li::marker{font-weight:bold;color:var(--green)}
+.test{font-size:14px;border-radius:8px;padding:11px;color:#764013;background:#fff3e6;border:1px solid #ffddc1}.test b{color:#903801}
+#next{background:var(--green);color:white;padding:10px 16px}#ctrl{justify-content:space-between;margin:17px 0}details{font-size:14px;border-top:1px solid var(--line);padding:11px 0}summary{cursor:pointer;font-weight:bold}
+#ref{font-size:13px}.shot main{display:block}.shot article,.shot header,.shot nav,.shot .bar{display:none}.shot #left{height:100dvh}
+@media(max-width:780px){header{font-size:13px;padding:10px}main{display:block}#left{height:42dvh;min-height:292px;position:relative;z-index:1}article{padding:14px 17px 24px;font-size:15px}h1{font-size:20px}nav{gap:4px;padding-top:9px}nav button{padding:6px 7px;font-size:13px}.bar{padding:3px 6px 7px;font-size:12px;gap:6px}}
+@media(max-width:365px){nav button{padding:5px;font-size:12px}}@media(min-width:781px){#left{min-height:440px}}
+</style></head>
+<body><header><b>纸燕 840　/　舵机试装 S</b><a href="DD01-S.pdf">图纸 1:1 ↗</a>　<a href="../#7.4">原 B 版</a></header>
+<main><div id="left"><nav aria-label="选择视角"></nav><div id="stage"><canvas></canvas><svg></svg><span id="status">加载模型…</span></div>
+<div class="bar"><button id="flip">换看右侧</button><button id="reset">复位</button><button id="labels">隐藏标注</button>拖动旋转 · 双指缩放</div></div>
+<article><small id="number"></small><h1></h1><div id="words"></div><div id="ctrl" class="buttons"><button id="prev">上一步</button><button id="next">下一步</button></div>
+<details><summary>怎样接着原教程做？</summary><p>这是独立试件，暂不改变原教程的勾选记录。先在边料上做一边。通过后，两边都用 S，B 的 M、F 不切，耳钉不装。原 B 木图只印第 1 页，主体 11 片加 S 托板 2 片，共 13 片椴木。</p>
+<p>用本页代替原 2.3 舵机量尺、3.7–3.8、6.5–6.8 和 7.4 的木座工序。1.2–1.3 按 S 留白，7.8 改为单臂向上。防火墙、电机、回中、舵角背板与地检全保留。</p>
+<a href="../#7.5">回接线与混控 7.5 →</a></details>
+<details><summary>材料、重量和可拆性</summary><p>实称 MG90S 每只 17 g。账本未确认细尼龙扎带与薄双面贴。电池宽绑带、10 mm EVA 和魔术贴不用于这里。扎带、薄贴及胶量需复称。估算整机含桨等效 575.2 g，电池 X129 时重心约 X188.9，左右都要复测。未验载，禁止据此试飞。</p><p>断电拆杆、拔插头，在锁头处护住线皮剪带。用细线分开薄贴，托板留在机翼上。复装换新带和新贴。</p><a href="DD01-S-mass.csv">质量计算表</a>　<a href="DD01-S.glb">整机 GLB</a></details>
+<details id="ref"><summary>参考了哪些装法？</summary><p>轻型飞翼表贴来自 <a href="https://www.flitetest.com/blogs/articles/half-sheet-no-waste-flying-wing">Flite Test 制作记录</a>。扎带与补强片见 <a href="https://www.spadtothebone.org/PDF/Dagger.pdf#page=6">SPAD Dagger 手册</a>。木条、双面贴和扎带组合见 <a href="https://ftforumx2.s3.amazonaws.com/2023/10/446963_f6ed49d26929d4a19007d776fd7cf17e.pdf#page=22">Parkflyer RC 图 19–20</a>。拆卸隔离层见 <a href="https://www.horizonhobby.com/on/demandware.static/-/Sites-horizon-master/default/Manuals/GPMA1815_Manual.pdf#page=7">Great Planes Kunai 手册</a>。本机的架空托板、扎带位置和尺寸是试拟值。</p></details>
+<a href="DD01-S.pdf">打印安装卡及等大纸样 ↗</a></article></main>
+<script>/*APP*/</script></body></html>

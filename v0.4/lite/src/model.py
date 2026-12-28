@@ -1,5 +1,8 @@
 """Make the prop-off Lite teaching model. Preserve R7 shape and painted surfaces."""
 import csv
+import sys
+import side_parts
+SIDE = "--side" in sys.argv
 import json
 import struct
 from pathlib import Path
@@ -21,6 +24,10 @@ g["meshes"], g["nodes"] = [], []
 g["asset"]["generator"] = "DD01 840 / Lite assembly"
 g["extras"] = {"variant": "Lite B", "units": "m", "axes": ["aft", "up", "left"],
                "note": "双耳木座和两组紧固件均为试件，不得据此制孔。未装桨。电装尺寸、穿带及孔位待实测。报警器选装，图中未装。"}
+if SIDE:
+    OUT=OUT/'side'
+    OUT.mkdir(exist_ok=True)
+    g['extras'].update(variant='Lite S',note='翼面侧卧舵机试件。拆桨。实物待核。')
 wood = "P0 PL PR UL UR VL VR JL JR QL QR".split()
 pp = "A T0 TL TR EL ER FL FR K SL SR H C B0 B1 GL GR".split()
 rods = "RB RT YL YR".split()
@@ -29,7 +36,7 @@ parents = {k: node["name"] for node in old for k in node.get("children", [])}
 nodes = {}
 for i, src_node in enumerate(old):
     key = src_node["name"]
-    if key in removed or key in {"mount","P0"} or key.startswith(("strap", "Lid", "arm", "link","wire_","horn")):
+    if (SIDE and key.startswith("servo")) or key in removed or key in {"mount","P0"} or key.startswith(("strap", "Lid", "arm", "link","wire_","horn")):
         continue
     assert "translation" not in src_node and "matrix" not in src_node
     mesh = meshes[src_node["mesh"]]
@@ -39,7 +46,7 @@ for i, src_node in enumerate(old):
         p = items[key.removeprefix("wire_")]
         info = {"num": p["number"], "title": p["name"]}
     nodes[key] = {"name": key, "mesh": len(g["meshes"]), "extras": info}
-    if key.startswith("servo"):
+    if not SIDE and key.startswith("servo"):
         nodes[key]["translation"]=[.008,.001,0]
     if key == "BAT":
         nodes[key]["translation"] = [-.008, -.0015, 0] # provisional 1.5 mm hook and loop
@@ -129,13 +136,17 @@ for n,r in enumerate(json.loads(subprocess.check_output(['node','--input-type=mo
     if k=='phase':
         pts=[[-4.72,22,-11.95],[-4.72,23,-17.6],[2,23,-17.6],[10,26,-18],[21,23,-17],[25,14,-16],[25,14,-13]]
     if k.startswith('lead'):
-        pts[-1]=[347.5,8.5,pts[-1][2]]
+        if SIDE: pts=side_parts.wire(pts)
+        else: pts[-1]=[347.5,8.5,pts[-1][2]]
     cable=[tube(a,b,1.02 if k=='phase' else r['radius'],12) for j,(a,b) in enumerate(zip(pts,pts[1:]))
            if k=='phase' or j not in (r.get('gap'),r.get('inside'))]
     add('wire_'+k,'W'+str(n+1),'线束示意',
          dict(phase='D98816',power='CF4C28',control='7F509B',leadL='087D70',leadR='2159B9')[k],cable)
 
 for side,sign in [("L",1),("R",-1)]:
+    if SIDE:
+        side_parts.assembly(side,sign,items,box,tube,add,hole)
+        continue
     y = sign * 223.5
     label='左' if side=='L' else '右'
     num='02' if side=='L' else '03'
@@ -184,7 +195,7 @@ for key,node in nodes.items():
             wire_leadL="左舵机线",wire_leadR="右舵机线",wire_control="电调三芯线")[key]
     if key == "B1": node["extras"]["title"]="PP 滑靴托底"
     if key == "H": node["extras"]["title"]="胶带翻盖"
-    if key.startswith("servo"):
+    if not SIDE and key.startswith("servo"):
         nodes[key]["translation"]=[.008,.001,0]
     if key == "BAT": node["extras"]["title"]="电池试位 X129"
 g["nodes"] = list(nodes.values())
@@ -212,7 +223,7 @@ packed.extend(bytes(-len(packed)%4))
 g["buffers"][0]["byteLength"]=len(packed)
 data=json.dumps(g,separators=(",",":"),ensure_ascii=False).encode()
 data+=b' '*(-len(data)%4)
-(OUT/"DD01-Lite.glb").write_bytes(struct.pack("<4sIII4s",b"glTF",2,28+len(data)+len(packed),len(data),b"JSON")
+(OUT/("DD01-S.glb" if SIDE else "DD01-Lite.glb")).write_bytes(struct.pack("<4sIII4s",b"glTF",2,28+len(data)+len(packed),len(data),b"JSON")
                                   + data + struct.pack("<I4s",len(packed),b"BIN\0")+packed)
 with (BASE / "DD01-v04-mass.csv").open(encoding="utf-8-sig") as stream:
     baseline=list(csv.reader(stream))
@@ -232,5 +243,9 @@ def check(rs):
 assert len(rows)==46
 assert [round(i,1) for i in check(rows)]==[574.7,188.8]
 print("full -> revised B",check(baseline[1:]),check(rows))
-with (OUT/"DD01-Lite-mass.csv").open("w",encoding="utf-8-sig", newline="") as file:
+if SIDE:
+    side_parts.mass(rows)
+    print("trial S",check(rows))
+    assert [round(i,1) for i in check(rows)]==[575.2,188.9]
+with (OUT/("DD01-S-mass.csv" if SIDE else "DD01-Lite-mass.csv")).open("w",encoding="utf-8-sig", newline="") as file:
     csv.writer(file,lineterminator="\n").writerows([baseline[0]]+rows)
