@@ -1,5 +1,9 @@
 # DD01 试验记录
 
+## 2026-12-28 · 记录后续机型的制图与装配要求
+
+根据用户在 DD01 各轮修改中的反馈，整理[设计过程与 R6 安装尺寸](design-review.md)，并将[共用标注与验收要求](https://github.com/nju-felix/father-son-rc/blob/main/shared/aircraft-design.md)放入 GitHub 共享目录。新方案从首版开始给逐件尺寸和安装位置。此项仅更新文档，不调整几何、重量或版本。未新增实测，实物仍为 PP 试胶和裁板。下一步按 P1 校准、清点和试摆。
+
 <a id="v04-paint-p1"></a>
 
 ## 2026-12-28 · P1 涂装、留白和主翼粘接定位纸样

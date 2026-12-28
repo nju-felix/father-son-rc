@@ -1,5 +1,7 @@
 # DD01 · 纸燕 840
 
+[各机型共用的设计要求](https://github.com/nju-felix/father-son-rc/blob/main/shared/aircraft-design.md) · [DD01 修改复盘、定位基准与关键尺寸](docs/design-review.md)
+
 **物料安排（2026-12-27）**　苏-27 暂停，所有材料优先满足 DD01。见[共用物料优先级](https://github.com/nju-felix/father-son-rc/blob/main/shared/README.md#物料优先级)和[纸燕 840 v0.4 首架用料](v0.4/README.md#首架用料)。历史版本只作参考，不重复备料。
 
 从蛋蛋折的一架纸飞机出发，父子一起探索如何保留原作轮廓，用家里已有的器材做一架单发电动遥控飞翼。图中的 DD–01 与项目名 DD01 指同一架飞机。
