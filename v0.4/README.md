@@ -1,5 +1,7 @@
 # 纸燕 840 · DD01 v0.4
 
+**[★ 当前执行方案：极简 11 木件周末版（Lite Build）](lite-build.md)**　[一页 A4 装机清单 PDF](DD01-v04-极简11木件装机清单.pdf) · [同步记录](../docs/log.md#v04-lite-build)（保留 17 件已裁 PP，仅切 11 块核心承力木件，取消磁铁托台/电池木托/滑靴木条/舵机木座/报警器木架，估重 `570.1 g`，电池中心 `X129`）
+
 ## R7 · 对着编号量位置、试装与检查
 
 [94 件的装配图册](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf) · [安装定位](https://nju-felix.github.io/father-son-rc/#place) · [零件表](DD01-v04-positions.csv) · [逐步跟做](https://nju-felix.github.io/father-son-rc/#build) · [打印 55 步](DD01-v04-steps.pdf)

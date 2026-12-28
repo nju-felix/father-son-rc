@@ -8,6 +8,8 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**[★ 当前执行方案：极简 11 木件周末版（Lite Build）](v0.4/lite-build.md)**　[一页 A4 打印清单 PDF](v0.4/DD01-v04-极简11木件装机清单.pdf) · [变更记录](docs/log.md#v04-lite-build)。保留已裁好的 17 件 PP 魔术板，仅切 11 块核心承力木件（估重 **`570.1 g`**，减重 `24 g`，电池移至 **`X129`** 保持重心 `X186.9`），取消磁铁托台、电池木托、滑靴木条、舵机木座与报警器木架。
+
 **本次先切 43 片，暂缓磁吸盖**　[木图 C · 单页 A4](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-C.pdf) · [手机图](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-C.png) · [跟做 2.1](https://nju-felix.github.io/father-son-rc/#build-2-1)。6 张足尺板，C2 橙色处切缝连修边最多 1.5 mm，其余按 2 mm。下方 A、B 是含托台的完整方案，勿叠加。
 
 **木板切割图**　[打印 R7 四页 A4](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf) · [跟做 2.1 试锯选图](https://nju-felix.github.io/father-son-rc/#build-2-1) · [逐板坐标](v0.4/print/DD01-R7-wood-cuts.csv) · [核算方法](v0.4/print/README.md#wood-r7)。按 100 × 50 mm 足尺原板，含两侧舵机座和报警器托架共 51 片。每道锯缝加修边余量 ≤ 1 mm 用第 1 页六张方案，超过 1 至 2 mm 用第 3、4 页七张方案。第 2 页只核尺。
