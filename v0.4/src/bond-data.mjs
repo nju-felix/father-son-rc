@@ -1,7 +1,7 @@
 // Carry the same instructions in GLB extras. No change to meshes or animation buffers.
 import fs from 'node:fs'
 import {bonds,materials,forPart,primary,rules,applyNote,adhesive} from './bonds.js'
-import {parts} from './details.js'
+import {parts,channels,routes} from './details.js'
 import assert from 'node:assert/strict'
 const site='https://nju-felix.github.io/father-son-rc/#bond-'
 export function installBondData(file){
@@ -23,7 +23,12 @@ export function installBondData(file){
   n.extras={...n.extras,dd01Contacts:contacts,dd01Link:site+contacts[0]}
  }
  assert.equal(nodes.size,Object.keys(parts).length)
- root.extras={...root.extras,dd01:{rules,materials,contacts:bonds.map(b=>({
+ root.extras={...root.extras,dd01:{wiring:{
+  channels, order:'S / + / −，按实物丝印核对。拆桨，断电插拔。颜色仅举例，左右由本机混控确定。',
+  leads:routes().map(({id,ends,fix,joinAt})=>({id,ends,fix,joinAt})),
+  extension:'舵机三孔 → 30 cm 直延长线带针端，另一端三孔 → 同侧独立 PWM 通道。原线够长直插，不接 Y 线或 XT60 并联线。',
+  tutorial:site.replace('#bond-','#plug-extension')
+ },rules,materials,contacts:bonds.map(b=>({
   id:b.id,title:b.name,method:primary(b),fixed:b.base,moving:b.lift,material:b.kind,
   supply:adhesive(b),instruction:applyNote(b),how:b.how,tape:b.tape,check:b.check,link:site+b.id,workshopExploded:b.kit
  }))}}

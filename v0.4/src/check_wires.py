@@ -18,6 +18,18 @@ def check(ms=meshes):
     seen=set()
     for x, routes in cable_routes(list(range(125,160))).items():
         battery=meshes['BAT'].copy().apply_translation([x-BAT,0,0])
+        if x==125:
+            for route in routes:
+                channel={'leadR':1,'leadL':2,'control':3}.get(route['id'])
+                if channel:
+                    p=meshes['pin'+str(channel-1)].bounds
+                    end=route['pts'][-1 if channel==3 else 0]
+                    assert np.allclose(end,[p[0,0], *p.mean(axis=0)[1:]]),route['id']
+                if 'joinAt' in route:
+                    # The optional sleeve must fit between ties 2 and 3 on the wing.
+                    a,b=np.asarray(route['ties'][1:3])
+                    assert np.allclose((a+b)/2,route['joinAt'])
+                    assert np.linalg.norm(b-a)>24+2*5
         prior=[]
         for route in routes:
             pts=np.array(route['pts'])

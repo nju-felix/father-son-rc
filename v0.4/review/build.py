@@ -14,7 +14,7 @@ def checklist(tmp):
         shutil.copyfile(SOURCE/filename,src/filename)
     template=(SOURCE/'steps_pdf.py').read_text()
     for a,b in [
-        ('·　v0.4 R3　　 {label}', '·　v0.4 R3 附册　　 {label}'),
+        ('·　v0.4 R4　　 {label}', '·　v0.4 R4 附册　　 {label}'),
         ('扫码进入手机清单　·　单位 mm　·　仅供制作和地面检查','扫码看装配 3D　·　装配按本册复核尺寸　·　单位 mm'),
         ('<th>本册页</th>', '<th>附册页</th>'),
         ('先做第 1 章，保留余料，暂不钻孔或上胶。每章可单独打印。页角二维码直达对应清单，点每步的 3D 链接可看接头。','先做第 1 章，暂不钻孔或上胶。扫码查看手机清单，电装与托台以本册和图 03、04 为准。'),
@@ -48,7 +48,7 @@ def main():
                         doc[i+4].insert_link(dict(kind=fitz.LINK_GOTO, **{
                             'from':link['from'], 'page':link['page']+4, 'to':fitz.Point(0,0)}))
             doc.set_toc(toc)
-            doc.set_metadata({'title':'DD01 纸燕 840 · v0.4 R3 装配操作图与 55 步清单','author':'DD01','subject':'v0.4 R3 两种胶与纤维胶带，图 01–04 与逐章附册'})
+            doc.set_metadata({'title':'DD01 纸燕 840 · v0.4 R4 装配操作图与 55 步清单','author':'DD01','subject':'v0.4 R4 两种胶与纤维胶带，图 01–04 与逐章附册'})
             doc.save(OUT,garbage=4,deflate=True)
     with fitz.open(OUT) as doc:
         assert len(doc)==16 and all(len(p.get_links())>=2 for p in doc)

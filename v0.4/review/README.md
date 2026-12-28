@@ -1,4 +1,4 @@
-# DD01 纸燕 840 · v0.4 R3 装配复核
+# DD01 纸燕 840 · v0.4 R4 装配复核
 
 **[16 页 A4 操作图和清单](DD01-v04-workshop.pdf?raw=true)** · [手机 3D](https://nju-felix.github.io/father-son-rc/) · [F1 原裁片](../print/README.md) · [更新前的复核记录](https://github.com/nju-felix/father-son-rc/tree/0873b17/v0.4/review)
 
@@ -10,7 +10,9 @@
 | 2 | 在原有 6 张椴木层板上留出两套托台的 8 件余料，按基材选胶 |
 | 3 | 先做试件，量前后两对磁铁总厚，调整右壁贴合高度 |
 | 4 | 用前座实物、真插头和等重假电池试摆，记录可用行程 |
-| 5–16 | 目录及 11 章 55 步。纸面附册独立编号。二维码和局部链接直达在线 R3 |
+| 5–16 | 目录及 11 章 55 步。纸面附册独立编号。二维码和局部链接直达在线 R4 |
+
+**[R4 接线图与实测表](../wiring.md)**　[直延长线对插](https://nju-felix.github.io/father-son-rc/#plug-extension) · [接收机针脚](https://nju-felix.github.io/father-son-rc/#plug-rx) · [分叉线辨认](https://nju-felix.github.io/father-son-rc/#plug-spare) · [钢丝快调](https://nju-felix.github.io/father-son-rc/#plug-link)
 
 ## 用胶操作
 
@@ -20,7 +22,7 @@
 
 1. **[电调后移 6](https://nju-felix.github.io/father-son-rc/#power)。** 电调及散热片移至 X8–66 范围。若同处螺母伸出 5–7，前余 1–3。后缘距 W0 前端 4。电池中心 X125、137、159 时电调至电池壳间距为 6、18、40。在 3D 中拖动电池查看主线。三相线走 P0 候选口，控制线从 X66 出，沿左壁 X94、192 固定。
 2. **[XT60 留在舱内](https://nju-felix.github.io/father-son-rc/#power-0)。** 假定电池前端出线，右侧抬高折回。插合占位 30×16×10，X74–104、Y−15 至 +1、Z34–44，第一道绑带前方，上下各仅余 1.5。试做左壁可解限位。先松带、握壳拔开并移开插头，再取电池。若热缩套、线弯、散热、绑带或换电受限，先重排并记录实际电池行程。不能用盖压线。
-3. **[iA6B 水平插针朝机头](https://nju-felix.github.io/father-son-rc/#control-2)。** 机壳后移 20 至 X246–294，后端距斜盖竖直约 5.9。示意插头向前至 X231。按手头接收机核实出针方式、通道、极性、天线和插拔空间，图中排列仅为占位。左右舵机独立，过 SL、SR 的位置仍在 X280。折线路径约 306、305，先用细绳实测，计原线、30 cm 延长线及插拔余量。
+3. **[iA6B 水平插针朝机头](https://nju-felix.github.io/father-son-rc/#control-2)。** 机壳后移 20 至 X246–294，后端距斜盖竖直约 5.9。示意插头向前至 X231。按手头接收机核实出针方式、通道、极性、天线和插拔空间，模型暂按 CH1 右、CH2 左、CH3 电调布线。左右舵机独立，过 SL、SR 的位置仍在 X280。折线路径约 314、305，先用细绳实测，计原线、30 cm 延长线及插拔余量。
 4. **右壁两套托台分别定高。** [前 BF](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) 在 X60，[后 BR](https://nju-felix.github.io/father-son-rc/#hatch-MR-0) 在 X230。每对磁铁连胶层和包带吸合总厚记为 h。从 SR 上沿下降 h 至台面。前台底距 PR 约 45.5 − 21.5 − h − 板厚 − 背板高。按 3 厚、14 高，余量为 7 − h。演示 h=4.7 时台面 Z40.8，前余 2.3。前后滑杆均可试 4–6，默认值待量。等效薄层仅用于表达厚度，勿照图另垫材料。
 
 ## 结构与称重

@@ -1,6 +1,8 @@
 # 纸燕 840 · DD01 v0.4
 
-**[R3 操作图与 55 步清单](review/DD01-v04-workshop.pdf)**　[核查条件](review/README.md) · [电调后移与主线](https://nju-felix.github.io/father-son-rc/#power) · [接收机端口](https://nju-felix.github.io/father-son-rc/#control-2) · [前托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [后托台](https://nju-felix.github.io/father-son-rc/#hatch-MR-0)
+**[R4 接线图与实测表](wiring.md)**　[直延长线对插](https://nju-felix.github.io/father-son-rc/#plug-extension) · [接收机针脚](https://nju-felix.github.io/father-son-rc/#plug-rx) · [分叉线辨认](https://nju-felix.github.io/father-son-rc/#plug-spare) · [钢丝快调](https://nju-felix.github.io/father-son-rc/#plug-link)
+
+**[R4 操作图与 55 步清单](review/DD01-v04-workshop.pdf)**　[核查条件](review/README.md) · [电调后移与主线](https://nju-felix.github.io/father-son-rc/#power) · [接收机端口](https://nju-felix.github.io/father-son-rc/#control-2) · [前托台](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [后托台](https://nju-felix.github.io/father-son-rc/#hatch-MR-0)
 
 **[从裁好板开始 · 11 章 55 步](steps.md)**　[手机勾选目录](https://nju-felix.github.io/father-son-rc/#steps) · [直接开始第 1 章](https://nju-felix.github.io/father-son-rc/#steps-1) · [A4 清单与二维码 · 12 页](DD01-v04-steps.pdf)
 
@@ -119,6 +121,8 @@ python3 ../review/verify.py
 python3 ../review/build.py
 (cd ../print/src && python3 manual.py)
 ~~~
+
+plugs.js 在网页中单独绘制可插拔的三芯线、接收机端面、备用分叉线和拉杆快调器。端面视图和按键动画只在网页内提供。整机 GLB 包含三组相邻的 PWM 插接位和五条线束，通道及可选接头位置写入 extras.dd01.wiring。未把延长线假定为必装件。
 
 steps.js 是手机清单、steps.md 和打印清单的共同来源。build.mjs 构建网页和文字目录，并核对工序链接覆盖所有接头。steps_pdf.py 用 ReportLab 生成二维码，按同一数据排版并检查每章页数与链接。
 

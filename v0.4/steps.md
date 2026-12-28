@@ -1,6 +1,6 @@
-# DD01 · 纸燕 840 v0.4 R3 从裁好板到地面检查
+# DD01 · 纸燕 840 v0.4 R4 从裁好板到地面检查
 
-[A4 逐章清单](DD01-v04-steps.pdf) · [手机上勾选制作清单](https://nju-felix.github.io/father-son-rc/#steps) · [从第 1.1 步开始](https://nju-felix.github.io/father-son-rc/#steps-1-1) · [粘贴特写](bonding.md) · [布线和舱盖](assembly.md) · [试验记录](../docs/log.md)
+[A4 逐章清单](DD01-v04-steps.pdf) · [手机上勾选制作清单](https://nju-felix.github.io/father-son-rc/#steps) · [从第 1.1 步开始](https://nju-felix.github.io/father-son-rc/#steps-1-1) · [粘贴特写](bonding.md) · [接线与钢丝拉杆](wiring.md) · [布线和舱盖](assembly.md) · [试验记录](../docs/log.md)
 
 **11 个大步骤，每章 5 个小步骤，共 55 步。** 估计动手时间 1120 分钟，约 19 小时。手机清单的勾选仅保存在当前浏览器，实际测量请另存试验记录。
 
@@ -235,15 +235,15 @@ W0/W1 放 X70–220。量实物，制作等重假块（同批 165.8 g，模型 1
 
 净宽 48。iA6B 外壳 X246–294，端面插针朝机头。插头先按到 X231 试摆。舵机放 X351、距中线 223.5。斜盖 C 先不粘。
 
-**检查**　后端上方竖直约余 5.9，扣除固定材料。插拔不顶。用绳量左右线，模型约 306、305，另留松弯和延长接头。
+**检查**　后端上方竖直约余 5.9，扣除固定材料。插拔不顶。用绳量左右线，折线约 314、305，另留松弯和插拔量。
 
-**看 3D**　[电调控制线 · 前向插口](https://nju-felix.github.io/father-son-rc/#control-2) · [RX iA6B 接收机](https://nju-felix.github.io/father-son-rc/#RX) · [servoL 左舵机](https://nju-felix.github.io/father-son-rc/#servoL) · [servoR 右舵机](https://nju-felix.github.io/father-son-rc/#servoR) · [左舵机线](https://nju-felix.github.io/father-son-rc/#leadL) · [右舵机线](https://nju-felix.github.io/father-son-rc/#leadR)
+**看 3D**　[电调控制线 · 前向插口](https://nju-felix.github.io/father-son-rc/#control-2) · [RX iA6B 接收机](https://nju-felix.github.io/father-son-rc/#RX) · [servoL 左舵机](https://nju-felix.github.io/father-son-rc/#servoL) · [servoR 右舵机](https://nju-felix.github.io/father-son-rc/#servoR) · [左舵机线](https://nju-felix.github.io/father-son-rc/#leadL) · [右舵机线](https://nju-felix.github.io/father-son-rc/#leadR) · [延长线对插](https://nju-felix.github.io/father-son-rc/#plug-extension)
 
 ### 4.4　用废板试穿，再定侧壁通路　·　约 20 分钟
 
 **准备**　同厚 PP 小样、实际舵机插头、软护边、SL 和 SR
 
-两侧从壁底后端向前量 32、再向上 14.5，作为 X280 候选点。先量含卡扣的插头，在废板试穿并加软护边。实摆确认接头、折弯、孔边和斜盖间隙再开孔。
+两侧从壁底后端向前量 32、再向上 14.5，作为 X280 候选点。用原线或延长线的三孔端，先量含卡扣的插头，在废板试穿并加软护边。实摆确认接头、折弯、孔边和斜盖间隙再开孔。
 
 > **通过再继续**　左右插头能从外往里穿，拉动时不刮皮。主翼、活动盖 H 和碳杆均不开线槽。
 
@@ -489,7 +489,7 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 
 **检查**　水平投影约 118，不能直接照此裁钢丝。两侧连杆不扫胶带、翼尖或电线。
 
-**看 3D**　[左舵角与连杆](https://nju-felix.github.io/father-son-rc/#bond-hornL) · [右舵角与连杆](https://nju-felix.github.io/father-son-rc/#bond-hornR) · [linkL 左连杆](https://nju-felix.github.io/father-son-rc/#linkL) · [linkR 右连杆](https://nju-felix.github.io/father-son-rc/#linkR)
+**看 3D**　[钢丝拉杆](https://nju-felix.github.io/father-son-rc/#plug-link) · [左舵角与连杆](https://nju-felix.github.io/father-son-rc/#bond-hornL) · [右舵角与连杆](https://nju-felix.github.io/father-son-rc/#bond-hornR) · [linkL 左连杆](https://nju-felix.github.io/father-son-rc/#linkL) · [linkR 右连杆](https://nju-felix.github.io/father-son-rc/#linkR)
 
 [返回目录](#目录)
 
@@ -507,17 +507,17 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 
 **检查**　XT60 假设 30×16×10，Z34–44，上下各余 1.5。可解束带在左壁限位，接头能提起。螺钉不碰线和绕组。
 
-**看 3D**　[电池主电源 · XT60](https://nju-felix.github.io/father-son-rc/#power-0) · [XT60 插头试摆](https://nju-felix.github.io/father-son-rc/#bond-XT60) · [电机与桨靠紧固件](https://nju-felix.github.io/father-son-rc/#bond-motor) · [电调与固定线束](https://nju-felix.github.io/father-son-rc/#bond-ESC)
+**看 3D**　[电池主电源 · XT60](https://nju-felix.github.io/father-son-rc/#power-0) · [两种分叉线](https://nju-felix.github.io/father-son-rc/#plug-spare) · [XT60 插头试摆](https://nju-felix.github.io/father-son-rc/#bond-XT60) · [电机与桨靠紧固件](https://nju-felix.github.io/father-son-rc/#bond-motor) · [电调与固定线束](https://nju-felix.github.io/father-son-rc/#bond-ESC)
 
-### 9.2　固定接收机与两条舱内线　·　约 20 分钟
+### 9.2　固定接收机，接电调三芯线　·　约 20 分钟
 
 **准备**　iA6B、薄背胶魔术贴、保险带、线夹、纤维胶带
 
-免液体胶。薄魔术贴和保险带固定 iA6B，端子朝前。控制线从电调左后侧沿 SL 内壁走，X94、192 用线夹或试过能揭下的短纤维带限位，末端缓弯进接收机。核实 BEC 和极性。
+断电。薄魔术贴加保险带固定 iA6B，端子朝前。电调三芯线沿 SL 内壁在 X94、192 固定，缓弯进 CH3。按实物核对白 S、红 +5 V、黑 −。只用一只电调的 BEC 供电，编程线不接。
 
-**检查**　两道绑带外侧仅余 4。按实际线径试穿，不与主线长距离并排。平衡头独立绝缘，天线避开动力线与碳杆。
+**检查**　绑带外侧仅余 4，试线径。天线远离动力线与碳杆。电池主头只接电调，平衡头单独绝缘。3S 严禁直连接收机。
 
-**看 3D**　[电调控制线 · 前向插口](https://nju-felix.github.io/father-son-rc/#control-2) · [接收机与魔术贴](https://nju-felix.github.io/father-son-rc/#bond-RX) · [电调控制线 · 固定 1](https://nju-felix.github.io/father-son-rc/#control-0) · [电调控制线 · 固定 2](https://nju-felix.github.io/father-son-rc/#control-1) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power)
+**看 3D**　[CH3 电调](https://nju-felix.github.io/father-son-rc/#plug-rx3) · [电调控制线 · 前向插口](https://nju-felix.github.io/father-son-rc/#control-2) · [接收机与魔术贴](https://nju-felix.github.io/father-son-rc/#bond-RX) · [电调控制线 · 固定 1](https://nju-felix.github.io/father-son-rc/#control-0) · [电调控制线 · 固定 2](https://nju-felix.github.io/father-son-rc/#control-1) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power)
 
 ### 9.3　处理电机三相线　·　约 15 分钟
 
@@ -529,25 +529,25 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 
 **看 3D**　[电机三相线 · 过板](https://nju-felix.github.io/father-son-rc/#phase-0) · [电机三相线 · 固定 1](https://nju-felix.github.io/father-son-rc/#phase-1)
 
-### 9.4　左右舵机线穿壁、跨杆　·　约 25 分钟
+### 9.4　舵机直插或延长，穿壁跨杆　·　约 25 分钟
 
 **准备**　左右舵机线、软护套、纤维胶带、必要时用已购 30 cm 延长线
 
-两侧插头从翼面穿入舱内。每侧拟在 X288、300、313、334 分别距中线 52、105、157、212 贴短带。X326 距中线 200 处加软套越过 RT。最后一处避开舵机耳。
+先拆桨断电。原线短就把舵机三孔接直延长线三针，逐芯对 S、+、−，握壳插到底并防脱。将通往接收机的三孔头从外穿入，对准同一竖列三针。右 CH1、左 CH2，不用 Y 线。
 
-**检查**　带跨护套，两端贴翼面。揭带伤板或伤线就换线夹。延长接头防脱，碳杆不切槽。接两个独立通道，不用 Y 线把两舵并在一起。
+**检查**　橙 S、红 +、棕 − 仅举例。X288、300、313、334 分别距中线 52、105、157、212 跨线贴带。X326 距中线 200 加软套越杆，不切槽。
 
-**看 3D**　[左舵机线 · 过板](https://nju-felix.github.io/father-son-rc/#leadL-0) · [左舵机线 · 固定 2](https://nju-felix.github.io/father-son-rc/#leadL-2) · [左舵机线 · 跨杆](https://nju-felix.github.io/father-son-rc/#leadL-5) · [右舵机线 · 过板](https://nju-felix.github.io/father-son-rc/#leadR-0) · [右舵机线 · 固定 2](https://nju-felix.github.io/father-son-rc/#leadR-2) · [右舵机线 · 跨杆](https://nju-felix.github.io/father-son-rc/#leadR-5)
+**看 3D**　[延长线对插](https://nju-felix.github.io/father-son-rc/#plug-extension) · [CH1 右舵机](https://nju-felix.github.io/father-son-rc/#plug-rx1) · [CH2 左舵机](https://nju-felix.github.io/father-son-rc/#plug-rx2) · [左舵机线 · 可选接头](https://nju-felix.github.io/father-son-rc/#leadL-6) · [右舵机线 · 可选接头](https://nju-felix.github.io/father-son-rc/#leadR-6) · [左舵机线 · 过板](https://nju-felix.github.io/father-son-rc/#leadL-0) · [右舵机线 · 过板](https://nju-felix.github.io/father-son-rc/#leadR-0) · [左舵机线 · 跨杆](https://nju-felix.github.io/father-son-rc/#leadL-5)
 
 ### 9.5　拆桨回中，接连杆　·　约 25 分钟
 
 **准备**　FS-i6X、iA6B、匹配供电、两只舵机臂和中心螺钉、快调器
 
-成人按设备说明设置独立模型和飞翼混控，保持电机断开并绝缘。核对供电再让舵机回中。断电后安装摆臂、中心螺钉和防脱件，逐侧调整连杆。
+成人拆桨，电机三相断开分别绝缘。发射机先开，油门最低锁定，PWM 输出、飞翼混控。确认供电，接电池回中再断电。装摆臂并锁中心螺钉，Z 弯穿舵角，直端穿快调器锁紧，按套件防脱。
 
-**检查**　拆桨复查拉升两舵同上、右滚右上左下。四角组合无顶死、无嗡鸣，回中一致。完成后断电。
+**检查**　复测拉升同上、推杆同下、右滚右上左下、左滚相反。四角不卡。方向错查混控，禁止翻插。先拔电池再关遥控。
 
-**看 3D**　[armL 左舵机摆臂](https://nju-felix.github.io/father-son-rc/#armL) · [armR 右舵机摆臂](https://nju-felix.github.io/father-son-rc/#armR) · [linkL 左连杆](https://nju-felix.github.io/father-son-rc/#linkL) · [linkR 右连杆](https://nju-felix.github.io/father-son-rc/#linkR)
+**看 3D**　[钢丝拉杆](https://nju-felix.github.io/father-son-rc/#plug-link) · [三针接法](https://nju-felix.github.io/father-son-rc/#plug-rx) · [armL 左舵机摆臂](https://nju-felix.github.io/father-son-rc/#armL) · [armR 右舵机摆臂](https://nju-felix.github.io/father-son-rc/#armR) · [linkL 左连杆](https://nju-felix.github.io/father-son-rc/#linkL) · [linkR 右连杆](https://nju-felix.github.io/father-son-rc/#linkR)
 
 [返回目录](#目录)
 
@@ -619,7 +619,7 @@ H 的四窗端朝机头，确认六个通风窗各 4 × 32。前端向后量 60 
 
 **准备**　记录表、直尺、秤、左右对照照片
 
-逐段检查主翼扭转、后缘、翼尖、横杆、盖片、前座、加强托台和翼底接头。记录实际木件、碳杆、胶带、胶和硬件增重。
+逐段检查主翼扭转、后缘、翼尖、横杆、盖片、前座、加强托台和翼底接头。实称木件、碳杆、胶带、胶、延长线和硬件，勿重复计入线束预算。
 
 **检查**　四磁铁实称 3.6 g。两套完整木托台估计 2.17 g，相比旧托台多 1.37 g。整套称过就不重复加。合页合称复核，4.9 g 配重先不贴。
 

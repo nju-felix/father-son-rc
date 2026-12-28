@@ -159,12 +159,12 @@ add('XT60','XT60 主插头 · 插合占位',plug,'honey','gear',(0,-37,71))
 add('RX','iA6B 接收机',block(246,294,-13.5,13.5,2.5,17.5),'blue','gear',(0,0,55))
 weight('RX','iA6B 接收机',15,270,10,EQUIP)
 for j in range(6):
-    # Three illustrative plug sleeves at the -X end. No channel assignment.
-    y=(j-2.5)*3.5
-    pin=block(239,246,y-1,y+1,7.5,12.5)
-    if j in (0,2,5):
-        pin=tm.boolean.union([pin,block(231,239.05,y-1.45,y+1.45,6.5,13.5)],engine='manifold')
-    add('pin'+str(j),'朝前插接位 '+str(j+1),pin,'brass','gear',(-6,0,55))
+    # View from nose with the label up. +Y is viewer left. Pitch illustrative.
+    y=9-3*j
+    pins=[block(238.9,246,y-.35,y+.35,z-.35,z+.35) for z in (7.46,10,12.54)]
+    pin=(tm.boolean.union(pins+[block(231,239,y-1.4,y+1.4,6.25,13.75)],engine='manifold')
+         if j<3 else tm.util.concatenate(pins))
+    add('pin'+str(j),'PWM 插接位 CH'+str(j+1),pin,'brass','gear',(-6,0,55))
 
 # Package and prop envelopes, no prescribed motor shim.
 
