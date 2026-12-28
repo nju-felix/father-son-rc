@@ -344,6 +344,8 @@ H 四窗端朝前，左边用 275×20 纤维带沿 H 与 SL 外缝包角，避�
 
 ## 修订 B 复核与实物验收
 
+**[电池舱布局与安装 · 10 页 A4](https://nju-felix.github.io/father-son-rc/lite/DD01-Lite-battery.pdf)**　[第 3 页绑带绕法](https://nju-felix.github.io/father-son-rc/lite/DD01-Lite-battery.pdf#page=3) · [第 5 页主插头净空](https://nju-felix.github.io/father-son-rc/lite/DD01-Lite-battery.pdf#page=5) · [第 10 页 1:1 定位纸样](https://nju-felix.github.io/father-son-rc/lite/DD01-Lite-battery.pdf#page=10)。X129 是电池中心试位，带口与锚点须实测。
+
 这是无桨装配试件方案。保留已裁的 17 件 PP、4 段 Ø3 碳杆、胶带盖和两道独立电池带。取消旧版机壳包纸直贴做法。电池木托、木滑靴、磁吸盖、报警器木架不恢复。R7 的整机模型、旧木图和旧涂装留白仅供追溯。装机依据为本页、B 版木图和双面定位图。此前 34 步勾选留在原浏览器，修订 B 单独记录，旧完成状态没有自动带入。
 
 | 部位 | 复核结果 | 现场必须核实 |
@@ -377,4 +379,4 @@ H 四窗端朝前，左边用 275×20 纤维带沿 H 与 SL 外缝包角，避�
 
 ## 再生成
 
-在本目录的 `src` 依序运行 `python3 markings.py`、`python3 model.py`、`node build.mjs` 和 `python3 print.py`。再运行 `python3 fit_b.py`、`python3 check.py`。使用项目原有 Three.js、esbuild、PyMuPDF、trimesh、manifold3d、Noto Sans CJK、Chromium 和 Playwright。网页版内嵌 3D，外部图纸链接需要网络。
+在本目录的 `src` 依序运行 `python3 markings.py`、`python3 model.py`、`node build.mjs` 和 `python3 print.py`。用 `python3 bay.py` 生成电池舱手册，自动复核关键模型尺寸、称重表和 1:1 纸样。再运行 `python3 fit_b.py`、`python3 check.py`。使用项目原有 Three.js、esbuild、PyMuPDF、trimesh、manifold3d、Noto Sans CJK、Chromium 和 Playwright。网页版内嵌 3D，外部图纸链接需要网络。

@@ -27,6 +27,11 @@ function show(){
  $('desc').innerHTML=(i===0?'<p class="heroText">从已裁好的 PP 板开始。先不切木板、不装桨。</p>':'')+'<p>'+s.action+'</p><div class="check"><b>通过再继续</b>'+s.check+'</div>'
  $('tools').innerHTML='<p>'+c.goal+'</p><p>'+c.kit+'</p>'
  $('refs').innerHTML=s.ref?'<a class="tag" href="'+base+refs[s.ref][1]+'" rel="noopener" target="_blank">'+refs[s.ref][0]+' ↗</a>':''
+ const bayPages={'5.1':3,'5.3':3,'5.4':3,'6.1':6,'6.2':4,'7.1b':5,'7.2':1,'7.3':6,'7.5':7,'8.1':8,'8.3':9}
+ if(bayPages[s.id]){
+  $('refs').innerHTML+='<a class="tag" href="'+path+'DD01-Lite-battery.pdf#page='+bayPages[s.id]+'" target="_blank" rel="noopener">电池舱安装图解 · PDF ↗</a>'
+  if(['5.1','7.2'].includes(s.id))$('refs').innerHTML+='<a class="tag" href="'+path+'DD01-Lite-battery.pdf#page=10" target="_blank" rel="noopener">1:1 舱底定位纸样 ↗</a>'
+ }
  if(s.id==='1.3'){
   const paper=base+'DD01-v04-stickers'
   $('refs').innerHTML+=[['-main.pdf','剪贴 · 单页 17 组'],['.pdf','剪贴 · 全套 5 页'],['-map.png','图案贴在哪里']].map(([file,title])=>'<a class="tag" href="'+paper+file+'" rel="noopener" target="_blank">'+title+' ↗</a>').join('')
