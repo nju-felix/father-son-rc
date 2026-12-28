@@ -1,4 +1,5 @@
 // Permanent callout numbers. Do not derive them from mesh/export order.
+import {alarmIds,alarmNames} from './alarm-spec.js'
 import {parts,groups} from './details.js'
 import {bonds,forPart} from './bonds.js'
 
@@ -43,17 +44,22 @@ export const stations=order.map((id,i)=>{
  if(!list.some(b=>b.id===joint))throw Error('Missing joint '+id)
  return {id,num:String(i+1).padStart(2,'0'),title:info.title,short:labels[id]||info.title.replace(' · ',''),anchor,wood:woods.includes(id),info,joint,list}
 })
+for(const [i,id] of alarmIds.entries()){
+ const title=alarmNames[i],wood=i===1||i===2
+ stations.push({id,num:String(91+i),title,short:title,anchor:id,wood,alarm:true,
+  info:{title,group:4,material:wood?'椴木试件':'低压 BB 响 报警器 平衡头'},joint:'alarm',list:[]})
+}
 export const byId=Object.fromEntries(stations.map(s=>[s.id,s]))
 if(new Set(order).size!==order.length||Object.keys(parts).some(k=>!byId[k])||bonds.some(b=>!stations.some(s=>s.list.includes(b))))throw Error('编号或接头遗漏')
 export const sections=[
- ['all','全部零件'],['wood','椴木安装'],['controls','舵机和木座'],
+ ['all','全部零件'],['alarm','低压报警器'],['wood','椴木安装'],['controls','舵机和木座'],
  ...groups.flatMap((g,i)=>i===5?[]:[[String(i),g]])
 ]
 export function filterStations(group,query){
  const word=query.trim().toLowerCase()
  return stations.filter(s=>{
   const {info,id,num,short,title}=s
-  if(group==='wood'&&!s.wood||group==='controls'&&info.group!==5||/^\d+$/.test(group)&&info.group!==+group)return false
+  if(group==='alarm'&&!s.alarm||group==='wood'&&!s.wood||group==='controls'&&info.group!==5||/^\d+$/.test(group)&&info.group!==+group)return false
   return [id,num,short,title,info.material,groups[info.group],s.wood?'椴木 木板':'',s.joint].some(a=>a.toLowerCase().includes(word))
  })
 }

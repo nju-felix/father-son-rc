@@ -1,5 +1,9 @@
 # DD01 纸燕 840 · v0.4 侧翻电池舱与装机补充
 
+**[R6 低电量报警器 · 可旋转试装图](https://nju-felix.github.io/father-son-rc/#alarm)**　[做托架](https://nju-felix.github.io/father-son-rc/#alarm-tray) · [固定在左壁](https://nju-felix.github.io/father-son-rc/#alarm-wall) · [平衡线](https://nju-felix.github.io/father-son-rc/#alarm-lead) · [辨认插头](https://nju-felix.github.io/father-son-rc/#alarm-plug) · [电池最后、合盖看净空](https://nju-felix.github.io/father-son-rc/#alarm-gap-aft-159-join-0-33)
+
+选装时按[左壁托架试装顺序](README.md#alarm-r6)操作，先核实接收机插拔空间。平衡线留舱内，在 X130、176 的可解线夹之间留松弯。调电池前断开主头和平衡头、打开线夹，再松绑带。
+
 **[R4 接线图与实测表](wiring.md)**　[直延长线对插](https://nju-felix.github.io/father-son-rc/#plug-extension) · [接收机针脚](https://nju-felix.github.io/father-son-rc/#plug-rx) · [分叉线辨认](https://nju-felix.github.io/father-son-rc/#plug-spare) · [钢丝快调](https://nju-felix.github.io/father-son-rc/#plug-link)
 
 **[粘贴特写](https://nju-felix.github.io/father-son-rc/#bond-T0)**　[67 项胶接、贴带与机械固定对照](bonding.md)。在粘贴特写里，橙色标泡沫胶，紫色标环氧 AB 胶，青色标纤维胶带，灰色标免胶固定。
@@ -20,7 +24,7 @@
 
 | 部位 | 在板上怎么找 | 怎么处理 |
 |---|---|---|
-| [电池 → 电调](https://nju-felix.github.io/father-son-rc/#power) | 电池初摆 X137。前端出线，从右侧抬高回到 XT60，接头在第一道绑带前 X74–104、偏左 7、Z34–44 | 不穿板。插合占位暂按 30×16×10，上下各余 1.5。左壁用可解束带限位。先松带，握壳拔开并移开插头，再取电池。平衡头单独绝缘。压线、压电芯或妨碍散热就重排。 |
+| [电池 → 电调](https://nju-felix.github.io/father-son-rc/#power) | 电池初摆 X137。前端出线，从右侧抬高回到 XT60，接头在第一道绑带前 X74–104、偏左 7、Z34–44 | 不穿板。插合占位暂按 30×16×10，上下各余 1.5。左壁用可解束带限位。先松带，握壳拔开并移开插头，再取电池。平衡头仅接匹配的 3S 报警器，闲置时单独绝缘。压线、压电芯或妨碍散热就重排。 |
 | [电调 → 接收机](https://nju-felix.github.io/father-son-rc/#control) | 沿左壁 SL 内面，约在 X94、192 贴住 | 无需穿板。绑带外侧仅剩 4 mm，先用实物试线夹厚度，不够就向上换位。 |
 | [左舵机过 SL](https://nju-felix.github.io/father-son-rc/#leadL-0) · [右舵机过 SR](https://nju-felix.github.io/father-son-rc/#leadR-0) | 在两片侧壁上各从**底边最后端向机头量 32，再从底边向上量 14.5**。对应 X280、Z17 | 各需一处带护边的通路。位于固定斜后盖下，避开活动舱盖与接缝。孔形、开口尺寸待量插头。主翼不钻孔。 |
 | [电机 → 电调](https://nju-felix.github.io/father-son-rc/#phase-0) | P0 中面试摆点 X−1.5、Y+17、Z34，即从上边往下 10、右边往内 8 | 背面到电调 8 mm。若同处螺母凸出 5–7，只余 1–3。先叠放实际十字架、螺栓头、螺母、垫片和线束，检查孔边、支承面及旋转外壳。冲突时重排前舱，暂停开孔。 |

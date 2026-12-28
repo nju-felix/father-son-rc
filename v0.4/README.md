@@ -1,5 +1,7 @@
 # 纸燕 840 · DD01 v0.4
 
+**[R6 低电量报警器 · 可旋转试装图](https://nju-felix.github.io/father-son-rc/#alarm)**　[做托架](https://nju-felix.github.io/father-son-rc/#alarm-tray) · [固定在左壁](https://nju-felix.github.io/father-son-rc/#alarm-wall) · [平衡线](https://nju-felix.github.io/father-son-rc/#alarm-lead) · [辨认插头](https://nju-felix.github.io/father-son-rc/#alarm-plug) · [电池最后、合盖看净空](https://nju-felix.github.io/father-son-rc/#alarm-gap-aft-159-join-0-33)
+
 **[R5 整机编号与分解图](https://nju-felix.github.io/father-son-rc/#map)**　[只看木件](https://nju-felix.github.io/father-son-rc/#map-wood) · [01 电机](https://nju-felix.github.io/father-son-rc/#part-01) · [02 左舵机木座](https://nju-felix.github.io/father-son-rc/#part-02) · [03 右舵机木座](https://nju-felix.github.io/father-son-rc/#part-03) · [螺钉透视](https://nju-felix.github.io/father-son-rc/#part-02-depth) · [前座过线口](https://nju-felix.github.io/father-son-rc/#part-02-port)
 
 **[舵机回中和混控图解](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#pilot)** · [点选翼顶和翼底木件](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#map) · [A4 图解 11 页](bench/DD01-v04-bench.pdf) · [舵机木座量法](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#seat)
@@ -20,11 +22,45 @@
 
 **2026-12-27 · 双板方案提案，未实飞。** 用户选定 840 × 525 mm 方案。沿用蛋蛋折纸的窄机头、斜前缘、宽直后缘、上折翼尖、向下中央折脊及小三角折片。照片没有标尺，尺寸依据手头器材重新设计。结构和操控仍须实物验证。六页图册里的排样图只供看布局。
 
+<a id="alarm-r6"></a>
+
+## R6 · 先在左壁上试装报警器
+
+用户确认已有低电量报警器。实物型号、重量、针位、线径、出线端和尺寸还没核实。图用常见的 3S 平衡头式报警器演示。**先拿硬纸做假件，断电拆桨试摆，别照示例直接切木板。** 沿用 F1 板件，不给舱盖开孔。整机保留 01–90，新增 91–94。点编号看分解，点「回整机」返回。
+
+| [91 装机](https://nju-felix.github.io/father-son-rc/#alarm) | [92 做托架](https://nju-felix.github.io/father-son-rc/#alarm-tray) | [93 贴左壁](https://nju-felix.github.io/father-son-rc/#alarm-wall) |
+|---|---|---|
+| ![侧翻舱内报警器位置](views/alarm-bay.png) | ![木件、胶面、垫片、防脱带](views/alarm-tray.png) | ![舱壁、魔术贴与端部包带](views/alarm-wall.png) |
+| [94 平衡线](https://nju-felix.github.io/father-son-rc/#alarm-lead) | [四孔头与有效针脚](https://nju-felix.github.io/father-son-rc/#alarm-plug) | [最后位置合盖](https://nju-felix.github.io/father-son-rc/#alarm-gap-aft-159-join-0-33) |
+| ![两夹间留弯](views/alarm-lead.png) | ![平衡头插接示意](views/alarm-plug.png) | ![电池尾部与托架](views/alarm-gap.png) |
+
+### 先检查电池能调多远
+
+以下单位 mm。X 从主翼前端中心向后，Z 从主翼中面向上。翼面 Z2.5，盖底 Z45.5。按 106 × 35 × 27 电池试算，电池顶距翼面 30。**用直尺从翼面量到插好后的插头最低处**，连同包胶和垂下的线一起检查。打开「净空」，滑动电池、插头高度和舱盖角度。出现橙红色警告时先退回。3 是给壳尾、插头试留的间隙，未计实际安装公差。
+
+| 试装位置 | 托板 X | 插头 X | 插头底距翼面 33 | 低位示例 28 |
+|---|---|---|---|---|
+| [后移 9](https://nju-felix.github.io/father-son-rc/#alarm-gap-aft-159-join-0-33) | 215–253 | 205–215 | 电池中心 X125–159 | [先限 X149](https://nju-felix.github.io/father-son-rc/#alarm-gap-aft-149-join-0-28) |
+| [原位避开后窗](https://nju-felix.github.io/father-son-rc/#alarm-gap-ref-137-join-0-33) | 206–244 | 196–206 | X125–150 | [先限 X140](https://nju-felix.github.io/father-son-rc/#alarm-gap-ref-140-join-0-28) |
+
+后移试位在 X159 时电池尾 X212，距托板 3。插头与电池沿 X 重叠 7，上下间隙 3。实物插头底距翼面不足 33，先按低位限制。若电池更厚、接头伸出超过 10、插拔有阻力或安装后松动，须重新试位。舱盖上方不能受顶。后移位置部分在第一道后窗下，第二道后窗留空。若影响通风、接收机天线或插拔，改用原位或重排。调节范围只说明空间，实际电池位置按装机重心确定。
+
+### 怎么装和怎么拆
+
+1. **试位置。** 先放 50 号接收机，确认插口能拔、天线有空间。在 41 号固定左壁 SL 内面标出托板前缘 X215，底距翼面 23.5。报警板、托架和接头主体暂按 48 × 28 × 16，沿壁两端包带各另伸 8，底部防脱带另厚约 0.3。最高 Z42，合盖余 3.5。实测报警器含焊点、绝缘层和蜂鸣器的高度再定。
+2. **试做托架。** 用 3 厚椴木余料，背板 38 × 16，托板 38 × 23.5，长边顺机身。两件底面齐平，托板 38 × 3 窄边贴背板内侧下沿，薄刮相容环氧 AB 胶，夹成直角并固化。磨圆边角，托板上垫两片 11 × 17 × 1 绝缘防滑垫。报警板示例 38 × 22，蜂鸣孔朝上。5 宽绝缘带从托板底绕过无元件区贴回背板内侧，避开焊点、数码窗、按键及蜂鸣孔。没有安全空位便重做限位。
+3. **可拆固定。** 背板用 38 × 16 薄魔术贴贴左壁，压合厚度暂取 1.5。前后端各用 10 宽纤维带从背板内侧贴 5，绕端面后贴左壁 8。先用同批余料验证背胶抗剥离和承重，再试装、晃动和反复拆装。勿挂到 H、合页或磁铁托台。松动或撕泡沫就停。
+4. **走平衡线。** 假定电池左前出线，绕开 XT60，沿左壁上方走，使用可揭短带固定可解线夹背面，夹口不封死。线夹中心 X130、176，线中心距翼面 35.5。两夹之间在绑带上方平放一个松 U 弯，避开合页、通风口和舱盖，不把线粘死。后移高插头示例在 X125、137、159 直走约 151、139、117。图用 156 的示例中心折线演示余线，未计插拔余量和附加接头。**先拿细绳试两端，勿照图裁线。** 线短时只试匹配且逐芯线序一致的 3S 平衡直延长线，另验接头空间。舵机线、Y 线不能代用。
+5. **核对接口。** 成人拆桨，断开主电。确认报警器兼容 3S。按实物说明核对负极与逐节抽头，四孔头对齐相应四针，勿按模型颜色、总针数或左右顺序盲插。主头 XT60 只接电调，平衡线不接接收机。检查识别 3 节、各节读数正常，合盖确认听得见、温升正常。继续保留计时提醒。
+6. **换电。** 停机后先握壳拔开主头，再拔平衡头并保护触点。松夹、挪开线束，再解两道电池带，先向前移开针脚后抬出。调位置后重新整理余线，检查合盖无压痕、无松脱。不要让报警器持续耗电。
+
+默认质量与重心沿用原估算，报警器套件增重初值为 0。在「试摆」填入含木架、胶带、垫片和新增线材的净增重，集中位置暂取 X234，原位 X225。装好后复称、复测重心。见[试验记录](../docs/log.md#v04-r6)。
+
 <a id="seat-r5"></a>
 
 ## R5 · 从整机查装配
 
-[整机](https://nju-felix.github.io/father-son-rc/#map)有 90 个编号，包含 88 个原模型零件和左右两套舵机木座试件。金色标木件，左右按飞行方向。一次显示 4 条引线，可翻组、搜中文或图号、直接点模型。点击「这件与哪里拼接」下的接头切换贴合面。「相邻零件与尺寸」可跳到邻件或量距。「回整机」恢复原来的视角和筛选。线束另从「走线」查看。
+R5 发布时[整机](https://nju-felix.github.io/father-son-rc/#map)有 90 个编号，包含 88 个原模型零件和左右两套舵机木座试件。金色标木件，左右按飞行方向。一次显示 4 条引线，可翻组、搜中文或图号、直接点模型。点击「这件与哪里拼接」下的接头切换贴合面。「相邻零件与尺寸」可跳到邻件或量距。「回整机」恢复原来的视角和筛选。线束另从「走线」查看。
 
 | [01 电机](https://nju-felix.github.io/father-son-rc/#part-01) | [02 左舵机木座](https://nju-felix.github.io/father-son-rc/#part-02) | [叠木片](https://nju-felix.github.io/father-son-rc/#part-02-stack) |
 |---|---|---|
@@ -139,6 +175,7 @@ python3 -m pip install -r requirements.txt
 npm ci --prefix ../../src
 OPENBLAS_NUM_THREADS=1 python3 design.py
 python3 check_wires.py
+python3 check_alarm.py
 python3 check_bonds.py
 node assembly-guide.mjs
 node build.mjs
@@ -153,7 +190,9 @@ python3 ../review/build.py
 (cd ../print/src && python3 manual.py)
 ~~~
 
-plugs.js 在网页中单独绘制可插拔的三芯线、接收机端面、备用分叉线和拉杆快调器。端面视图和按键动画只在网页内提供。整机 GLB 包含三组相邻的 PWM 插接位和五条线束，通道及可选接头位置写入 extras.dd01.wiring。未把延长线假定为必装件。
+plugs.js 在网页中单独绘制可插拔的三芯线、接收机端面、备用分叉线和拉杆快调器。端面视图和按键动画只在网页内提供。整机 GLB 原有三组相邻的 PWM 插接位和五条线束，通道及可选接头位置写入 extras.dd01.wiring。未把延长线假定为必装件。
+
+alarm-spec.js 给网页、GLB 和 check_alarm.py 提供同一套几何。build.mjs 将报警器、托板、背板和平衡线加入 GLB，默认电池 X137。网页另可调位、开盖、模拟走线和展开托架。
 
 steps.js 是手机清单、steps.md 和打印清单的共同来源。build.mjs 构建网页和文字目录，并核对工序链接覆盖所有接头。steps_pdf.py 用 ReportLab 生成二维码，按同一数据排版并检查每章页数与链接。
 

@@ -1,4 +1,4 @@
-// Carry the same instructions in GLB extras. No change to meshes or animation buffers.
+import {alarmBinary} from './alarm-glb.mjs'
 import fs from 'node:fs'
 import {stations,byId} from './station-list.js'
 import {bonds,materials,forPart,primary,rules,applyNote,adhesive} from './bonds.js'
@@ -25,7 +25,8 @@ export function installBondData(file){
   n.extras={...n.extras,dd01Contacts:contacts,dd01Link:site+contacts[0],dd01Number:byId[n.name].num,dd01Install:link(byId[n.name].num)}
  }
  assert.equal(nodes.size,Object.keys(parts).length)
- root.extras={...root.extras,dd01:{
+ const {binary,alarm}=alarmBinary(root,old.subarray(end+8))
+ root.extras={...root.extras,dd01:{alarm,
   numberIndex:stations.map(({num,id,title,joint,wood,list})=>({num,id,title,wood,joint,contacts:list.map(b=>b.id),link:link(num)})),
   seatPrototype:'02、03 为在线及离线 HTML 的可调安装试件，未计入 GLB 占位实体、质量与重心。按实物复量，并调整 X334 附近出线。',
   wiring:{
@@ -39,7 +40,7 @@ export function installBondData(file){
  }))}}
  let j=JSON.stringify(root)
  j+=' '.repeat((4-Buffer.byteLength(j)%4)%4)
- const out=Buffer.concat([old.subarray(0,20),Buffer.from(j),old.subarray(end)])
+ const out=Buffer.concat([old.subarray(0,20),Buffer.from(j),binary])
  out.writeUInt32LE(out.length,8);out.writeUInt32LE(Buffer.byteLength(j),12)
  if(!old.equals(out))fs.writeFileSync(file,out)
 }

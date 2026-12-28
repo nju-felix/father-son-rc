@@ -4,7 +4,7 @@ import {lessons,start,minutes,effort,total,references} from './steps.js'
 import {linkText} from './step-links.js'
 import {bonds} from './bonds.js'
 const page='https://nju-felix.github.io/father-son-rc/#'
-const guide=['# DD01 · 纸燕 840 v0.4 R5 从裁好板到地面检查','',
+const guide=['# DD01 · 纸燕 840 v0.4 R6 从裁好板到地面检查','',
  '[A4 逐章清单](DD01-v04-steps.pdf) · [手机上勾选制作清单]('+page+'steps) · [从第 1.1 步开始]('+page+'steps-1-1) · [粘贴特写](bonding.md) · [接线与钢丝拉杆](wiring.md) · [布线和舱盖](assembly.md) · [试验记录](../docs/log.md)','',
  '**'+lessons.length+' 个大步骤，每章 5 个小步骤，共 '+total+' 步。** 估计动手时间 '+effort+' 分钟，约 '+Math.round(effort/60)+' 小时。手机清单的勾选仅保存在当前浏览器，实际测量请另存试验记录。','',
  ...start.map(s=>'- '+s),'',

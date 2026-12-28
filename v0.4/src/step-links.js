@@ -1,6 +1,8 @@
 import {bonds} from './bonds.js'
 import {parts,routes} from './details.js'
 export function linkText(id){
+ const bb={'alarm':'报警器试位','alarm-tray':'托架下料','alarm-wall':'贴左壁','alarm-lead':'平衡线','alarm-plug':'四孔头','alarm-gap':'报警器净空'}
+ if(bb[id])return bb[id]
  const plug={extension:'延长线对插',rx:'三针接法',rx1:'CH1 右舵机',rx2:'CH2 左舵机',rx3:'CH3 电调',spare:'两种分叉线',link:'钢丝拉杆'}
  if(id.startsWith('plug-')&&plug[id.slice(5)])return plug[id.slice(5)]
  if(parts[id])return id+' '+parts[id].title

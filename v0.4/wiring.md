@@ -1,5 +1,9 @@
 # DD01 纸燕 840 · v0.4 R4　舵机、电调与钢丝拉杆
 
+**[R6 低电量报警器 · 可旋转试装图](https://nju-felix.github.io/father-son-rc/#alarm)**　[做托架](https://nju-felix.github.io/father-son-rc/#alarm-tray) · [固定在左壁](https://nju-felix.github.io/father-son-rc/#alarm-wall) · [平衡线](https://nju-felix.github.io/father-son-rc/#alarm-lead) · [辨认插头](https://nju-felix.github.io/father-son-rc/#alarm-plug) · [电池最后、合盖看净空](https://nju-felix.github.io/father-son-rc/#alarm-gap-aft-159-join-0-33)
+
+选装时按[左壁托架试装顺序](README.md#alarm-r6)操作，先核实接收机插拔空间。平衡线留舱内，在 X130、176 的可解线夹之间留松弯。调电池前断开主头和平衡头、打开线夹，再松绑带。
+
 [看三孔和三针怎样插](https://nju-felix.github.io/father-son-rc/#plug-extension) · [找 CH1、CH2、CH3](https://nju-felix.github.io/father-son-rc/#plug-rx) · [辨认两种分叉线](https://nju-felix.github.io/father-son-rc/#plug-spare) · [装钢丝拉杆](https://nju-felix.github.io/father-son-rc/#plug-link) · [回第 9 章](https://nju-felix.github.io/father-son-rc/#steps-9)
 
 **[舵机回中和混控图解](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#pilot)** · [点选翼顶和翼底木件](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#map) · [A4 图解 11 页](bench/DD01-v04-bench.pdf) · [舵机木座量法](https://nju-felix.github.io/father-son-rc/DD01-v04-bench.html#seat)
@@ -48,7 +52,7 @@
 | CH3 电调三芯油门线 | 白 | 红，BEC 供电 | 黑 | [左舱壁](https://nju-felix.github.io/father-son-rc/#control)，X94、192 限位，约 194 mm |
 
 - 颜色为常见示例。按实物核实电调版本和 5 V BEC，确认能承受接收机与两舵机同时动作的负载。红黑线通过 CH3 给接收机及两舵机供电，信号线把油门指令送回电调。若线短，先复核线径、插接电流和压降。勿叠加第二个供电源。若有独立编程线，单独收好。
-- 对频后 CH4–6、B/VCC、上方 i-BUS SERVO 和 SENS 都留空。**严禁把 3S 电池直接连接收机。** 核实主头和极性匹配后，电池主头只接[电调 XT60](https://nju-felix.github.io/father-son-rc/#power-0)。平衡头单独绝缘收好。电机三相接头只与电调三相输出配对，逐个核对尺寸、绝缘和应力释放。只调舵机时保持三相分离。
+- 对频后 CH4–6、B/VCC、上方 i-BUS SERVO 和 SENS 都留空。**严禁把 3S 电池直接连接收机。** 核实主头和极性匹配后，电池主头只接[电调 XT60](https://nju-felix.github.io/father-son-rc/#power-0)。平衡头仅接匹配的 3S 报警器，闲置时单独绝缘收好。电机三相接头只与电调三相输出配对，逐个核对尺寸、绝缘和应力释放。只调舵机时保持三相分离。
 
 ## 4　舵机回中后再接拉杆
 

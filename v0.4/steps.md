@@ -1,4 +1,4 @@
-# DD01 · 纸燕 840 v0.4 R5 从裁好板到地面检查
+# DD01 · 纸燕 840 v0.4 R6 从裁好板到地面检查
 
 [A4 逐章清单](DD01-v04-steps.pdf) · [手机上勾选制作清单](https://nju-felix.github.io/father-son-rc/#steps) · [从第 1.1 步开始](https://nju-felix.github.io/father-son-rc/#steps-1-1) · [粘贴特写](bonding.md) · [接线与钢丝拉杆](wiring.md) · [布线和舱盖](assembly.md) · [试验记录](../docs/log.md)
 
@@ -225,9 +225,9 @@
 
 W0/W1 放 X70–220。量实物，制作等重假块（同批 165.8 g，模型 106×35×27）。电池中心先 X137，两带中心 X120、166。XT60 试置 X74–104，偏左 7。
 
-> **通过再继续**　X125、137、159 依次合盖，电调至电池分别余 6、18、40。含热缩套试弯，顶盖、压电芯或挤线就改位置或缩短行程。
+> **通过再继续**　试 X125、137、159，电调到电池余 6、18、40。含热缩套试弯，报警器连插头一起试。挤线、顶盖或压电芯就停，改位置或缩短行程。
 
-**看 3D**　[XT60 插头试摆](https://nju-felix.github.io/father-son-rc/#bond-XT60) · [电池主电源 · XT60](https://nju-felix.github.io/father-son-rc/#power-0) · [电池用双绑带](https://nju-felix.github.io/father-son-rc/#bond-BAT) · [前电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W0) · [后电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W1) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power)
+**看 3D**　[XT60 插头试摆](https://nju-felix.github.io/father-son-rc/#bond-XT60) · [电池主电源 · XT60](https://nju-felix.github.io/father-son-rc/#power-0) · [电池用双绑带](https://nju-felix.github.io/father-son-rc/#bond-BAT) · [前电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W0) · [后电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W1) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power) · [报警器净空](https://nju-felix.github.io/father-son-rc/#alarm-gap)
 
 ### 4.3　摆两舱壁、接收机和舵机　·　约 15 分钟
 
@@ -515,9 +515,9 @@ PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁�
 
 断电。薄魔术贴加保险带固定 iA6B，端子朝前。电调三芯线沿 SL 内壁在 X94、192 固定，缓弯进 CH3。按实物核对白 S、红 +5 V、黑 −。只用一只电调的 BEC 供电，编程线不接。
 
-**检查**　绑带外侧仅余 4，试线径。天线远离动力线与碳杆。电池主头只接电调，平衡头单独绝缘。3S 严禁直连接收机。
+**检查**　绑带外侧仅余 4，试线径。天线远离动力线和碳杆。主头接电调，平衡头只接匹配报警器，闲置绝缘。3S 严禁直连接收机。
 
-**看 3D**　[CH3 电调](https://nju-felix.github.io/father-son-rc/#plug-rx3) · [电调控制线 · 前向插口](https://nju-felix.github.io/father-son-rc/#control-2) · [接收机与魔术贴](https://nju-felix.github.io/father-son-rc/#bond-RX) · [电调控制线 · 固定 1](https://nju-felix.github.io/father-son-rc/#control-0) · [电调控制线 · 固定 2](https://nju-felix.github.io/father-son-rc/#control-1) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power)
+**看 3D**　[CH3 电调](https://nju-felix.github.io/father-son-rc/#plug-rx3) · [电调控制线 · 前向插口](https://nju-felix.github.io/father-son-rc/#control-2) · [接收机与魔术贴](https://nju-felix.github.io/father-son-rc/#bond-RX) · [电调控制线 · 固定 1](https://nju-felix.github.io/father-son-rc/#control-0) · [电调控制线 · 固定 2](https://nju-felix.github.io/father-son-rc/#control-1) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power) · [托架下料](https://nju-felix.github.io/father-son-rc/#alarm-tray) · [贴左壁](https://nju-felix.github.io/father-son-rc/#alarm-wall) · [平衡线](https://nju-felix.github.io/father-son-rc/#alarm-lead)
 
 ### 9.3　处理电机三相线　·　约 15 分钟
 
@@ -591,11 +591,11 @@ H 的四窗端朝机头，确认六个通风窗各 4 × 32。前端向后量 60 
 
 **准备**　等重假块、两条带、主插头和平衡头、H 与 C
 
-断电，先解开插头的限位带，捏住外壳提起插头、分离，移到舱外，再解开电池两道绑带。按相反顺序放回等重假块，用断电接头试闭盖。
+先松插头限位带，握壳拔主头、平衡头。松线夹、挪开插头，解绑带，先前移电池避开针脚再取出。放回假块试合盖。
 
-**检查**　插头不被压住，不牵扯电线。电池另由两道绑带固定，磁铁只负责扣盖。无压痕、无翘缝。
+**检查**　两带锁电池，磁铁仅扣盖。别压线或挡蜂鸣孔。
 
-**看 3D**　[电池主电源](https://nju-felix.github.io/father-son-rc/#power) · [翻盖模拟](https://nju-felix.github.io/father-son-rc/#hatch) · [电池用双绑带](https://nju-felix.github.io/father-son-rc/#bond-BAT)
+**看 3D**　[电池主电源](https://nju-felix.github.io/father-son-rc/#power) · [翻盖模拟](https://nju-felix.github.io/father-son-rc/#hatch) · [电池用双绑带](https://nju-felix.github.io/father-son-rc/#bond-BAT) · [四孔头](https://nju-felix.github.io/father-son-rc/#alarm-plug) · [报警器净空](https://nju-felix.github.io/father-son-rc/#alarm-gap)
 
 ### 10.5　最后处理斜盖 C　·　约 15 分钟
 

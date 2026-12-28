@@ -7,6 +7,11 @@ import {GLTFLoader} from '../../src/node_modules/three/examples/jsm/loaders/GLTF
 const data=fs.readFileSync('../DD01-v04.glb')
 const {scene, animations,parser}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'')
 assert.equal(animations.length,1)
+for(const [i,id] of ['BB','BBtray','BBrail','BBlead'].entries()){
+ const node=scene.getObjectByName(id)
+ assert.equal(node.userData.dd01Number,String(91+i))
+ assert(node.children.length>1)
+}
 for(const id of ['power','control','leadL','leadR','phase'])assert(scene.getObjectByName('wire_'+id))
 const wiring=parser.json.extras.dd01.wiring
 assert.deepEqual(wiring.channels.map(c=>[c.num,c.wire]),[[1,'leadR'],[2,'leadL'],[3,'control']])
@@ -23,6 +28,7 @@ for(const [time,angle] of [[0,0],[.7,45],[1.4,90],[2.6,90],[3.3,45],[4,0]]){
  mixer.setTime(time)
  scene.updateMatrixWorld(true)
  const c=Math.cos(angle*Math.PI/180), s=Math.sin(angle*Math.PI/180)
+ expect('BBtray',[234,-7.75,28]);expect('BBrail',[234,-21.65,34])
  expect('ESC',[37,0,10.5]);expect('RX',[270,0,10]);expect('XT60',[89,-7,39])
  for(let j=0;j<6;j++)expect('pin'+j,[j<3?238.5:242.45,9-3*j,10])
  for(const [id,x] of [['F',60],['R',230]]){

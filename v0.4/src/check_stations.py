@@ -1,4 +1,4 @@
-"""Check the mobile callout map, all 90 links and the servo seat demonstration."""
+"""Check the mobile callout map, all 94 links and the servo seat demonstration."""
 from pathlib import Path
 import json
 import shutil
@@ -9,7 +9,7 @@ root = Path(__file__).resolve().parents[1]
 glb = (root / 'DD01-v04.glb').read_bytes()
 gltf = json.loads(glb[20:20 + int.from_bytes(glb[12:16], 'little')])
 stations = gltf['extras']['dd01']['numberIndex']
-assert len(stations) == 90 and sum(s['wood'] for s in stations) == 19
+assert len(stations) == 94 and sum(s['wood'] for s in stations) == 21
 assert len({x for s in stations for x in s['contacts']}) == 67
 assert {n['name'] for n in gltf['nodes'] if 'dd01Number' in n.get('extras', {})} == {
     s['id'] for s in stations if not s['id'].startswith('seat')}
@@ -37,7 +37,35 @@ def run(p):
         click('#numberHome')
         p.locator('#numberIndex').wait_for()
     p.locator('#tags [data-number="01"]').wait_for()
-    assert p.locator('#numberList button').count() == 90
+    assert p.locator('#numberList button').count() == 94
+    click('#numberIndex [data-scene="alarm"]')
+    for mode in ['tray','wall','lead','plug','gap','bay']:
+        click(f'[data-am="{mode}"]')
+        assert p.locator('#alarmPanel').is_visible()
+        assert p.locator('#alarmModes [aria-pressed="true"]').get_attribute('data-am') == mode
+        if mode in ('gap','bay'):
+            click('[data-ax="159"]')
+            assert '壳尾至托板 3 mm' in p.inner_text('#alarmBadge')
+        if mode in ('tray','wall','lead','bay','gap','plug'):
+            snap('alarm-'+mode)
+        if mode in ('tray','wall','plug'):
+            click('#alarmPose')
+            assert p.inner_text('#alarmPose')=='分开看'
+        if mode=='gap':
+            height = p.locator('#alarmHeight')
+            change = '(e,v)=>{e.value=v;e.dispatchEvent(new Event("input"))}'
+            height.evaluate(change,28)
+            assert 'X125–149' in p.inner_text('#alarmRead') and '碰电池' in p.inner_text('#alarmBadge')
+            height.evaluate(change,33)
+            assert 'X125–159' in p.inner_text('#alarmRead')
+            click('[data-ashift="0"]')
+            assert '重叠 6' in p.inner_text('#alarmRead')
+            click('[data-ashift="1"]')
+        if mode=='bay':
+            p.locator('#alarmLid').evaluate("e=>{e.value=0;e.dispatchEvent(new Event('input'))}")
+            assert p.inner_text('#alarmLidValue')=='0°'
+    click('[data-ax="137"]')
+    click('#alarmBack')
     click('#tags [data-number="01"]')
     part('01')
     p.locator('#overlay [data-install="can"] rect').wait_for()
@@ -73,12 +101,12 @@ def run(p):
     assert '触及过线口' not in p.inner_text('#seatGuide')
     home()
     click('#numWood')
-    assert p.locator('#numberList button').count() == 19
+    assert p.locator('#numberList button').count() == 21
     click('#numNext')
     click('#tags [data-number="11"]')
     part('11')
     home()
-    assert p.inner_text('#numberPage') == '2 / 5'
+    assert p.inner_text('#numberPage') == '2 / 6'
     click('#numAll')
     p.fill('#numberSearch','左舵机木座')
     assert p.locator('#numberList button').count() == 1
@@ -94,6 +122,11 @@ def run(p):
       let n=0
       for(const s of rows){
         $('#numberList [data-station-id="'+s.id+'"]').click()
+        if(s.joint==='alarm'){
+          if($('#alarmPanel').hidden||!$('#alarmName').textContent.startsWith(s.num))throw Error('Broken alarm '+s.num)
+          $('#alarmBack').click()
+          continue
+        }
         if($('#partInfo .stationTitle b').textContent!==s.num||
            $('#bondSelect').value!==s.joint||!$('[data-pose=apart].on')||
            !$('#bondCard .g div').textContent||/undefined|NaN/.test($('#partInfo').textContent))
@@ -109,11 +142,11 @@ def run(p):
       }
       return n
     }""", stations)
-    print('All 90 stations and alternate joints OK',flush=True)
+    print('All 94 stations and alternate joints OK',flush=True)
     for size in [(320,640),(390,844),(900,700),(1366,820)]:
         p.set_viewport_size(dict(zip(('width','height'),size)))
         p.wait_for_timeout(100)
-        for i in range(23):
+        for i in range(24):
             expected = [s['num'] for s in stations[4*i:4*i+4]]
             p.wait_for_function('nums=>Array.from(document.querySelectorAll("#tags [data-number]"),e=>e.dataset.number).join()==nums.join()',arg=expected)
             bad = p.evaluate("""()=>{

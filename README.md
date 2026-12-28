@@ -6,6 +6,8 @@
 
 ## v0.4 · 纸燕 840（双板设计提案）
 
+**[R6 低电量报警器 · 可旋转试装图](https://nju-felix.github.io/father-son-rc/#alarm)**　[做托架](https://nju-felix.github.io/father-son-rc/#alarm-tray) · [固定在左壁](https://nju-felix.github.io/father-son-rc/#alarm-wall) · [平衡线](https://nju-felix.github.io/father-son-rc/#alarm-lead) · [辨认插头](https://nju-felix.github.io/father-son-rc/#alarm-plug) · [电池最后、合盖看净空](https://nju-felix.github.io/father-son-rc/#alarm-gap-aft-159-join-0-33)
+
 **[R5 整机编号与分解图](https://nju-felix.github.io/father-son-rc/#map)**　[只看木件](https://nju-felix.github.io/father-son-rc/#map-wood) · [01 电机](https://nju-felix.github.io/father-son-rc/#part-01) · [02 左舵机木座](https://nju-felix.github.io/father-son-rc/#part-02) · [03 右舵机木座](https://nju-felix.github.io/father-son-rc/#part-03) · [螺钉透视](https://nju-felix.github.io/father-son-rc/#part-02-depth) · [前座过线口](https://nju-felix.github.io/father-son-rc/#part-02-port)
 
 点中文编号就能分解，按「回整机」回到之前的角度。两套舵机木座是可调试件，暂缓正式下料。先看[量法、固定顺序与过线检查](v0.4/README.md#seat-r5)。

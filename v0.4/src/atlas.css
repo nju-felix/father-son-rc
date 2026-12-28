@@ -387,3 +387,38 @@ main{display:grid;grid-template-columns:1fr;grid-template-rows:clamp(305px,49dvh
 #overlay [data-install] rect{pointer-events:all;cursor:pointer}
 #panel .seatAdjust button[aria-pressed=true]{background:#116e70;color:white}
 #panel .seatAdjust button{font-size:12px;padding:4px 5px;flex:1 auto}
+/* R6 — keep the live installation and all navigation in view on a phone. */
+#alarmTools,#alarmBadge,.alarmScene #top,.alarmScene .tools,.alarmScene .bottom,.alarmScene #fit{display:none}
+.alarmScene #alarmTools,.alarmScene #alarmBadge{display:flex;position:absolute;justify-content:center;gap:6px;left:6px;right:6px;z-index:2}
+.alarmScene #alarmTools{bottom:12px}
+#alarmTools button{padding:3px 10px;box-shadow:0 2px 6px #07314515}
+#alarmTools #alarmBack{color:white;background:#0f374b}
+.alarmScene #alarmBadge{pointer-events:none;top:7px;border-radius:6px;padding:5px;font-weight:700;font-size:14px;background:#d1efea;color:#095450;width:max-content;margin:auto;max-width:96%}
+.alarmScene #alarmBadge.alert,#alarmRead.danger{background:#ffdfcd;color:#952808}
+.large #alarmFit{font-size:0}
+.large #alarmFit:before{content:'缩小';font-size:14px}
+#panel button.alarmJump{display:block;width:100%;padding:4px;margin:7px 0;background:#fff2de;border:1px solid #edcea3;color:#803a07;text-align:center;font-size:14px;font-weight:700}
+#alarmPanel{font-size:14px}
+.aTitle,.aSlider,.aLocation,.aPresets,#alarmModes{display:flex;gap:4px;align-items:center}
+.aTitle{justify-content:space-between;margin:0 0 7px}
+.aTitle strong{font-size:17px}
+.aTitle span{color:#a44a15;font-size:13px}
+#panel #alarmPanel button{flex:1;padding:3px;min-height:33px;font-size:14px}
+#panel #alarmPanel button[aria-pressed=true]{background:#076e6c;color:white;border-color:#076e6c}
+.aLocation{margin-top:7px}
+#panel #alarmPanel .aLocation button[aria-pressed=true]{background:#25465b;border-color:#25465b}
+#alarmFormula{font-size:14px;font-weight:600;margin:7px 0;color:#255c73}
+.aSlider label{width:38px}
+.aSlider input{flex:1;min-width:0;height:31px;margin:0}
+.aSlider output{font-weight:700;min-width:48px;text-align:right;color:#03685d}
+.aPresets{margin:6px 0}
+#alarmRead,.aNote{background:#e9f6f4;color:#0c5956;border-radius:6px;padding:8px 10px;margin:9px 0}
+.aNote{background:#fff4e2;color:#904317}
+#alarmHow h3{font-size:16px;margin:12px 0 4px}
+#alarmHow p{line-height:1.65;margin:5px 0}
+@media(max-width:370px){
+ #panel #alarmPanel button{font-size:12px}
+ #alarmTools button{font-size:12px;padding:3px 7px}
+ .alarmScene #alarmBadge{font-size:12px}
+}
+#alarmHeightRow label{width:92px}#alarmHeightRow output{min-width:63px}

@@ -2,6 +2,8 @@
 
 ## 在新对话中从这里继续
 
+**2026-12-28 · [R6 报警器与平衡线](log.md#v04-r6)**　[91–94 分解试装](https://nju-felix.github.io/father-son-rc/#alarm) · [安装与尺寸](../v0.4/README.md#alarm-r6) · [最后位置合盖](https://nju-felix.github.io/father-son-rc/#alarm-gap-aft-159-join-0-33)。先试固定左壁后移 9 mm 方案。电池顶距翼面 30、插头底距翼面 33 时模型保留 X125–159，低位先限 X149。实物尺寸、线长、插头方向、承重、散热、听音和重量待核。尚未装机，不直接按模型下料。
+
 **[R5 低压报警器试摆](log.md#v04-r5-alarm)**　用户已有报警器。先量带插头的外形、重量与线长。电池后方左壁上层是候选位置，[假块尺寸与调重行程见图](../v0.4/views/alarm-fit.svg)。先不切板，未定安装位置，未计入整机重量。
 
 **2026-12-28 · [R5 整机编号与可调木座](log.md#v04-r5)**　[90 项整机索引](https://nju-felix.github.io/father-son-rc/#map) · [19 处木件](https://nju-felix.github.io/father-son-rc/#map-wood) · [螺钉透视](https://nju-felix.github.io/father-son-rc/#part-02-depth) · [线口](https://nju-felix.github.io/father-son-rc/#part-02-port)。仍为板件已裁、未装。木座示例不可照抄下料。先实测两侧安装耳和插头，重新试摆 X334 一带线路，验证抗拔、增重和重心。

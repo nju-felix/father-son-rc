@@ -1,4 +1,6 @@
 import {numberList,resolveStation,representative,jointFor} from './stations.js'
+import {Alarm} from './alarm.js'
+import {alarmIds} from './alarm-spec.js'
 import {byId} from './station-list.js'
 import {buildSeat,seatLabels,seatControls,seatAim,seatState} from './seat.js'
 import {showPlug} from './plugs.js'
@@ -51,6 +53,9 @@ function init(gltf){
  lidAxis=body.getObjectByName('LidPivot')
  if(!lidAxis)throw Error('缺少舱盖轴')
  const solids=[]
+ // The HTML rebuilds the four embedded alarm assemblies from the same
+ // primitives so the battery, loose lead and separated components can move.
+ for(const id of alarmIds)body.getObjectByName(id)?.removeFromParent()
  body.traverse(m=>{if(m.isMesh)solids.push(m)})
  for(const m of solids){
   let k=m.name
@@ -98,7 +103,7 @@ function init(gltf){
   pointers.delete(e.pointerId)
   if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return
   down=null
-  if(bondNow)return
+  if(bondNow||alarm.active)return
   const r=canvas.getBoundingClientRect()
   picker.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
   if (wireMode){
@@ -108,7 +113,9 @@ function init(gltf){
   const hits=picker.intersectObjects(meshes.filter(m=>m.visible&&!m.userData.p.paint),false)
   const hit=hits.find(h=>h.object.material.opacity>.35)||hits[0]
   const foot=seatSample?.visible&&mapShown()&&picker.intersectObjects(seatSample.children,true).find(h=>h.object.isMesh)
-  if(foot&&(!hit||foot.distance<hit.distance))openStation(foot.object.parent.name)
+  const bb=alarm.group.visible&&picker.intersectObjects(alarm.group.children.filter(m=>m.visible),false)[0]
+  if(bb&&(!hit||bb.distance<hit.distance))openStation(bb.object.name)
+  else if(foot&&(!hit||foot.distance<hit.distance))openStation(foot.object.parent.name)
   else if(hit&&mapShown())openStation(hit.object.name)
   else if(hit)inspect(hit.object.name,false);else if(!wireMode)clearPart()
  })
@@ -128,7 +135,7 @@ function draw(){
  if(!renderer||frame)return
  frame=requestAnimationFrame(()=>{
   frame=0
-  shadow.visible=!bondNow&&camera.position.y>80&&index!==1&&index!==2
+  shadow.visible=!alarm?.active&&!bondNow&&camera.position.y>80&&index!==1&&index!==2
   if(seatSample)seatSample.visible=mapShown()&&!state.explode&&!state.mark
   renderer.render(scene,camera)
   renderLeaders()
@@ -142,11 +149,12 @@ function resize(){
  const reserve= h<500 ? 140 : 162
  const adjusted=Math.max(size, (v[4]*(state.explode?1.21:1))*h/Math.max(160,h-reserve))
  camera.top=adjusted/2;camera.bottom=-adjusted/2
- camera.right=adjusted*w/h/2;camera.left=-camera.right;camera.updateProjectionMatrix();if(bondNow)aimBond();draw()
+ camera.right=adjusted*w/h/2;camera.left=-camera.right;camera.updateProjectionMatrix();if(bondNow)aimBond();if(alarm?.active)alarm.api.aim();draw()
 }
 function view(n,quiet=false){
  if(!renderer)return
  haltMotion()
+ if(alarm?.active){alarm.close();for(const m of meshes)m.material.emissive.setHex(0)}
  if(bondNow){for(const m of meshes)m.material.emissive.setHex(0);bondNow=null;clearPatches();stage.classList.remove('bondScene')}
  index=n;station='all';spot=-1
  solo=false;focusOn=false
@@ -167,7 +175,9 @@ function view(n,quiet=false){
 function refresh(){
  let b=+$('bat').value,g=+$('tail').value,d=+$('pitch').value,e=+$('elev').value,r=+$('roll').value
  const mag=$('magMass').checked?0:-3.6
- let total=s.mass+g+mag,x=(s.x*s.mass+165.8*(b-s.bat)+475*g+145*mag)/total,z=(s.z*s.mass+mag*43.15)/total
+ const ag=+$('alarmG').value,ax=(alarm?.x??215)+19
+ $('alarmMass').textContent=ag+' g · X'+ax
+ let total=s.mass+g+mag+ag,x=(s.x*s.mass+165.8*(b-s.bat)+475*g+145*mag+ag*ax)/total,z=(s.z*s.mass+mag*43.15+ag*34)/total
  let ref=b+(186.4-x)*total/165.8
  let gap=24.8*Math.cos(rad*d)-48*Math.sin(rad*d)
  for(const [k,v] of Object.entries({
@@ -179,6 +189,11 @@ function refresh(){
  $('gap').style.color=gap<5?'#b43a19':'#007578'
  $('advice').textContent='若试摆到 X186.4，电池需在 X'+ref.toFixed(1)+(ref<125||ref>159?'，超出设计行程。先检查增重。':'。实物需复测重心与走线。')
  $('legend').textContent=state.mark?'橙色 CG X'+x.toFixed(1)+'　青色 NP X'+s.neutral.toFixed(1):state.explode?'分解示意　/　读数按装配状态':'840 × 525 mm　/　双板飞翼'
+ const alarmLink=$('numberIndex').querySelector('.alarmJump')
+ const warn=alarm&&b>alarm.limit
+ alarmLink.textContent=warn?'91–94　报警器余量不足，先退至 X'+alarm.limit+' ›':'91–94　低压报警器 · 托架与平衡线　›'
+ alarmLink.style.color=warn?'#b43a19':''
+ if(warn)$('advice').textContent='电池尾部余量不足，当前报警器试位建议先退至 X'+alarm.limit+' 以内，再核实平衡头和线束。'
  if(!renderer)return
  setCover(state.explode?0:lidAngle)
  for(const k in state)$(k).classList.toggle('on',state[k])
@@ -223,12 +238,13 @@ function refresh(){
  document.querySelector('.bottom').classList.toggle('readouts',state.mark||state.explode)
  syncWires(b)
  if(bondNow)poseParts()
+ alarm?.pose(meshes,!bondNow&&(wireMode?!wireId:true),state.explode,selected)
  draw()
 }
 $('reset').onclick=()=>{
  savedMap=null
  if(numberList.filter)numberList.filter()
- $('magMass').checked=true;resetStacks();$('bat').value=s.bat
+ $('magMass').checked=true;$('alarmG').value=0;if(alarm){alarm.shifted=true;alarm.h=33}resetStacks();$('bat').value=s.bat
  for(const k of ['tail','pitch','elev','roll'])$(k).value=0
  switchTab('inspect');$('query').value='';catalog();labels=true;$('labels').classList.add('on');view(0);refresh()
 }
@@ -250,6 +266,7 @@ for(const k of ['bat','tail','pitch','elev','roll'])$(k).oninput=()=>{
  refresh();if(selected)details()
 }
 $('magMass').onchange=refresh
+$('alarmG').oninput=refresh
 $('download').title='导出含翻盖动画的 GLB，默认合盖，不保存试摆值'
 $('download').onclick=()=>{
  const a=document.createElement('a')
@@ -257,6 +274,7 @@ $('download').onclick=()=>{
 }
 $('list').onclick=()=>{
  const rows=plan.ledger.map(r=>r.id==='BAT'?{...r,x:+$('bat').value}:r)
+ if(+$('alarmG').value)rows.push({name:'报警器套件',g:+$('alarmG').value,x:alarm.x+19,z:34,source:'试算增重'})
  if(!$('magMass').checked)for(let i=rows.length-1;i>=0;i--)if(/^M[FR]b?$/.test(rows[i].id))rows.splice(i,1)
  rows.push({name:'后缘额外增重',g:+$('tail').value,x:475,z:0,source:'当前模拟'})
  document.querySelector('#book tbody').innerHTML=rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.g.toFixed(2)+'</td><td>'+r.x.toFixed(1)+'</td><td>'+r.z.toFixed(1)+'</td><td>'+r.source+'</td></tr>').join('')
@@ -286,7 +304,7 @@ function pos(k){
  const m=dict[k], p=m.geometry.boundingBox.getCenter(new T.Vector3())
  return m.localToWorld(p)
 }
-let savedMap=null,seatSample
+let savedMap=null,seatSample,alarm
 function mapShown(){
  return !selected&&!bondNow&&tabNow==='inspect'&&index<=4
 }
@@ -301,7 +319,13 @@ function openStation(id,joint,pose){
   state:{...state},angle:lidAngle,group:$('numberGroup').value,query:$('numberSearch').value,start:numberList.start}
  if(document.body.classList.contains('large'))$('fit').click()
  numberList.focusRow(item)
+ if(item.alarm){openAlarm(['bay','tray','wall','lead'][alarmIds.indexOf(item.id)]);return}
  showBond(jointFor(item,joint).id,pose||"apart",false,item)
+}
+function openAlarm(...args){
+ if(document.body.classList.contains('large'))$('fit').click()
+ view(11,true);switchTab('alarmPanel')
+ alarm.open(...args)
 }
 function homeStation(){
  if(document.body.classList.contains('large'))$('fit').click()
@@ -496,10 +520,10 @@ function wireDetails(){
     const n=r.ties.findIndex(t=>t.every((v,l)=>Math.abs(v-p[l])<.001))
     return '<tr><td>'+(j===0?'起点':j===r.pts.length-1?'终点':n>=0?'固定 '+(n+1):j===r.gap||j===r.gap+1?'待核':j+1)+'</td>'+p.map(x=>'<td>'+num(x)+'</td>').join('')+'</tr>'
   }).join('')+'</tbody></table>'
- }).join('')+'<div class="note">线径放大示意。颜色只区分用途，实际极性、线序、通道以设备标识为准。XT60 和接收机插头仅作占位。天线、平衡头尚未建模。固定带避开翻盖、绑带、舵臂和通风口。</div>'
+ }).join('')+'<div class="note">线径放大示意。颜色只区分用途，实际极性、线序、通道以设备标识为准。XT60 和接收机插头仅作占位。天线待核，平衡头另见 94 号试摆。固定带避开翻盖、绑带、舵臂和通风口。</div>'
 }
 function syncWires(b){
- wires.visible=wireMode||((index===7||index===10||index===0)&&!selected&&!state.explode)
+ wires.visible=(alarm?.active&&!alarm.local)||wireMode||((index===7||index===10||index===0)&&!selected&&!state.explode)
  const key=(wireMode?'overlay':'solid')+wireId+'-'+b
  if(!wires.visible||lastWire===key)return
  lastWire=key
@@ -574,6 +598,8 @@ function initAtlas(){
  wires=new T.Group();craft.add(wires)
  $('query').oninput=catalog;catalog()
  initBonds()
+ alarm=new Alarm(craft,{home:homeStation,refresh:angle=>{lidAngle=angle;refresh()},aim:()=>{alarm.aim(camera,orbit);draw()}})
+ $('alarmFit').onclick=()=>$('fit').click()
  // Keep the educational mock-ups separate from the mass model and the GLB.
  seatSample=new T.Group();craft.add(seatSample)
  for(const side of ['L','R']){
@@ -605,7 +631,7 @@ function initAtlas(){
  for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{
   const t=b.dataset.tab
   if(t==='bonding'){showBond($('bondSelect').value);return}
-  if(bondNow)view(0,true)
+  if(bondNow||alarm.active)view(0,true)
   if(t==='wiring'){chooseWire('');return}
   if(t==='hatch'){hatchView();return}
   if(t==='mounts'){openMethods();return}
@@ -637,6 +663,7 @@ function restoreRoute(override){
  if($('plugs').open&&!hash.startsWith('plug-'))$('plugs').close()
  if(stepsRoute(hash))return
  const [mode,stationNo,joint,poseKey,step]=hash.split('-')
+ if(mode==='alarm'){openAlarm(...hash.split('-').slice(1));return}
  if(mode==='part'&&resolveStation(stationNo)){
   openStation(stationNo,joint,poseKey)
   if(bondNow?.seat){
@@ -673,7 +700,7 @@ function restoreRoute(override){
 }
 let toastTimer
 $('share').onclick=async()=>{
- const hash=bondNow?'part-'+numberList.focus.num+'-'+bondNow.id+'-'+bondPose+(bondNow.seat?'-'+(seatState.cut||seatState.stage):''):mapShown()&&['all','wood'].includes($('numberGroup').value)&&!$('numberSearch').value?'map-'+$('numberGroup').value+'-'+(1+numberList.start/4):tabNow==='hatch'?'hatch-'+station+'-'+Math.round(lidAngle):tabNow==='mounts'?'mounts':wireMode?wireId?wireId+(spot>=0?'-'+spot:''):'wires':selected?.name||''
+ const hash=alarm.active?alarm.hash:bondNow?'part-'+numberList.focus.num+'-'+bondNow.id+'-'+bondPose+(bondNow.seat?'-'+(seatState.cut||seatState.stage):''):mapShown()&&['all','wood'].includes($('numberGroup').value)&&!$('numberSearch').value?'map-'+$('numberGroup').value+'-'+(1+numberList.start/4):tabNow==='hatch'?'hatch-'+station+'-'+Math.round(lidAngle):tabNow==='mounts'?'mounts':wireMode?wireId?wireId+(spot>=0?'-'+spot:''):'wires':selected?.name||''
  const href=location.href.split('#')[0]+(hash?'#'+hash:'')
  const web=/^https?:/.test(location.protocol)
  try{
@@ -710,8 +737,9 @@ function renderLeaders(){
  $('numberIndex').hidden=!map
  const W=stage.clientWidth,H=stage.clientHeight,small=W<650,tiny=H<400
  const svg=$('overlay'), layer=$('tags')
- if(!labels&&!bondNow){svg.innerHTML='';layer.innerHTML='';prevTags='';return}
+ if(!labels&&!bondNow&&!alarm.active){svg.innerHTML='';layer.innerHTML='';prevTags='';return}
  function project(v){const q=v.clone().project(camera);return [(q.x+1)*W/2,(1-q.y)*H/2]}
+ if(alarm.active){layer.replaceChildren();prevTags='';svg.innerHTML=alarm.labels(project,W,H);return}
  if(bondNow){layer.replaceChildren();prevTags='';svg.innerHTML=bondLabels(project,W,H);return}
  let html=''
  const activeRoute=wireMode&&routes(+$('bat').value).find(r=>r.id===wireId)
@@ -720,8 +748,8 @@ function renderLeaders(){
  if(map)ids=numberList.page.map(p=>p.id)
  if(wireMode&&spot>=0)ids=[]
  if(small||tiny)ids=ids.slice(0,4)
- const items=ids.filter(k=>dict[byId[k]?.anchor||k]?.visible||(map&&k.startsWith('link'))).map((k,i)=>{
-   const anchor=activeRoute&&i<2?craft.localToWorld(v3(...(i===0?activeRoute.pts[0]:activeRoute.pts[activeRoute.pts.length-1]))):pos(byId[k]?.anchor||k)
+ const items=ids.filter(k=>byId[k]?.alarm||dict[byId[k]?.anchor||k]?.visible||(map&&k.startsWith('link'))).map((k,i)=>{
+   const anchor=byId[k]?.alarm?alarm.anchor(k):activeRoute&&i<2?craft.localToWorld(v3(...(i===0?activeRoute.pts[0]:activeRoute.pts[activeRoute.pts.length-1]))):pos(byId[k]?.anchor||k)
    if(seatSample?.visible&&k.startsWith('seat'))anchor.x-=16
    const [x,y]=project(anchor)
    return {k,x,y}
