@@ -91,7 +91,14 @@ with fitz.open(PRINT / 'DD01-R7-wood-A4.pdf') as wood:
         counts = Counter((round(d['rect'].width / MM, 2), round(d['rect'].height / MM, 2))
                          for d in page.get_drawings())
         assert counts[(50, 0)] == 1  # calibration bar
+        words = ''.join(page.get_text().split())
         if n == 1:
+            assert '斜边约14.14' in words and '45°' in words and '90°' in words
+            assert words.count('留') >= 4 and '10×10×3' in words
+            # Verify the labels on both sets of shelf blanks, not just the side notes.
+            for x, y, w in [(231, 62, 20), (90, 118, 20), (75, 174, 16), (216, 174, 16)]:
+                clip = fitz.Rect(x * MM, y * MM, (x + w) * MM, (y + 14) * MM)
+                assert f'{w}×14×3' in ''.join(page.get_text(clip=clip).split())
             assert counts[(100, 50)] == 6 and counts[(50, 50)] == 1
             assert all(counts[size] == 2 for size in [(45, 16), (75, 38), (11.5, 30), (100, 22),
                                                      (60, 27), (60, 19), (26, 30), (20, 14), (16, 14)])
@@ -99,6 +106,16 @@ with fitz.open(PRINT / 'DD01-R7-wood-A4.pdf') as wood:
         else:
             assert counts[(8, 18)] == 14 and counts[(8, 6)] == 12
             assert counts[(38, 16)] == counts[(38, 23.5)] == 1
+            # Compare the printed checklist to all 51 cuts. The 10×10 entry uses leg lengths.
+            table_area = fitz.Rect(0, 155.6 * MM, page.rect.width, 188 * MM)
+            rows = page.get_text(clip=table_area).splitlines()
+            assert len(rows) == 45
+            sizes = [(50, 50), (45, 16), (75, 38), (11.5, 30), (100, 22),
+                     (60, 27), (60, 19), (26, 30), (16, 14), (20, 14),
+                     (10, 10), (8, 18), (8, 6), (38, 23.5), (38, 16)]
+            for i, ((width, height), qty) in enumerate(zip(sizes, [1]+[2]*9+[4, 14, 12, 1, 1])):
+                assert ''.join(rows[3*i+1].split()) == f'{width}×{height}×3'
+                assert ''.join(rows[3*i+2].split()) == f'{qty}片'
             assert SITE + '#alarm-tray' in links(page) and SITE + '#build-8-4' in links(page)
         url = SITE + f'DD01-R7-wood-A4.pdf#page={n}'
         expected = wood_jobs[n].split()
