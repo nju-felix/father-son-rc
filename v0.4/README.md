@@ -6,6 +6,12 @@
 
 选编号，点「放大局部」看外廓投影，再展开「量尺与固定」。根据卡片核实零件规格、固定面、可拆处和净空，点图号看原尺寸局部。图册第 9–20 页按整机编号查表。36 项设计、20 项试件、19 项硬件占位和 19 项随件共 94 个编号，包含同一零件的不同部分。用 F1 下料表清点裁件，别按模型编号重复备料。
 
+### 碳杆和防火墙的安装特写
+
+[高清图与校注](closeups/README.md) · [两页 A4 原版 PDF](closeups/DD01-v04-碳杆与防火墙安装特写.pdf) · [手机看碳杆接头](https://nju-felix.github.io/father-son-rc/closeups/#carbon) · [手机看前防火墙](https://nju-felix.github.io/father-son-rc/closeups/#firewall)
+
+图中 390.5 mm 是斜杆中心距的近似值。[5.4](https://nju-felix.github.io/father-son-rc/#build-5-4) 看木盖如何跨接。[4.5](https://nju-felix.github.io/father-son-rc/#build-4-5) 先按实物核孔、护边和紧固件空间，[7.1](https://nju-felix.github.io/father-son-rc/#build-7-1) 核对四个木端面齐 X0。P0 下沿比 UL、UR 底面低 0.5 mm。原图第 2 页第 ③ 格的“平齐”按此修正。
+
 ### 一米碳杆怎么分
 
 [下料与量规 3 页](https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf) · [2.4 直切](https://nju-felix.github.io/father-son-rc/#build-2-4) · [2.5 修端](https://nju-felix.github.io/father-son-rc/#build-2-5) · [前接头](https://nju-felix.github.io/father-son-rc/#bond-YLFore) · [后接头](https://nju-felix.github.io/father-son-rc/#bond-YLAft)

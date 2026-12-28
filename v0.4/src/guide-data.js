@@ -1,4 +1,4 @@
-import {pagesFor,titles,book,rodBook} from './fit.js'
+import {pagesFor,titles,book,rodBook,closeups} from './fit.js'
 // Keep the printed chapter.step identifiers. Each row gives a goal and a default illustration.
 // Supplementary links cover jobs which span a pair of parts or more than one reference.
 import {lessons} from './steps.js'
@@ -108,12 +108,17 @@ export const jobs=lessons.flatMap((ch,c)=>ch.items.map((s,j)=>{
  const refs=[...new Set([...s.links,...(extra[key]?.split(' ')||[])])]
  const links=(bench[key]?.split(' ')||[]).map(id=>[topics[id],site+'DD01-v04-bench.html#'+id])
  for(const page of pagesFor(key))links.push(['R7 图 '+page+' · '+titles[page],book+'#page='+page])
- if(['2.4','2.5','5.3','5.4','5.5'].includes(key))links.push(['碳杆量规 · 3 页',rodBook])
+ if(closeups[0].steps.includes(key))links.push(['碳杆量规 · 3 页',rodBook])
+ for(const view of closeups)if(view.steps.includes(key))links.push([view.title,view.url])
  if(key==='1.4')links.push(['涂装与留白 · A4 拼接',site+'DD01-v04-paint-A4.pdf'])
  if(['4.2','7.3','7.4'].includes(key))links.push(['托板原尺寸定位',site+'DD01-v04-paint-A4.pdf#page=5'])
  if(workshop[key])links.push(['操作图 0'+workshop[key],site+'DD01-v04-workshop.pdf#page='+workshop[key]])
  return {...s,chapter:c+1,step:j+1,goal,scene,hint,key,refs,links,hash:'build-'+(c+1)+'-'+(j+1)}
 }))
+// Printed and Markdown instructions use the same fitting references.
+export function installationLinks(job){
+ return job.links.filter(([,url])=>url.startsWith(book+'#')||url===rodBook||closeups.some(c=>url===c.url))
+}
 export const bins=[
  ['主翼','A'],['后缘','TL EL T0 ER TR'],['立片','FL FR K'],['机舱','SL SR H C'],['机腹','B0 B1 GL GR']
 ].map(([title,s])=>({title,ids:s.split(' ')}))

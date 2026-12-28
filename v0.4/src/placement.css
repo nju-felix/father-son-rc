@@ -50,6 +50,8 @@
 #paintQuick a{font-weight:700;color:#8c4614}
 #modelLinks #paintOpen{background:#fff2da;color:#88410b;border-color:#efc88e}
 @media(min-width:380px) and (max-width:480px){header strong{display:inline}}
+#numberIndex .jointLink{display:block;margin-top:9px;padding:10px 8px;border-radius:8px;background:#e5f4f2;color:#00645e;font-size:14px;font-weight:bold;text-align:center;text-decoration:none}
+#numberIndex .jointLink:is(:hover,:focus-visible){text-decoration:underline}
 .fitCard{margin:8px 0;border:1px solid #b4d8d3;border-radius:8px;color:#123b4a;background:#f5fbf9;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
 .fitCard summary{padding:8px 10px;cursor:pointer;color:#006761;font-weight:bold}
 .fitCard[open]{padding:0 10px 10px}

@@ -51,7 +51,7 @@ step('两侧加根部补片',20,'GL、GR、泡沫胶、夹块','泡沫胶薄涂�
 step('贴滑靴托底 B1',15,'B1、泡沫胶、平板','用泡沫胶把 B1 的朝翼面居中贴到 B0 的 200 × 5 平底。前端 X6，后端 X206，压在平板上固化。','B1 两侧等宽，前后不翘。','bond-B1')
 step('贴两段木滑靴',20,'D0、D1、泡沫胶、环氧 AB 胶、直尺','用 AB 胶将 D0、D1 端面在 X106 对平，固化后用泡沫胶把两段 100 × 22 的大面贴 B1 底面。两侧各露 1，接地面压平。','接缝无朝前台阶。固化后托住机翼，避免窄滑靴侧倒。','bond-Djoin bond-D0 bond-D1')
 section('装前座、托板和左右舱壁','固定承力件，同时留下电池、绑带和检修空间。','7、9')
-step('重试前座四个端面',15,'P0、PL/PR、UL/UR、SL/SR、靠模、实物紧固件','再干摆一次。P0 背面贴 X0，上方贴 PL、PR 前端，下方贴 UL、UR 前端。检查前面试钻的位置与已粘翼底件相容。','四木端面和 A 鼻端齐平。无预应力，不用厚胶填缝。','bond-P0 bond-P0wood',true)
+step('重试前座四个端面',15,'P0、PL/PR、UL/UR、SL/SR、靠模、实物紧固件','再干摆一次。P0 背面贴 X0，上方贴 PL、PR 前端，下方贴 UL、UR 前端。P0 下沿比 U 底面低 0.5。检查试钻孔与已粘翼底件相容。','四木端面和 A 鼻端齐平。无预应力，不用厚胶填缝。','bond-P0 bond-P0wood',true)
 step('粘上侧片与防火墙',25,'PL、PR、P0、泡沫胶、环氧 AB 胶','PL、PR 的 60 × 3 底边用泡沫胶贴翼顶距中线 21–24。先用舱壁干靠定位。P0 对翼鼻用泡沫胶，对四个木端面用环氧 AB 胶。分面施胶，夹具校正。','P0 居中，孔不堵，固化后无松动。机架用螺栓，电机不粘在木板或泡沫上。','bond-PL bond-PR bond-P0 bond-P0wood')
 step('验证两道绑带，再合托板',20,'W0、W1、绑带、环氧 AB 胶、防滑垫、假电池','按第 4.2 步验证带子能独立闭合，木板下表面不被抬起。确认锚点后，将两块木端面在 X145 对正、薄涂 AB 胶，压平。','若任一道无法承力或带底把板垫高，先停止并改锚固试件，不靠夹具硬压。','bond-Wjoin bond-BAT',true)
 step('托板贴翼顶',15,'W0/W1 总成、泡沫胶、合格绑带锚点','按通过试件的方式先布置要预留的绑带。托板 X70–220，距中线各 19。核对每侧留 5、前留 4，再用泡沫胶薄粘底面至 A。避开带路、带扣与可拆件。','两带能分别解开。固化后，用假块再次验证前后左右不滑，带扣不挤电芯。','bond-W0 bond-W1 bond-BAT')
@@ -85,6 +85,7 @@ export const total=lessons.reduce((s,c)=>s+c.items.length,0)
 export const effort=lessons.reduce((s,c)=>s+minutes(c),0)
 export const baseURL='https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/'
 export const references={
+ '碳杆与防火墙特写':'https://nju-felix.github.io/father-son-rc/closeups/',
  '碳杆量规与修端':'https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf',
  'R7 安装图册':'https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf',
  'P1 涂装与粘接定位':'https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf',

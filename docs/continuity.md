@@ -4,6 +4,8 @@
 
 **以后每次出设计图**　先看[共用设计要求](https://github.com/nju-felix/father-son-rc/blob/main/shared/aircraft-design.md)和[DD01 复盘与关键尺寸](design-review.md)。第一版主图就标各件中文编号、从何处起量、起止边距、实际接触面、固定方法、走线和净空。待实测的孔位给量法。设计更新时同步模型、纸样、位置表和制作步骤。
 
+**2026-12-28 · [安装特写同步](log.md#v04-closeups)**　[碳杆接头和前防火墙](https://nju-felix.github.io/father-son-rc/closeups/)来自 main 的 3441173，已接入 R7 的零件卡和制作步骤。原图第 2 页第 ③ 格有一处文字误差，P0 下沿比 U 底面低 0.5 mm。按 R7 复核下料、实际孔位和走线。实物进度无变化。
+
 **2026-12-28 · [R7 安装复核](log.md#v04-fit-r7)**　[碳杆分料与 1:1 量规](https://nju-felix.github.io/father-son-rc/DD01-v04-rods.pdf) · [逐件图册](https://nju-felix.github.io/father-son-rc/DD01-v04-fit.pdf) · [手机跟做](https://nju-felix.github.io/father-son-rc/#build)。实物仍只报 PP 试胶、裁板。翼顶、翼底横杆各净长 652，翼底双斜杆各先截 401，中心距 390.49，按 U、J 实物划线。三根原杆先量有效长度和锯缝。F1 不变，P1 跟随 R7，每侧舵机取消 X334 固线带。木座和报警器用实物验证后再定孔和粘接。
 
 **2026-12-28 · [P1 涂装与粘接定位](log.md#v04-paint-p1)**　[A4 拼接图](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf) · [电池托板第 5 页](https://nju-felix.github.io/father-son-rc/DD01-v04-paint-A4.pdf#page=5) · [打印说明](../v0.4/print/README.md#paint-p1)。沿用 R6 和 F1。翼顶 7–16 页，翼底 17–26 页，分开拼。进度仍为 PP 试胶和裁板，先校准、标线、称净重，按实物遮蔽。两道绑带、前脚过线和合页侵入量必须先试摆。尚未实打或试飞。

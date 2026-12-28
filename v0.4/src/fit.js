@@ -3,6 +3,14 @@
 export const site='https://nju-felix.github.io/father-son-rc/'
 export const book=site+'DD01-v04-fit.pdf'
 export const rodBook=site+'DD01-v04-rods.pdf'
+// The two R4 sheets illustrate joints that remain in R7. Retain the R7
+// measurement notes alongside the source drawing, including on small screens.
+export const closeups=[
+ {title:'碳杆接头特写',url:site+'closeups/#carbon',
+  ids:'UL UR VL VR YL YR JL JR QL QR RT RB'.split(' '),steps:['2.4','2.5','5.3','5.4','5.5']},
+ {title:'防火墙特写',url:site+'closeups/#firewall',
+  ids:'can mount P0 PL PR UL UR VL VR ESC'.split(' '),steps:['4.1','4.5','7.1','7.2','9.1']}
+]
 export const cards={}
 function group(ids,page,steps,basis,size,mount,check){
  for(const id of ids.split(' ')){
@@ -75,6 +83,7 @@ export function fitPanel(s){
  '<div><a href="#place-'+s.num+'">定位 '+s.num+'</a>'+
  f.steps.map(k=>'<a href="#build-'+k.replace('.','-')+'">步骤 '+k+'</a>').join('')+
  (['RT','RB','YL','YR'].includes(s.id)?'<a href="'+rodBook+'" target="_blank" rel="noopener">碳杆下料与量规 ↗</a>':'')+
+ closeups.filter(c=>c.ids.includes(s.id)).map(c=>'<a href="'+c.url+'" target="_blank" rel="noopener">'+c.title+' ↗</a>').join('')+
  '<a href="'+book+'#page='+f.page+'" target="_blank" rel="noopener">局部图 '+f.page+' ↗</a>'+
  '<a href="'+book+'#page='+f.index+'" target="_blank" rel="noopener">明细 '+f.index+' ↗</a></div></details>'
 }

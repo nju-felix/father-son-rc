@@ -74,6 +74,24 @@ assert guide_urls.count(SITE + 'DD01-v04-rods.pdf') == 5
 sections = re.split(r'^### (\d+\.\d+)　', (ROOT / 'steps.md').read_text(), flags=re.M)
 steps = dict(zip(sections[1::2], sections[2::2]))
 assert len(steps) == 55
+
+# Imported R4 drawings are references. Their QR destinations and the current
+# installation notes must remain reachable from the R7 job list.
+sheets = ROOT / 'closeups'
+overview = (sheets / 'index.html').read_text()
+with fitz.open(sheets / 'DD01-v04-碳杆与防火墙安装特写.pdf') as original:
+    assert len(original) == 2
+    for n, (name, image, bond, jobs) in enumerate([
+        ('carbon', 'carbon-spars', 'QL', ['2.4', '2.5', '5.3', '5.4', '5.5']),
+        ('firewall', 'firewall-install', 'P0wood', ['4.1', '4.5', '7.1', '7.2', '9.1'])
+    ]):
+        url = SITE + 'closeups/#' + name
+        joint = SITE + '#bond-' + bond
+        assert joint in links(original[n]) and joint in overview
+        assert (sheets / (image + '-closeup.png')).is_file() and image + '-closeup.png' in overview
+        assert f'id="{name}"' in overview and guide_urls.count(url) == len(jobs)
+        for job in jobs:
+            assert url in steps[job] and url in links(guide[int(job.split('.')[0])])
 for key, body in steps.items():
     refs = re.findall(re.escape(positions['book']) + r'#page=\d+', body)
     assert refs and all(url in links(guide[int(key.split('.')[0])]) for url in refs), key

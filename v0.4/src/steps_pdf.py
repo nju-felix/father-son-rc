@@ -14,13 +14,13 @@ SITE='https://nju-felix.github.io/father-son-rc/#'
 data=json.loads(subprocess.check_output(['node','--input-type=module','-e',
     """import {lessons,minutes,effort,total} from './steps.js'
     import {linkText} from './step-links.js'
-    import {jobs} from './guide-data.js'
+    import {jobs,installationLinks} from './guide-data.js'
     for(const [i,c] of lessons.entries()){
         c.mins=minutes(c)
         for(const [j,s] of c.items.entries()){
             s.refs=s.links.map(id=>[id,linkText(id)])
             const job=jobs.find(t=>t.key===(i+1)+'.'+(j+1))
-            s.fit=job.links.filter(([,url])=>url.includes('DD01-v04-fit.pdf')||url.endsWith('DD01-v04-rods.pdf'))
+            s.fit=installationLinks(job)
                .map(([title,url])=>[url,title.split(' · ')[0]])
         }
     }

@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {lessons,start,minutes,effort,total,references} from './steps.js'
 import {linkText} from './step-links.js'
-import {jobs} from './guide-data.js'
+import {jobs,installationLinks} from './guide-data.js'
 import {bonds} from './bonds.js'
 const page='https://nju-felix.github.io/father-son-rc/#'
 const guide=['# DD01 · 纸燕 840 v0.4 R7 从裁好板到地面检查','',
@@ -32,7 +32,7 @@ for(const [i,c] of lessons.entries()){
   '**准备**　'+s.kit,'',s.work,'',
   (s.hold?'> **通过再继续**':'**检查**')+'　'+s.pass,'',
   '**看 3D**　'+links.join(' · '),'')
-  const refs=job.links.filter(([,url])=>url.includes('DD01-v04-fit.pdf')||url.endsWith('DD01-v04-rods.pdf'))
+  const refs=installationLinks(job)
   if(refs.length)guide.push('**尺寸与固定**　'+refs.map(([title,url])=>'['+title+']('+url+')').join(' · '),'')
   for(const [title,url] of job.links){
    if(url.includes('DD01-v04-paint-'))guide.push('**[打印 P1 · '+title+']('+url+')**','')

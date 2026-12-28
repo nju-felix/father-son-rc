@@ -1,5 +1,14 @@
 # DD01 试验记录
 
+<a id="v04-closeups"></a>
+
+## 2026-12-28 · 将碳杆对接与前防火墙特写接入 R7
+
+- 从 [main 提交 3441173](https://github.com/nju-felix/father-son-rc/commit/344117346186d3df075675246ed5247a21019ef5) 同步[两张高清图和两页 A4 原版](../v0.4/closeups/README.md)。[手机页](https://nju-felix.github.io/father-son-rc/closeups/)可放大，两个二维码分别打开后盖 QL 和防火墙四木端面 P0wood。R7 整机、相关零件卡、跟做目录和打印清单增加入口。
+- [碳杆图](../v0.4/closeups/carbon-spars-closeup.png)补充 2.4–2.5、5.3–5.5。上下横杆、斜杆和前后木盖的尺寸沿用 R7。390.5 mm 指轴距，斜杆毛坯各取 401 mm。木盖接触区不垫带。
+- [防火墙图](../v0.4/closeups/firewall-install-closeup.png)补充 4.1、4.5、7.1、7.2、9.1。按[坐标表](../v0.4/DD01-v04-positions.csv)的 05、13、14 号复核。P0 下沿 Z−6，U 底面 Z−5.5，原图第 ③ 格“平齐”有误，按第 ⑤ 格下沿留 0.5 mm。图上孔槽须经实物转印。先试装支架、三相线护边和电调，量完螺母余隙再钻孔和粘合。
+- 不更改 R7 几何、质量、重心、走线和 F1 裁切轮廓。未新增实测，实物进度仍为 PP 试胶、裁板。接头强度待同料试件验证。
+
 <a id="v04-fit-r7"></a>
 
 ## 2026-12-28 · R7 从整机编号核对到胶面和量规
