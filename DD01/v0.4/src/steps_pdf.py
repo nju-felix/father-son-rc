@@ -75,7 +75,7 @@ def section(i,title,caption,content):
     label=f'第 {i:02} 章' if i else '制作目录'
     memo='<div class="memo"><b>本章记录</b>日期 __________　　实测 / 待处理 ______________________________________________</div>' if i else ''
     return f"""<section id="ch{i}"><header>{qr(url)}
-    <div>DD01　/　纸燕 840　·　v0.4　　 {label}</div><h1>{title}</h1><p>{caption}</p></header>
+    <div>DD01　/　纸燕 840　·　v0.4 R3　　 {label}</div><h1>{title}</h1><p>{caption}</p></header>
     <main>{content}</main>{memo}
     <footer><a href="#ch0">返回目录</a><span>扫码进入手机清单　·　单位 mm　·　仅供制作和地面检查</span>
     <b>{i+1:02} / {len(chapters)+1:02}</b></footer></section>"""
@@ -87,8 +87,8 @@ pages=[section(0,'裁好板以后，按这份清单做',
    f"""<aside>当前只完成两张 PP 板的轮廓裁剪。先做第 1 章，保留余料，暂不钻孔或上胶。每章可单独打印。页角二维码直达对应清单，点每步的 3D 链接可看接头。</aside>
    <table><thead><tr><th>章</th><th>操作</th><th>F1 手册页</th><th>动手约</th><th>本册页</th></tr></thead><tbody>{rows}</tbody></table>
    <div class="note">怎么看图，什么时候打勾</div>
-   <p>从机尾向前看分左右，X 从主翼窄端中心向后量，Z 从翼板中面向上量。橙色标记相贴范围，青色标记贴带。先看对位和用胶，再看用带。完成检查后才勾选。时间未含固化、等待与返工。</p>
-   <div class="key"><b>先做试件。</b> 手头透明航模泡沫胶对 PP 的附着力待核。余料充分固化后再试剥离和弯扭。图 01–04 见手机清单的配套操作图。两托台按各自的磁铁总厚定位。出现松脱、软化、卡滞或净空不足时，停在对应工序。</div>
+   <p>从机尾向前看分左右，X 从主翼窄端中心向后量，Z 从翼板中面向上量。3D 粘贴特写中，橙色为泡沫胶，紫色为环氧 AB 胶，青色为纤维胶带，灰色为免胶固定。完成检查后才勾选。时间未含固化、等待与返工。</p>
+   <div class="key"><b>先做试件。</b> 胶面与贴带面留白。按产品说明核材质，泡沫胶逐种试粘，环氧 AB 胶另用工具按比例混匀。完全固化后试剥离、抗拔与弯扭。出现松脱、软化、卡滞或净空不足时，停在对应工序。</div>
    <div class="note">工作台分工</div>
    <p>成人负责刀锯、胶、电池、电气与动力。加工前断电拆桨并移开电池。孩子可协助核编号、读尺和记重量。不得拆去动力件直接手抛或手持带桨试车。</p>""")]
 for i,ch in enumerate(chapters,1):
@@ -101,7 +101,7 @@ for i,ch in enumerate(chapters,1):
         <p class="{color}"><b>{label}　</b>{s['pass']}</p><div class="refs">3D　{links}</div></article>"""
     pages.append(section(i,ch['title'],f"5 个小步骤　 /　约 {ch['mins']} 分钟　 /　F1 手册第 {ch['manual']} 页",content))
 
-html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>DD01 纸燕 840 · 从裁好板到地面检查</title><style>'+style+'</style><body>'+''.join(pages)+'</body></html>'
+html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>DD01 纸燕 840 · v0.4 R3 从裁好板到地面检查</title><style>'+style+'</style><body>'+''.join(pages)+'</body></html>'
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('google-chrome'),args=['--no-sandbox'])
     pg=browser.new_page()

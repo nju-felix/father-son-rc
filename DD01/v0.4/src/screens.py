@@ -117,7 +117,7 @@ def shoot():
     click('list');assert p.locator('#book tbody tr').count()==51;click('close')
     click('reset')
     p.locator('[data-tab="bonding"]').click()
-    assert p.locator('#bondSelect option').count()==65
+    assert p.locator('#bondSelect option').count()==67
     shot('bond-T0')
     p.locator('[data-pose="tape"]').click()
     shot('bond-tape')
@@ -126,13 +126,33 @@ def shoot():
     shot('bond-EL')
     p.select_option('#bondSelect','QL')
     shot('bond-QL')
+    for key,count in [('foam',43),('ab',15),('hardware',7),('tape',15),('all',67)]:
+        p.locator(f'[data-supply="{key}"]').click()
+        assert p.locator('#bondSelect option').count()==count
+        click('nextBond')
+        if key=='tape':
+            assert '纤维胶带' in p.inner_text('#bondKey')
+        elif key!='all':
+            assert p.get_attribute('#bondCard','data-material')==key
+    for k in ['BFwood','BRwood','MFb','MF','BF']:
+        p.select_option('#bondSelect',k)
+        if k=='MFb':p.locator('[data-pose="tape"]').click()
+        if k!='BRwood':shot('bond-'+k)
+        assert p.locator('.kitLinks button').count()==4
+        if k.endswith('wood'):assert '前撑' in p.text_content('#overlay')
+    p.locator('[data-scene="steps-10-3"]').first.click()
+    assert p.locator('#job3 .toolLabel').count()==3
+    p.locator('#job3 [data-atlas="bond-BRwood"]').click()
+    assert p.input_value('#bondSelect')=='BRwood'
+    p.locator('.kitLinks [data-bond="BR"]').click()
+    assert '泡沫胶' in p.inner_text('#bondKey')
     # Drive each junction from the same controls as a phone user.
     p.evaluate('''()=>{
       const sel=document.querySelector('#bondSelect')
       for(const opt of sel.options){
        sel.value=opt.value;sel.dispatchEvent(new Event('change'))
        const root=document.querySelector('#bondCard')
-       if(root.querySelectorAll('.bondStep').length!==4 || /undefined|NaN/.test(root.textContent))
+       if(!root.querySelector('[data-scene]')||!root.dataset.material||root.querySelectorAll('.bondStep').length!==4 || /undefined|NaN/.test(root.textContent))
         throw Error('incomplete joint '+opt.value)
        for(const e of document.querySelectorAll('[data-pose]:not([hidden])')){
         e.click()

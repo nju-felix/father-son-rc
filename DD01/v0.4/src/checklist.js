@@ -15,6 +15,9 @@ function progress(){
  $('taskCount').textContent=done.size+' / '+total
  $('taskStorage').textContent=saved?'勾选进度仅保存在此浏览器，换设备不会同步。':'当前浏览器不支持保存，关闭后勾选记录会丢失。'
 }
+function labels(kit){
+ return [['foam','泡沫胶'],['ab','环氧 AB 胶'],['tape','纤维胶带']].filter(([,t])=>kit.includes(t)).map(([k,t])=>'<span class="toolLabel '+k+'">'+t+'</span>').join('')
+}
 const heading=(i,ch)=>pad(i)+'　'+ch.title
 function content(i){
  if(!i)return '<div class="taskIntro"><strong>已裁好魔术板，从第 1 章开始</strong><p>'+lessons.length+' 个大步骤，每章 5 步。预计动手约 '+Math.round(effort/60)+' 小时，不含固化、试验等待与返工。</p></div>'+
@@ -25,7 +28,7 @@ function content(i){
  ch.items.map((s,j)=>{
   const k=i+'.'+(j+1)
   return '<article id="job'+(j+1)+'"><label><input type="checkbox" data-check="'+k+'" '+(done.has(k)?'checked':'')+'><b>'+k+'　'+s.title+'</b><small>约 '+s.time+' 分</small></label>'+
-   '<p class="taskKit"><b>准备　</b>'+s.kit+'</p><p>'+s.work+'</p><div class="'+(s.hold?'taskGate':'taskPass')+'"><b>'+(s.hold?'通过再继续':'检查')+'　</b>'+s.pass+'</div>'+
+   '<div class="toolLabels">'+labels(s.kit)+'</div><p class="taskKit"><b>准备　</b>'+s.kit+'</p><p>'+s.work+'</p><div class="'+(s.hold?'taskGate':'taskPass')+'"><b>'+(s.hold?'通过再继续':'检查')+'　</b>'+s.pass+'</div>'+
    '<div class="taskRefs">'+s.links.map(id=>'<button data-atlas="'+id+'" data-step="'+(j+1)+'">'+linkText(id)+' ↗</button>').join('')+'</div></article>'
  }).join('')+'<div class="taskFoot"><button data-chapter="'+(i-1)+'">'+(i===1?'目录':'上一章')+'</button><button class="primary" data-chapter="'+(i===lessons.length?0:i+1)+'">'+(i===lessons.length?'回目录':'下一章')+'</button></div>'
 }

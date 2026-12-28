@@ -29,12 +29,15 @@ replace('methods',items)
 fs.writeFileSync(file,page)
 
 // A searchable non-WebGL reference sharing all text with the viewer.
-import {bonds,families,primary,materials,rules} from './bonds.js'
-const guide=['# DD01 v0.4 · 粘贴与装配特写','',
+import {bonds,families,primary,applyNote,rules} from './bonds.js'
+const guide=['# DD01 v0.4 R3 · 粘贴与装配特写','',
+ '在「粘贴」页筛选泡沫胶、环氧 AB 胶、纤维胶带或免胶固定。每个特写下方可以跳到相关工序。','',
+ '| [木托台拼接](https://nju-felix.github.io/father-son-rc/#bond-BFwood) | [台上磁铁](https://nju-felix.github.io/father-son-rc/#bond-MFb) | [盖下磁铁](https://nju-felix.github.io/father-son-rc/#bond-MF) | [右壁试粘](https://nju-felix.github.io/father-son-rc/#bond-BF) |',
+ '|---|---|---|---|','| ![木件分解](views/bond-BFwood.png) | ![磁铁包带](views/bond-MFb.png) | ![盖下胶面](views/bond-MF.png) | ![托台与舱壁](views/bond-BF.png) |','',
  '从已裁好的 PP 件开始。点接头名称进入手机 3D。「分开看」显示相贴的两件，「合拢」看对位，「看贴带」显示胶带走向，「翻面」看另一面，「定位」回到整机看位置。编号供检索，装配先后按制作步骤。','',
  '| [分开看 T0](https://nju-felix.github.io/father-son-rc/#bond-T0) | [跨缝补强](https://nju-felix.github.io/father-son-rc/#bond-T0-tape) | [舵面铰链](https://nju-felix.github.io/father-son-rc/#bond-EL) | [后盖片](https://nju-felix.github.io/father-son-rc/#bond-QL) |',
  '|---|---|---|---|','| ![胶接](views/bond-T0.png) | ![贴带](views/bond-tape.png) | ![铰链](views/bond-EL.png) | ![木片和碳杆](views/bond-QL.png) |','',
- '**注意**　[BF、BR 已升级为 20×14 竖背板＋双 10×10 三角撑加强托台（贴壁 328 mm²）](../docs/log.md#v04-r2)。舵机木座、绑带锚点、紧固件和过线口仍需按实物复核。尺寸用 mm。','',
+ '**注意**　[BF、BR 已升级为 20×14 竖背板＋双 10×10 三角撑加强托台（贴壁 328 mm²）](../docs/log.md#v04-r3)。舵机木座、绑带锚点、紧固件和过线口仍需按实物复核。尺寸用 mm。','',
  ...rules.map((s,i)=>(i+1)+'. '+s),'','[采购原始记录](https://github.com/nju-felix/father-son-rc/blob/main/planning/Su-27-Twin-90cm-purchases.md) · [装舱与走线](assembly.md) · [F1 图纸及手册](print/README.md)','','## 目录','']
 for(const [i,title] of families.entries()){
  const group=bonds.filter(b=>b.group===i)
@@ -45,7 +48,7 @@ for(const [i,title] of families.entries()){
  for(const b of bonds.filter(b=>b.group===i)){
   const labels=[...b.base,...b.lift].map(k=>link(k))
   guide.push('### '+link('bond-'+b.id,b.name)+'　·　'+primary(b),'',labels.join(' · ')+(b.bands.length?'　｜　'+link('bond-'+b.id+'-tape','看贴带'):'')+(b.wire?'　｜　'+link(b.wire,'看线路'):''),'',
-   '- **用胶**　'+materials[b.kind],'- **对位**　'+b.how,'- **用带**　'+b.tape,'- **检查**　'+b.check,'')
+   '- **用胶**　'+applyNote(b),'- **对位**　'+b.how,'- **用带**　'+b.tape,'- **检查**　'+b.check,'')
  }
 }
 fs.writeFileSync('../bonding.md',guide.join('\n').replace(/\n{3,}/g,'\n\n'))

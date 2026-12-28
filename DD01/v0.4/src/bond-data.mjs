@@ -1,6 +1,6 @@
 // Carry the same instructions in GLB extras. No change to meshes or animation buffers.
 import fs from 'node:fs'
-import {bonds,materials,forPart,primary,rules} from './bonds.js'
+import {bonds,materials,forPart,primary,rules,applyNote,adhesive} from './bonds.js'
 import {parts} from './details.js'
 import assert from 'node:assert/strict'
 const site='https://nju-felix.github.io/father-son-rc/#bond-'
@@ -12,7 +12,7 @@ export function installBondData(file){
   assert(!ids.has(b.id)&&materials[b.kind]&&b.how&&b.tape&&b.check)
   ids.add(b.id)
   for(const k of [...b.base,...b.lift,...(b.context||[])])assert(parts[k],k)
-  if(!b.seat)assert.equal(Boolean(b.glue.length),b.kind!=='none',b.id)
+  if(!b.seat&&!b.kit)assert.equal(Boolean(b.glue.length),b.kind!=='none',b.id)
  }
  const nodes=new Set()
  for(const n of root.nodes){
@@ -25,7 +25,7 @@ export function installBondData(file){
  assert.equal(nodes.size,Object.keys(parts).length)
  root.extras={...root.extras,dd01:{rules,materials,contacts:bonds.map(b=>({
   id:b.id,title:b.name,method:primary(b),fixed:b.base,moving:b.lift,material:b.kind,
-  how:b.how,tape:b.tape,check:b.check,link:site+b.id
+  supply:adhesive(b),instruction:applyNote(b),how:b.how,tape:b.tape,check:b.check,link:site+b.id,workshopExploded:b.kit
  }))}}
  let j=JSON.stringify(root)
  j+=' '.repeat((4-Buffer.byteLength(j)%4)%4)
