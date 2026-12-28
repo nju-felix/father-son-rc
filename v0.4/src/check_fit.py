@@ -159,6 +159,22 @@ with fitz.open(PRINT / 'DD01-R7-wood-A4.pdf') as wood:
         for chapter, count in Counter(int(key.split('.')[0]) for key in expected).items():
             assert links(guide[chapter]).count(url) == count
 
+# The temporary sheet omits only the two magnetic shelf assemblies.
+with fitz.open(PRINT / 'DD01-R7-wood-C.pdf') as wood:
+    assert len(wood) == 1
+    page = wood[0]
+    assert dist((page.rect.width / MM, page.rect.height / MM), (297, 210)) < .01
+    preview = fitz.Pixmap(str(PRINT / 'DD01-R7-wood-C.png'))
+    assert page.get_pixmap(matrix=fitz.Matrix(2, 2)).digest == preview.digest
+    cuts = Counter(tuple(sorted([round(d['rect'].width / MM, 2), round(d['rect'].height / MM, 2)]))
+                   for d in page.get_drawings() if d['fill'] and d['color']
+                   and bytes(round(c*255) for c in d['color']).hex() == '192e3b')
+    assert cuts == Counter(tuple(sorted(size)) for k, size in cut_lists['A'].items() if k[0] not in 'BTS')
+    assert sum(cuts.values()) == 43
+    url = SITE + 'DD01-R7-wood-C.pdf'
+    assert [k for k in steps if url in steps[k]] == ['2.1', '2.2', '2.3']
+    assert links(guide[2]).count(url) == 3
+
 # Keep the two R7 plates in sync with the installation notes and job links.
 sheets = ROOT / 'closeups'
 overview = (sheets / 'index.html').read_text()

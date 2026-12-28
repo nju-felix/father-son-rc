@@ -4,6 +4,8 @@
 
 **以后每次出设计图**　先看[共用设计要求](https://github.com/nju-felix/father-son-rc/blob/main/shared/aircraft-design.md)和[DD01 复盘与关键尺寸](design-review.md)。第一版主图就标各件中文编号、从何处起量、起止边距、实际接触面、固定方法、走线和净空。待实测的孔位给量法。设计更新时同步模型、纸样、位置表和制作步骤。
 
+**2026-12-28 · [暂缓磁吸舱盖](log.md#v04-wood-c)**　先按[单页木图 C](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-C.pdf)核料。仍为 6 张 100 × 50，去掉 04、44 托台下料共 8 片，保留两侧舵机座和报警器托架，本次 43 片。仅调整制作顺序和排样，R7 完整盖仍作参考。未报告木板已切，木厚和切缝待量。
+
 **2026-12-28 · [R7 椴木排样](log.md#v04-wood-nest)**　[四页 A4](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf)替代原两页。用户报告手头 6 张。先到[跟做 2.1](https://nju-felix.github.io/father-son-rc/#build-2-1)量整板、木厚、锯缝和配件。按 100 × 50 足尺板，最大锯缝加修边余量 ≤ 1 用第 1 页六张方案，超过 1 至 2 用第 3、4 页七张方案。第 2 页用于核尺。两套各含 51 片，只做一套。没有新增实测或木件已裁的记录。
 
 **2026-12-28 · [R7 安装特写](log.md#v04-closeups-r7)**　[两张高清图与 A4 打印版](../v0.4/closeups/README.md)已统一为 R7。用新版替换旧印件。P0 下沿比 UL、UR 底面低 0.5 mm，向下距主翼底面 3.5 mm。斜杆毛坯 401 mm，中心距 390.49 mm。未新增实物验证。

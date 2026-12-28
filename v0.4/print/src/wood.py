@@ -1,14 +1,14 @@
 """R7 wood templates. Read F1 net cuts, add the magnetic shelves, then render the two trial assemblies."""
 
 from pathlib import Path
-import io, fitz
+import io, fitz, argparse
 from collections import Counter
 from functools import lru_cache
 from fontTools.ttLib import TTFont
 from fontTools import subset
 import make, paint
 from paint import Sheet, rect, INK, TEAL, GREY, MINT, AMBER, CREAM, RULE, SKY, BLUE
-from wood_nest import sizes, names, family, board_parts, validate, write_table
+from wood_nest import sizes, names, family, board_parts, validate, write_table, deferred_shelves
 
 out = Path(__file__).resolve().parents[1]
 validate()
@@ -79,22 +79,31 @@ def bracket_detail(a, x, y):
     a.t(x + 104, y + 49.8, "斜边约 14.14", 3.12, AMBER, True)
 
 
-def start(n, title, subtitle):
+def start(n, title, subtitle, pages=4):
     a = Sheet(doc)
     a.rec(12, 8, 2, 15, None, fill=TEAL)
     a.t(17, 14, title, 5.85, INK, True)
     a.t(17, 21.8, subtitle, 3.2, GREY, limit=173)
-    a.t(285, 12.8, "DD01   /   纸燕 840     ·     v0.4 R7      /      0%d / 0%d" % (n, 4), 3.2, TEAL, True, 1)
+    a.t(
+        285,
+        12.8,
+        "DD01   /   纸燕 840     ·     v0.4 R7      /      0%d / 0%d" % (n, pages),
+        3.2,
+        TEAL,
+        True,
+        1,
+    )
     a.t(285, 21.6, "A4 横向　/　下料 1:1　/　横 × 纵 × 厚（mm）　/　板厚 3 待实测", 3.05, GREY, False, 1)
     a.line(12, 25, 285, 25, RULE)
     a.line(12, 194, 285, 194, RULE)
-    a.t(
-        12,
-        200.6,
-        "实际大小 100% 打印，关闭适应页面。复量标尺后再下料。成人夹稳板材，锯缝留在废料侧。",
-        3.1,
-        GREY,
-    )
+    if pages == 4:
+        a.t(
+            12,
+            200.6,
+            "实际大小 100% 打印，关闭适应页面。复量标尺后再下料。成人夹稳板材，锯缝留在废料侧。",
+            3.1,
+            GREY,
+        )
     a.t(231, 200.6, "复量 50", 3.12, TEAL, True, 1)
     a.line(235, 201, 285, 201, INK, 0.22)
     for i in range(6):
@@ -145,11 +154,14 @@ def label(a, x, y, w, h, title, color=TEAL):
         )
 
 
-def draw_board(a, plan, i, X, Y):
+def draw_board(a, plan, i, X, Y, items=None):
     """All outlines and counts are derived from the same coordinates as the CSV."""
-    items = board_parts(plan, i)
+    if items is None:
+        items = board_parts(plan, i)
     nums = {r["id"]: r["number"] for r in paint.R6["positions"]["items"]}
     a.rec(X, Y, 100, 50, GREY, 0.2, [0.8, 0.8], fill="FAFBFC")
+    if plan == "C" and i == 2:
+        a.rec(X + 75, Y, 1.5, 38, None, fill="FFB752")
     for item in items:
         k = item.code
         g = family(k)
@@ -466,6 +478,85 @@ def checklist(a):
         GREY,
     )
     a.t(285, 191.7, "点击标题查看 3D", 3.05, TEAL, True, 1)
+
+
+def sheet_c():
+    pieces = deferred_shelves()
+    a = start(
+        1,
+        "C   /   暂缓磁吸舱盖   ·   6 张切 43 片",
+        "主体 15 ＋ 舵机座 26 ＋ 报警器托架 2。前后磁铁托台 8 片暂不切。用 6 张未切的 100 × 50 板，勿再切 A、B。",
+        1,
+    )
+    notes = [
+        ["先取 50 宽 P0", "右侧取两条 U", "余下 14 分两排", "F1–10 舵机前脚", "每片 8 × 6 × 3", "每排各 5 片"],
+        [
+            "先分上排高 38",
+            "橙色处仅 1.5",
+            "75 ＋ 1.5 ＋ 23.5",
+            "92 装机转 90°",
+            "底部取 8 宽条",
+            "每段 18，共 5 片",
+        ],
+        ["先分上排高 38", "取 W1，再取 JL", "右列取 M6、M7", "底部 M8–12", "M 片共 14 片", "左右座各用 7 片"],
+        ["保留整长 100", "分两条 22 宽料", "不先修短端头", "两条端面对接", "合长 200", "两端保持方正"],
+        ["左宽 60，右 38", "左切 VL、PL", "右上取 QL", "旁取 M13、F11", "脚 8 × 6 × 3", "下取报警器背板"],
+        ["左宽 60，右 38", "左切 VR、PR", "右上取 QR", "旁取 M14、F12", "脚 8 × 6 × 3", "JR 装机转 90°"],
+    ]
+    for i, lines in enumerate(notes, 1):
+        X, Y = 12 + 141 * ((i - 1) % 2), 29 + 56 * ((i - 1) // 2)
+        n = draw_board(a, "C", i, X, Y, [c for c in pieces if c.board == i])
+        a.t(X + 104, Y + 5.6, f"C{i} 板   /   {n} 片", 3.88, AMBER if i == 2 else TEAL, True)
+        for j, line in enumerate(lines):
+            color = AMBER if i == 2 and j in (1, 2) else INK if j < 3 else GREY
+            a.t(X + 104, Y + 13.5 + j * 6.45, line, 3.08, color, j == 0 or (i == 2 and j == 1), limit=28)
+    a.t(
+        12,
+        198.45,
+        "100% 打印，复量标尺。先用废料试切 3 次，最大切缝加修边余量，C2 橙色处须 ≤ 1.5，其余 ≤ 2。",
+        3.06,
+        INK,
+        True,
+        limit=207,
+    )
+    a.t(
+        12,
+        203.2,
+        "先量板厚、舵机耳高及报警器。按黑线留净料，成人夹紧后分条再截短。W0、W1 电池托板和绑带照常保留。",
+        2.93,
+        GREY,
+        limit=206,
+    )
+    return pieces
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--defer-shelves", action="store_true", help="only the separate 43-piece C sheet")
+if parser.parse_args().defer_shelves:
+    pieces = sheet_c()
+    path = out / "DD01-R7-wood-C.pdf"
+    doc.set_metadata({"title": "DD01 纸燕 840 · R7 暂缓磁吸舱盖 · 6 张 43 片", "author": "DD01"})
+    doc.xref_set_key(doc.pdf_catalog(), "ViewerPreferences", "<</PrintScaling/None/Duplex/Simplex>>")
+    doc.save(path, deflate=True, garbage=4)
+    doc.close()
+    with fitz.open(path) as plates:
+        page = plates[0]
+        mm = 72 / 25.4
+        assert abs(page.rect.width / mm - 297) < 0.01 and abs(page.rect.height / mm - 210) < 0.01
+
+        def bounds(c):
+            x = 12 + 141 * ((c.board - 1) % 2) + c.u
+            y = 29 + 56 * ((c.board - 1) // 2) + c.v
+            return (x, y, x + c.wh[0], y + c.wh[1])
+
+        actual = Counter(
+            tuple(round(v / mm, 2) for v in d["rect"])
+            for d in page.get_drawings()
+            if d["fill"] and d["color"] and bytes(round(c * 255) for c in d["color"]).hex() == dark.lower()
+        )
+        assert actual == Counter(map(bounds, pieces))
+        page.get_pixmap(matrix=fitz.Matrix(2, 2)).save(path.with_suffix(".png"))
+    raise SystemExit
 
 
 sheet1()

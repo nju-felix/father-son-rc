@@ -8,6 +8,8 @@
 
 ### 木板切割图
 
+**当前进度，磁吸舱盖暂缓**　用[木图 C 单页](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-C.pdf)排 6 张足尺板。先备 15 片主体、26 片舵机座和 2 片报警器托架，共 43 片。[试切与核料](print/README.md#wood-c)。下方 A、B 供制作两套托台时参考，3D 保留完整 R7 供以后恢复制作。
+
 [四页 A4 直接打印](https://nju-felix.github.io/father-son-rc/DD01-R7-wood-A4.pdf) · [仓库 PDF](print/DD01-R7-wood-A4.pdf) · [逐板下料坐标](print/DD01-R7-wood-cuts.csv) · [用料与打印说明](print/README.md#wood-r7)
 
 先在[第 2.1 步](https://nju-felix.github.io/father-son-rc/#build-2-1)测锯缝。按手头 6 张未切的 100 × 50 原板算，先核实板厚、方正度和配件，再按[第 2.2 步](https://nju-felix.github.io/father-son-rc/#build-2-2)切前三张，[第 2.3 步](https://nju-felix.github.io/father-son-rc/#build-2-3)切其余板。锯缝加修边余量超过 2 mm 时，先换锯或重排。两套只切一套，不要再切 F1 第 25 页。
@@ -89,7 +91,7 @@ F1 轮廓和舵口不变。先做第 1 章。已有旧 P1 纸样时，取消左�
 | 章节入口 | 本章做完后应该看到 | 约需 |
 |---|---|---:|
 | [01 清点与定位](https://nju-felix.github.io/father-son-rc/#build-1-1) | 17 件有编号、主翼有基准，后缘能摆齐 | 65 分 |
-| [02 椴木与碳杆](https://nju-felix.github.io/father-son-rc/#build-2-1) | 51 片木件按实物核料，4 根杆按接头修好 | 145 分 |
+| [02 椴木与碳杆](https://nju-felix.github.io/father-son-rc/#build-2-1) | 木图 C 核 43 片或 A、B 核 51 片，4 根杆按接头修好 | 145 分 |
 | [03 材料试件](https://nju-felix.github.io/father-son-rc/#build-3-1) | 核对原 PP 试胶，补齐木、杆、铰链和磁铁试件 | 105 分 |
 | [04 断电干摆](https://nju-felix.github.io/father-son-rc/#build-4-1) | 前座、假电池、接头、报警器和舵机线不互相挤压 | 100 分 |
 | [05 后缘与碳杆](https://nju-felix.github.io/father-son-rc/#build-5-1) | 固定后缘贴平，翼底斜杆和盖片贴实，双横杆对正 | 110 分 |
@@ -251,7 +253,7 @@ R5 发布时[整机](https://nju-felix.github.io/father-son-rc/#map)有 90 个�
 | 项目 | 计划 | 质量依据 |
 |---|---|---|
 | PP 魔术板 | 900 × 500 × 5 共 2 张，17 件 | 整板实测 163 g，按面积折算约 156.50 g，舵面未扣倒角 |
-| 椴木层板 | 100 × 50 足尺板，A 用 6 张或 B 用 7 张，均含试件共 51 片 | 暂按厚 3、每张 9 g，前 23 片约 41.43 g，全套净木约 48.80 g。按实装复称，避免重复计重 |
+| 椴木层板 | 100 × 50 足尺板。C 用 6 张切 43 片。含托台 51 片用 A 六张或 B 七张 | 暂按厚 3、每张 9 g，C 净木约 46.63 g，含托台约 48.80 g。按实装复称，避免重复计重 |
 | Ø3 实心碳杆 | 按 1 m 杆 3 根排样。两主杆各 652，两斜杆各先取 401，按 U、J 修至中心距约 390.49 | 暂按每米 10.96 g，净重约 22.84 g。单根实际长度待核 |
 | 单机电装 | 3S 2200、A2208 KV1800 含支架螺丝、好盈 30A V2、iA6B 各 1，MG90S ×2 | 同批实测 165.8、47、38.1、15、17 ×2，合计 299.9 g |
 | 6040 单桨 | 拟用前拉适配桨，旋向、桨夹和电流未定 | 两支合称 13.5 g，暂取 6.75 g |

@@ -154,6 +154,60 @@ def validate():
         assert any(not split(board_parts(plan, i), gaps[plan] + 0.01) for i in range(1, len(counts) + 1))
 
 
+def deferred_shelves():
+    """C uses six fresh blanks. Only the W0/92 split needs a finer tool."""
+    pieces = [
+        Cut(1, "P0", 0, 0),
+        Cut(1, "UR", 52, 0),
+        Cut(1, "UL", 52, 18),
+        Cut(2, "W0", 0, 0),
+        Cut(2, "92", 76.5, 0, True),
+        Cut(3, "W1", 0, 0),
+        Cut(3, "JL", 77, 0),
+        Cut(3, "M6", 90.5, 0),
+        Cut(3, "M7", 90.5, 20),
+        Cut(4, "D0", 0, 0),
+        Cut(4, "D1", 0, 24),
+        Cut(5, "93", 62, 32),
+        Cut(6, "JR", 62, 32, True),
+    ]
+    for i in range(5):
+        pieces.extend(
+            [
+                Cut(1, f"F{i + 1}", 52 + 10 * i, 36),
+                Cut(1, f"F{i + 6}", 52 + 10 * i, 44),
+                Cut(2, f"M{i + 1}", 20 * i, 40, True),
+                Cut(3, f"M{i + 8}", 20 * i, 40, True),
+            ]
+        )
+    for i, side in enumerate("LR"):
+        pieces.extend(
+            [
+                Cut(i + 5, "V" + side, 0, 0),
+                Cut(i + 5, "P" + side, 0, 29),
+                Cut(i + 5, "Q" + side, 62, 0),
+                Cut(i + 5, f"M{i + 13}", 90, 0),
+                Cut(i + 5, f"F{i + 11}", 90, 20),
+            ]
+        )
+    wanted = {k for k in sizes if family(k) not in ("B", "T", "S")}
+    assert len(wanted) == len(pieces) == 43 and {c.code for c in pieces} == wanted
+    assert sum(w * h for w, h in (c.wh for c in pieces)) == 25903
+    for i, count in enumerate([13, 7, 9, 2, 6, 6], 1):
+        items = [c for c in pieces if c.board == i]
+        assert len(items) == count
+        for c in items:
+            assert 0 <= c.u <= 100 - c.wh[0] and 0 <= c.v <= 50 - c.wh[1]
+        if i == 2:
+            pair = [c for c in items if c.code in ("W0", "92")]
+            lower = [c for c in items if c not in pair]
+            assert len(pair) == 2 and split(pair, 1.5) and split(lower, 2)
+            assert min(c.v for c in lower) - max(c.v + c.wh[1] for c in pair) >= 2
+        else:
+            assert split(items, 2)
+    return pieces
+
+
 def write_table():
     with CSV.open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")

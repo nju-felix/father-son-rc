@@ -85,6 +85,11 @@ const woodSheets=[
   steps:new Set([...extra,...parts.flatMap(id=>cards[id].steps)]),
   url:woodBook+'#page='+page,image:site+'DD01-R7-wood-'+page+'.png'}
 })
+// Temporary stock option. The in-flight assembly still shows the complete R7 cover.
+woodSheets.unshift({
+ title:'木图 C · 暂缓磁吸盖 43 片', parts:(baseWood+' '+trialWood).split(' ').filter(k=>k!=='BF'&&k!=='BR'),
+ steps:new Set(sawSteps),url:site+'DD01-R7-wood-C.pdf',image:site+'DD01-R7-wood-C.png'
+})
 export const woodForStep=key=>woodSheets.filter(sheet=>sheet.steps.has(key))
 // Mobile PDF viewers may ignore page fragments. Offer the exact single-page image too.
 export function woodLinks(key){

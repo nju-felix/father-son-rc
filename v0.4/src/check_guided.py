@@ -87,6 +87,8 @@ def run(p):
     p.locator('#noteField').fill('试片 A')
     click('#gAdvance')
     focus(5)
+    assert p.locator('#buildBody .woodLinks a[href$="wood-C.pdf"]').is_visible()
+    assert p.locator('#buildBody .woodLinks a[href$="wood-C.png"]').is_visible()
     for n in range(1,5):
         assert p.locator(f'#buildBody .woodLinks a[href$="wood-A4.pdf#page={n}"]').count()==1
     click('#gAdvance')
