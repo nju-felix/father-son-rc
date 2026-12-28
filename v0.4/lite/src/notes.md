@@ -7,4 +7,4 @@
 
 ## 再生成
 
-在本目录的 `src` 运行 `python3 model.py`、`node build.mjs` 和 `python3 print.py`。最后在本地执行 `python3 check.py` 检查页面、下料尺寸与图册。使用现有项目的 Three.js、esbuild、PyMuPDF、trimesh、Noto Sans CJK、Chromium 和 Playwright。网页版可独立打开，外部图纸链接需要网络。
+在本目录的 `src` 运行 `python3 markings.py`、`python3 model.py`、`node build.mjs` 和 `python3 print.py`。最后在本地执行 `python3 check.py` 检查页面、下料尺寸与图册。使用现有项目的 Three.js、esbuild、PyMuPDF、trimesh、Noto Sans CJK、Chromium 和 Playwright。网页版可独立打开，外部图纸链接需要网络。

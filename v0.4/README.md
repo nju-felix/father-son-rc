@@ -2,6 +2,8 @@
 
 **[从这里开始 · 极简 11 木件版 3D 跟做](https://nju-felix.github.io/father-son-rc/lite/)**　[34 步文字版](lite/README.md) · [打印图解 11 页](lite/DD01-Lite-guide.pdf) · [只印木件 1:1](lite/DD01-Lite-wood.pdf)
 
+**先画基准**　[主翼 A 正反面定位图与魔术贴](lite/DD01-Lite-marks.pdf) · [第 1.2 步切换翼顶和翼底](https://nju-felix.github.io/father-son-rc/lite/#1.2) · [可选 1:1 转印纸样](lite/DD01-Lite-transfer.pdf)。按尺寸量画只需看单页图。需要等大转印时，单面 100% 打印 1–10 页正面，11–20 页反面，先量 50 mm 校准尺。
+
 PP 已裁，先把 17 件分成四组并画基准。已通过的 PP 试胶可沿用。全程拆桨。8 个阶段，动手约 5 小时 15 分，另计涂装、返工、测试与等胶完全固化。旧 R7 的 43／51 片木图和 55 步流程仅供查阅。
 
 **[★ 当前执行方案：极简 11 木件周末版（Lite Build）](lite-build.md)**　[一页 A4 装机清单 PDF](DD01-v04-极简11木件装机清单.pdf) · [同步记录](../docs/log.md#v04-lite-build)（保留 17 件已裁 PP，仅切 11 块核心承力木件，取消磁铁托台/电池木托/滑靴木条/舵机木座/报警器木架，估重 `570.1 g`，电池中心 `X129`）

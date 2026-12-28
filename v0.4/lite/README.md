@@ -1,6 +1,6 @@
 # DD01 纸燕 840 · 极简 11 木件版
 
-[手机逐步跟做](https://nju-felix.github.io/father-son-rc/lite/) · [A4 图解](DD01-Lite-guide.pdf) · [木片 1:1](DD01-Lite-wood.pdf) · [无桨模型](DD01-Lite.glb) · [质量估算](DD01-Lite-mass.csv)
+[手机逐步跟做](https://nju-felix.github.io/father-son-rc/lite/) · [A4 图解](DD01-Lite-guide.pdf) · [主翼正反面定位图](DD01-Lite-marks.pdf) · [可选 1:1 转印纸样](DD01-Lite-transfer.pdf) · [木片 1:1](DD01-Lite-wood.pdf) · [无桨模型](DD01-Lite.glb) · [质量估算](DD01-Lite-mass.csv)
 
 已裁好 PP 板，从核对开始。8 个阶段、34 步，约 5 小时 15 分，另留涂装、完全固化、返修和验证时间。成人负责刀锯、胶和电气，全程不装桨。X 从主翼窄端中点向后，D 从中线向外，单位 mm。
 
@@ -16,17 +16,17 @@
 
 **检查**　4＋5＋4＋4＝17 件。先收起磁铁、塑料合页、配重和桨。
 
-### [1.2　用同一把尺定基准](https://nju-felix.github.io/father-son-rc/lite/#1.2) · 10 分钟
+### [1.2　先画中线，再画横杆线](https://nju-felix.github.io/father-son-rc/lite/#1.2) · 10 分钟
 
-从机尾看机头分左右。窄鼻中点为 X0，向后量 X，离中线向外量 D。上下两面画中线和 X326 横杆线。标 X464 舵铰线、X484 拼缝、X525 尾端。
+机头朝上。鼻宽 80 取中点，尾部中间凸边宽 136 也取中点。连成中线。从鼻中点沿中线向后量 326，再用直角尺向左右各量 326，连成横杆线。左右翻面重复，机头仍朝上。
 
-**检查**　在废纸标出 X129 电池中心与 X186.9 重心试位。它们相隔约 58 mm，不要混用。
+**检查**　两面横杆端点离翼侧直边各 94。X464 是舵口前边，X484 是凸边。X525 等拼好后缘再查。　[主翼正反面定位图](https://nju-felix.github.io/father-son-rc/lite/DD01-Lite-marks.pdf)
 
 ### [1.3　遮住要粘、要贴的区域](https://nju-felix.github.io/father-son-rc/lite/#1.3) · 10 分钟
 
 先照后面各步干摆，在接触区描边。遮住两面木件、碳杆、翼尖、腹脊、舱壁、机舱底、舵机底及胶带落脚区。想画图案可现在画，干透揭遮蔽。
 
-**检查**　看得到左右定位线。胶和带都贴裸材，不贴颜料。涂装时间另计。
+**检查**　看得到左右定位线。胶和带都贴裸材，不贴颜料。涂装时间另计。　[主翼正反面定位图](https://nju-felix.github.io/father-son-rc/lite/DD01-Lite-marks.pdf)
 
 ## 2　只做两组胶接试验 · 10 分钟
 
@@ -186,9 +186,9 @@ FL、FR 长斜边朝前，外侧齐翼边 D420。泡沫胶贴 205×5 底边，X3
 
 ### [7.2　直接固定电池，先用假块](https://nju-felix.github.io/father-son-rc/lite/#7.2) · 8 分钟
 
-翼顶 X70–220 居中贴魔术贴毛面，电池底贴勾面。以 X129 为中心，若长 106，前后沿为 X76 和 X182。先用同尺寸、同重量假块，两道带分别闭合。主头留在前段可提起处。
+魔术贴就是粘扣带。柔软毛面居中贴翼顶 X70–220，硬勾面贴电池底。以 X129 为中心，若长 106，前后沿为 X76 和 X182。先用同尺寸、同重量假块，两道带分别闭合。主头留在前段可提起处。
 
-**检查**　断电托住机体轻试前后、左右及翻转。假块不滑，绑带不勒穿翼板，线不被压。最后换实电静态复查，不甩电池。
+**检查**　断电托住机体轻试前后、左右及翻转。假块不滑，绑带不勒穿翼板，线不被压。最后换实电静态复查，不甩电池。　[主翼正反面定位图](https://nju-felix.github.io/father-son-rc/lite/DD01-Lite-marks.pdf)
 
 ### [7.3　装接收机，留出检修口](https://nju-felix.github.io/father-son-rc/lite/#7.3) · 7 分钟
 
@@ -265,4 +265,4 @@ H 四窗端朝前，左边用 275×20 纤维带沿 H 与 SL 外缝包角，避�
 
 ## 再生成
 
-在本目录的 `src` 运行 `python3 model.py`、`node build.mjs` 和 `python3 print.py`。最后在本地执行 `python3 check.py` 检查页面、下料尺寸与图册。使用现有项目的 Three.js、esbuild、PyMuPDF、trimesh、Noto Sans CJK、Chromium 和 Playwright。网页版可独立打开，外部图纸链接需要网络。
+在本目录的 `src` 运行 `python3 markings.py`、`python3 model.py`、`node build.mjs` 和 `python3 print.py`。最后在本地执行 `python3 check.py` 检查页面、下料尺寸与图册。使用现有项目的 Three.js、esbuild、PyMuPDF、trimesh、Noto Sans CJK、Chromium 和 Playwright。网页版可独立打开，外部图纸链接需要网络。

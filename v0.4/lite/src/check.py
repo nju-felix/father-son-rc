@@ -21,6 +21,13 @@ def check_files(steps, base):
         for c in layout():
             x,y=12+c.u,30+(c.board-1)*55+c.v
             assert (x,y,x+c.wh[0],y+c.wh[1]) in rects
+    with fitz.open(out/'DD01-Lite-marks.pdf') as overview, fitz.open(out/'DD01-Lite-transfer.pdf') as tiles:
+        assert len(overview)==1 and len(tiles)==20 and base+'lite/DD01-Lite-marks.pdf' in links
+        for n,page in enumerate(tiles):
+            lines=page.get_drawings()
+            rails=[r['rect'] for r in lines if abs(r['rect'].width*25.4/72-652)<.01]
+            assert len(rails)==1 and abs(rails[0].y0*25.4/72-(357-250*((n%10)//5)))<.01
+            assert any(abs(r['rect'].width*25.4/72-50)<.01 for r in lines)
     with (out/'DD01-Lite-mass.csv').open(encoding='utf-8-sig') as f:
         rows=list(csv.reader(f))[1:]
     mass=sum(float(r[2]) for r in rows)
@@ -56,6 +63,12 @@ def check_ui(b,url,steps,width,height):
         p.wait_for_function('t=>document.querySelector("h1").textContent===t',arg=step['title'])
         assert p.locator('#cards [data-part]').count()==len(step['parts']), step['id']
         assert p.evaluate("""()=>[document.documentElement,document.querySelector('article')].every(n=>n.scrollWidth<=n.clientWidth+1)"""), step['id']
+        if step['id']=='1.2':
+            assert p.locator('#refs a').get_attribute('href').endswith('DD01-Lite-marks.pdf')
+            p.click('[data-view=bottom]')
+            assert '右翼在左' in p.inner_text('#caption')
+            p.click('[data-view=top]')
+            assert '左翼在左' in p.inner_text('#caption')
         if step['id']=='3.1':
             assert p.locator('#refs a').get_attribute('href').endswith('DD01-Lite-wood.pdf')
             p.click('#explode')

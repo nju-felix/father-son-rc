@@ -29,6 +29,11 @@ function show(){
  $('refs').innerHTML=s.ref?'<a class="tag" href="'+base+refs[s.ref][1]+'" rel="noopener" target="_blank">'+refs[s.ref][0]+' ↗</a>':''
  $('info').textContent=''
  $('more').innerHTML=''
+ if(s.ref==='marks'){
+  $('more').innerHTML=(s.id==='7.2'?'<p>背胶粘在物体上，勾和毛面对面。两道独立绑带仍须使用。</p>':'<p>查看第 1.2 步的「翼顶」「翼底」。沿中线向后量 X，再垂直向外量 D。蓝线标位置，橙色只试摆。X129 是电池中心试位，X186.9 是估算重心，先记在纸上。</p>')+
+  '<a href="'+path+'DD01-Lite-marks.png" target="_blank" rel="noopener"><img class="pic" alt="放大主翼正反面定位图与粘扣带剖面" src="'+path+'DD01-Lite-marks.png"></a>'+
+  (s.id==='7.2'?'':'<a class="tag" href="'+path+'DD01-Lite-transfer.pdf" target="_blank" rel="noopener">可选 1:1 转印纸样 · 每面 10 张 A4 ↗</a>')
+ }
  if(s.ref==='wood')$('more').innerHTML='<a href="'+path+'DD01-Lite-wood.pdf" target="_blank" rel="noopener"><img class="pic" alt="点开原尺寸下料 PDF" src="'+path+'DD01-Lite-wood.png"></a>'
  if(s.id==='8.3')$('more').innerHTML='<p class="kit">估算 570.1 g。电池中心前移 1 mm，整机重心约前移 0.29 mm。选装报警器和新增胶带要跟实机一起称。</p>'
  if(s.id==='8.3'){
@@ -125,9 +130,43 @@ function offset(n){
  if(['B0','GL','GR','UL','UR','YL','YR','JL','JR','RB'].includes(n))return -7
  return n==='BAT'?24:11
 }
+// Mark only blank A. All coordinates refer to the real nose midpoint in mm.
+function pencilGrid(){
+ const teal=0x00756d,blue=0x2360b8,orange=0xd75c13
+ function line(x,d,X,D,side,color=teal,width=3){
+  const dx=X-x,dz=D-d
+  const mesh=new T.Mesh(new T.BoxGeometry(Math.hypot(dx,dz),.2,width),new T.MeshBasicMaterial({color}))
+  mesh.position.set((x+X)/2,2.85*side,(d+D)/2)
+  mesh.rotation.y=-Math.atan2(dz,dx)
+  extra.add(mesh)
+ }
+ for(const side of [1,-1]){
+  line(0,0,484,0,side)
+  line(326,-326,326,326,side,teal,4)
+ }
+ for(const h of [1,-1]){
+   line(0,26.5*h,312,26.5*h,1,blue,5)
+   line(0,22.5*h,60,22.5*h,1,0x6e548e,3)
+   line(10,5*h,195,5*h,-1,blue,5)
+   line(374,2*h,484,2*h,1,blue,1)
+   line(45,20*h,313,304*h,-1,blue,3.2)
+   line(0,17*h,45,17*h,-1,blue,16)
+   line(313,307*h,324.5,307*h,-1,blue,30)
+   line(335,223.5*h,367,223.5*h,1,orange,4)
+   line(351,207.5*h,351,239.5*h,1,orange,4)
+   line(70,12.5*h,220,12.5*h,1,orange,3)
+   line(320,417.5*h,484,417.5*h,1,blue,5)
+   line(459,69*h,459,378*h,1,blue,10)
+ }
+}
 function compose(){
  if(!renderer)return
- const name=mode==='step'?steps[i].view:mode
+ const useMarks=!shot&&steps[i].view==='markTop'
+ const name=mode==='step'?steps[i].view:useMarks&&mode==='top'?'markTop':useMarks&&mode==='bottom'?'markBottom':mode
+ const bare=name==='markTop'||name==='markBottom'
+ for(const node of objs.A.children)if(node.userData.paintOn)node.visible=!bare
+ $('explode').disabled=bare
+ $('caption').textContent=bare?'主翼 A · '+(name==='markTop'?'正面，左翼在左':'反面，右翼在左')+' · 只画线，勿切板':'装配示意 · 无桨 · 拖动旋转 / 双指缩放'
  v=views[name];points=v.marks
  const parts=v.parts.split(' '),allParts=parts[0]==='*'
  for(const [k,m] of Object.entries(objs)){
@@ -138,6 +177,7 @@ function compose(){
  }
  for(const child of extra.children){child.geometry.dispose();child.material.dispose()}
  extra.clear();extra.visible=true
+ if(bare)pencilGrid()
  if(name==='cg'){
   const line=new T.Mesh(new T.BoxGeometry(2,1,525),new T.MeshBasicMaterial({color:0xe96824,depthTest:false}))
   line.renderOrder=8;line.position.set(186.9,54,0);extra.add(line)

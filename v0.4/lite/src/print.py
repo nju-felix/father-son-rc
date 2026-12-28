@@ -86,7 +86,7 @@ drawings={
 'glue':svg('''<text x="26" y="34" font-weight="bold">胶面看材料，先试粘</text>'''+''.join(f'<rect x="23" y="{y}" width="394" height="45" rx="6" fill="white"/><rect x="23" y="{y}" width="6" height="45" fill="{col}"/><text x="44" y="{y+28}" font-weight="bold" fill="{col}">{t}</text><text x="160" y="{y+28}">{u}</text>' for y,col,t,u in [(55,'#00716a','泡沫胶','PP 贴 PP、木片或碳杆'),(112,'#6a4d94','环氧 AB','木贴木、木片跨贴碳杆'),(169,'#a34b12','纤维带','压紧、耐磨、柔性铰链')])),
 }
 labels=[
- ('top','主翼朝上，先画三个站位','paint','先试摆，胶面与带路都留白','现在只做认件、画线。已通过的试胶不用从头重复。'),
+ ('markTop','正面 · 机头朝上，青色是基准','markBottom','反面 · 机头朝上，左右互换','点 1.2 右侧看正反面尺寸图。先画中线和横杆线。两侧斜杆各从 X45、离中线 20 连到 X313、离中线 304。'),
  ('glue','接头选胶速查','joint','示例 · 木盖 Q 要跨贴三处','两组试片约 10 分钟动手。开放时间、压合和完全固化时间分别按胶瓶说明，不能用手摸干代替固化。'),
  ('nose','P0 正面定位示意 · 不作钻模','motor','试摆螺母、护圈与电调净空','切割用末页 1:1 图。P0 暂按厚 3。电机支架、过线路径和后轴避让都要对实物再钻。'),
  ('rods','翼底 · 四根杆上下布置','joint','左后节点 · Q 压 J、斜杆、RB','前盖 V 同时贴 U 和斜杆。盖片区留裸材，先确认接头贴合再施胶。'),
@@ -125,6 +125,7 @@ def booklet(directory):
             ref=''
             if s['ref']:
                 text,url=data['refs'][s['ref']]
+                if s['id']=='7.2':text='魔术贴剖面图'
                 ref=f'<a class="ref" href="{data["base"]+url}">{text} ↗</a>'
             rows+=f'''<article><div><i>{s['id']}</i><u></u></div><div><h2>{ref}<a href="{site}#{s['id']}">{s['title']}</a><small>{s['min']} 分</small></h2>
             <p>{h(s['action'])}</p><div class="check"><b>检查　</b>{h(s['check'])}</div></div></article>'''
