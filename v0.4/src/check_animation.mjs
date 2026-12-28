@@ -7,6 +7,7 @@ import {GLTFLoader} from '../../src/node_modules/three/examples/jsm/loaders/GLTF
 const data=fs.readFileSync('../DD01-v04.glb')
 const {scene, animations}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'')
 assert.equal(animations.length,1)
+for(const id of ['power','control','leadL','leadR','phase'])assert(scene.getObjectByName('wire_'+id))
 const clip=animations[0], mixer=new AnimationMixer(scene)
 assert.equal(clip.name,'DD01_Hatch')
 mixer.clipAction(clip).play()
@@ -19,10 +20,14 @@ for(const [time,angle] of [[0,0],[.7,45],[1.4,90],[2.6,90],[3.3,45],[4,0]]){
  mixer.setTime(time)
  scene.updateMatrixWorld(true)
  const c=Math.cos(angle*Math.PI/180), s=Math.sin(angle*Math.PI/180)
+ expect('ESC',[37,0,10.5]);expect('RX',[270,0,10]);expect('XT60',[89,-7,39])
+ expect('pin0',[238.5,-8.75,10])
  for(const [id,x] of [['F',60],['R',230]]){
   expect('H'+id+'p',[x,-30.2,51.7])
-  expect('M'+id+'b',[x,17,42.5])
-  expect('B'+id,[x,17,33])
+  expect('M'+id+'b',[x,17,41.8])
+  expect('padM'+id+'b',[x,17,42.975])
+  expect('padM'+id,[x,-30.2+47.2*c+8.375*s,51.7+47.2*s-8.375*c])
+  expect('B'+id,[x,17,32.3])
   expect('M'+id,[x,-30.2+47.2*c+7.2*s,51.7+47.2*s-7.2*c])
  }
 }

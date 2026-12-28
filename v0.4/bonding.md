@@ -6,7 +6,7 @@
 |---|---|---|---|
 | ![胶接](views/bond-T0.png) | ![贴带](views/bond-tape.png) | ![铰链](views/bond-EL.png) | ![木片和碳杆](views/bond-QL.png) |
 
-**注意**　[BF、BR 已升级为 20×14 竖背板＋双 10×10 三角撑加强托台（贴壁 328 mm²）](../docs/log.md#v04-magnet-support)。舵机木座、绑带锚点、紧固件和过线口仍需按实物复核。尺寸用 mm。
+**注意**　[BF、BR 已升级为 20×14 竖背板＋双 10×10 三角撑加强托台（贴壁 328 mm²）](../docs/log.md#v04-r2)。舵机木座、绑带锚点、紧固件和过线口仍需按实物复核。尺寸用 mm。
 
 1. 先断电、拆桨，移开电池。成人通风操作，按胶的标签做好防护。先干摆对齐，再在同批余料上清洁、试胶。禁止用不明溶剂擦泡沫。
 2. 橙色标出相贴范围。接触型胶按说明双面薄涂、晾到规定状态再对压。湿粘型胶按说明涂布后合拢夹持。两面有标记不等于必须双面涂胶。配比、开放时间和完全固化时间按产品说明。
@@ -25,7 +25,7 @@
 - [腹脊与滑靴](#g4)　9 处
 - [舱壁与托板](#g5)　7 处
 - [翻盖与磁吸](#g6)　10 处
-- [电装与走线](#g7)　8 处
+- [电装与走线](#g7)　9 处
 
 <a id="g0"></a>
 
@@ -485,33 +485,33 @@
 - **用胶**　合页对 PP。先核塑料种类，选同时适配该塑料和发泡 PP 的胶，做直角小样测试。材质不明时暂停上胶。
 - **对位**　HFb 的下段贴 SL 左壁外面。X60，扣除盖厚后有效贴高约 6.3 mm。只在下叶和固定壁重合的区域薄涂。
 - **用带**　试件合格后剪窄纤维带横跨叶片，带尾压在 SL 上，止于舱口下方。
-- **检查**　不可把上段粘到 H 侧面，不让胶进入轴节。若余料试粘剥离（尼龙粘 PP 附着偏弱），直接改用整条 275 × 20 mm 纤维胶带作左侧柔性铰链。
+- **检查**　不可把上段粘到 H 侧面，不让胶进入轴节。若余料试粘剥离（尼龙粘 PP 附着偏弱），改试 275 × 20 mm 胶带，经同厚转角试件验证再用。
 
 ### [前加强磁铁托台贴壁](https://nju-felix.github.io/father-son-rc/#bond-BF)　·　胶接
 
 [SR](https://nju-felix.github.io/father-son-rc/#SR) · [BF](https://nju-felix.github.io/father-son-rc/#BF)
 
 - **用胶**　木对 PP。用标明适合发泡 PP 与木材的低表面能材料专用胶。透明泡沫胶仅在适用且同材试件合格后考虑。
-- **对位**　已改为 4 件木料预粘 L 形加强托台：先用双组分环氧将 16 × 14 × 3 水平托台、20 × 14 × 3 竖背板与两片 10 × 10 × 3 直角三角撑粘成一体并压平固化；再将 328 mm²（含 20 × 14 背板大面与 16 × 3 台边）贴于 SR 内壁 Y24，中心 X60。正式贴壁前用两颗吸合且已包薄带的磁铁作塞尺，实定台面低于 SR 顶约 4.6–4.8 mm。
-- **用带**　背板贴牢并完全固化后，可用一段窄纤维带从背板外侧贴覆防剥离，但不能代替底胶。
-- **检查**　与前座 PR 顶面（Z21.5）留有 3.0 mm 净空，位于电池极限滑移区（X72–212）外侧。先用废料验证 PP 粘椴木不剥离，再贴正式舱壁。
+- **对位**　两套中的前台。台板 16×14 与背板 20×14 居中拼成直角，前后加三角撑，木厚 3。贴壁面齐平。用环氧粘木件，固化后把背板和台板边共 328 mm² 贴在 SR 内壁 Y24，中心 X60。
+- **用带**　试粘合格后可用窄带跨贴防剥离，不能代替结构胶。
+- **检查**　先量吸合总厚 h，含胶与包带。示例 h=4.7，台面 Z40.8，底 Z23.8。PR 顶 Z21.5，前台余 2.3。
 
 ### [前盖下磁铁](https://nju-felix.github.io/father-son-rc/#bond-MF)　·　胶接＋贴带
 
-[H](https://nju-felix.github.io/father-son-rc/#H) · [MF](https://nju-felix.github.io/father-son-rc/#MF)　｜　[看贴带](https://nju-felix.github.io/father-son-rc/#bond-MF-tape)
+[H](https://nju-felix.github.io/father-son-rc/#H) · [MF](https://nju-felix.github.io/father-son-rc/#MF) · [padMF](https://nju-felix.github.io/father-son-rc/#padMF)　｜　[看贴带](https://nju-felix.github.io/father-son-rc/#bond-MF-tape)
 
 - **用胶**　磁铁对 PP。核实磁铁镀层，选兼容该镀层和发泡 PP 的胶。先做拉脱试件，胶不相容就暂停。
-- **对位**　盖下磁铁上面贴 H 底面，距右边 12。圆心 X60、Y+17。先用细砂纸轻磨磁铁背面去镀层光滑面，标出互吸面后薄涂环氧；上下两颗之间严禁涂胶。
-- **用带**　固化后用薄纤维带或薄绝缘带整体跨贴包覆防脱，两端翻贴压牢在 H 底面或 BF 托台侧面。模型 Z45.5–41.5 净空 4.0 mm 未计胶层与包带，装前须用双磁铁＋包带叠厚定托台高度。
+- **对位**　盖下磁铁上面贴 H 底面，距右边 12。圆心 X60、Y+17。保护镀层，标清极性后在背面薄涂匹配两种基材的胶。吸合面不可粘死。
+- **用带**　固化后用薄纤维带或薄绝缘带整体跨贴包覆防脱，两端翻贴压牢在 H 底面或 BF 托台侧面。模型把 0.7 厚的胶和带均分到接触面，吸合总厚暂取 4.7，实测后再粘壁。
 - **检查**　确认合盖齐平、反复开合 20 次无起皮且磁铁不松动。磁铁若脱落立即收好，远离儿童与电池端子；电池固定仍由双绑带独立承担。
 
 ### [前托台磁铁](https://nju-felix.github.io/father-son-rc/#bond-MFb)　·　胶接＋贴带
 
-[BF](https://nju-felix.github.io/father-son-rc/#BF) · [MFb](https://nju-felix.github.io/father-son-rc/#MFb)　｜　[看贴带](https://nju-felix.github.io/father-son-rc/#bond-MFb-tape)
+[BF](https://nju-felix.github.io/father-son-rc/#BF) · [MFb](https://nju-felix.github.io/father-son-rc/#MFb) · [padMFb](https://nju-felix.github.io/father-son-rc/#padMFb)　｜　[看贴带](https://nju-felix.github.io/father-son-rc/#bond-MFb-tape)
 
 - **用胶**　磁铁对木。选兼容实际镀层和木材的双组分环氧胶，少量点在背面，压平固化。不要磨穿镀层。
-- **对位**　台上磁铁底面贴 BF 顶面。圆心 X60、Y+17。先用细砂纸轻磨磁铁背面去镀层光滑面，标出互吸面后薄涂环氧；上下两颗之间严禁涂胶。
-- **用带**　固化后用薄纤维带或薄绝缘带整体跨贴包覆防脱，两端翻贴压牢在 H 底面或 BF 托台侧面。模型 Z45.5–41.5 净空 4.0 mm 未计胶层与包带，装前须用双磁铁＋包带叠厚定托台高度。
+- **对位**　台上磁铁底面贴 BF 顶面。圆心 X60、Y+17。保护镀层，标清极性后在背面薄涂匹配两种基材的胶。吸合面不可粘死。
+- **用带**　固化后用薄纤维带或薄绝缘带整体跨贴包覆防脱，两端翻贴压牢在 H 底面或 BF 托台侧面。模型把 0.7 厚的胶和带均分到接触面，吸合总厚暂取 4.7，实测后再粘壁。
 - **检查**　确认合盖齐平、反复开合 20 次无起皮且磁铁不松动。磁铁若脱落立即收好，远离儿童与电池端子；电池固定仍由双绑带独立承担。
 
 ### [后合页上叶贴盖](https://nju-felix.github.io/father-son-rc/#bond-HR)　·　胶接＋贴带
@@ -530,33 +530,33 @@
 - **用胶**　合页对 PP。先核塑料种类，选同时适配该塑料和发泡 PP 的胶，做直角小样测试。材质不明时暂停上胶。
 - **对位**　HRb 的下段贴 SL 左壁外面。X230，扣除盖厚后有效贴高约 6.3 mm。只在下叶和固定壁重合的区域薄涂。
 - **用带**　试件合格后剪窄纤维带横跨叶片，带尾压在 SL 上，止于舱口下方。
-- **检查**　不可把上段粘到 H 侧面，不让胶进入轴节。若余料试粘剥离（尼龙粘 PP 附着偏弱），直接改用整条 275 × 20 mm 纤维胶带作左侧柔性铰链。
+- **检查**　不可把上段粘到 H 侧面，不让胶进入轴节。若余料试粘剥离（尼龙粘 PP 附着偏弱），改试 275 × 20 mm 胶带，经同厚转角试件验证再用。
 
 ### [后加强磁铁托台贴壁](https://nju-felix.github.io/father-son-rc/#bond-BR)　·　胶接
 
 [SR](https://nju-felix.github.io/father-son-rc/#SR) · [BR](https://nju-felix.github.io/father-son-rc/#BR)
 
 - **用胶**　木对 PP。用标明适合发泡 PP 与木材的低表面能材料专用胶。透明泡沫胶仅在适用且同材试件合格后考虑。
-- **对位**　已改为 4 件木料预粘 L 形加强托台：先用双组分环氧将 16 × 14 × 3 水平托台、20 × 14 × 3 竖背板与两片 10 × 10 × 3 直角三角撑粘成一体并压平固化；再将 328 mm²（含 20 × 14 背板大面与 16 × 3 台边）贴于 SR 内壁 Y24，中心 X230。正式贴壁前用两颗吸合且已包薄带的磁铁作塞尺，实定台面低于 SR 顶约 4.6–4.8 mm。
-- **用带**　背板贴牢并完全固化后，可用一段窄纤维带从背板外侧贴覆防剥离，但不能代替底胶。
-- **检查**　与前座 PR 顶面（Z21.5）留有 3.0 mm 净空，位于电池极限滑移区（X72–212）外侧。先用废料验证 PP 粘椴木不剥离，再贴正式舱壁。
+- **对位**　两套中的后台。台板 16×14 与背板 20×14 居中拼成直角，前后加三角撑，木厚 3。贴壁面齐平。用环氧粘木件，固化后把背板和台板边共 328 mm² 贴在 SR 内壁 Y24，中心 X230。
+- **用带**　试粘合格后可用窄带跨贴防剥离，不能代替结构胶。
+- **检查**　先量吸合总厚 h，含胶与包带。示例 h=4.7，台面 Z40.8，底 Z23.8。避开接收机与右舵机线。
 
 ### [后盖下磁铁](https://nju-felix.github.io/father-son-rc/#bond-MR)　·　胶接＋贴带
 
-[H](https://nju-felix.github.io/father-son-rc/#H) · [MR](https://nju-felix.github.io/father-son-rc/#MR)　｜　[看贴带](https://nju-felix.github.io/father-son-rc/#bond-MR-tape)
+[H](https://nju-felix.github.io/father-son-rc/#H) · [MR](https://nju-felix.github.io/father-son-rc/#MR) · [padMR](https://nju-felix.github.io/father-son-rc/#padMR)　｜　[看贴带](https://nju-felix.github.io/father-son-rc/#bond-MR-tape)
 
 - **用胶**　磁铁对 PP。核实磁铁镀层，选兼容该镀层和发泡 PP 的胶。先做拉脱试件，胶不相容就暂停。
-- **对位**　盖下磁铁上面贴 H 底面，距右边 12。圆心 X230、Y+17。先用细砂纸轻磨磁铁背面去镀层光滑面，标出互吸面后薄涂环氧；上下两颗之间严禁涂胶。
-- **用带**　固化后用薄纤维带或薄绝缘带整体跨贴包覆防脱，两端翻贴压牢在 H 底面或 BR 托台侧面。模型 Z45.5–41.5 净空 4.0 mm 未计胶层与包带，装前须用双磁铁＋包带叠厚定托台高度。
+- **对位**　盖下磁铁上面贴 H 底面，距右边 12。圆心 X230、Y+17。保护镀层，标清极性后在背面薄涂匹配两种基材的胶。吸合面不可粘死。
+- **用带**　固化后用薄纤维带或薄绝缘带整体跨贴包覆防脱，两端翻贴压牢在 H 底面或 BR 托台侧面。模型把 0.7 厚的胶和带均分到接触面，吸合总厚暂取 4.7，实测后再粘壁。
 - **检查**　确认合盖齐平、反复开合 20 次无起皮且磁铁不松动。磁铁若脱落立即收好，远离儿童与电池端子；电池固定仍由双绑带独立承担。
 
 ### [后托台磁铁](https://nju-felix.github.io/father-son-rc/#bond-MRb)　·　胶接＋贴带
 
-[BR](https://nju-felix.github.io/father-son-rc/#BR) · [MRb](https://nju-felix.github.io/father-son-rc/#MRb)　｜　[看贴带](https://nju-felix.github.io/father-son-rc/#bond-MRb-tape)
+[BR](https://nju-felix.github.io/father-son-rc/#BR) · [MRb](https://nju-felix.github.io/father-son-rc/#MRb) · [padMRb](https://nju-felix.github.io/father-son-rc/#padMRb)　｜　[看贴带](https://nju-felix.github.io/father-son-rc/#bond-MRb-tape)
 
 - **用胶**　磁铁对木。选兼容实际镀层和木材的双组分环氧胶，少量点在背面，压平固化。不要磨穿镀层。
-- **对位**　台上磁铁底面贴 BR 顶面。圆心 X230、Y+17。先用细砂纸轻磨磁铁背面去镀层光滑面，标出互吸面后薄涂环氧；上下两颗之间严禁涂胶。
-- **用带**　固化后用薄纤维带或薄绝缘带整体跨贴包覆防脱，两端翻贴压牢在 H 底面或 BR 托台侧面。模型 Z45.5–41.5 净空 4.0 mm 未计胶层与包带，装前须用双磁铁＋包带叠厚定托台高度。
+- **对位**　台上磁铁底面贴 BR 顶面。圆心 X230、Y+17。保护镀层，标清极性后在背面薄涂匹配两种基材的胶。吸合面不可粘死。
+- **用带**　固化后用薄纤维带或薄绝缘带整体跨贴包覆防脱，两端翻贴压牢在 H 底面或 BR 托台侧面。模型把 0.7 厚的胶和带均分到接触面，吸合总厚暂取 4.7，实测后再粘壁。
 - **检查**　确认合盖齐平、反复开合 20 次无起皮且磁铁不松动。磁铁若脱落立即收好，远离儿童与电池端子；电池固定仍由双绑带独立承担。
 
 <a id="g7"></a>
@@ -622,15 +622,24 @@
 [A](https://nju-felix.github.io/father-son-rc/#A) · [ESC](https://nju-felix.github.io/father-son-rc/#ESC) · [heat0](https://nju-felix.github.io/father-son-rc/#heat0) · [heat1](https://nju-felix.github.io/father-son-rc/#heat1) · [heat2](https://nju-felix.github.io/father-son-rc/#heat2) · [heat3](https://nju-felix.github.io/father-son-rc/#heat3) · [heat4](https://nju-felix.github.io/father-son-rc/#heat4) · [heat5](https://nju-felix.github.io/father-son-rc/#heat5)　｜　[看线路](https://nju-felix.github.io/father-son-rc/#control)
 
 - **用胶**　不用液体胶，也不用热熔胶。
-- **对位**　前舱底用防滑垫和可拆束带约束 ESC。实物须为 P0 背面 M3 螺母留 5–7 mm 余量，可把 ESC 后移约 6 mm，XT60 插头折放到 ESC 上方空腔（Z20–38，正对前盖散热孔）而不与电池首尾顶死。
-- **用带**　控制线沿 SL 内壁用可揭窄带或线夹固定。动力线另走，接头按电气要求绝缘。
-- **检查**　不包散热面，不用热熔胶封插头。检查电源线、XT60 弯折与过板线都不会夹到或顶住翻盖。
+- **对位**　电调 X8–66，实测 M3 螺母突出量与三相出线。防滑垫配可拆束带，不封散热面。
+- **用带**　控制线沿 SL 内壁，用窄带或小线夹固定。电源从 X66 向上折至 XT60。
+- **检查**　螺母若占 5–7，前间隙仅 1–3。后侧距 W0 仅 4。检查弯折、绝缘和温升。
+
+### [XT60 插头试摆](https://nju-felix.github.io/father-son-rc/#bond-XT60)　·　不用胶
+
+[SL](https://nju-felix.github.io/father-son-rc/#SL) · [XT60](https://nju-felix.github.io/father-son-rc/#XT60)　｜　[看线路](https://nju-felix.github.io/father-son-rc/#power)
+
+- **用胶**　不用液体胶，也不用热熔胶。
+- **对位**　插头 X74–104、Y−15 至 +1、Z34–44 为插合占位。提起后握外壳插拔，不能拉导线。
+- **用带**　用可揭开的轻束带从左壁限位。先解束带，再移开插头换电。
+- **检查**　插头不贴电芯、不顶盖。计入热缩套和弯折空间，位置待实试。
 
 ### [接收机与魔术贴](https://nju-felix.github.io/father-son-rc/#bond-RX)　·　只贴带
 
-[A](https://nju-felix.github.io/father-son-rc/#A) · [RX](https://nju-felix.github.io/father-son-rc/#RX) · [pin0](https://nju-felix.github.io/father-son-rc/#pin0) · [pin1](https://nju-felix.github.io/father-son-rc/#pin1) · [pin2](https://nju-felix.github.io/father-son-rc/#pin2) · [pin3](https://nju-felix.github.io/father-son-rc/#pin3) · [pin4](https://nju-felix.github.io/father-son-rc/#pin4) · [pin5](https://nju-felix.github.io/father-son-rc/#pin5)　｜　[看贴带](https://nju-felix.github.io/father-son-rc/#bond-RX-tape)　｜　[看线路](https://nju-felix.github.io/father-son-rc/#leadL)
+[A](https://nju-felix.github.io/father-son-rc/#A) · [RX](https://nju-felix.github.io/father-son-rc/#RX) · [pin0](https://nju-felix.github.io/father-son-rc/#pin0) · [pin1](https://nju-felix.github.io/father-son-rc/#pin1) · [pin2](https://nju-felix.github.io/father-son-rc/#pin2) · [pin3](https://nju-felix.github.io/father-son-rc/#pin3) · [pin4](https://nju-felix.github.io/father-son-rc/#pin4) · [pin5](https://nju-felix.github.io/father-son-rc/#pin5)　｜　[看贴带](https://nju-felix.github.io/father-son-rc/#bond-RX-tape)　｜　[看线路](https://nju-felix.github.io/father-son-rc/#control)
 
 - **用胶**　不用液体胶，也不用热熔胶。
-- **对位**　薄背胶魔术贴一面贴后舱翼顶，另一面贴接收机平底。实物 FS-iA6B 为端面水平出针，建议插针朝前（−X）并将机身略后移至斜后盖 C 下方，避免舵机插头朝后顶撞斜盖 C（X275 起向下斜）。
-- **用带**　只贴外壳平底，不封天线、端子。舵机线两侧用可揭窄带单独固定；整机试通电完成前先用可揭带固定 C 以便插拔。
-- **检查**　插针不受线束拉力。检查扣盖和天线净空，拆桨做地面距离检查。
+- **对位**　接收机外壳 X246–294，水平插口朝机头。后下方薄魔术贴固定，另加保险带。
+- **用带**　只贴平底，不封端子和天线。插头与转弯朝前，斜盖留到最后。
+- **检查**　后上侧竖直约余 5.9。掀盖确认三组线可拔插。

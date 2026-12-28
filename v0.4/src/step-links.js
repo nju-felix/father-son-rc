@@ -15,7 +15,7 @@ export function linkText(id){
  const [key,n]=id.split('-')
  const r=routes().find(t=>t.id===key)
  if(r){
-  const points=[...(r.port?['过板']:[]),...r.ties.map((_,i)=>'固定 '+(i+1)),...(r.cross?['跨杆']:[])]
+  const points=[...(r.port?['过板']:[]),...r.ties.map((_,i)=>'固定 '+(i+1)),...(r.cross?['跨杆']:[]),...(r.focus?[r.via||'前向插口']:[])]
   if(n===undefined||points[n])return r.name+(n===undefined?'':' · '+points[n])
  }
  throw Error('未知工序链接 '+id)

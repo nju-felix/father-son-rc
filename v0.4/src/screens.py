@@ -31,6 +31,24 @@ def shoot():
     p.set_viewport_size({'width':390,'height':844})
     assert p.evaluate('document.body.scrollWidth<=innerWidth')
     shot('phone')
+    p.locator('[data-scene="power"]').click()
+    for x in (125,159,137):
+        setval('wireBat',x)
+        assert str(x-119)+' mm' in p.inner_text('#wireGap')
+    shot('power')
+    p.locator('[data-spot="0"]').click()
+    shot('plug')
+    click('reset')
+    p.locator('[data-scene="control-2"]').click()
+    assert 'X231' in p.inner_text('#spotRead')
+    shot('receiver')
+    click('reset')
+    p.locator('[data-scene="hatch-MF-0"]').click()
+    setval('stackF',4.8);setval('stackR',4.6)
+    assert '2.2 mm' in p.inner_text('#gapPR') and '40.9' in p.inner_text('#outR')
+    click('resetStacks')
+    assert '2.3 mm' in p.inner_text('#gapPR')
+    click('reset')
     click('stepsOpen')
     assert p.locator('.chapter').count()==11
     shot('steps')
@@ -55,7 +73,7 @@ def shoot():
         const d=document.querySelector('#detail')
         if(d.querySelector('h2 span').textContent!==b.dataset.part ||
            d.querySelectorAll('.coords div').length!==3 ||
-           d.querySelectorAll('#other option').length!==83 ||
+           d.querySelectorAll('#other option').length!==88 ||
            !d.querySelector('.fixblock .checkit') || !d.querySelector('[data-bond]') ||
            /undefined|NaN/.test(d.textContent)) throw Error('图册信息缺失 '+b.dataset.part)
         return b.dataset.part
@@ -65,7 +83,7 @@ def shoot():
     p.locator('#catalog [data-part="BAT"]').evaluate('e=>e.click()')
     click('only')
     p.select_option('#other','RX')
-    assert 'X 113，Y 0，Z −9' in p.inner_text('#distance')
+    assert 'X 133，Y 0，Z −9' in p.inner_text('#distance')
     click('route')
     for wire in ['phase','power','control','leadL','leadR']:
         p.locator(f'#lines [data-wire="{wire}"]').evaluate('e=>e.click()')
@@ -93,12 +111,13 @@ def shoot():
     p.locator('[data-tab="mounts"]').click()
     assert p.locator('#methodList [data-part]').count()==len(sheets)
     p.locator('[data-tab="simulate"]').click()
+    assert p.inner_text('#mass')=='594.0' and p.inner_text('#cg')=='X186.9'
     click('magMass')
-    assert p.inner_text('#mass')=='591.9' and p.inner_text('#cg')=='X186.2'
+    assert p.inner_text('#mass')=='590.4' and p.inner_text('#cg')=='X187.2'
     click('list');assert p.locator('#book tbody tr').count()==51;click('close')
     click('reset')
     p.locator('[data-tab="bonding"]').click()
-    assert p.locator('#bondSelect option').count()==64
+    assert p.locator('#bondSelect option').count()==65
     shot('bond-T0')
     p.locator('[data-pose="tape"]').click()
     shot('bond-tape')
@@ -141,7 +160,7 @@ def shoot():
             assert p.locator('#cg').text_content()=='X'+format(info['sweep'][str(x)][i],'.1f')
     setval('roll',5);setval('elev',3)
     assert '左舵 -2°　右舵 8°' in p.locator('#angles').text_content()
-    click('reset');click('list');assert p.locator('tbody tr').count()==49;click('close')
+    click('reset');click('list');assert p.locator('tbody tr').count()==55;click('close')
     with p.expect_download() as out: click('download')
     assert Path(out.value.path()).read_bytes()==(root/'DD01-v04.glb').read_bytes()
     assert not errors,errors

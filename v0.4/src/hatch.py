@@ -9,6 +9,11 @@ from shapely.geometry import Polygon as P
 
 AXIS = [0, -30.2, 51.7]
 STATIONS = (60, 230)
+# Installation example, not a measurement. Equivalent film on both contact faces
+# represents the combined glue and retention tape outside the two 2 mm discs.
+STACK = 4.7
+TOP = 45.5 - STACK
+CONTACT = 45.5 - STACK / 2
 
 
 def fit_hatch(add, block, rod):
@@ -32,14 +37,12 @@ def fit_hatch(add, block, rod):
         return shape
 
     def bracket(x):
-        # Pre-glued reinforced basswood bracket (zero peel on SR):
-        #  - Horizontal magnet shelf: 16 x 14 x 3 (X x-8..x+8, Y 10..24, Z 38.5..41.5)
-        #  - Vertical backing plate:  20 x 14 x 3 (X x-10..x+10, Y 21..24, Z 24.5..38.5)
-        #  - Twin 10 x 10 x 3 right-angle gussets under front & rear edges of the shelf
-        # Total bond area on SR (Y=24): 48 + 280 = 328 mm^2 (6.8x original), 3.0 mm clear of PR (Z21.5).
-        shelf = block(x - 8, x + 8, 10, 24, 38.5, 41.5)
-        back = block(x - 10, x + 10, 21, 24, 24.5, 38.55)
-        tri = P([(11, 38.55), (21.05, 38.55), (21.05, 28.5)])
+        # 16 x 14 shelf, 20 x 14 back and two 10 x 10 gussets.
+        # 0.05 overlap is solely for robust CAD unions, not a cut allowance.
+        z = TOP - 3
+        shelf = block(x - 8, x + 8, 10, 24, z, TOP)
+        back = block(x - 10, x + 10, 21, 24, z - 14, z + .05)
+        tri = P([(11, z+.05), (21.05, z+.05), (21.05, z-10)])
         g_base = tm.creation.extrude_polygon(tri, 3.0, engine='earcut')
         # Map extrude (u=Y, v=Z, w=X) -> airframe (X, Y, Z)
         g_base.apply_transform([[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]])
@@ -55,16 +58,21 @@ def fit_hatch(add, block, rod):
         add(h+'b', name+'合页 · 壁叶',lower.copy().apply_translation(offset),'hinge','latch',(0,-56,24))
         add(h+'p', name+'合页 · 轴销',rod(offset+[-5.65,0,0],offset+[5.65,0,0],.5),'pivot','latch',(-28,-56,24))
         add(m, name+'磁铁 · 盖下',rod([x,17,43.5],[x,17,45.5],5,48),'copper','hatch',(0,0,119))
-        add(m+'b', name+'磁铁 · 台上',rod([x,17,41.5],[x,17,43.5],5,48),'blue','latch',(0,56,45))
+        add(m+'b', name+'磁铁 · 台上',rod([x,17,TOP],[x,17,TOP+2],5,48),'blue','latch',(0,56,45))
+        add('pad'+m,name+'盖侧胶带等效层',rod([x,17,CONTACT],[x,17,43.5],5,48),'ice','hatch',(0,0,119))
+        add('pad'+m+'b',name+'台侧胶带等效层',rod([x,17,TOP+2],[x,17,CONTACT],5,48),'teal','latch',(0,56,45))
         add(b, name+'加强磁铁托台',bracket(x),'honey','latch',(0,56,24))
 
 
 def validate_hatch(meshes, parts, overlap, battery):
     """Check actual solids. Reuse rest-state checks for invariant mesh pairs."""
-    moving={k for k,p in parts.items() if p['group']=='hatch' and not p['paint']}
+    moving={k for k,p in parts.items() if k in meshes and p['group']=='hatch' and not p['paint']}
     stationary={k:m for k,m in meshes.items() if k not in moving and not parts[k]['paint']}
     for tag in 'FR':
-        assert np.isclose(meshes['M'+tag].bounds[0,2],meshes['M'+tag+'b'].bounds[1,2])
+        stack = ['H','M'+tag,'padM'+tag,'padM'+tag+'b','M'+tag+'b','B'+tag]
+        stack = [k for k in stack if k in meshes]  # bare magnet pair at 4.0 mm
+        for hi,lo in zip(stack,stack[1:]):
+            assert np.isclose(meshes[hi].bounds[0,2],meshes[lo].bounds[1,2]),(hi,lo)
         assert np.isclose(meshes['B'+tag].bounds[1,2],meshes['M'+tag+'b'].bounds[0,2])
     # Union envelope for every battery position, without plug / wires.
     bounds = meshes['BAT'].bounds.copy()
@@ -90,7 +98,7 @@ def animate(glb, parts):
     buf=bytearray(glb[28+size:])
     nodes=doc['nodes']
     roots=doc['scenes'][doc['scene']]['nodes']
-    moving=[i for i in roots if parts[nodes[i]['name']]['group']=='hatch']
+    moving=[i for i in roots if nodes[i]['name'] in parts and parts[nodes[i]['name']]['group']=='hatch']
     assert {nodes[i]['name'] for i in moving}=={k for k,p in parts.items() if p['group']=='hatch'}
     pivot=len(nodes)
     doc['scenes'][doc['scene']]['nodes']=[i for i in roots if i not in moving]+[pivot]

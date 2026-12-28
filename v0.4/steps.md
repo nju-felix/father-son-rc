@@ -10,7 +10,7 @@
 
 每步的材料、操作和检查放在一起。点 3D 链接看零件与局部。橙色表示相贴范围，青色表示胶带。胶种以具体接头和实物标签为准。带有“通过再继续”的工序未完成时暂停相关操作。
 
-[打印清单](https://github.com/nju-felix/father-son-rc/blob/main/DD01/v0.4/DD01-v04-steps.pdf) · [F1 手册](https://github.com/nju-felix/father-son-rc/blob/main/DD01/v0.4/print/DD01-v04-manual.pdf) · [F1 图纸](https://github.com/nju-felix/father-son-rc/blob/main/DD01/v0.4/print/DD01-v04-A4.pdf) · [下料表](https://github.com/nju-felix/father-son-rc/blob/main/DD01/v0.4/print/DD01-v04-cuts.csv) · [用胶表](https://github.com/nju-felix/father-son-rc/blob/main/DD01/v0.4/bonding.md) · [布线图](https://github.com/nju-felix/father-son-rc/blob/main/DD01/v0.4/assembly.md) · [采购清单](https://github.com/nju-felix/father-son-rc/blob/main/planning/Su-27-Twin-90cm-purchases.md)
+[图 01–04 和操作清单](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/review/DD01-v04-workshop.pdf) · [打印清单](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/DD01-v04-steps.pdf) · [F1 手册](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/print/DD01-v04-manual.pdf) · [F1 图纸](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/print/DD01-v04-A4.pdf) · [下料表](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/print/DD01-v04-cuts.csv) · [用胶表](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/bonding.md) · [布线图](https://github.com/nju-felix/father-son-rc/blob/DD01/v0.4/assembly.md) · [采购清单](https://github.com/nju-felix/father-son-rc/blob/main/planning/Su-27-Twin-90cm-purchases.md)
 
 ## 目录
 
@@ -90,15 +90,15 @@
 
 ## 2　下料椴木和碳杆
 
-先核实木厚与可用杆长，再切 15 件木件和 4 段碳杆。　[打开本章手机清单](https://nju-felix.github.io/father-son-rc/#steps-2)
+按图 02 给托台留出 8 个木件的位置。先切 15 个原有木件和 4 段碳杆。　[打开本章手机清单](https://nju-felix.github.io/father-son-rc/#steps-2)
 
 ### 2.1　核原料和锯缝　·　约 15 分钟
 
 **准备**　卡尺、直角尺、6 片 100 × 50 椴木、3 根标称 1 m 的 Ø3 杆
 
-量木厚、杆径和每根可用长度。核对 F1 第 25 页木片排样和第 26–27 页拼线，先在边料试锯。
+量木厚、杆径和可用长度。对照 F1 第 25 页和图 02，先画齐木件，留出托台余料。第 26–27 页拼好杆线。另取边料试锯。
 
-> **通过再继续**　木厚暂按 3。若木片与杆径不同导致盖片架空，先修订试件。锯缝不足时不要缩小正式零件。
+> **通过再继续**　木厚和杆径暂按 3。若不同导致盖片架空，先修订试件。锯缝过宽时另取余料，别缩小正式件。
 
 **看 3D**　[左后盖片三处跨接](https://nju-felix.github.io/father-son-rc/#bond-QL) · [左前盖片跨接](https://nju-felix.github.io/father-son-rc/#bond-VL)
 
@@ -118,7 +118,7 @@
 
 4 号片取 D0、D1 各 100 × 22。5、6 号片各取 V 60 × 27、P 60 × 19、Q 26 × 30。逐件写 L、R，称重。
 
-**检查**　本步 8 件，累计 15 件。选留余料给托台试件和舵机木座，余量不足先停。
+**检查**　本步 8 件，累计 15 件。另留图 02 标出的 8 件用料。试件、舵机木座单独找余料。
 
 **看 3D**　[滑靴木端对接](https://nju-felix.github.io/father-son-rc/#bond-Djoin) · [右前盖片跨接](https://nju-felix.github.io/father-son-rc/#bond-VR) · [左木侧片贴翼](https://nju-felix.github.io/father-son-rc/#bond-PL) · [左后盖片三处跨接](https://nju-felix.github.io/father-son-rc/#bond-QL)
 
@@ -190,13 +190,13 @@
 
 **看 3D**　[左升降副翼铰链](https://nju-felix.github.io/father-son-rc/#bond-EL) · [前合页上叶贴盖](https://nju-felix.github.io/father-son-rc/#bond-HF) · [前合页下叶贴壁](https://nju-felix.github.io/father-son-rc/#bond-HFb) · [前合页上叶 · 开合](https://nju-felix.github.io/father-son-rc/#hatch-HF-90)
 
-### 3.5　预拼加强磁铁托台并试粘　·　约 30 分钟
+### 3.5　另做一套托台试件，检验磁吸开合　·　约 30 分钟
 
-**准备**　椴木余料、PP 假舱壁、Ø10 × 2 磁铁、双组分环氧、PP 胶、薄纤维胶带
+**准备**　同厚木余料、PP 假舱壁、备用磁铁、适配各接面的胶和薄带
 
-从木片余料切出 2 套加强托台：每套含 16×14 水平托台、20×14 竖背板和两片 10×10 直角三角撑（共增重约 1.4 g）。先用环氧把 4 件木料预粘成一体 L 型支架，再用 328 mm² 背板大面试粘在假舱壁上，用包好胶带的磁铁反复开合 20 次检验。
+按图 03 用环氧粘一套试件。水平板 16 × 14，居中接背板 20 × 14，加两片直角边 10 的撑片。木件固化后，用适配胶贴假壁、装样盖和磁铁，包好防脱带。
 
-> **通过再继续**　贴壁面积是原薄边的 6.8 倍，不撬皮、不松动、磁铁不脱出即可用于正式件。小磁铁远离儿童和电池。
+> **通过再继续**　完全固化后开合 20 次。出现起皮、磁铁滑移或开裂就停。试件不上机，另做两套正式件。小磁铁由成人保管。
 
 **看 3D**　[前加强磁铁托台贴壁](https://nju-felix.github.io/father-son-rc/#bond-BF) · [后加强磁铁托台贴壁](https://nju-felix.github.io/father-son-rc/#bond-BR) · [前盖下磁铁](https://nju-felix.github.io/father-son-rc/#bond-MF) · [前托台磁铁](https://nju-felix.github.io/father-son-rc/#bond-MFb)
 
@@ -212,37 +212,37 @@
 
 **准备**　A、P0、PL/PR、UL/UR、电机十字架、实物紧固件、好盈 30A 电调
 
-用夹具靠齐 X0，电机不装桨。P0 顶 Z44，轴心暂按 Z22。叠放支架、螺母、垫片和电调，按实物画纸样。
+机头 X0 对齐 P0，轴心暂按 Z22。拆桨，用实际支架、螺母和垫片贴靠，电调中心试放 X37，外壳 X8–66。
 
-> **通过再继续**　P0 背面 M3 螺母约占 5–7 mm，实装可将电调后移约 6 mm；XT60 主插头折放到电调上方（Z20–38 通风区），不硬挤在电调与电池之间。
+> **通过再继续**　若螺母突出 5–7，余量仅 1–3。试主线从 X66 向上、控制线向左、三相线沿右前壁，散热片朝上。
 
-**看 3D**　[防火墙贴主翼](https://nju-felix.github.io/father-son-rc/#bond-P0) · [防火墙贴四个木端面](https://nju-felix.github.io/father-son-rc/#bond-P0wood) · [电机与桨靠紧固件](https://nju-felix.github.io/father-son-rc/#bond-motor) · [电机三相线 · 过板](https://nju-felix.github.io/father-son-rc/#phase-0)
+**看 3D**　[ESC 30A 电调](https://nju-felix.github.io/father-son-rc/#ESC) · [电机三相线](https://nju-felix.github.io/father-son-rc/#phase) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power) · [电调控制线](https://nju-felix.github.io/father-son-rc/#control) · [防火墙贴主翼](https://nju-felix.github.io/father-son-rc/#bond-P0) · [防火墙贴四个木端面](https://nju-felix.github.io/father-son-rc/#bond-P0wood) · [电机与桨靠紧固件](https://nju-felix.github.io/father-son-rc/#bond-motor) · [电机三相线 · 过板](https://nju-felix.github.io/father-son-rc/#phase-0)
 
 ### 4.2　试托板、假电池与两道带　·　约 20 分钟
 
 **准备**　W0/W1、两条绑带、防滑垫、实物接头、等尺寸等重惰性假块
 
-按实际单块 3S 电池制作不会移重的假块。同批实称 165.8 g，模型外廓 106 × 35 × 27 待实测。木板放 X70–220，中心 X137 起试，绑带示意中心 X120、166。
+W0/W1 放 X70–220。量实物，制作等重假块（同批 165.8 g，模型 106×35×27）。电池中心先 X137，两带中心 X120、166。XT60 试置 X74–104，偏左 7。
 
-> **通过再继续**　试到 X125 和 X159。绑带不垫起木板，假块不滑。主插头折到电调上方通风区，不挤电芯。
+> **通过再继续**　X125、137、159 依次合盖，电调至电池分别余 6、18、40。含热缩套试弯，顶盖、压电芯或挤线就改位置或缩短行程。
 
-**看 3D**　[电池用双绑带](https://nju-felix.github.io/father-son-rc/#bond-BAT) · [前电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W0) · [后电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W1) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power)
+**看 3D**　[XT60 插头试摆](https://nju-felix.github.io/father-son-rc/#bond-XT60) · [电池主电源 · XT60](https://nju-felix.github.io/father-son-rc/#power-0) · [电池用双绑带](https://nju-felix.github.io/father-son-rc/#bond-BAT) · [前电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W0) · [后电池托板贴翼](https://nju-felix.github.io/father-son-rc/#bond-W1) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power)
 
 ### 4.3　摆两舱壁、接收机和舵机　·　约 15 分钟
 
 **准备**　SL、SR、H、C、48 mm 临时垫块、iA6B、两只 MG90S
 
-舱壁夹好，摆入 iA6B（注意实机插针从端面水平伸出，建议插针朝机头方向、机身略后移到斜盖 C 下方，既避开 C 斜坡又方便插拔）。两只舵机先放 X351、距中线 223.5，用细绳试走线，C 先不粘。
+净宽 48。iA6B 外壳 X246–294，端面插针朝机头。插头先按到 X231 试摆。舵机放 X351、距中线 223.5。斜盖 C 先不粘。
 
-**检查**　接收机插头掀盖可直插拔，天线避开碳杆。舵机线每侧折线约 32 cm，确认已购 30 cm 延长线够长。
+**检查**　后端上方竖直约余 5.9，扣除固定材料。插拔不顶。用绳量左右线，模型约 306、305，另留松弯和延长接头。
 
-**看 3D**　[RX iA6B 接收机](https://nju-felix.github.io/father-son-rc/#RX) · [servoL 左舵机](https://nju-felix.github.io/father-son-rc/#servoL) · [servoR 右舵机](https://nju-felix.github.io/father-son-rc/#servoR) · [左舵机线](https://nju-felix.github.io/father-son-rc/#leadL) · [右舵机线](https://nju-felix.github.io/father-son-rc/#leadR)
+**看 3D**　[电调控制线 · 前向插口](https://nju-felix.github.io/father-son-rc/#control-2) · [RX iA6B 接收机](https://nju-felix.github.io/father-son-rc/#RX) · [servoL 左舵机](https://nju-felix.github.io/father-son-rc/#servoL) · [servoR 右舵机](https://nju-felix.github.io/father-son-rc/#servoR) · [左舵机线](https://nju-felix.github.io/father-son-rc/#leadL) · [右舵机线](https://nju-felix.github.io/father-son-rc/#leadR)
 
 ### 4.4　用废板试穿，再定侧壁通路　·　约 20 分钟
 
 **准备**　同厚 PP 小样、实际舵机插头、软护边、SL 和 SR
 
-各从舱壁底边最后端往机头量 32，再向上量 14.5，标中心 X280。先量含卡扣插头，废板修圆角加护边。确认边距和斜盖接缝后才在对应侧壁加工。
+两侧从壁底后端向前量 32、再向上 14.5，作为 X280 候选点。先量含卡扣的插头，在废板试穿并加软护边。实摆确认接头、折弯、孔边和斜盖间隙再开孔。
 
 > **通过再继续**　左右插头能从外往里穿，拉动时不刮皮。主翼、活动盖 H 和碳杆均不开线槽。
 
@@ -502,21 +502,21 @@ PL、PR 的 60 × 3 底边贴翼顶距中线 21–24。先用舱壁干靠定位�
 
 **准备**　A2208、十字架、适配螺钉及穿板紧固件、30A 电调、防滑垫、可拆束带
 
-拆桨。用配套螺钉锁电机固定端与十字架，支架穿板固定到 P0。电调靠前舱底（避开 P0 背面 M3 螺母约 6 mm），以防滑垫和可拆束带约束，XT60 折放于电调上方通风区。
+拆桨，按实物装支架和螺钉。电调按第 4 章试位固定，防滑垫配可拆束带。后端主线从 X66 向上。XT60 试放在第一道带之前的上层，避开前四窗。
 
-**检查**　螺钉长度和螺纹正确，未顶绕组或电调。散热面朝通风口，线不挨旋转外壳。
+**检查**　XT60 假设 30×16×10，Z34–44，上下各余 1.5。可解束带在左壁限位，接头能提起。螺钉不碰线和绕组。
 
-**看 3D**　[电机与桨靠紧固件](https://nju-felix.github.io/father-son-rc/#bond-motor) · [电调与固定线束](https://nju-felix.github.io/father-son-rc/#bond-ESC)
+**看 3D**　[电池主电源 · XT60](https://nju-felix.github.io/father-son-rc/#power-0) · [XT60 插头试摆](https://nju-felix.github.io/father-son-rc/#bond-XT60) · [电机与桨靠紧固件](https://nju-felix.github.io/father-son-rc/#bond-motor) · [电调与固定线束](https://nju-felix.github.io/father-son-rc/#bond-ESC)
 
 ### 9.2　固定接收机与两条舱内线　·　约 20 分钟
 
 **准备**　iA6B、薄背胶魔术贴、保险带、线夹、可揭窄带
 
-接收机插针朝机头方向贴装在后舱底（略靠后至斜盖 C 下方），加保险带。电调控制线沿 SL 内壁约 X94、192 固定，按设备标识确认 BEC 和极性。主电源插头留舱内，暂不接电池。
+薄魔术贴和保险带固定 iA6B，端子朝前。控制线从电调左后侧沿 SL 内壁走，X94、192 用可揭带固定，末端缓弯进接收机。核实 BEC 和极性。
 
-**检查**　绑带与左壁只有 4 mm 时先试厚度。端面水平插头朝前不顶斜盖 C，平衡头独立绝缘，天线远离动力线与碳杆。
+**检查**　两道绑带外侧仅余 4。按实际线径试穿，不与主线长距离并排。平衡头独立绝缘，天线避开动力线与碳杆。
 
-**看 3D**　[接收机与魔术贴](https://nju-felix.github.io/father-son-rc/#bond-RX) · [电调控制线 · 固定 1](https://nju-felix.github.io/father-son-rc/#control-0) · [电调控制线 · 固定 2](https://nju-felix.github.io/father-son-rc/#control-1) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power)
+**看 3D**　[电调控制线 · 前向插口](https://nju-felix.github.io/father-son-rc/#control-2) · [接收机与魔术贴](https://nju-felix.github.io/father-son-rc/#bond-RX) · [电调控制线 · 固定 1](https://nju-felix.github.io/father-son-rc/#control-0) · [电调控制线 · 固定 2](https://nju-felix.github.io/father-son-rc/#control-1) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power)
 
 ### 9.3　处理电机三相线　·　约 15 分钟
 
@@ -560,7 +560,7 @@ PL、PR 的 60 × 3 底边贴翼顶距中线 21–24。先用舱壁干靠定位�
 
 **准备**　H、两只 25 × 11 塑料合页（或 20 mm 纤维胶带）、尺、低粘临时带
 
-H 的四窗端朝机头。确认六个通风窗各 4 × 32 已开且无毛刺。从前端量 60 和 230，左边对齐两合页轴（或沿全长贴纤维胶带铰链），右边标磁铁中心距外缘 12。
+H 的四窗端朝机头，确认六个通风窗各 4 × 32。前端向后量 60 和 230，左边标合页轴，右边从外缘向内量 12 标磁铁中心。先临时固定。
 
 **检查**　盖边贴平、轴线平直。临时开合 0–90° 不擦 C、插头和绑带。
 
@@ -570,31 +570,31 @@ H 的四窗端朝机头。确认六个通风窗各 4 × 32 已开且无毛刺。
 
 **准备**　合页＋塑料对 PP 胶，或 20 mm 纤维胶带
 
-若第 3.4 步塑料合页试件牢固，上叶贴 H 顶面、下叶贴 SL 外侧（有效高 6.3 mm）并横贴短纤维带；若塑料合页易剥离，直接用一条 275 mm 长的 20 mm 纤维胶带沿 H 左侧顶边折贴到 SL 外侧作连续铰链。
+若合页试件通过，上叶贴 H 顶面，下叶贴 SL 外侧，可贴高度约 6.3。跨贴短带，轴销留空。若改用整条 275 × 20 胶带，先做同厚直角试件。
 
-> **通过再继续**　轴销留空或胶带平顺不翘边。反复开合 0–90° 无起皮、不粘死盖边。
+> **通过再继续**　20 宽带绕过 5 厚盖边，平贴宽度合计最多约 15。两侧分配好，试开合至 90°，不起皮、不粘死、不回弹顶盖。
 
 **看 3D**　[前合页上叶贴盖](https://nju-felix.github.io/father-son-rc/#bond-HF) · [前合页下叶贴壁](https://nju-felix.github.io/father-son-rc/#bond-HFb) · [后合页上叶贴盖](https://nju-felix.github.io/father-son-rc/#bond-HR) · [后合页下叶贴壁](https://nju-felix.github.io/father-son-rc/#bond-HRb)
 
 ### 10.3　装右侧加强磁铁托台与四颗磁铁　·　约 25 分钟
 
-**准备**　预粘好的加强托台 BF/BR、四颗 Ø10×2 磁铁、环氧、PP 胶、薄纤维带
+**准备**　两套正式托台、四颗 Ø10 × 2 磁铁、木对 PP 胶、镀层适配胶、薄带
 
-先在 X60、X230 把四颗磁铁标清极性，分别用环氧/适配胶固定在 H 底面与 BF/BR 顶面并用薄带兜包防脱。合盖用两磁铁加胶带实厚作量规，把 BF/BR 的 328 mm² 竖背板贴牢在 SR 内壁（台面约比 SR 顶低 4.6–4.8 mm），确认前背板底边 Z24.5 避开 PR 顶面 3 mm。
+量两对磁铁吸合总厚 h，含胶和包带。分别在 X60、230 从 SR 上沿往下量 h，合盖试平，再将背板与台板边粘壁。保护镀层，两颗磁铁的吸合面保持无胶。
 
-> **通过再继续**　完全固化后反复开合 15 次以上：合盖齐平无翘缝，背板与磁铁均无松动，前后均不碰电池。小磁铁远离儿童和电池端子。
+> **通过再继续**　木厚 3 时前台距 PR 约 7−h。h=4.7 时台面 Z40.8、余 2.3。完全固化后试开合至少 20 次，不夹线、不脱落。磁铁远离儿童。
 
-**看 3D**　[前加强磁铁托台贴壁](https://nju-felix.github.io/father-son-rc/#bond-BF) · [后加强磁铁托台贴壁](https://nju-felix.github.io/father-son-rc/#bond-BR) · [后盖下磁铁](https://nju-felix.github.io/father-son-rc/#bond-MR) · [后托台磁铁](https://nju-felix.github.io/father-son-rc/#bond-MRb) · [前盖下磁铁 · 开合](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [后盖下磁铁 · 开合](https://nju-felix.github.io/father-son-rc/#hatch-MR-0)
+**看 3D**　[前盖下磁铁 · 开合](https://nju-felix.github.io/father-son-rc/#hatch-MF-0) · [后盖下磁铁 · 开合](https://nju-felix.github.io/father-son-rc/#hatch-MR-0) · [前加强磁铁托台贴壁](https://nju-felix.github.io/father-son-rc/#bond-BF) · [后加强磁铁托台贴壁](https://nju-felix.github.io/father-son-rc/#bond-BR) · [后盖下磁铁](https://nju-felix.github.io/father-son-rc/#bond-MR) · [后托台磁铁](https://nju-felix.github.io/father-son-rc/#bond-MRb)
 
 ### 10.4　检查舱内更换电池　·　约 10 分钟
 
 **准备**　等重假块、两条带、主插头和平衡头、H 与 C
 
-试带扣开闭、前后移动假块、从上方取出和装回，模拟插拔。检查舱盖开合时电线不随盖移动，磁吸吸力适中不难掀开。
+断电，先解开插头的限位带，捏住外壳提起插头、分离，移到舱外，再解开电池两道绑带。按相反顺序放回等重假块，用断电接头试闭盖。
 
-**检查**　无挤压。磁铁只负责扣盖，电池由两道带独立固定。抗振不足时加一小段魔术贴保险扣。
+**检查**　插头不被压住，不牵扯电线。电池另由两道绑带固定，磁铁只负责扣盖。无压痕、无翘缝。
 
-**看 3D**　[翻盖模拟](https://nju-felix.github.io/father-son-rc/#hatch) · [电池用双绑带](https://nju-felix.github.io/father-son-rc/#bond-BAT) · [电池主电源](https://nju-felix.github.io/father-son-rc/#power)
+**看 3D**　[电池主电源](https://nju-felix.github.io/father-son-rc/#power) · [翻盖模拟](https://nju-felix.github.io/father-son-rc/#hatch) · [电池用双绑带](https://nju-felix.github.io/father-son-rc/#bond-BAT)
 
 ### 10.5　最后处理斜盖 C　·　约 15 分钟
 
@@ -620,7 +620,7 @@ H 的四窗端朝机头。确认六个通风窗各 4 × 32 已开且无毛刺。
 
 逐段检查主翼扭转、后缘、翼尖、横杆、盖片、前座、加强托台和翼底接头。记录实际木件、碳杆、胶带、胶和硬件增重。
 
-**检查**　四磁铁实称 3.6 g、两套加强托台多出木料约 1.4 g、合页待复称。整套已称不再重复累加，4.9 g 配重先不贴。
+**检查**　四磁铁实称 3.6 g。两套完整木托台估计 2.17 g，相比旧托台多 1.37 g。整套称过就不重复加。合页合称复核，4.9 g 配重先不贴。
 
 **看 3D**　[左后盖片三处跨接](https://nju-felix.github.io/father-son-rc/#bond-QL) · [右后盖片三处跨接](https://nju-felix.github.io/father-son-rc/#bond-QR) · [前加强磁铁托台贴壁](https://nju-felix.github.io/father-son-rc/#bond-BF)
 
@@ -630,7 +630,7 @@ H 的四窗端朝机头。确认六个通风窗各 4 × 32 已开且无毛刺。
 
 断电、翼板水平。还原拟装机全部质量和位置，危险或拆下部件用等重惰性件。前后两支承夹住预计重心，秤和支架去皮，记 X前、X后、m前、m后。
 
-**检查**　重心 X＝(m前 × X前＋m后 × X后) ÷ (m前＋m后)。交换秤复测，检查左右偏重。588.3 g 和 X186.4 是估算参照，不是放飞许可。
+**检查**　重心 X＝(m前 × X前＋m后 × X后) ÷ (m前＋m后)。交换秤复测，检查左右偏重。X137 时约 594.0 g、X186.9 是估值，暂不贴配重。
 
 **看 3D**　[BAT 3S 2200 电池](https://nju-felix.github.io/father-son-rc/#BAT) · [W0 前电池托板](https://nju-felix.github.io/father-son-rc/#W0) · [W1 后电池托板](https://nju-felix.github.io/father-son-rc/#W1)
 
