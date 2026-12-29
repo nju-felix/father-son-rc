@@ -4,6 +4,8 @@
 
 **[可选 S 试件 · 一片托板固定一只舵机](https://nju-felix.github.io/father-son-rc/lite/side/)**　[分解、安装与 1:1 纸样](v0.4/lite/side/DD01-S.pdf) · [做法、实作参考与试验记录](v0.4/lite/side/README.md)。先在边料上试，不把 B 的耳钉和坐标套到 S 上。
 
+**[两道电池绑带 · 四孔定位图](https://nju-felix.github.io/father-son-rc/lite/DD01-Lite-straps.png)**　[1:1 单页 A4](https://nju-felix.github.io/father-son-rc/lite/DD01-Lite-straps.pdf) · [步骤 5.1 试绕](https://nju-felix.github.io/father-son-rc/lite/#5.1)。主翼鼻端中心起向后量 120、166，各排左右各 20。孔长和孔宽须用实际软带尾在边料上试穿。
+
 **[电池舱布局与安装 · 10 页 A4](https://nju-felix.github.io/father-son-rc/lite/DD01-Lite-battery.pdf)**　[第 3 页绑带绕法](https://nju-felix.github.io/father-son-rc/lite/DD01-Lite-battery.pdf#page=3) · [第 5 页主插头净空](https://nju-felix.github.io/father-son-rc/lite/DD01-Lite-battery.pdf#page=5) · [第 10 页 1:1 定位纸样](https://nju-felix.github.io/father-son-rc/lite/DD01-Lite-battery.pdf#page=10)。X129 是电池中心试位，带口与锚点须实测。
 
 **[A4 剪贴 · 一张纸 17 组](https://nju-felix.github.io/father-son-rc/DD01-v04-stickers-main.pdf)**　[全套 5 页](https://nju-felix.github.io/father-son-rc/DD01-v04-stickers.pdf) · [手机贴放位置图](v0.4/livery/DD01-v04-stickers-map.png) · [怎么剪、怎么贴](v0.4/livery/README.md)。全套含首页，按实际大小单面打印。

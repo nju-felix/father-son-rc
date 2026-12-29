@@ -28,6 +28,9 @@ function show(){
  $('tools').innerHTML='<p>'+c.goal+'</p><p>'+c.kit+'</p>'
  $('refs').innerHTML=s.ref?'<a class="tag" href="'+base+refs[s.ref][1]+'" rel="noopener" target="_blank">'+refs[s.ref][0]+' ↗</a>':''
  const bayPages={'5.1':3,'5.3':3,'5.4':3,'6.1':6,'6.2':4,'7.1b':5,'7.2':1,'7.3':6,'7.5':7,'8.1':8,'8.3':9}
+ if(['5.1','5.3','5.4','7.2'].includes(s.id)){
+  $('refs').innerHTML+='<a class="tag" href="'+path+'DD01-Lite-straps.png" target="_blank" rel="noopener">绑带四孔与穿法 ↗</a><a class="tag" href="'+path+'DD01-Lite-straps.pdf" target="_blank" rel="noopener">A4 孔心定位 · 先试边料 ↗</a>'
+ }
  if(bayPages[s.id]){
   $('refs').innerHTML+='<a class="tag" href="'+path+'DD01-Lite-battery.pdf#page='+bayPages[s.id]+'" target="_blank" rel="noopener">电池舱安装图解 · PDF ↗</a>'
   if(['5.1','7.2'].includes(s.id))$('refs').innerHTML+='<a class="tag" href="'+path+'DD01-Lite-battery.pdf#page=10" target="_blank" rel="noopener">1:1 舱底定位纸样 ↗</a>'
