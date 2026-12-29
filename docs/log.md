@@ -1,5 +1,12 @@
 # DD01 试验记录
 
+## 2026-12-29 · 方式 A 侧卧舵机 3D 更新与 iPhone 竖屏教学视频
+
+[方式 A 舵机教学视频（iPhone MP4）](https://nju-felix.github.io/father-son-rc/guide/DD01-servo-method-a.mp4) · [第 9 步 3D 交互页](https://nju-felix.github.io/father-son-rc/guide/#step-9) · [DD01-Final.glb](../v0.4/guide/DD01-Final.glb)
+
+- 应用户要求，将 10 步极简版 3D 模型与第 9 步同步更新为**方式 A 侧卧平贴舵机**：`MG90S`（`22.8×22.0×12.2 mm`）宽面躺平于翼顶 `X359`，输出轴朝向翼尖，竖直单边摇臂与舵角（`X478`）精准同线于 `|Y|223.5`；外壳缠 1 圈美纹纸作保护隔离层，只把包纸底面用泡沫胶贴紧裸翼，固化后顺前后方向（沿 X 轴、避开转轴且正对拉杆推拉力）跨压 `55×20 mm` 纤维胶带。`DD01-Final.glb`（70 部件，119 KB）已通过全部 11 项零干涉校验。
+- 新增 26 秒竖屏 720×1280 3D 动画教学视频 `v0.4/guide/DD01-servo-method-a.mp4`（H.264 Main Level 3.1 `yuv420p` + `faststart`，iPhone Safari / 微信 / 系统相册原生直接播放），完整演示：定位 `X359` → 侧卧轴朝翼尖 → 缠美纹纸 → 泡沫胶贴翼 → 顺向压纤维胶带 → 拆桨回中装臂连杆与 ±26° 实动副翼，并已嵌入 3D 教学网页第 9 步卡片且同步发布至 `gh-pages`。仍待实物粘接与地面试摆验证。
+
 ## 2026-12-29 · 两版逐步粘贴视图
 
 [10 步极简版 P0 分区](https://nju-felix.github.io/father-son-rc/guide/#step-5/bond/P0) · [逐项材料与接触面](../v0.4/guide/contacts.md) · [48 步修订 B](https://nju-felix.github.io/father-son-rc/lite/#5.2/bond/P0)

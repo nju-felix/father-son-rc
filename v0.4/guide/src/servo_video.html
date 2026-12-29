@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 720px; height: 1280px; overflow: hidden;
+  font-family: "Noto Sans CJK SC", "WenQuanYi Zen Hei", sans-serif;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #dbeafe 100%);
+}
+#gl { position: absolute; inset: 0; width: 720px; height: 1280px; display: block; }
+.top-hud {
+  position: absolute; top: 0; left: 0; right: 0;
+  padding: 34px 32px 22px;
+  background: linear-gradient(180deg, rgba(15,41,58,0.95) 0%, rgba(15,41,58,0.82) 72%, rgba(15,41,58,0) 100%);
+  color: #fff;
+}
+.top-row { display: flex; justify-content: space-between; align-items: center; }
+.brand { font-size: 28px; font-weight: 800; letter-spacing: 0.5px; }
+.sub-brand { font-size: 18px; color: #94a3b8; margin-top: 4px; }
+#stepPill {
+  background: #0d9488; color: #fff; font-size: 21px; font-weight: 800;
+  padding: 8px 18px; border-radius: 999px;
+}
+.prog-track {
+  margin-top: 16px; height: 8px; background: rgba(255,255,255,0.22); border-radius: 999px; overflow: hidden;
+}
+#progFill { height: 100%; width: 0%; background: #2dd4bf; }
+.bot-hud {
+  position: absolute; left: 26px; right: 26px; bottom: 34px;
+  background: rgba(15, 23, 42, 0.92); color: #fff;
+  border-radius: 22px; padding: 24px 26px;
+  box-shadow: 0 14px 36px rgba(15,23,42,0.28);
+  border: 1.5px solid rgba(255,255,255,0.14);
+}
+#capTag {
+  display: inline-block; font-size: 19px; font-weight: 800; color: #fff;
+  padding: 6px 16px; border-radius: 999px; margin-bottom: 12px;
+}
+#capTitle { font-size: 30px; font-weight: 800; line-height: 1.28; margin-bottom: 10px; }
+#capBody { font-size: 22px; line-height: 1.5; color: #e2e8f0; }
+.foot-note {
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.14);
+  font-size: 17px; color: #94a3b8; display: flex; justify-content: space-between;
+}
+</style>
+</head>
+<body>
+<canvas id="gl" width="720" height="1280"></canvas>
+<div class="top-hud">
+  <div class="top-row">
+    <div>
+      <div class="brand">DD01 纸燕 840 · 方式 A 舵机安装</div>
+      <div class="sub-brand">免木座 · 零开孔 · 侧卧躺平 ＋ 美纹纸 ＋ 纤维带</div>
+    </div>
+    <div id="stepPill">定位基准</div>
+  </div>
+  <div class="prog-track"><div id="progFill"></div></div>
+</div>
+<div class="bot-hud">
+  <div id="capTag">📍 翼顶 X359</div>
+  <div id="capTitle">准备中...</div>
+  <div id="capBody"></div>
+  <div class="foot-note">
+    <span>两侧左右镜像安装（左翼与右翼对称）</span>
+    <span>全程拆桨调试</span>
+  </div>
+</div>
+<script type="module">__VIDEO_BUNDLE__</script>
+</body>
+</html>

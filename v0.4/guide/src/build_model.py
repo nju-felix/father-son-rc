@@ -271,29 +271,51 @@ rx_pins = [box(238, 246, -9 + i * 3.5, -7 + i * 3.5, 6, 14) for i in range(6)]
 add('RX', 'FS-iA6B 接收机（插针朝前避开 C）', tm.util.concatenate([rx_body] + rx_pins), 'rx',
     step=9, glue='mech', explode=(0, 0, 42), group='gear', dim='48 × 27 × 15 mm · CH1右 CH2左 CH3油门')
 
-# Direct-mount MG90S Servos wrapped in masking tape at X359, |Y|=223.5 + horn + pushrod
+# Method A: Side-lying flat MG90S Servos (shaft outward, single arm straight UP at |Y|=223.5!)
+# Body: X=347.6..370.4 (22.8mm), |Y|=198..220 (22mm), Z=3.0..15.2 (12.2mm low profile!)
 for s, k, cn in [(-1, 'L', '左'), (1, 'R', '右')]:
-    yc = s * 223.5
-    # Masking tape wrap around servo base
-    wrap = box(346.8, 371.2, yc - 6.8, yc + 6.8, 2.55, 13.5)
-    add('wrapS' + k, f'{cn}舵机美纹纸保护层（免木座）', wrap, 'masking',
-        step=9, glue='foam', explode=(0, 0, 26), group='gear', dim='外壳绕 1 圈美纹纸再粘翼面')
-    sv_body = box(347.5, 370.5, yc - 6, yc + 6, 3.0, 25.0)
-    sv_arm = cyl([365, yc, 25.0], [365, yc, 31.0], 2.5, 16)
-    add('servo' + k, f'{cn} MG90S 舵机（X359）', tm.util.concatenate([sv_body, sv_arm]), 'servo',
-        step=9, glue='foam', explode=(0, 0, 32), group='gear', dim='23 × 12 × 22 mm · X359 |Y|223.5')
-    # Hold-down fiberglass strip over servo
-    sv_tape = tm.util.concatenate([
-        box(348, 368, yc - 18, yc - 6.8, 2.55, 2.85),
-        box(348, 368, yc + 6.8, yc + 18, 2.55, 2.85),
+    y_arm = s * 223.5
+    y1b, y2b = sorted([s * 198.0, s * 220.0])
+    y1w, y2w = sorted([s * 197.5, s * 217.5])
+    # Masking tape collar wrapped around servo body (protects shell for damage-free removal)
+    wrap = tm.util.concatenate([
+        box(347.2, 370.8, y1w, y2w, 2.55, 3.05),   # bottom tape on wing
+        box(347.2, 370.8, y1w, y2w, 15.15, 15.65), # top tape wrap
+        box(347.1, 347.6, y1w, y2w, 2.55, 15.65),  # front wrap
+        box(370.4, 370.9, y1w, y2w, 2.55, 15.65),  # rear wrap
     ])
-    add('tapeS' + k, f'{cn}舵机跨贴纤维带', sv_tape, 'tape',
-        step=9, glue='tape', explode=(0, 0, 42), group='tape', dim='20 mm 纤维胶带防松')
+    add('wrapS' + k, f'{cn}舵机美纹纸保护层（免木座）', wrap, 'masking',
+        step=9, glue='foam', explode=(0, 0, 20), group='gear', dim='外壳缠 1 圈美纹纸再涂泡沫胶')
 
-    horn = slab_xz(P([(471, 2.5), (485, 2.5), (478, 17.5), (475, 17.5)]), yc, 2.2)
-    link = cyl([365, yc, 29.5], [476.5, yc, 16.5], 0.9, 12)
+    sv_body = box(347.6, 370.4, y1b, y2b, 3.05, 15.15)
+    # Mounting ears (front & rear on side-lying body)
+    y1e, y2e = sorted([s * 214.0, s * 216.5])
+    sv_ears = box(343.0, 375.0, y1e, y2e, 3.1, 15.1)
+    # Output shaft pointing outward toward wingtip at X=364.5, Z=9.1
+    sv_shaft = cyl([364.5, s * 220.0, 9.1], [364.5, y_arm, 9.1], 2.6, 18)
+    # Single upright servo arm pointing straight UP (+Z) at |Y|=223.5
+    y1a, y2a = sorted([y_arm - 1.2, y_arm + 1.2])
+    sv_arm = box(362.5, 366.5, y1a, y2a, 8.5, 24.5)
+    add('servo' + k, f'{cn} MG90S 侧卧舵机（轴朝翼尖、单臂朝上）',
+        tm.util.concatenate([sv_body, sv_ears, sv_shaft, sv_arm]), 'servo',
+        step=9, glue='foam', explode=(0, 0, 28), group='gear', dim='宽面贴翼 X359 · 摇臂对准 |Y|223.5')
+
+    # Longitudinal 20mm fiberglass hold-down strip (along X, aligned with pushrod force & clear of shaft!)
+    y1t, y2t = sorted([s * 198.0, s * 217.5])
+    sv_tape = tm.util.concatenate([
+        box(334.0, 347.2, y1t, y2t, 2.55, 2.88),   # front wing anchor (clear of RT tape!)
+        box(347.0, 347.5, y1t, y2t, 2.55, 16.05),  # front climb
+        box(347.0, 371.0, y1t, y2t, 15.68, 16.05), # over top of servo
+        box(370.5, 371.0, y1t, y2t, 2.55, 16.05),  # rear drop
+        box(370.8, 385.0, y1t, y2t, 2.55, 2.88),   # rear wing anchor
+    ])
+    add('tapeS' + k, f'{cn}舵机顺向纤维胶带锁紧', sv_tape, 'tape',
+        step=9, glue='tape', explode=(0, 0, 42), group='tape', dim='55 × 20 mm 沿前后跨压（避开轴）')
+
+    horn = slab_xz(P([(471, 2.5), (485, 2.5), (478, 17.5), (475, 17.5)]), y_arm, 2.2)
+    link = cyl([364.5, y_arm, 22.5], [476.5, y_arm, 16.5], 0.9, 12)
     add('link' + k, f'{cn}舵角与钢丝快调拉杆', tm.util.concatenate([horn, link]), 'metal',
-        step=9, glue='mech', explode=(18, 0, 18), group='gear', dim='水平距约 112 mm · 拆桨回中后装')
+        step=9, glue='mech', explode=(18, 0, 18), group='gear', dim='直推直拉 · 拆桨回中后装')
 
 # Clean visual wire paths
 add('wirePhase', '电机三相线（经 P0 过线槽连电调）',
@@ -308,8 +330,8 @@ add('wireESC', '电调控制线（沿左壁 SL 进 CH3）',
 for s, k, cn, ch in [(-1, 'L', '左', 'CH2'), (1, 'R', '右', 'CH1')]:
     add('wireS' + k, f'{cn}舵机信号线（跨上杆进 {ch}）',
         tube([
-            [355, s * 223.5, 6],
-            [326, s * 185, 7.5],  # over RT spar
+            [355, s * 198.0, 5.5],
+            [326, s * 175, 7.5],  # over RT spar
             [295, s * 110, 5],
             [276, s * 32, 12],
             [276, s * 20, 12],

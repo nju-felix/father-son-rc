@@ -2,6 +2,10 @@
 
 ## 在新对话中从这里继续
 
+### 2026-12-29 · 方式 A 侧卧舵机 3D 更新与 iPhone 竖屏教学视频
+
+[方式 A 舵机安装视频（iPhone MP4）](https://nju-felix.github.io/father-son-rc/guide/DD01-servo-method-a.mp4) · [第 9 步 3D 交互页](https://nju-felix.github.io/father-son-rc/guide/#step-9) · [3D 模型 DD01-Final.glb](../v0.4/guide/DD01-Final.glb)。按用户要求将 10 步极简版舵机实体统一为**方式 A 侧卧平贴**（`MG90S` 宽面躺平于 `X359`，输出轴朝翼尖，竖直单臂对准 `|Y|223.5` 舵角连杆；缠 1 圈美纹纸＋泡沫胶贴裸翼＋顺 X 向 `55×20 mm` 纤维胶带跨压），并新增 26 秒 720×1280 iPhone 原生可播教学视频（H.264 Main L3.1 `yuv420p` + `faststart`），已嵌入第 9 步卡片并同步至 `gh-pages` `/guide/`。
+
 ### 2026-12-29 · 两版逐步粘贴视图
 
 [10 步极简版 P0 分区](https://nju-felix.github.io/father-son-rc/guide/#step-5/bond/P0) · [逐项材料与接触面](../v0.4/guide/contacts.md) · [48 步修订 B](https://nju-felix.github.io/father-son-rc/lite/#5.2/bond/P0)

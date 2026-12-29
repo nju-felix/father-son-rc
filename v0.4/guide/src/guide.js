@@ -434,12 +434,22 @@ function renderUI() {
     return `<li><span class="step-idx">${i + 1}</span><div>${formatted}${jump}</div></li>`;
   }).join('');
 
+  const videoHtml = step.video ? `
+    <a class="video-card" href="${step.video.url}" target="_blank" rel="noopener">
+      <div>
+        <div class="vc-title">${step.video.title}</div>
+        <div class="vc-sub">${step.video.sub}</div>
+      </div>
+      <span class="vc-play">▶ 播放</span>
+    </a>` : '';
+
   $('cardContent').innerHTML = `
     <div class="step-meta">
       <span class="time-pill">⏱ ${step.time}</span>
       ${glueHtml}
     </div>
     <h2 class="step-title">${step.id}. ${step.title}</h2>
+    ${videoHtml}
     <div class="chips-wrap">
       <div class="chips-label">点击零件在 3D 中放大定位：</div>
       <div class="chips">${chipsHtml}</div>
