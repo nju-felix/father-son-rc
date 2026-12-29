@@ -1,10 +1,10 @@
 # DD01 纸燕 840 · 10 步交互 3D 装机教学（极简实战版）
 
-- **第 2 步 · [3 张椴木板整数下料图和打磨图（A4 两页）](DD01-wood-integer-A4.pdf)**。第 1 页按 100% 实际大小打印，核对 50 mm 标尺。第 2 页是放大说明。侧片 PL、PR 在第 8 刀单独取高 20 mm。图上整数是毛坯尺寸，试配后按模型复核 P、Q、J 的修边。
+- **[第 2 步 · 木片图纸](https://nju-felix.github.io/father-son-rc/guide/#step-2)**　[整数切割图](DD01-wood-integer-layout.png) · [打磨图](DD01-wood-integer-sanding.png) · [A4 两页 PDF](DD01-wood-integer-A4.pdf)。点图放大，拖动看细节，关闭回到原来的 3D 视角。用 PDF 第 1 页按 100% 实际大小打印，核对 50 mm 标尺。第 2 页是放大说明。侧片 PL、PR 在第 8 刀单独取高 20 mm。图上整数是毛坯尺寸，试配后按模型复核 P、Q、J 的修边。
 - **手机直接打开（在线交互 3D 教学）**：https://nju-felix.github.io/father-son-rc/guide/
 - **方式 A 舵机安装 3D 教学视频（iPhone 竖屏 MP4）**：https://nju-felix.github.io/father-son-rc/guide/DD01-servo-method-a.mp4 （[仓库源文件](DD01-servo-method-a.mp4?raw=true)，720×1280 H.264 Main L3.1 `yuv420p` + `faststart`，iPhone Safari / 微信 / 相册原生播放）
 - **3D 实体模型直接下载**：[DD01-Final.glb](DD01-Final.glb?raw=true)（119 KB，含 70 个实体部件，已同步方式 A 侧卧平贴舵机，支持手机/电脑任意 GLB 查看器与 Blender 打开）
-- **离线单文件网页**：[index.html](index.html?raw=true)（内置 Three.js 与 3D 模型，断网可用）
+- **离线网页**：[index.html](index.html?raw=true) 内置 Three.js 与 3D 模型。离线查看木片图纸时，把上方的两张 PNG 和 PDF 按原名保存在网页同一目录。
 
 ## 看粘贴位置
 

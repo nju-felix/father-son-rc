@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { STEPS, GLUE_META } from './steps_data.js';
+import { setupWoodSheets } from './wood_sheets.js';
 
 const META = __META__;
 const GLB_B64 = __GLB__;
@@ -10,6 +11,7 @@ const glbBytes = Uint8Array.from(atob(GLB_B64), c => c.charCodeAt(0));
 
 const $ = id => document.getElementById(id);
 const joints = panel(true,(step,id)=>goToStep(+step-1,true,id))
+const showWoodSheets = setupWoodSheets();
 const stageEl = $('stage');
 const canvas = $('gl');
 
@@ -384,6 +386,7 @@ function goToStep(idx, instant = false, joint) {
 function renderUI() {
   const step = STEPS[currentIdx];
   const isDone = doneSteps.has(step.id);
+  showWoodSheets(step.showMode === 'wood_kit');
 
   $('stepBadge').textContent = `第 ${step.id} / ${STEPS.length} 步 · ${step.short}`;
   $('progressFill').style.width = `${(doneSteps.size / STEPS.length) * 100}%`;

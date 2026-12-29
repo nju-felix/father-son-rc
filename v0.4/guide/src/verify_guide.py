@@ -1,11 +1,12 @@
 from pathlib import Path
+import os
 import shutil
 from playwright.sync_api import sync_playwright
 
 GUIDE_DIR = Path(__file__).resolve().parent.parent
 HTML_PATH = GUIDE_DIR / 'index.html'
 GLB_PATH = GUIDE_DIR / 'DD01-Final.glb'
-SHOT_DIR = Path('/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/bb9c9900-b115-43ce-9d35-54dc6886f343/scratch/guide_shots')
+SHOT_DIR = Path(os.environ.get('DD01_SHOT_DIR', 'src/out/guide_shots'))
 SHOT_DIR.mkdir(parents=True, exist_ok=True)
 
 with sync_playwright() as pw:
@@ -18,7 +19,7 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
 
-    page.goto(HTML_PATH.as_uri(), wait_until='load')
+    page.goto(os.environ.get('DD01_GUIDE_URL', HTML_PATH.as_uri()), wait_until='load')
     page.wait_for_function("document.body.dataset.ready === 'true'", timeout=10000)
     page.wait_for_timeout(450)
 
@@ -30,7 +31,27 @@ with sync_playwright() as pw:
         page.wait_for_timeout(550)
         badge = page.inner_text('#stepBadge')
         assert f'第 {i+1} / 10 步' in badge, badge
-        if i == 2:  # Step 3: carbon spars + explode
+        assert page.locator('#woodSheets').is_visible() == (i == 1)
+        if i == 1:  # Step 2: the two sheets, the finished dimensions and the print file
+            page.locator('.sheet-view').first.click()
+            assert page.inner_text('#sheetTitle') == '切割图'
+            page.locator('#sheetZoom').click()
+            assert page.evaluate("document.querySelector('#sheetScroll').scrollLeft > 0")
+            page.locator('#sheetSwitch').click()
+            assert page.inner_text('#sheetTitle') == '打磨图'
+            assert page.locator('#sheetDownload').get_attribute('href').endswith('sanding.png')
+            page.locator('#sheetClose').click()
+            assert page.url.endswith('#step-2')
+            for item in page.locator('#woodSheets a[download]').all():
+                path = GUIDE_DIR / item.get_attribute('href')
+                assert path.is_file() and path.stat().st_size > 0
+                if page.url.startswith('http'):
+                    with page.expect_download() as sheet:
+                        item.click()
+                    assert sheet.value.suggested_filename == path.name
+                    assert sheet.value.path().read_bytes() == path.read_bytes()
+            assert page.locator('#woodSheets a[download]').count() == 3
+        elif i == 2:  # Step 3: carbon spars + explode
             page.locator('#btnExplode').click()
             page.wait_for_timeout(500)
             page.screenshot(path=str(SHOT_DIR / 'mobile_step3_spars_explode.png'))

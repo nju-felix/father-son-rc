@@ -1,5 +1,10 @@
 # DD01 试验记录
 
+## 2026-12-29 · 第 2 步木片图纸预览与下载
+
+- [十步版第 2 步](https://nju-felix.github.io/father-son-rc/guide/#step-2) 顶部可查看、放大、切换及下载两张 PNG，或打开和下载 [A4 两页 PDF](../v0.4/guide/DD01-wood-integer-A4.pdf)。关闭预览时保留原视角和分解状态。PNG 和 PDF 沿用整数排版，包含第 8 刀。
+- 步骤分开说明毛坯和修边后尺寸，未变更实体。手机 320、390 和桌面 1280 像素宽度检查通过，下载文件与本地原件一致。下一步仍需先量板、试锯、核尺。
+
 ## 2026-12-29 · 十步极简版第 2 步，三张椴木板整数下料
 
 [A4 切割与打磨图](../v0.4/guide/DD01-wood-integer-A4.pdf) · [第 2 步木件模型](https://nju-felix.github.io/father-son-rc/guide/#step-2)
