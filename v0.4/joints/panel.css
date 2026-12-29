@@ -1,0 +1,66 @@
+#zOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+#zBox,#zIndex{font:14px/1.52 system-ui,"Noto Sans CJK SC",sans-serif;color:#16384b;text-align:left}
+#zBox{background:white;border:1px solid #bfd8d9;border-radius:11px;margin:0 0 13px;overflow:hidden}
+#zBox button,#zIndex button,#zIndex select,#zIndex input,#zBox select{font:inherit;color:inherit;min-width:0;max-width:100%;cursor:pointer;border-radius:7px;border:1px solid #b8d3d4;padding:5px 8px;background:white;font-size:13px;font-weight:600}
+#zBox button:hover,#zIndex button:hover{background:#e0f5ef}
+#zBox .zHead,#zIndex .zHead,.zChooser,.zKinds{display:flex;gap:5px;align-items:center}
+#zBox .zHead,#zIndex .zHead{padding:6px 9px;background:#eaf6f4;justify-content:space-between;color:#075c55;font-weight:700}
+#zBox .zHead button{padding:3px 7px}
+#zBox .zChooser{padding:8px 9px 0}
+#zBox .zChooser button{font-size:20px;line-height:22px;min-width:33px}
+#zBox select{flex:1;min-width:0;padding:5px 4px;height:34px}
+#zBox .zNote{padding:7px 10px 0;color:#8c400f;font-weight:650}
+#zBox .zKinds{padding:8px 10px 0;flex-wrap:wrap}
+.zKinds span,#zIndex small{font-size:13px;font-weight:700}
+.zKinds i,#zIndex i{display:inline-block;vertical-align:-1px;width:12px;height:12px;border-radius:3px;margin-right:4px}
+#zBox .zHow{padding:4px 10px 8px}
+#zBox b{font-weight:700}
+#zBox details{margin:0;padding:0 10px 8px;font-size:12px;color:#466576}
+#zBox summary{font-weight:600;cursor:pointer}
+#zBox details p{margin:4px 0}
+#zIndex{padding:0;max-height:81dvh;border:0;border-radius:12px;width:min(92vw,550px);background:white}
+#zIndex::backdrop{background:#0a283d99}
+#zIndex .zHead{position:sticky;top:0;flex-wrap:wrap}
+#zIndex input{flex:1;cursor:text;font-size:16px;font-weight:400;width:96px}
+#zIndex .zResults{padding:9px;min-height:120px}
+#zIndex .zResults button{display:block;width:100%;text-align:left;margin-bottom:5px;padding:7px 10px}
+#zIndex small{display:block;margin-top:3px;color:#375463;font-weight:500}
+body:not(.zMode) .zOnly,body.zMode #overlay,body.zMode #btnXray,body.zMode #btnReset,body.zMode #btnCG,body.zMode #btnFull,body.zMode [data-view]:not([data-view=step]),body.zMode:not(.zGuide) #zToggle,body.zMode #label,body.zMode #partTip,body.zMode #caption,body.zMode .stats-top{display:none!important}
+body.zMode #stage .tools,body.zMode #stage nav{display:flex;gap:4px;flex-wrap:nowrap;justify-content:center}
+#zToggle{font-weight:700;color:#075c55;background:#d8f5eb;border-color:#78b8a9}
+body.zMode #zToggle{background:#12384a;color:white;border-color:#12384a}
+#stage .tool,#stage nav button{white-space:nowrap}
+#stage .tools .tool{padding:7px 10px;font-size:13px}
+body.zGuide #zLocate[hidden]{display:none}
+#stage #zLocate[hidden]{display:none}
+#zOverlay{z-index:1}
+#stage .tools,#zStamp,#stepBadge{z-index:2}
+#zBox .zHow{overflow-wrap:anywhere}
+.zGuide .main,.zGuide .panel,.zGuide #panelScroll{min-width:0}
+#zBox .zName{font-size:13px;font-weight:700;padding:6px 10px 0}
+.zJump{display:block;background:white;border:1px solid #a9d4cf;font-weight:600;line-height:1.55;font-size:12px;color:#07635f;margin-top:5px;border-radius:6px;cursor:pointer;padding:4px 8px}
+#zStamp{position:absolute;right:9px;top:8px;font:600 12px/1.5 system-ui;color:#265267;pointer-events:none;background:#f4fcfdee;padding:3px 7px;border-radius:6px}
+body:not(.zGuide) #zStamp{top:2px;right:50%;transform:translateX(50%);white-space:nowrap}
+@media(max-width:520px){
+ #stage .tools .tool,#stage nav button{font-size:12px;padding:6px 7px}
+ #stage .tools{gap:3px}
+ #zBox{font-size:13px}
+ #zBox .zHead{padding:5px 8px}
+ #zBox .zChooser{padding:6px 7px 0}
+ #zBox .zKinds{padding-top:6px}
+ #zStamp{font-size:11px}
+}
+@media(max-width:380px){
+ #stage .tools .tool,#stage nav button{font-size:11px;padding:6px 5px}
+ #stage .tools{gap:2px}
+ body:not(.zMode) #stage .tools .tool{padding:6px 5px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .zGuide .main{flex-direction:row}
+ .zGuide #stage{width:50%;height:100%;min-height:0}
+ .zGuide .panel{width:50%;height:100%}
+ .zGuide .tools .tool{font-size:11px;padding:5px}
+ .zGuide .progress-bar{display:none}
+}
+@media(max-width:345px){#stage .tools .tool,#stage nav button{padding:6px 4px;font-size:11px}#stage .tools{gap:2px}}
+@media(orientation:landscape) and (max-height:540px){#stage .tools .tool,#stage nav button{font-size:11px;padding:6px 5px}}

@@ -1,3 +1,4 @@
+import {panel} from '../../joints/panel.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
@@ -5,18 +6,20 @@ import {base,chapters,steps,refs} from './lessons.js'
 import {views} from './views.js'
 const $=k=>document.getElementById(k),all=q=>[...document.querySelectorAll(q)]
 const path=base+'lite/',key='dd01-lite-b-v2',canvas=document.querySelector('canvas')
+const joints=panel(false,(id,joint)=>go(steps.findIndex(s=>s.id===id),joint))
 const num=x=>String(x).padStart(2,'0')
 let ok=new Set(),i=0,shot=false,mode='step',split=false,marks=true,renderer,camera,scene,controls,art,extra
 let objs={},points=[],selected='',v,sw,sh
 try{ok=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(a=>steps.some(s=>s.id===a)))}catch{}
 const first=()=>Math.max(0,ok.size===steps.length?steps.length-1:steps.findIndex(s=>!ok.has(s.id)))
 all('[data-file]').forEach(a=>{a.href=path+a.dataset.file;a.target='_blank';a.rel='noopener'})
-function go(j){
+function go(j,joint){
  i=Math.min(Math.max(0,j),steps.length-1)
- history.replaceState(null,'','#'+steps[i].id)
+ history.replaceState(null,'','#'+steps[i].id+(joint?'/bond/'+joint:''))
  show()
 }
 function show(){
+ joints.close(false)
  const s=steps[i],c=chapters[Number(s.id.split('.')[0])-1]
  $('phase').textContent=num(c.n)+' / 08　'+c.title
  $('ct').textContent=c.time+' 分'
@@ -77,6 +80,7 @@ function show(){
  mode='step';split=false;marks=true;selected=''
  parts()
  if(renderer)compose()
+ joints.step(s.id,location.hash.split('/bond/')[1])
 }
 function nameOf(k){
  const d=objs[k].userData
@@ -105,15 +109,17 @@ $('done').onclick=()=>{
 document.addEventListener('click',e=>{
  const d=e.target.dataset
  if(d.to!=null){$('dialog').close();go(+d.to)}
- if(d.view){mode=d.view;split=false;selected='';$('info').textContent='';compose()}
+ if(d.view){joints.close();mode=d.view;split=false;selected='';$('info').textContent='';compose()}
  if(d.part)focus(d.part)
 })
 $('explode').onclick=()=>{split=!split;selected='';$('info').textContent='';compose()}
 $('label').onclick=()=>{marks=!marks;draw()}
 window.onhashchange=()=>{i=fromHash();show()}
-function fromHash(){const j=steps.findIndex(s=>'#'+s.id===location.hash);return j<0?first():j}
+function fromHash(){const j=steps.findIndex(s=>'#'+s.id===location.hash.split('/bond/')[0]);return j<0?first():j}
 function center(m){return new T.Box3().setFromObject(m).getCenter(new T.Vector3())}
 function focus(k){
+ joints.close()
+ joints.choose(k)
  let m=objs[k];if(!m||!renderer)return
  if(!m.visible||split){mode='full';split=false;compose()}
  selected=k
@@ -228,7 +234,7 @@ function compose(){
  frame(motorDetail?views.motorStack:seatDetail?views.servoStack:v)
 }
 function draw(){
- if(!renderer)return
+ if(!renderer||joints.active)return
  renderer.render(scene,camera)
  $('label').classList.toggle('on',marks)
  $('overlay').innerHTML=''
@@ -255,7 +261,8 @@ function draw(){
 function size(){
  if(!renderer)return
  sw=$('draw').clientWidth;sh=$('draw').clientHeight
- renderer.setSize(sw,sh,false);selected='';$('info').textContent='';compose()
+ renderer.setSize(sw,sh,false);if(joints.active){joints.refresh();return}
+ selected='';$('info').textContent='';compose()
 }
 function start(gltf){
  scene=new T.Scene()
@@ -287,20 +294,23 @@ function start(gltf){
   m.material.depthWrite=false;m.material.polygonOffset=true;m.material.polygonOffsetFactor=-1;m.material.polygonOffsetUnits=-1
   objs[m.userData.paintOn].add(m)
  }
+ joints.init({renderer,canvas,controls,source:k=>objs[k],restore:()=>{
+  mode='step';split=false;selected='';marks=true;$('info').textContent='';compose()
+ }})
  $('tip').hidden=true
  parts();size()
  new ResizeObserver(size).observe($('draw'))
  let down
  canvas.onpointerdown=e=>{down=[e.clientX,e.clientY]}
  canvas.onpointerup=e=>{
-  if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return
+  if(joints.active||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return
   const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster()
   ray.setFromCamera({x:2*(e.clientX-rect.left)/sw-1,y:1-2*(e.clientY-rect.top)/sh},camera)
   const hit=ray.intersectObjects(Object.values(objs).filter(m=>m.visible),false)[0]
   if(hit)focus(hit.object.name)
  }
  window.plate=(name,apart=false)=>{
-  shot=true;document.body.classList.add('shot');mode=name;split=apart;marks=true;size()
+  joints.close(false);shot=true;document.body.classList.add('shot');mode=name;split=apart;marks=true;size()
  }
  document.body.dataset.ready='yes'
 }

@@ -1,3 +1,4 @@
+import {panel} from '../../joints/panel.js'
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -8,6 +9,7 @@ const GLB_B64 = __GLB__;
 const glbBytes = Uint8Array.from(atob(GLB_B64), c => c.charCodeAt(0));
 
 const $ = id => document.getElementById(id);
+const joints = panel(true,(step,id)=>goToStep(+step-1,true,id))
 const stageEl = $('stage');
 const canvas = $('gl');
 
@@ -145,10 +147,23 @@ function init3D() {
 
     setupPicker();
     resize();
-    // Restore step from URL hash (#step-3) if present
-    const match = location.hash.match(/^#step-(\d+)$/);
-    const startStep = match ? Math.max(1, Math.min(STEPS.length, Number(match[1]))) - 1 : 0;
-    goToStep(startStep, true);
+    joints.init({renderer,canvas,controls,source:k=>partMap.get(k).mesh,prepare(){
+      if(isExploded){
+        isExploded=false;explodeAmt=explodeTarget=0
+        for(const e of partMap.values())e.mesh.position.copy(e.basePos)
+      }
+    },restore(){
+      const step=STEPS[currentIdx]
+      updateVisibilityAndHighlight()
+      flyCamera(step.cam.dir,step.cam.target,step.cam.span,true)
+    }})
+    function route(){
+      const [step,id]=location.hash.split('/bond/')
+      const n=Number(step.replace('#step-',''))
+      goToStep(Number.isInteger(n)?n-1:0,true,id)
+    }
+    window.addEventListener('hashchange',route)
+    route()
     document.body.dataset.ready = 'true';
     animate();
   });
@@ -167,6 +182,7 @@ function resize() {
   camera.top = frustum;
   camera.bottom = -frustum;
   camera.updateProjectionMatrix();
+  joints.refresh();
 }
 
 function flyCamera(dir, target, span, instant = false) {
@@ -278,7 +294,7 @@ function setupPicker() {
   let downPos = null;
   canvas.addEventListener('pointerdown', e => { downPos = [e.clientX, e.clientY]; });
   canvas.addEventListener('pointerup', e => {
-    if (!downPos) return;
+    if (!downPos || joints.active) return;
     if (Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) > 6) return;
     const rect = canvas.getBoundingClientRect();
     const ndc = {
@@ -300,14 +316,24 @@ function setupPicker() {
   });
 }
 
+function stepGlue(id,fallback) {
+  if(STEPS[currentIdx].id===2)return {color:'#edf4ff',label:'本步先干摆，勿涂胶'}
+  if(/^(P0|[YPUJS][LR]|B1|RT|servo[LR])$/.test(id))return {color:'#e6d3ff',label:'按接触面分胶，点「粘贴」查看'}
+  if(/^(velcro|BAT|RX)$/.test(id))return {color:'#badaff',label:'魔术贴，另加保险带'}
+  if(/^(latch|tapeC|C$)/.test(id))return {color:'#ffd5ea',label:'可揭胶带'}
+  if(id.startsWith('wrap'))return {color:'#ffd59a',label:'美纹纸包层'}
+  return GLUE_META[fallback]
+}
+
 function selectPart(id) {
   selectedPartId = id;
   const tip = $('partTip');
   if (!id || !META.parts[id]) {
     tip.hidden = true;
   } else {
+    joints.choose(id)
     const p = META.parts[id];
-    const g = GLUE_META[p.glue];
+    const g = stepGlue(id,p.glue);
     tip.innerHTML = `
       <div class="pt-top"><b>${p.id}</b> · ${p.name}</div>
       <div class="pt-sub">${p.dim || ''} ${g ? `· <span style="color:${g.color};font-weight:700">${g.label}</span>` : ''}</div>
@@ -321,6 +347,7 @@ function selectPart(id) {
 }
 
 function focusOnPart(id) {
+  joints.close();
   selectPart(id);
   const p = META.parts[id];
   if (!p) return;
@@ -332,19 +359,18 @@ function focusOnPart(id) {
   flyCamera(dir, [c.x, c.y, c.z], span, false);
 }
 
-function goToStep(idx, instant = false) {
+function goToStep(idx, instant = false, joint) {
+  joints.close(false)
+  isFullPlane=isExploded=isXray=isHatchOpen=false
+  explodeAmt=explodeTarget=hatchAmt=hatchTarget=hatchPivot.rotation.x=0
+  for(const e of partMap.values())e.mesh.position.copy(e.basePos)
+  for(const id of ['btnFull','btnExplode','btnXray','btnHatch'])$(id).classList.remove('on')
   currentIdx = Math.max(0, Math.min(STEPS.length - 1, idx));
   const step = STEPS[currentIdx];
   selectedPartId = null;
   $('partTip').hidden = true;
-  history.replaceState(null, '', `#step-${step.id}`);
-
-  // Auto-open hatch preview on Step 10? Start closed so user can tap "开盖"
-  if (step.id < 10 && isHatchOpen) {
-    isHatchOpen = false;
-    hatchTarget = 0;
-    $('btnHatch').classList.remove('on');
-  }
+  const route='#step-'+step.id+(joint?'/bond/'+joint:'')
+  if(location.hash!==route)history.replaceState(null,'',route)
   // Auto-show CG marker on Step 10
   showCG = step.id === 10;
   $('btnCG').classList.toggle('on', showCG);
@@ -352,6 +378,7 @@ function goToStep(idx, instant = false) {
   updateVisibilityAndHighlight();
   flyCamera(step.cam.dir, step.cam.target, step.cam.span, instant);
   renderUI();
+  joints.step(step.id,joint)
 }
 
 function renderUI() {
@@ -387,18 +414,24 @@ function renderUI() {
   // Interactive part chips (deduplicate display for clarity, keep all clickable)
   const chipsHtml = step.focusParts
     .filter(id => META.parts[id] && META.parts[id].group !== 'prop')
-    .slice(0, 12)
     .map(id => {
       const p = META.parts[id];
       const clean = p.name.split('（')[0].replace(id, '').trim();
       return `<button class="part-chip" data-part="${id}"><b>${id}</b> ${clean}</button>`;
     }).join('');
 
+  const links={
+    1:[null,null,null,'samplePP'],3:['T0','RB','YL','QL'],4:[null,'RT','RTtape'],
+    5:['PL','P0wood','P0'],6:['B0','GL','B1','skid'],7:['SL','PSL','patchL'],
+    8:['FL',null,'EL'],9:['motor','BAT','RX','servoL'],10:['hinge','CL']
+  }
   const actionsHtml = step.actions.map((txt, i) => {
+    const joint=links[step.id]?.[i]
+    const jump=joint?'<button class="zJump" data-open="'+joint+'">查看接触面 ↗</button>':''
     const formatted = txt
       .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
       .replace(/`(.+?)`/g, '<code>$1</code>');
-    return `<li><span class="step-idx">${i + 1}</span><div>${formatted}</div></li>`;
+    return `<li><span class="step-idx">${i + 1}</span><div>${formatted}${jump}</div></li>`;
   }).join('');
 
   $('cardContent').innerHTML = `
@@ -422,6 +455,7 @@ function renderUI() {
     </div>
   `;
 
+  $('cardContent').querySelectorAll('.zJump').forEach(b=>b.onclick=()=>joints.open(b.dataset.open))
   $('cardContent').querySelectorAll('.part-chip').forEach(btn => {
     btn.onclick = () => focusOnPart(btn.dataset.part);
   });
@@ -468,6 +502,7 @@ function bindControls() {
     }
   };
   $('btnHatch').onclick = () => {
+    joints.close()
     isHatchOpen = !isHatchOpen;
     hatchTarget = isHatchOpen ? 1 : 0;
     $('btnHatch').classList.toggle('on', isHatchOpen);
@@ -505,6 +540,7 @@ function bindControls() {
 function animate() {
   requestAnimationFrame(animate);
 
+  if(joints.active)return
   // Smooth camera transition
   if (camLerp) {
     camLerp.t = Math.min(1, camLerp.t + 0.085);

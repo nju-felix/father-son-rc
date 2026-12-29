@@ -2,6 +2,8 @@
 
 **[★ 推荐：10 步 3D 装机教学（手机直接看 · 极简实战版）](https://nju-felix.github.io/father-son-rc/guide/)**　[直接下载 3D 模型 DD01-Final.glb](v0.4/guide/DD01-Final.glb?raw=true) · [离线单页版](v0.4/guide/index.html?raw=true) · [说明](v0.4/guide/README.md)。保留已裁 17 件 PP，**仅切 11 块核心木件**，电池绑带穿舱壁底口（主翼不开孔、不绕滑靴底），1 分钟胶带翻盖，美纹纸直贴舵机，约 570 g、电池 X129、重心 X187。
 
+**[防火墙 P0 双胶分区与分解](https://nju-felix.github.io/father-son-rc/guide/#step-5/bond/P0)**　[极简版各步粘贴索引](v0.4/guide/contacts.md) · [修订 B 第 5.2 步](https://nju-felix.github.io/father-son-rc/lite/#5.2/bond/P0)。两个页面均可查材料、翻面、合拢和整机定位。请按版本选择绑带和舵机装法。
+
 **[修订 B · 48 步 3D 跟做](https://nju-felix.github.io/father-son-rc/lite/)**　[舵机和电机安装详图](v0.4/lite/DD01-Lite-mounts.pdf) · [图解 18 页](v0.4/lite/DD01-Lite-guide.pdf) · [木件两页 1:1](v0.4/lite/DD01-Lite-wood.pdf) · [逐步清单与复核](v0.4/lite/README.md)
 
 **[可选 S 试件 · 一片托板固定一只舵机](https://nju-felix.github.io/father-son-rc/lite/side/)**　[分解、安装与 1:1 纸样](v0.4/lite/side/DD01-S.pdf) · [做法、实作参考与试验记录](v0.4/lite/side/README.md)。先在边料上试，不把 B 的耳钉和坐标套到 S 上。

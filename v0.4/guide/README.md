@@ -2,20 +2,28 @@
 
 - **手机直接打开（在线交互 3D 教学）**：https://nju-felix.github.io/father-son-rc/guide/
 - **3D 实体模型直接下载**：[DD01-Final.glb](DD01-Final.glb?raw=true)（115.6 KB，含 70 个实体部件，支持手机/电脑任意 GLB 查看器与 Blender 打开）
-- **离线单文件网页**：[index.html](index.html?raw=true)（792 KB，内置 Three.js 与 3D 模型，断网可用）
+- **离线单文件网页**：[index.html](index.html?raw=true)（内置 Three.js 与 3D 模型，断网可用）
 
-## 本版为什么靠谱、好上手？
+## 看粘贴位置
+
+[防火墙 P0 双胶分区](https://nju-felix.github.io/father-son-rc/guide/#step-5/bond/P0) · [左后盖 QL 三处跨接](https://nju-felix.github.io/father-son-rc/guide/#step-3/bond/QL) · [舱壁底边留口](https://nju-felix.github.io/father-son-rc/guide/#step-7/bond/SL) · [舵机包纸底面](https://nju-felix.github.io/father-son-rc/guide/#step-9/bond/servoL) · [全部接头与工法](contacts.md)
+
+第 1 步只在边料试胶。第 2 步免胶，先干拼核孔位。第 3–10 步进入时直接看局部。用左右箭头或下拉框换接头，点「合拢 / 分解」核对两件，点「翻面」看背面，点「定位」找整机位置。「回本步」恢复逐步装机，点「粘贴」再次打开。「全部粘贴」可按编号、名称或材料查找。地址栏可复制当前接头的链接。
+
+橙色为泡沫胶，紫色为环氧 AB 胶，青色为纤维胶带。可揭带、美纹纸、魔术贴和免胶紧固另列。颜色透过遮挡显示，分解间距仅为方便观察。网页包含交互标注，单独下载的 GLB 保留实体。粘接前断电拆桨，按胶瓶说明试片并等完全固化。
+
+## 本版用料与安装
 
 1. **零重裁泡沫**：100% 沿用已裁好的 17 件 F1 PP 魔术板轮廓。
 2. **仅切 11 块核心承力 3 mm 椴木件**（3 张 `100×50` 木片搞定，彻底砍掉磁铁托台、电池木托、滑靴木条、双耳舵机木座与报警器架）：`P0`、`PL/PR`、`UL/UR`、`VL/VR`、`JL/JR`、`QL/QR`。
 3. **电池绑带不绕滑靴底、主翼不开孔**：仓底贴背胶魔术贴 ＋ 2 道普通 200 mm 魔术绑带从左右舱壁 `SL`/`SR` 底边 `X120`、`X166` 扁口锚固（口上方外侧贴 20 mm 纤维胶带防撕裂），不磨地、不勒弯腹脊，仓内净高多出 3 mm 给 XT60。
 4. **1 分钟极简胶带翻盖**：左侧整条 `275×20 mm` 纤维胶带当柔性铰链，右侧透明胶带打底 ＋ 2 条带折耳可揭胶带封口；斜后盖 `C` 用 2 条可揭胶带固定不胶死。
-5. **10 步渐进式 3D 联动教学**：点到哪一步，3D 模型自动逐步拼装、高亮本步新装部件、镜头自动推近最佳观察角，支持一键「💥 分解」「👁 透视」「🔓 开盖」「⚖ 重心（约 570 g · X187）」「✈ 全机」与进度自动勾选保存。
+5. **10 步渐进式 3D 联动教学**：点到哪一步，3D 模型自动逐步拼装、高亮本步新装部件、镜头自动推近最佳观察角，支持一键「分解」「透视」「开盖」「重心（估算 570 g · X187）」「全机」与进度自动勾选保存。
 
 ## 本地复现
 
 ```sh
 OPENBLAS_NUM_THREADS=1 python3 v0.4/guide/src/build_model.py
 node v0.4/guide/src/bundle.mjs
-python3 v0.4/guide/src/verify_guide.py
+python3 v0.4/joints/check_views.py
 ```
