@@ -1,5 +1,13 @@
 # DD01 试验记录
 
+## 2026-12-29 · 十步极简版第 2 步，三张椴木板整数下料
+
+[A4 切割与打磨图](../v0.4/guide/DD01-wood-integer-A4.pdf) · [第 2 步木件模型](https://nju-felix.github.io/father-son-rc/guide/#step-2)
+
+- 依用户要求保留第 8 刀。3 张足尺 100 × 50 × 3 mm 板分 3、4、4 片。后两张同向叠锯且第 7 刀两列并排夹紧时共 9 刀，逐张并排锯共 14 刀。两列分开锯时每组多 1 刀。板宽方向 27 与 20 之间共留 3 mm 给两道锯缝和修边。
+- P0、U、V 沿用原尺寸。P 取 60 × 20，Q 和 J 在图上横排为 30 × 27 和 30 × 12。按原模型装配，P 磨上沿 1、Q 磨后缘 1、J 磨前缘 0.5，分别回到 19、26、11.5 mm。此次只改加工排样，装机模型、孔位和质量表不变。
+- PDF 回读检查了 11 片外形、50 mm 标尺、打磨带和两处二维码。锯缝 1 mm 为示例，板厚和锯缝尚无新增实测。先在边料试锯，若每刀超过 1.5 mm，先换薄锯再排料。夹不牢就分开切。切后试拼、复量和称重。
+
 ## 2026-12-29 · 方式 A 侧卧舵机 3D 更新与 iPhone 竖屏教学视频
 
 [方式 A 舵机教学视频（iPhone MP4）](https://nju-felix.github.io/father-son-rc/guide/DD01-servo-method-a.mp4) · [第 9 步 3D 交互页](https://nju-felix.github.io/father-son-rc/guide/#step-9) · [DD01-Final.glb](../v0.4/guide/DD01-Final.glb)

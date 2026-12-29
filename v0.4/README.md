@@ -1,5 +1,7 @@
 # 纸燕 840 · DD01 v0.4
 
+**[极简版第 2 步 · 11 片木件整数下料 1:1 和打磨边](guide/DD01-wood-integer-A4.pdf)**　A4 纵向两页，3 张 100 × 50 × 3 mm 椴木板。保留第 8 刀，侧片直接锯到 20 mm 高。
+
 **[★ 推荐：10 步 3D 装机教学（手机直接看 · 极简实战版）](https://nju-felix.github.io/father-son-rc/guide/)**　[下载 3D 模型 DD01-Final.glb](guide/DD01-Final.glb?raw=true) · [离线网页](guide/index.html?raw=true) · [方案说明](guide/README.md)（仅 11 块木件 · 绑带穿舱壁底口不绕滑靴 · 1 分钟胶带翻盖 · 约 570 g）
 
 **[防火墙 P0 双胶分区与分解](https://nju-felix.github.io/father-son-rc/guide/#step-5/bond/P0)**　[极简版各步粘贴索引](guide/contacts.md) · [修订 B 第 5.2 步](https://nju-felix.github.io/father-son-rc/lite/#5.2/bond/P0)。两个页面均可查材料、翻面、合拢和整机定位。请按版本选择绑带和舵机装法。
