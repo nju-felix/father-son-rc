@@ -1,5 +1,7 @@
 # DD01 纸燕 840 · 10 步交互 3D 装机教学（极简实战版）
 
+**[M143 中舱电池试装 · 交互 3D](https://nju-felix.github.io/father-son-rc/guide/mid/)**　[四页 A4 定位、下料与穿带](mid/DD01-M143-A4.pdf) · [选装说明和复核](mid/README.md)。试摆电池中心 X143，桥板双带，不开电池绑带孔。与原版 X129 穿壁带二选一，暂不放飞。
+
 - **[第 2 步 · 木片图纸](https://nju-felix.github.io/father-son-rc/guide/#step-2)**　[整数切割图](DD01-wood-integer-layout.png) · [打磨图](DD01-wood-integer-sanding.png) · [A4 两页 PDF](DD01-wood-integer-A4.pdf)。点图放大，拖动看细节，关闭回到原来的 3D 视角。用 PDF 第 1 页按 100% 实际大小打印，核对 50 mm 标尺。第 2 页是放大说明。侧片 PL、PR 在第 8 刀单独取高 20 mm。图上整数是毛坯尺寸，试配后按模型复核 P、Q、J 的修边。
 - **手机直接打开（在线交互 3D 教学）**：https://nju-felix.github.io/father-son-rc/guide/
 - **方式 A 舵机安装 3D 教学视频（iPhone 竖屏 MP4）**：https://nju-felix.github.io/father-son-rc/guide/DD01-servo-method-a.mp4 （[仓库源文件](DD01-servo-method-a.mp4?raw=true)，720×1280 H.264 Main L3.1 `yuv420p` + `faststart`，iPhone Safari / 微信 / 相册原生播放）
@@ -14,7 +16,7 @@
 
 橙色为泡沫胶，紫色为环氧 AB 胶，青色为纤维胶带。可揭带、美纹纸、魔术贴和免胶紧固另列。颜色透过遮挡显示，分解间距仅为方便观察。网页包含交互标注，单独下载的 GLB 保留实体。粘接前断电拆桨，按胶瓶说明试片并等完全固化。
 
-## 本版用料与安装
+## 原版 X129 用料与安装
 
 1. **零重裁泡沫**：100% 沿用已裁好的 17 件 F1 PP 魔术板轮廓。
 2. **仅切 11 块核心承力 3 mm 椴木件**（3 张 `100×50` 木片搞定，彻底砍掉磁铁托台、电池木托、滑靴木条、双耳舵机木座与报警器架）：`P0`、`PL/PR`、`UL/UR`、`VL/VR`、`JL/JR`、`QL/QR`。

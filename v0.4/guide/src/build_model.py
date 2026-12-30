@@ -437,7 +437,7 @@ glb_path.write_bytes(glb_bytes)
 meta = {
     'model': 'DD01 纸燕 840 · 极简实战版（11 木件）',
     'mass_g': 570.1,
-    'cg_x': 186.9,
+    'cg_x': 187.4,
     'bat_x': 129.0,
     'hatch_pivot': [0.0, -29.0, 50.5],  # airframe mm (left fiberglass tape hinge edge!)
     'parts': meta_parts,

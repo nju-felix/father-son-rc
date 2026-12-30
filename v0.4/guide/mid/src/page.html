@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DD01 · M143 中舱试摆</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f9f7;color:#133445;font:16px/1.63 system-ui,-apple-system,sans-serif}header{background:#103242;color:#fff}header>div{max-width:1390px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;gap:9px;flex-wrap:wrap}header a{color:#caf9ed}header span{font-size:14px;color:#cbe8ea}header strong{letter-spacing:.05em;margin-right:15px}main{max-width:1390px;margin:auto;padding:20px}button,a,select,input{font:inherit}button,a,select{touch-action:manipulation}button,select,.pill{border:1px solid #b5cecf;color:#163747;border-radius:9px;background:white;padding:8px 13px;min-height:42px;cursor:pointer;font-size:15px;font-weight:600}button[aria-pressed=true],.cta{background:#00756d;color:white;border-color:#00756d}a{color:#006e68;text-underline-offset:3px}.pill{text-decoration:none;display:inline-block}button:hover,a.pill:hover{border-color:#097e70}nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:7px}h1{font-size:clamp(23px,3vw,33px);letter-spacing:-.025em;line-height:1.3;margin:0}h2{font-size:20px;margin:0 0 8px}p{margin:7px 0 12px}.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}aside,.model,.card{border:1px solid #d6e3e3;border-radius:16px;background:white;overflow:hidden}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(329px,1fr);gap:16px}.col{min-width:0}.model nav{padding:10px}.stage{height:clamp(385px,53vh,630px);position:relative;background:radial-gradient(#a1b9bb47 1px,transparent 1px) 0 0/20px 20px,linear-gradient(#f4f9fb,#dfedec);overflow:hidden}.stage canvas{width:100%;height:100%;display:block;touch-action:none}.note,.stage>small{font-size:13px;color:#4b626f}.stage>small{position:absolute;top:8px;left:11px;pointer-events:none;background:#fafdfbd9;padding:3px 8px;border-radius:5px}#flag{position:absolute;left:10px;bottom:9px;max-width:calc(100% - 20px);padding:5px 10px;background:#0a3448eb;color:white;border-radius:6px;font-size:14px;pointer-events:none}.key{padding:12px 16px}select{max-width:100%;width:100%;text-overflow:ellipsis}.notice{background:#fff1df;color:#8e3609;border-left:4px solid #ea9231;border-radius:5px;padding:10px 13px;font-size:15px}.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:13px}.steps button{padding:7px 1px;font-size:14px}.steps button small{display:block;font-size:12px}aside,.card{padding:18px}.metric{display:grid;grid-template-columns:repeat(3,1fr);background:#e7f5f2;border-radius:11px;text-align:center;padding:9px 0;margin-bottom:15px;font-size:13px;color:#416066}.metric b{font-variant-numeric:tabular-nums;font-size:21px;color:#035f5c;display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}#tasks{padding-left:1.4em;margin:5px 0 12px}li{margin:8px 0}#chips button{padding:6px 9px}.small{font-size:14px;color:#425d6b}input[type=range]{width:100%;accent-color:#00756d}label{display:block;font-size:15px}input[type=number]{border:1px solid #95b0b9;border-radius:5px;padding:8px;max-width:100%;color:#14374a;background:white;width:100%}.weigh{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}output{display:block;margin:8px 0;font-weight:650;color:#04655e;font-size:18px}summary{font-weight:bold;cursor:pointer}.part{color:#00746a;font-weight:bold}footer{font-size:14px;color:#425d6b}#lens{color:#06766c}#fallback{position:absolute;top:50%;left:20px;right:20px;text-align:center}.stage.picked:after{content:"";pointer-events:none;width:13px;height:13px;border-radius:100%;box-shadow:0 0 0 2px #fff;position:absolute;left:var(--x);top:var(--y);background:#ff7529;transform:translate(-50%,-50%)}
+@media(max-width:940px){.layout,.grid{grid-template-columns:1fr}.stage{height:clamp(270px,43svh,480px)}main{padding:12px}.model nav{padding:8px;gap:5px}.model button{padding:7px 11px}aside,.card,.key{padding:13px}header>div{padding:10px 13px}header span{display:none}.layout{gap:10px}.intro{gap:8px;margin-bottom:10px}#info{font-size:14px}.key p{margin:6px 0}header a{font-size:14px}button,select,.pill{min-height:42px}}
+@media(max-width:435px){body{font-size:15px}main{padding:9px}.model button{padding:7px 8px;font-size:14px}header strong{font-size:15px;letter-spacing:0}.stages{margin-bottom:5px}.pill{padding:8px 10px;font-size:14px}.stage{height:320px}.metric b{font-size:19px}}
+#pins,#pins svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+#pins button,#labels{position:absolute;pointer-events:auto;padding:4px 6px;min-height:30px;border-radius:6px;font-size:13px;white-space:nowrap}
+#pins button{transform:translate(-50%,-50%);color:#0d4852;border-color:#8aa6ae;box-shadow:0 1px 5px #1233}
+#pins button.current{border-color:#cd6a24;color:#843300;background:#fff4de}
+#labels{right:9px;bottom:8px}
+@media(max-width:510px){#cams{display:grid;grid-template-columns:repeat(4,1fr)}#flag{font-size:12px}#pins button{font-size:12px;padding:4px}}
+</style></head>
+<body><header><div><div><strong>DD01　纸燕 840</strong><span>v0.4　/　M143 选装试验</span></div><a href="../#step-7">返回十步版</a></div></header>
+<main>
+<div class="intro"><h1>电池移到舱盖中段</h1><div class="row"><a class="pill cta" href="DD01-M143-A4.pdf">1:1 图纸与步骤 ↗</a><a class="pill" href="DD01-M143.glb" download>下载 GLB</a></div></div>
+<div class="layout"><div class="col"><div class="model">
+<nav id="cams" aria-label="模型视角"></nav>
+<div id="stage" class="stage"><canvas id="gl"></canvas><div id="pins"></div><button id="labels" aria-pressed="true">标注</button><small id="lens"></small><span id="flag">断电试摆 · 不作为首飞放行</span><div id="fallback">载入机舱…</div></div>
+<div class="key">
+<select aria-label="选择零件并定位" id="parts"></select><div id="info" aria-live="polite"></div>
+</div></div></div>
+<aside>
+<div class="metric"><div>电池中心<b>X143</b></div><div>壳体间距<b>24 mm</b></div><div>估算重心<b>X190.3</b></div></div>
+<div class="steps" id="steps"></div>
+<h2 id="title"></h2><ol id="tasks"></ol>
+<div class="row" id="chips"></div><p class="notice" id="warning"></p>
+<div class="row"><button id="prev">上一步</button><button class="cta" id="next">下一步</button></div>
+</aside></div>
+<div class="grid"><section class="card"><h2>若只往后挪，会怎样？</h2>
+<p class="small">下方只算原机移动一块电池的影响，未加桥板。上方 3D 固定为 M143。X 从主翼窄鼻中点向后量，单位 mm。</p>
+<label>电池中心 <b id="xread"></b>　<input id="x" type="range" min="129" max="240" value="200" step="1"></label>
+<div class="row" id="presets"></div>
+<output id="out"></output>
+<p id="why"></p>
+<details><summary>重量和气动数据从哪里来？</summary><p class="small">同批电池实称 165.8 g，外形 106 × 35 × 27 为占位。十步版旧标 X186.9 沿用了舵机在 X351 的估算。按两只 17 g 舵机改为 X359，44 项复算 570.073 g、X187.38。M143 增 10.836 g 木料，另预算 1 g 胶、1 g 软垫含固定，估重 582.9 g，翼载 18.25 g/dm²。电池位置每变 10 mm，重心约变 2.84 mm。中性点 X217.3、平均气动弦 406.34 来自裸翼粗估。静裕度只用于比较。</p></details></section>
+<section class="card"><h2>用两台秤复核实际重心</h2><p class="small">断电拆桨，按原质量、原位置用固定假件补足拆下件。整机合盖，两个宽支架等高并分别去皮，放在能承力处，保持机翼水平。支架位置填实测值。</p>
+<div class="weigh" id="fields"></div><output id="cg" aria-live="polite">填入两处支点和读数</output>
+<p class="small">重心 X = (前读数 × 前 X ＋ 后读数 × 后 X) ÷ 两秤读数之和。重复三次，查看偏差，另核左右平衡。若明显偏后，先前移假块、撤掉冲突的 F0，重新量前后间隙。不可直接按估值试飞。</p></section></div>
+<footer><a href="DD01-M143-mass.csv">质量与力矩表</a>　<a href="DD01-M143-parts.csv">编号坐标与固定表</a>　<a href="DD01-M143-A4.pdf#page=4">试装记录</a>
+<p>机头按原图显示。实物底板前移量、左侧穿线孔、拟加三角撑、报警器、接头和胶量要另核。该选装件替换第 7、9 步的电池固定方式，第 10 步重做重心检查。其他项目沿用十步版。</p></footer>
+</main><script type="module">__BUNDLE__</script></body></html>

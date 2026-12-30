@@ -12,6 +12,14 @@ const glbBytes = Uint8Array.from(atob(GLB_B64), c => c.charCodeAt(0));
 const $ = id => document.getElementById(id);
 const joints = panel(true,(step,id)=>goToStep(+step-1,true,id))
 const showWoodSheets = setupWoodSheets();
+const midNotes = {
+  2: '原版用 11 片。若试装中舱桥架，另留 4 片的材料，先看下料图。',
+  7: '选中舱桥架时，跳过本页电池带口、带口补片和舱底毛面。先试摆，保留舵机过线。',
+  9: '当前图为原版 X129。试装中舱时改用 X143 桥板双带，电调与接收机保留原位。',
+  10: '原版估算 X187.4。装中舱架后暂估 X190.3，用实测复核。两者均未验证可飞范围。'
+};
+$('panelScroll').insertAdjacentHTML('afterbegin',
+  '<section id="midChoice" hidden><b>电池固定二选一</b><div id="midNote"></div><a href="./mid/">中舱试装 3D ↗</a>　<a href="./mid/DD01-M143-A4.pdf">中舱 A4 图纸 ↗</a></section>');
 const stageEl = $('stage');
 const canvas = $('gl');
 
@@ -83,7 +91,7 @@ function init3D() {
   hatchPivot.position.copy(piv);
   rootGroup.add(hatchPivot);
 
-  // CG indicator group (airframe X=186.9, Y=0, Z=0 -> glTF [186.9, 0, 0])
+  // CG indicator group (airframe X=187.4, Y=0, Z=0 -> glTF [187.4, 0, 0])
   cgGroup = new THREE.Group();
   cgGroup.position.set(META.cg_x, 0, 0);
   const cgMat = new THREE.MeshBasicMaterial({ color: 0xef4444, depthTest: false, transparent: true, opacity: 0.92 });
@@ -387,6 +395,8 @@ function renderUI() {
   const step = STEPS[currentIdx];
   const isDone = doneSteps.has(step.id);
   showWoodSheets(step.showMode === 'wood_kit');
+  $('midChoice').hidden = !midNotes[step.id];
+  $('midNote').textContent = midNotes[step.id] || '';
 
   $('stepBadge').textContent = `第 ${step.id} / ${STEPS.length} 步 · ${step.short}`;
   $('progressFill').style.width = `${(doneSteps.size / STEPS.length) * 100}%`;
