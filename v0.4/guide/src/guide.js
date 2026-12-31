@@ -83,6 +83,7 @@ function init3D() {
   grid.material.transparent = true;
   grid.material.opacity = 0.35;
   scene.add(grid);
+  controls.addEventListener('change', () => { grid.visible = camera.position.y >= -78; });
 
   rootGroup = new THREE.Group();
   scene.add(rootGroup);
@@ -93,16 +94,28 @@ function init3D() {
   hatchPivot.position.copy(piv);
   rootGroup.add(hatchPivot);
 
-  // CG indicator group (airframe X=187.4, Y=0, Z=0 -> glTF [187.4, 0, 0])
+  // Bench marks in whole millimetres. The actual CG must be measured.
   cgGroup = new THREE.Group();
-  cgGroup.position.set(META.cg_x, 0, 0);
-  const cgMat = new THREE.MeshBasicMaterial({ color: 0xef4444, depthTest: false, transparent: true, opacity: 0.92 });
+  cgGroup.position.set(Math.round(META.cg_x), 0, 0);
+  const cgMat = new THREE.MeshBasicMaterial({ color: 0xcf4b12, depthTest: false, transparent: true, opacity: 0.92 });
   const cgBall = new THREE.Mesh(new THREE.SphereGeometry(7, 20, 16), cgMat);
   const cgBar = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 460, 16), cgMat);
   cgBar.rotation.x = Math.PI / 2;
   cgBall.renderOrder = 20;
   cgBar.renderOrder = 19;
   cgGroup.add(cgBall, cgBar);
+  // Display markers, not physical holes. Both underside contacts are at Z -2.5.
+  for(const y of [-100, 100]){
+    const mark = new THREE.Group();
+    mark.position.copy(airToGltf([0, y, -2.5]));
+    for(const [r, color, order] of [[15, 0x102e40, 21], [13, 0xffffff, 22], [10, 0x00796f, 23]]){
+      const part = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16),
+        new THREE.MeshBasicMaterial({ color, transparent: true, depthTest: false, depthWrite: false }));
+      part.renderOrder = order;
+      mark.add(part);
+    }
+    cgGroup.add(mark);
+  }
   cgGroup.visible = false;
   rootGroup.add(cgGroup);
 
@@ -170,6 +183,7 @@ function init3D() {
       flyCamera(step.cam.dir,step.cam.target,step.cam.span,true)
     }})
     function route(){
+      if(location.hash==='#step-10/cg') return viewBalance()
       const [step,id]=location.hash.split('/bond/')
       const n=Number(step.replace('#step-',''))
       goToStep(Number.isInteger(n)?n-1:0,true,id)
@@ -371,6 +385,14 @@ function focusOnPart(id) {
   flyCamera(dir, [c.x, c.y, c.z], span, false);
 }
 
+function viewBalance(){
+  goToStep(9, true);
+  joints.close();
+  // Near-normal view from below. The slight tilt keeps the nose at the top.
+  flyCamera([-0.02, -1, 0], [227, 0, 0], 978, true);
+  history.replaceState(null, '', '#step-10/cg');
+}
+
 function goToStep(idx, instant = false, joint) {
   joints.close(false)
   isFullPlane=isExploded=isXray=isHatchOpen=false
@@ -398,6 +420,8 @@ function renderUI() {
   const isDone = doneSteps.has(step.id);
   showWoodSheets(step.showMode === 'wood_kit');
   $('servoCn').hidden = step.id !== 9;
+  $('balanceGuide').hidden = step.id !== 10;
+  if (step.id === 10) $('panelScroll').prepend($('balanceGuide'));
   $('midChoice').hidden = !midNotes[step.id];
   $('midNote').textContent = midNotes[step.id] || '';
 
@@ -538,12 +562,14 @@ function bindControls() {
       updateVisibilityAndHighlight();
     }
   };
+  $('viewBalance').onclick = viewBalance;
   $('btnCG').onclick = () => {
     showCG = !showCG;
     $('btnCG').classList.toggle('on', showCG);
     updateVisibilityAndHighlight();
   };
   $('btnReset').onclick = () => {
+    if(location.hash==='#step-10/cg') history.replaceState(null, '', '#step-10');
     isExploded = false; explodeTarget = 0; $('btnExplode').classList.remove('on');
     isFullPlane = false; $('btnFull').classList.remove('on');
     selectedPartId = null; $('partTip').hidden = true;

@@ -1,5 +1,7 @@
 # DD01 · 纸燕 840
 
+**[第 10 步 · 重心测量与电池调整](https://nju-felix.github.io/father-son-rc/guide/cg/)**　[直接看翼底托点](https://nju-felix.github.io/father-son-rc/guide/#step-10/cg) · [3 页 A4 图解与定位纸尺](v0.4/guide/cg/DD01-CG187-A4.pdf)。全备实称 536 g，X187 为地面初调参考，实机重心待量。
+
 **[第 9 步 · 中文 FS-i6X 调舵教程](https://nju-felix.github.io/father-son-rc/guide/servo-cn/)**　[四向演示与舵向判断](https://nju-felix.github.io/father-son-rc/guide/servo-cn/#p6) · [按键练习](https://nju-felix.github.io/father-son-rc/guide/servo-cn/#p8) · [14 页 A4 图解和记录表](v0.4/guide/servo-cn/DD01-FSi6X-CN.pdf)。适用两只侧卧 MG90S，先拆桨、隔离电机。已调好升降的实机先保留原设置。
 
 **[M143 中舱电池试装 · 交互 3D](https://nju-felix.github.io/father-son-rc/guide/mid/)**　[四页 A4 定位、下料与穿带](v0.4/guide/mid/DD01-M143-A4.pdf) · [选装说明和复核](v0.4/guide/mid/README.md)。试摆电池中心 X143，桥板双带，不开电池绑带孔。与原版 X129 穿壁带二选一，暂不放飞。

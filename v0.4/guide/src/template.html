@@ -180,6 +180,11 @@ header {
   #stage { width: 58%; height: 100%; border-bottom: none; border-right: 1px solid var(--border); }
   .panel { width: 42%; height: 100%; }
 }
+#balanceGuide {margin:0 0 14px;padding:12px;border:1px solid #91c7be;background:#eef9f7;border-radius:12px;color:#173f48;font-size:14px;line-height:1.55}
+#balanceGuide nav {display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px;margin-top:6px}
+#balanceGuide a {font-weight:700;color:#006860;padding:8px 0}
+#balanceGuide button {font:inherit;font-weight:700;border:0;border-radius:7px;color:#fff;background:#006f69;padding:8px 10px;cursor:pointer}
+@media(max-width:375px){.stats-top {font-size:10px;right:4px}.badge-top {font-size:10px;left:4px}}
 #servoCn {margin:0 0 14px;padding:12px 14px;border:1px solid #91c7be;border-radius:12px;background:#eef9f7;color:#173f48;font-size:14px;line-height:1.55}
 #midChoice {margin:0 0 14px;padding:12px 14px;border:1px solid #eab47b;border-radius:12px;background:#fff7eb;color:#773409;font-size:14px;line-height:1.55}
 #servoCn a, #midChoice a {color:#006860;display:inline-block;padding:7px 0 1px;font-weight:700}
@@ -199,7 +204,7 @@ header {
     <div id="stage">
       <canvas id="gl"></canvas>
       <div id="stepBadge" class="badge-top">加载 3D 模型中...</div>
-      <div class="stats-top">估算 570 g · X187.4</div>
+      <div class="stats-top">实称 536 g · 参考 X187</div>
       <div id="partTip" hidden></div>
       <div class="tools">
         <button id="btnExplode" class="tool">分解</button>
@@ -218,6 +223,11 @@ header {
       </div>
       <div id="stepRail"></div>
       <div id="panelScroll">
+        <section id="balanceGuide" hidden>
+          <b>翼底托点 · 全程断电</b>
+          <div>从主翼窄前端往后 187 mm，或从下横碳杆中心往前 139 mm。绿色两点距中线各 100 mm，橙线只作初调参考。</div>
+          <nav><button id="viewBalance">看翼底托点</button><a href="./cg/">看图与换算</a><a href="./cg/DD01-CG187-A4.pdf">A4 纸尺</a></nav>
+        </section>
         <div id="cardContent"></div>
       </div>
       <div class="nav-foot">
