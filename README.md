@@ -4,7 +4,9 @@
 
 **[M143 中舱电池试装 · 交互 3D](https://nju-felix.github.io/father-son-rc/guide/mid/)**　[四页 A4 定位、下料与穿带](v0.4/guide/mid/DD01-M143-A4.pdf) · [选装说明和复核](v0.4/guide/mid/README.md)。试摆电池中心 X143，桥板双带，不开电池绑带孔。与原版 X129 穿壁带二选一，暂不放飞。
 
-**[★ 推荐：10 步 3D 装机教学（手机直接看 · 极简实战版）](https://nju-felix.github.io/father-son-rc/guide/)**　[直接下载 3D 模型 DD01-Final.glb](v0.4/guide/DD01-Final.glb?raw=true) · [离线单页版](v0.4/guide/index.html?raw=true) · [说明](v0.4/guide/README.md)。保留已裁 17 件 PP，**仅切 11 块核心木件**，电池绑带穿舱壁底口（主翼不开孔、不绕滑靴底），1 分钟胶带翻盖，美纹纸直贴舵机，约 570 g、电池 X129、重心 X187。
+**[★ 推荐：10 步 3D 装机教学（手机直接看 · 极简实战版）](https://nju-felix.github.io/father-son-rc/guide/)**　[直接下载 3D 模型 DD01-Final.glb](v0.4/guide/DD01-Final.glb?raw=true) · [离线单页版](v0.4/guide/index.html?raw=true) · [说明](v0.4/guide/README.md)。保留已裁 17 件 PP，**仅切 11 块核心木件**，电池绑带穿舱壁底口（主翼不开孔、不绕滑靴底），1 分钟胶带翻盖，美纹纸直贴舵机。原方案估重约 570 g，电池试位 X129，重心估算 X187。
+
+**[当前实机全备重量 536 g](docs/log.md)**，含电池及全部飞行配件。按名义翼面积计算，翼载约 16.78 g/dm²。实机重心、静拉力待测。
 
 **[防火墙 P0 双胶分区与分解](https://nju-felix.github.io/father-son-rc/guide/#step-5/bond/P0)**　[极简版各步粘贴索引](v0.4/guide/contacts.md) · [修订 B 第 5.2 步](https://nju-felix.github.io/father-son-rc/lite/#5.2/bond/P0)。两个页面均可查材料、翻面、合拢和整机定位。请按版本选择绑带和舵机装法。
 
