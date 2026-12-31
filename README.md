@@ -1,5 +1,7 @@
 # DD01 · 纸燕 840
 
+**[第 9 步 · 中文 FS-i6X 调舵教程](https://nju-felix.github.io/father-son-rc/guide/servo-cn/)**　[四向演示与舵向判断](https://nju-felix.github.io/father-son-rc/guide/servo-cn/#p6) · [按键练习](https://nju-felix.github.io/father-son-rc/guide/servo-cn/#p8) · [14 页 A4 图解和记录表](v0.4/guide/servo-cn/DD01-FSi6X-CN.pdf)。适用两只侧卧 MG90S，先拆桨、隔离电机。已调好升降的实机先保留原设置。
+
 **[M143 中舱电池试装 · 交互 3D](https://nju-felix.github.io/father-son-rc/guide/mid/)**　[四页 A4 定位、下料与穿带](v0.4/guide/mid/DD01-M143-A4.pdf) · [选装说明和复核](v0.4/guide/mid/README.md)。试摆电池中心 X143，桥板双带，不开电池绑带孔。与原版 X129 穿壁带二选一，暂不放飞。
 
 **[★ 推荐：10 步 3D 装机教学（手机直接看 · 极简实战版）](https://nju-felix.github.io/father-son-rc/guide/)**　[直接下载 3D 模型 DD01-Final.glb](v0.4/guide/DD01-Final.glb?raw=true) · [离线单页版](v0.4/guide/index.html?raw=true) · [说明](v0.4/guide/README.md)。保留已裁 17 件 PP，**仅切 11 块核心木件**，电池绑带穿舱壁底口（主翼不开孔、不绕滑靴底），1 分钟胶带翻盖，美纹纸直贴舵机，约 570 g、电池 X129、重心 X187。

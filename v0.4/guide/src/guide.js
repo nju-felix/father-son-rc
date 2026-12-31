@@ -20,6 +20,8 @@ const midNotes = {
 };
 $('panelScroll').insertAdjacentHTML('afterbegin',
   '<section id="midChoice" hidden><b>电池固定二选一</b><div id="midNote"></div><a href="./mid/">中舱试装 3D ↗</a>　<a href="./mid/DD01-M143-A4.pdf">中舱 A4 图纸 ↗</a></section>');
+$('panelScroll').insertAdjacentHTML('afterbegin',
+  '<section id="servoCn" hidden><b>中文 FS-i6X · 拆桨调舵</b><div>先检查升降和滚转，再调两根拉杆。</div><a href="./servo-cn/">跟做教程 ↗</a>　<a href="./servo-cn/#p7">判断舵向 ↗</a>　<a href="./servo-cn/DD01-FSi6X-CN.pdf">A4 图解 ↗</a></section>');
 const stageEl = $('stage');
 const canvas = $('gl');
 
@@ -395,6 +397,7 @@ function renderUI() {
   const step = STEPS[currentIdx];
   const isDone = doneSteps.has(step.id);
   showWoodSheets(step.showMode === 'wood_kit');
+  $('servoCn').hidden = step.id !== 9;
   $('midChoice').hidden = !midNotes[step.id];
   $('midNote').textContent = midNotes[step.id] || '';
 
