@@ -2,6 +2,10 @@
 
 ## 在新对话中从这里继续
 
+### 2026-12-31 · 称重与动力复核
+
+[实称 536 g 与拉力对照](log.md)。全备配置待确认。用户已调好两侧舵机行程，反馈右打时左上右下，尚未确认纠正。先拆桨核对操纵面方向，保持十步版原设计，静拉力和全备重心另测。
+
 ### 2026-12-31 · 中文遥控器与侧卧双舵机，待实机复测
 
 [反重力版第 9 步](https://nju-felix.github.io/father-son-rc/guide/#step-9) · [调舵教程](https://nju-felix.github.io/father-son-rc/guide/servo-cn/) · [A4 记录表在第 14 页](../v0.4/guide/servo-cn/DD01-FSi6X-CN.pdf)
