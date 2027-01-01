@@ -49,7 +49,13 @@ with sync_playwright() as pw:
         assert not p.evaluate('document.documentElement.scrollWidth>innerWidth')
         snap(p,'page'+str(width))
         p.click('#example')
+        assert '3.36' in p.inner_text('#advice') and '1.49' in p.inner_text('#ratio')
+        p.fill('#mass','536')
         assert '3.23' in p.inner_text('#advice')
+        p.fill('#pack','540')
+        assert '核对重量' in p.inner_text('#advice')
+        p.fill('#pack','165.8')
+        p.fill('#mass','557')
         for mode,val,expected in [('spar',139,'接近'),('spar',140,'往机尾'),('nose',190,'往机头'),('tail',338,'接近'),('nose',-1,'超出'),('nose',185,'往机尾')]:
             p.select_option('#mode',mode)
             p.fill('#read',str(val))

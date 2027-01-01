@@ -155,7 +155,9 @@ for key,p in parts.items():
     scene.add_geometry(mesh,node_name=key,geom_name=key)
     p['center']=[round(float(n),2) for n in p['center']]
     if 'how' not in p:p['how']='保留十步版第 %s 步。'%p['step']+dict(ab='木接触面用环氧 AB 胶。',foam='PP 接触面用同材试胶通过的泡沫胶。',mech='沿用原可拆固定。',tape='沿用原胶带固定。').get(p['glue'],'位置及走线按实物检查。')
-(O/'DD01-N86.glb').write_bytes(scene.export(file_type='glb'))
-with (O/'DD01-N86.csv').open('w',encoding='utf-8-sig') as f:
-    csv.writer(f,lineterminator='\n').writerows([['图号','部件','外廓下限 X Y Z mm','外廓上限 X Y Z mm','设计尺寸或试位','安装和复核','木件估重 g']]+[[k,p['name'],*[' / '.join(map(str,b)) for b in p['bounds']],p['dim'],p['how'],p.get('mass','')] for k in newids+list(k for k in parts if k not in newids) for p in [parts[k]]])
-(S/'data.json').write_text(json.dumps(dict(parts=parts,glues=glues,newids=newids,old=old),ensure_ascii=False,indent=1)+'\n')
+# A derived fit study may request the checked geometry without regenerating N86 files.
+if __name__ != 'dd01_geometry':
+    (O/'DD01-N86.glb').write_bytes(scene.export(file_type='glb'))
+    with (O/'DD01-N86.csv').open('w',encoding='utf-8-sig') as f:
+        csv.writer(f,lineterminator='\n').writerows([['图号','部件','外廓下限 X Y Z mm','外廓上限 X Y Z mm','设计尺寸或试位','安装和复核','木件估重 g']]+[[k,p['name'],*[' / '.join(map(str,b)) for b in p['bounds']],p['dim'],p['how'],p.get('mass','')] for k in newids+list(k for k in parts if k not in newids) for p in [parts[k]]])
+    (S/'data.json').write_text(json.dumps(dict(parts=parts,glues=glues,newids=newids,old=old),ensure_ascii=False,indent=1)+'\n')

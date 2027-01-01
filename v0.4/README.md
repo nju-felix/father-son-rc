@@ -1,6 +1,8 @@
 # 纸燕 840 · DD01 v0.4
 
-**[撞后机头 N86 · 手机分解与拆换](https://nju-felix.github.io/father-son-rc/guide/nose/)**　[选购与试装说明](guide/nose/README.md) · [A4 六片纸样与手册](guide/nose/DD01-N86-A4.pdf) · [整机 GLB](guide/nose/DD01-N86.glb?raw=true)。替换第 5 步的破损 P0，保留原翼和碳杆。仅地面试配，实测原架、端面和重心前不钻内孔或试飞。
+**[实机双层防火墙 · 3D 分层复核](https://nju-felix.github.io/father-son-rc/guide/repair/)**　[实装清单](guide/repair/DD01-557.csv) · [重心定位与换算](https://nju-felix.github.io/father-son-rc/guide/cg/)。两层粘合共 6 mm，十字架螺栓贯穿两层。修后全备 557 g，实测重心待补。
+
+**[备选机头 N86 · 手机分解与拆换](https://nju-felix.github.io/father-son-rc/guide/nose/)**　[选购与试装说明](guide/nose/README.md) · [A4 六片纸样与手册](guide/nose/DD01-N86-A4.pdf) · [整机 GLB](guide/nose/DD01-N86.glb?raw=true)。替换第 5 步的破损 P0，保留原翼和碳杆。仅地面试配，实测原架、端面和重心前不钻内孔或试飞。
 
 **[M143 中舱电池试装 · 交互 3D](https://nju-felix.github.io/father-son-rc/guide/mid/)**　[四页 A4 定位、下料与穿带](guide/mid/DD01-M143-A4.pdf) · [选装说明和复核](guide/mid/README.md)。试摆电池中心 X143，桥板双带，不开电池绑带孔。与原版 X129 穿壁带二选一，暂不放飞。
 

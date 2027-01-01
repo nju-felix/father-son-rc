@@ -13,7 +13,7 @@ const $ = id => document.getElementById(id);
 const joints = panel(true,(step,id)=>goToStep(+step-1,true,id))
 const showWoodSheets = setupWoodSheets();
 $('panelScroll').insertAdjacentHTML('afterbegin',
-  '<section id="noseChoice" hidden><b>撞后检修 · 可拆机头 N86</b><div>替换破损 P0 的地面试样。先查旧木片，内孔按金属架转印。以下原版步骤仍为单板。</div><a href="./nose/">分解和选购 ↗</a>　<a href="./nose/DD01-N86-A4.pdf">1∶1 纸样 ↗</a></section>');
+  '<section id="noseChoice" hidden><b>实机已修 · 双层防火墙共 6 mm</b><div>两层粘合，十字架螺栓穿透两层，全备实称 557 g。下方原设计仍显示单板，N86 为另一方案。</div><a href="./repair/">看实机分层示意 ↗</a>　<a href="./cg/">量重心 ↗</a>　<a href="./nose/">备选 N86 ↗</a></section>');
 const midNotes = {
   2: '原版用 11 片。若试装中舱桥架，另留 4 片的材料，先看下料图。',
   7: '选中舱桥架时，跳过本页电池带口、带口补片和舱底毛面。先试摆，保留舵机过线。',

@@ -7,7 +7,8 @@ function button(holder,name,cb){
  const b=document.createElement('button')
  b.innerText=name;b.onclick=cb;$(holder).appendChild(b);return b
 }
-const steps=[
+const repair=data.repair
+const steps=data.steps||[
 ['分层','先看懂哪四颗能拆','拆换','N1 D2 N0 M1',['从机头往后依次是电机、金属十字架、浅色可换板 N1、深色固定底座 N0。','两层木板干贴。拆机头只卸最外侧的四颗青色螺栓 D2。中间四颗 D1 继续把电机架锁在 N1 上。','模型省略螺旋桨。拖动滑块看前板进出，切换「分解」看电机与螺丝。'],'先断电拆桨。滑块演示时隐藏已拔开的线束，真实拆装要从舱内逐根送线。'],
 ['检查','先查旧机身的木片','机身','PL PR UL UR VL VR',['取下电池，隔离撞伤的电池和桨夹。清掉松散残片，保留完好的木侧片、底板和碳杆连接板。','以主翼窄端定 X0。用直尺横靠机身端面，检查前移的最底板有没有凸出。核对原轴心高度及推力角。','量 PL、PR 内净距（图为 42），两边各贴 3 厚纸样试装，再量电调两侧余量。检查上盖能开合。'],'木纤维撕掉、分层、侧片松动、碳杆接头损伤或端面不齐，先停。不可用厚胶填平或擅自切短。'],
 ['下料','用三张余板做六件','分解','N0 N1 N2L N3L',['先按 100% 打印 A4 第 2 页，校正横竖标尺。两张各切 86 × 50，余料各出一个 20 × 12 直角撑。第三张切两片 34 × 41。','两板贴合，标好朝上和机右。先拿纸样核实两边套筒能伸入，再夹紧垫废板配钻四个外孔。','用真十字架描 N1 外孔。用实物量出轴尾、短钉头和电线的避让范围，再画 N0 的四个螺母避让孔。'],'外孔和孔间余料要逐项核实。内孔、线窗不能按示例直接钻。若孔相切、剩薄边、木板翘曲或孔边起毛分层，停下改图。'],
@@ -16,7 +17,7 @@ const steps=[
 ['接线','一根一根穿，接头留在舱内','走线','W1 W2 W3 W4 ESC',['拆桨，电池离机。三对插头按原顺序标 A、B、C。先用护边和包好绝缘的最大插头试穿两板，不能靠挤。','已穿过 N1 的线，从前往后经机右线窗逐根穿过 N0。对齐四孔，检查板缝无夹线，再装 D2 和 D3。','三对分别套牢绝缘，走电调上方，固定在可触及处。线束避开电机转壳、螺纹、散热面与舱盖，留出拔插余量。'],'机右是从机尾看向机头时的右边。站在机头迎面看，线窗在你左手边。弯曲半径和线根朝向必须实物试穿。'],
 ['验收','拆一次，复称，再决定','整机','A BAT ESC H',['拆卸时先拔电池、卸桨，开盖解线夹，握绝缘套断开三相线。托住前板，交叉松四颗 D2，边向前抽边逐一送线。','检查孔边、木片与胶缝，装回后检查无松动。称齐全飞行配置，拆桨时补等效质量。翼底 X187、Y±100 两点轻托，测真实平衡位置。','检查撞后电池、电调、轴和桨夹，复核舵量、回中、失控保护。机尾看右打右上左下，拉杆两边同上。'],'X187 只作地面初调参考。未验证承载、振动、飞行配平或耐撞。掉桨原因未查清前不做带桨试车或飞行。']
 ]
-const modes=['拆换','合装','分解','胶面','走线','正面','机身','整机']
+const modes=repair?['分解','合装','胶面','走线','正面','机身','整机']:['拆换','合装','分解','胶面','走线','正面','机身','整机']
 let scene,cam,renderer,ctrl,mode='拆换',num=0,ready=false,sel='N1',labels=true,W,H,span,amount=.9
 const nodes={},contacts=[],pins=[],stage=$('stage'),vec=([x,y,z])=>new T.Vector3(x,z,-y),ids=Object.keys(meta)
 const vis={
@@ -31,6 +32,16 @@ const vis={
 }
 const anchor={N0:[-1,33,42],N1:[-5,31,42],M1:[-7,11,33],D2:[-8,-35,11],D3:[2,-35,11],D0:[-5,0,14],D1:[-10,-12.5,9.5],N2L:[14,-20,12],N2R:[14,20,28],M2:[-45,0,22],M0:[-29,0,33],H:[31,0,48],A:[38,-54,2.5],PL:[27,-23,10],PR:[27,23,14],SR:[55,26,31],SL:[54,-26,28],W1:[4,13,20],W2:[12,8,29],W3:[10,7,34],W4:[23,4,34],ESC:[48,-11,14],XT60:[51,-5,32]}
 const nick={M0:'电机',M1:'金属十字架',M2:'电机轴',N0:'固定底座',N1:'可换板',D0:'短钉',D1:'锁架螺栓',D2:'拆装螺栓',D3:'后螺母',N2L:'左加长片',N2R:'右加长片',N3L:'左角撑',N3R:'右角撑',H:'舱盖',A:'主翼',PL:'左原侧片',PR:'右原侧片',UL:'原承座',SL:'左舱壁',SR:'右舱壁',W1:'黑相线',W2:'黄相线',W3:'红相线',W4:'三对插头',ESC:'电调',XT60:'主插头',RT:'上碳杆',FR:'折翼尖',servoL:'左舵机',EL:'左舵面',K:'尾鳍'}
+if(repair){
+ Object.assign(vis,{
+ '合装':['M0 P0F H','D1 P0R A'],
+ '分解':['M0 M1 P0F P0R','M2 D1 D4 D5'],
+ '胶面':['P0F P0R PR','UL UR PL'],
+ '走线':['M0 W3 W4','P0F ESC XT60'],
+ '正面':['M1 P0F','D1 D0']})
+ Object.assign(anchor,{P0F:[-5,19,41],P0R:[-2,-24,40],D4:[.3,12.5,9.5],D5:[2,-12.5,9.5],D1:[-9,-12.5,9.5]})
+ Object.assign(nick,{UR:'右承座',UL:'左承座',P0F:'前层',P0R:'后层',D1:'穿板螺栓',D4:'平垫',D5:'螺母'})
+}
 for(const id of [...data.newids,...ids.filter(i=>!data.newids.includes(i))]){
  const opt=document.createElement('option');opt.value=id;opt.textContent=id+'　'+meta[id].name;$('parts').append(opt)
 }
@@ -117,13 +128,13 @@ function pose(){
       o.visible=n&&!wire;o.position.copy(vec(p.explode).multiplyScalar(a))
     }
     if(mode==='胶面'){
-      o.visible='PL PR A UL UR N0 N2L N2R N3L N3R'.split(' ').includes(k)
+      o.visible='PL PR A UL UR P0F P0R N0 N2L N2R N3L N3R'.split(' ').includes(k)
       if(n)o.position.copy(vec(p.explode).multiplyScalar(a))
       if(k.startsWith('N2'))o.position.copy(vec([0,0,23*a]))
       if(k.startsWith('N3'))o.position.copy(vec([0,0,35*a]))
       if(k==='A')alpha=.2
     }
-    if(mode==='正面')o.visible=['D2','N1','M1','D0','D1'].includes(k)
+    if(mode==='正面')o.visible=['P0F','D2','N1','M1','D0','D1'].includes(k)
     if(mode==='机身')o.visible=orig&&!['H','ESC','XT60'].includes(k)
     if(mode==='走线'){
       o.visible=n||['ESC','XT60','wirePower','PL','PR'].includes(k)
@@ -150,13 +161,21 @@ function view(m){
   '机身':[[18,0,10],[-1.48,.72,1],175,0],
   '整机':[[285,0,0],[-1,1.45,1.1],1330,0]
  }
+ if(repair){
+  cams['分解']=[[-59,0,22],[-.47,.46,1.32],255,1]
+  cams['胶面']=[[-10,0,16],[.94,.64,1.18],183,1]
+  cams['正面']=[[-5,0,19],[-1,0,0],118,0]
+  if(m==='分解')$('info').textContent='分层示意 · 两片木板已粘合，检修时不分开 · 孔位待量'
+  if(m==='机身')$('info').textContent='隐藏机头组件，核对旧木端与碳杆连接件'
+  if(m==='胶面')$('info').textContent='紫色为木对木，绿色为木对 PP，胶种需实物核对'
+ }
  let [target,dir,s,a]=cams[m];amount=a;$('spread').value=Math.round(a*100)
  pose();look(vec(target),dir,s)
 }
 const toView=()=>{if(innerWidth<=790)$('view').scrollIntoView()}
 function step(i,scroll=true){
  num=i;let [name,title,mode,keys,tasks,caution]=steps[i]
- $('number').textContent='装配指南　0'+(i+1)+' / 07';$('title').textContent=title;$('chips').replaceChildren()
+ $('number').textContent='装配指南　0'+(i+1)+' / 0'+steps.length;$('title').textContent=title;$('chips').replaceChildren()
  const ks=keys.split(' ')
  for(let id of ks)button('chips',id,()=>{select(id,true);toView()})
  $('do').innerHTML=tasks.map(s=>'<li>'+s+'</li>').join('');$('caution').textContent=caution
@@ -172,11 +191,12 @@ $('labels').onclick=()=>{if(!ready)return;labels=!labels;makePins();draw()}
 $('reset').onclick=()=>{labels=true;view(mode)}
 function spread(a){
  if(!ready)return
- if(!['拆换','胶面','分解'].includes(mode))view('拆换')
+ if(!['拆换','胶面','分解'].includes(mode))view(repair?'分解':'拆换')
  amount=a;$('spread').value=a*100;pose()
 }
 $('spread').oninput=e=>spread(+e.target.value/100)
 $('closed').onclick=()=>spread(0);$('open').onclick=()=>spread(1)
+if(!repair){
 const mark=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#183447"/>'
 const holes=mark(0,0,9)+mark(19,0,3.4)+mark(-19,0,3.4)+mark(0,16,3.4)+mark(0,-16,3.4)
 const plus='<path d="M-10 -46H10V-16Q10 -10 16 -10H46V10H16Q10 10 10 16V46H-10V16Q-10 10 -16 10H-46V-10H-16Q-10 -10 -10 -16Z" stroke="#607b86" stroke-width="1.4"/>'+holes+mark(0,-38,2.5)+mark(0,38,2.5)+mark(-38,0,2.5)+mark(38,0,2.5)
@@ -184,8 +204,9 @@ $('orig').innerHTML='<g transform="translate(110 57)"><rect x="-80" y="-47" widt
 $('wood').innerHTML='<g transform="translate(110 57) rotate(45)"><circle r="48" fill="#f6d6a2" stroke="#b88759"/>'+[0,90,180,270].map(r=>'<rect x="34" y="-6" width="17" height="12" transform="rotate('+r+')" fill="#f2f6f6"/>').join('')+'<g transform="rotate(-45)">'+holes+'</g></g>'
 $('nylon').innerHTML='<g transform="translate(98 57)" fill="white">'+plus+'<path d="M-19 0V47H19V0 M0 -16H61V16H0" fill="none" stroke="#cb6220" stroke-width="1.3"/><g font-size="12" fill="#984214" font-weight="bold"><text x="26" y="50">19 mm</text><text x="65" y="4">16 mm</text></g></g>'
 for(let k of ['nylon','orig','wood'])$(k+'Btn').onclick=()=>{step(4,false);select(k==='wood'?'N1':'M1');$('view').scrollIntoView()}
+}
 step(0,false)
-function fail(e){console.error(e);$('notice').innerHTML='此浏览器未能启动三维显示。<a href="./DD01-N86-A4.pdf">打开图解</a>'}
+function fail(e){console.error(e);$('notice').innerHTML='此浏览器未能启动三维显示。<a href="'+(repair?'../cg/DD01-CG187-A4.pdf':'./DD01-N86-A4.pdf')+'">打开图解</a>'}
 try{
  renderer=new T.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true,preserveDrawingBuffer:true})
  renderer.setPixelRatio(Math.min(devicePixelRatio,2))
@@ -206,6 +227,13 @@ try{
   for(const p of data.glues){
     const [x,y,z]=p.size,obj=new T.Mesh(new T.BoxGeometry(x,z,y),new T.MeshBasicMaterial({color:p.medium==='ab'?0x933bb4:0x009676}))
     contacts.push([obj,p]);scene.add(obj)
+  }
+  if(repair){
+    // Two adjoining faces of the laminated plates. The geometry preserves the holes.
+    for(const [k,dx] of [['P0F',.06],['P0R',-.06]]){
+      const obj=new T.Mesh(nodes[k].geometry,new T.MeshBasicMaterial({color:0x933bb4}))
+      contacts.push([obj,{parent:k,center:[dx,0,0]}]);scene.add(obj)
+    }
   }
   if(Object.keys(nodes).length!==ids.length)throw Error('三维零件缺项')
   $('notice').hidden=true;ready=true;step(num,false);new ResizeObserver(size).observe(stage)
