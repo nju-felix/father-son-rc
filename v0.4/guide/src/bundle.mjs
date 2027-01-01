@@ -37,6 +37,7 @@ console.log(`Built ${outHtml}: ${(Buffer.byteLength(finalHtml) / 1024).toFixed(1
 // The printable lookup and the deep links use the same pairs as the viewer.
 const url='https://nju-felix.github.io/father-son-rc/guide/#step-'
 const lookup=['# DD01 纸燕 840 · 10 步极简版粘贴与固定索引',
+  '撞后可先看 [N86 可拆机头](nose/README.md)。替换 P0 时用独立胶面图，N0 与 N1 之间禁止上胶。',
   '下表为原版 X129。选用 [M143 中舱试装](mid/README.md) 时按单独的 [桥架胶面与双带图](mid/DD01-M143-A4.pdf) 操作，跳过原版带口、补片和舱底毛面。',
   '点零件名打开对应的 3D 局部。X 自翼鼻中点向后，D 从中线向外，单位 mm。左右按飞机自身区分。位置取自模型，硬件按实物复核。请勿与修订 B 的穿带和舵机装法混用。',
   '成人断电拆桨操作。先用同材边料做试件。图中两面同色表示相互贴合，涂一面还是两面依胶瓶说明。碳杆接触线在屏幕上加宽，不能当作裁切模板。']

@@ -1,5 +1,7 @@
 # DD01 · 纸燕 840
 
+**[撞后机头 N86 · 手机分解与拆换](https://nju-felix.github.io/father-son-rc/guide/nose/)**　[选购与试装说明](v0.4/guide/nose/README.md) · [A4 六片纸样与手册](v0.4/guide/nose/DD01-N86-A4.pdf) · [整机 GLB](v0.4/guide/nose/DD01-N86.glb?raw=true)。替换第 5 步的破损 P0，保留原翼和碳杆。仅地面试配，实测原架、端面和重心前不钻内孔或试飞。
+
 **[DD01 实拍照片与归档清单](photos/README.md)**　整机外观、折纸原型、材料、电装、装配与撞后检查。已归档的照片可点开查看，待补文件单列。
 
 **[第 10 步 · 重心测量与电池调整](https://nju-felix.github.io/father-son-rc/guide/cg/)**　[直接看翼底托点](https://nju-felix.github.io/father-son-rc/guide/#step-10/cg) · [3 页 A4 图解与定位纸尺](v0.4/guide/cg/DD01-CG187-A4.pdf)。全备实称 536 g，X187 为地面初调参考，实机重心待量。

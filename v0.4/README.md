@@ -1,5 +1,7 @@
 # 纸燕 840 · DD01 v0.4
 
+**[撞后机头 N86 · 手机分解与拆换](https://nju-felix.github.io/father-son-rc/guide/nose/)**　[选购与试装说明](guide/nose/README.md) · [A4 六片纸样与手册](guide/nose/DD01-N86-A4.pdf) · [整机 GLB](guide/nose/DD01-N86.glb?raw=true)。替换第 5 步的破损 P0，保留原翼和碳杆。仅地面试配，实测原架、端面和重心前不钻内孔或试飞。
+
 **[M143 中舱电池试装 · 交互 3D](https://nju-felix.github.io/father-son-rc/guide/mid/)**　[四页 A4 定位、下料与穿带](guide/mid/DD01-M143-A4.pdf) · [选装说明和复核](guide/mid/README.md)。试摆电池中心 X143，桥板双带，不开电池绑带孔。与原版 X129 穿壁带二选一，暂不放飞。
 
 **[极简版第 2 步 · 11 片木件整数下料 1:1 和打磨边](guide/DD01-wood-integer-A4.pdf)**　A4 纵向两页，3 张 100 × 50 × 3 mm 椴木板。保留第 8 刀，侧片直接锯到 20 mm 高。

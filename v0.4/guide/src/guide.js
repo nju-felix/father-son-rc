@@ -12,6 +12,8 @@ const glbBytes = Uint8Array.from(atob(GLB_B64), c => c.charCodeAt(0));
 const $ = id => document.getElementById(id);
 const joints = panel(true,(step,id)=>goToStep(+step-1,true,id))
 const showWoodSheets = setupWoodSheets();
+$('panelScroll').insertAdjacentHTML('afterbegin',
+  '<section id="noseChoice" hidden><b>撞后检修 · 可拆机头 N86</b><div>替换破损 P0 的地面试样。先查旧木片，内孔按金属架转印。以下原版步骤仍为单板。</div><a href="./nose/">分解和选购 ↗</a>　<a href="./nose/DD01-N86-A4.pdf">1∶1 纸样 ↗</a></section>');
 const midNotes = {
   2: '原版用 11 片。若试装中舱桥架，另留 4 片的材料，先看下料图。',
   7: '选中舱桥架时，跳过本页电池带口、带口补片和舱底毛面。先试摆，保留舵机过线。',
@@ -422,6 +424,7 @@ function renderUI() {
   $('servoCn').hidden = step.id !== 9;
   $('balanceGuide').hidden = step.id !== 10;
   if (step.id === 10) $('panelScroll').prepend($('balanceGuide'));
+  $('noseChoice').hidden = ![1,2,5,9,10].includes(+step.id);
   $('midChoice').hidden = !midNotes[step.id];
   $('midNote').textContent = midNotes[step.id] || '';
 
