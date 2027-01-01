@@ -1,5 +1,7 @@
 # DD01 · 纸燕 840
 
+**[DD01 实拍照片与归档清单](photos/README.md)**　整机外观、折纸原型、材料、电装、装配与撞后检查。已归档的照片可点开查看，待补文件单列。
+
 **[第 10 步 · 重心测量与电池调整](https://nju-felix.github.io/father-son-rc/guide/cg/)**　[直接看翼底托点](https://nju-felix.github.io/father-son-rc/guide/#step-10/cg) · [3 页 A4 图解与定位纸尺](v0.4/guide/cg/DD01-CG187-A4.pdf)。全备实称 536 g，X187 为地面初调参考，实机重心待量。
 
 **[第 9 步 · 中文 FS-i6X 调舵教程](https://nju-felix.github.io/father-son-rc/guide/servo-cn/)**　[四向演示与舵向判断](https://nju-felix.github.io/father-son-rc/guide/servo-cn/#p6) · [按键练习](https://nju-felix.github.io/father-son-rc/guide/servo-cn/#p8) · [14 页 A4 图解和记录表](v0.4/guide/servo-cn/DD01-FSi6X-CN.pdf)。适用两只侧卧 MG90S，先拆桨、隔离电机。已调好升降的实机先保留原设置。
@@ -112,7 +114,7 @@
 
 ## 从原作保留了什么
 
-原 SU 纪要提到 8 张照片。已按本次收到的顺序记录 [P01–P06 的观察结果](docs/prototype/README.md)，另两张待核对。上方两图均为模型渲染图，仓库尚未收录照片原文件。
+原 SU 纪要提到 8 张折纸照片。已按本次收到的顺序记录 [P01–P06 的观察结果](docs/prototype/README.md)，另两张待核对。上方两图均为模型渲染图。实拍文件状态见[照片归档](photos/README.md)。
 
 | 从照片能看到的特征 | v0.1 如何处理 | 还需确认 |
 |---|---|---|
