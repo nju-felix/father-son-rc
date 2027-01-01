@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1040" viewBox="0 0 1080 1040" lang="zh-CN">
+  <title>纸燕 840 升降副翼反弯的台面量法</title>
+  <desc>固定翼底面延长线与活动舵面最后端下表面之间的垂直高度，左右各约三毫米为估算例，未实飞验证。</desc>
+  <style>
+    text {font-family:'Noto Sans CJK SC',sans-serif;font-size:30px;fill:#163347}
+    .heavy {font-weight:700} .teal {fill:#00685f} .hot {fill:#ad4014}
+    .small {font-size:26px} .thin {stroke:#648090;stroke-width:2;fill:none}
+    .line {stroke:#163347;stroke-width:3;fill:none;stroke-linejoin:round}
+  </style>
+  <rect width="1080" height="1040" fill="white"/>
+  <text x="52" y="52" class="teal heavy small">DD01　纸燕 840　/　v0.4 十步版</text>
+  <text x="1028" y="52" class="hot heavy small" text-anchor="end">台面比对　·　非复飞设定</text>
+  <text x="52" y="123" class="heavy" style="font-size:49px">左右各上翘约 3 mm，量最后端</text>
+  <text x="52" y="171" class="small">侧视　·　机头向左　/　直尺贴固定主翼底面，向后伸到舵面下方</text>
+  <rect x="38" y="199" width="1004" height="358" rx="18" fill="#f1f7f8"/>
+  <text x="74" y="258" class="heavy">固定主翼 A</text>
+  <text x="335" y="258" text-anchor="middle" class="small">铰链</text>
+  <path d="M335 270V309 M160 270V316" class="thin"/>
+  <text x="605" y="258" class="teal heavy" text-anchor="middle">活动升降副翼</text>
+  <path d="M605 270V304" class="thin"/>
+  <path d="M78 325H335V369H78" fill="#fff" stroke="#163347" stroke-width="3"/>
+  <path d="M335 325H871.8V369H379L335 325" fill="none" stroke="#72899a" stroke-dasharray="9 8" stroke-width="2"/>
+  <g transform="translate(335 325) rotate(-2.819)">
+    <path d="M0 0H536.8V44H44Z" fill="#bcebe4" stroke="#00685f" stroke-width="3"/>
+  </g>
+  <circle cx="335" cy="325" r="7.5" fill="#00685f"/>
+  <path d="M75 369H990V409H75Z" fill="#dce6ed" stroke="#163347" stroke-width="2.6"/>
+  <path d="M78 369H990" class="line"/>
+  <path d="M110 369v16m20 -16v10m20 -10v10m20 -10v10m20 -10v10m20 -10v16m20 -16v10m20 -10v10m20 -10v10m20 -10v10m20 -10v16" class="thin"/>
+  <text x="211" y="457" class="heavy" text-anchor="middle">直尺</text>
+  <path d="M211 418V406" class="thin"/>
+  <path d="M872 342.5H954M872 369H954M918 298V332M918 380V413" stroke="#bd4815" stroke-width="3" fill="none"/>
+  <path d="M910 327L918 342.5L926 327 M910 385L918 369L926 385" fill="#bd4815"/>
+  <circle cx="872.3" cy="342.5" r="5.1" fill="#bd4815"/>
+  <text x="918" y="275" text-anchor="middle" class="hot heavy" style="font-size:36px">约 3 mm</text>
+  <path d="M335 428v40M872 428v40M335 450H504M702 450H872" class="thin"/>
+  <path d="M335 450l14 -6v12Z M872 450l-14 -6v12Z" fill="#648090"/>
+  <text x="603" y="460" text-anchor="middle" class="heavy">舵面弦长 61</text>
+  <text x="540" y="521" text-anchor="middle" class="hot heavy">量橙色间隙。别把 5 mm 的板厚算进去。</text>
+  <text x="52" y="620" class="heavy" style="font-size:34px">俯视　/　两边选同一个位置</text>
+  <text x="1028" y="620" text-anchor="end" class="small">↑ 机头方向</text>
+  <path d="M78 655V711H1002V655" fill="#f1f7f8" stroke="#537280" stroke-width="2"/>
+  <path d="M78 711H123V778H78Z M957 711H1002V778H957Z M465 711H615V778H465Z" stroke="#537280" fill="#e4ebf0" stroke-width="2"/>
+  <path d="M124.2 711H464.1V778.1H124.2Z M615.9 711H955.8V778.1H615.9Z" fill="#c6ece6" stroke="#00685f" stroke-width="2.6"/>
+  <path d="M540 646V805" stroke="#476577" stroke-width="2" stroke-dasharray="7 6"/>
+  <g text-anchor="middle">
+    <text x="294" y="692" class="small">左舵 EL</text>
+    <text x="786" y="692" class="small">右舵 ER</text>
+    <text x="540" y="754" class="small heavy" style="fill:#163347;stroke:#e4ebf0;stroke-width:8;paint-order:stroke">T0 固定</text>
+    <text x="294" y="753" class="teal heavy small">后缘中点</text>
+    <text x="786" y="753" class="teal heavy small">后缘中点</text>
+    <circle cx="294.15" cy="778" r="10" fill="#bd4815" stroke="#fff" stroke-width="2"/>
+    <circle cx="785.85" cy="778" r="10" fill="#bd4815" stroke="#fff" stroke-width="2"/>
+    <text x="540" y="838" class="heavy">橙点在活动舵面后缘中点，离各自内端 154.5 mm</text>
+  </g>
+  <path d="M52 869H1028" class="thin"/>
+  <text x="52" y="919" class="teal heavy">假设重心 X187、空速 10 m/s　·　裸翼估算，未实飞验证</text>
+  <text x="52" y="964" class="small">撞损修复前保持断电。量舵先拆桨、隔离电机，检查回中后再测。</text>
+  <text x="52" y="1004" class="small">数值为每侧后缘相对固定翼的高度。图中单位 mm，非等大纸尺。</text>
+</svg>
