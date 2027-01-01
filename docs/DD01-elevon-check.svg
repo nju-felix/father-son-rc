@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1320" viewBox="0 0 1000 1320" lang="zh-CN">
+  <title>DD01 · 松杆后单侧舵面卡在下方</title>
+  <desc>按照片 A03 的方向绘制的断电排查示意。下方黄星旁的快调器先松夹钢丝的顶丝，钢丝退出后轻试活动舵面。上方黑色摇臂和钢丝折弯靠近横杆，需从侧面查间隙。图中标出排查位置，未确认故障点。</desc>
+  <defs>
+    <style>
+      text{font-family:"Noto Sans CJK SC",sans-serif;font-size:30px;fill:#173348}
+      .b{font-weight:700}.t{fill:#006f68}.s{font-size:25px}.w{fill:white}.r{fill:#a73b13}
+      .l{fill:none;stroke:#007971;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+    </style>
+    <path id="star" d="M0 -37 12 -13 39 -8 19 11 23 37 0 25 -23 37 -19 11 -39 -8 -12 -13Z" stroke="#32485e" stroke-width="3" fill="#ffba49"/>
+    <pattern id="tape" patternUnits="userSpaceOnUse" width="6" height="6">
+      <rect width="6" height="6" fill="#d7e6e8"/><path d="M0 0H6" stroke="#9cb5bf" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="1320" fill="#fff"/>
+  <text x="46" y="56" class="b t s">DD01　/　纸燕 840　　地面检修</text>
+  <text x="954" y="56" class="s" text-anchor="end">按 A03 照片方向示意　·　未按比例</text>
+  <text x="43" y="133" class="b" style="font-size:52px">舵面卡在下方，先脱开拉杆</text>
+  <rect x="44" y="166" width="912" height="78" rx="13" fill="#ffede2"/>
+  <text x="500" y="217" text-anchor="middle" class="b r" style="font-size:33px">先拔电池、拆桨。禁止通电用手帮舵机回位。</text>
+
+  <!-- Orientation follows the photo. The leaders identify inspection points only. -->
+  <rect x="44" y="275" width="438" height="646" rx="16" fill="#f4f8fa" stroke="#c7d7dc" stroke-width="2"/>
+  <path d="M48 359 245 278H314L48 387Z" fill="#375cac"/>
+  <path d="M48 394 332 278H366L48 408Z" fill="#dc5a42"/>
+  <path d="M50 753H474V889Q474 913 456 913H67Q50 913 50 894Z" fill="#e3edf2"/>
+  <rect x="49" y="733" width="428" height="41" fill="url(#tape)"/>
+  <path d="M49 753H477" stroke="#243f50" stroke-width="4"/>
+  <use href="#star" transform="translate(332 843)"/>
+  <use href="#star" transform="translate(128 579) scale(.65)"/>
+  <path d="M88 400H473" stroke="#aabec8" stroke-width="31"/>
+  <path d="M88 400H473" stroke="#485d68" stroke-width="12"/>
+  <rect x="264" y="446" width="130" height="90" rx="9" fill="#263f4b"/>
+  <rect x="292" y="423" width="77" height="134" fill="url(#tape)" opacity=".88"/>
+  <rect x="230" y="457" width="38" height="31" rx="5" fill="#b08544"/>
+  <path d="M228 476V428" stroke="#101c25" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="228" cy="476" r="6" fill="#dde1de"/>
+  <path d="M214 411V428H228L208 858" fill="none" stroke="#293d49" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="176" y="794" width="43" height="62" rx="6" fill="white" stroke="#8da6b0" stroke-width="3"/>
+  <path d="M164 822H248" stroke="#4b4840" stroke-width="10"/>
+  <rect x="192" y="808" width="46" height="28" rx="6" fill="#e8af4b" stroke="#876126" stroke-width="3"/>
+  <path d="M240 813H248V831H240" fill="#765534"/>
+  <circle cx="214" cy="824" r="56" class="l"/>
+  <path d="M257 787H516V697H546" class="l"/>
+  <circle cx="223" cy="441" r="58" class="l"/>
+  <path d="M281 441H451V326H546" class="l"/>
+  <g class="s">
+    <text x="301" y="373" class="s">横向碳杆</text>
+    <text x="306" y="598" class="s">舵机</text>
+    <text x="248" y="657" class="s">钢丝拉杆</text>
+    <text x="281" y="716" class="s">胶带铰链</text>
+    <text x="75" y="896" class="s b">活动舵面</text>
+  </g>
+
+  <circle cx="580" cy="326" r="32" fill="#007971"/>
+  <text x="580" y="337" text-anchor="middle" class="w b">2</text>
+  <text x="628" y="337" class="b t" style="font-size:34px">再查黑色摇臂</text>
+  <text x="553" y="402">从翼尖方向平视，看钢丝</text>
+  <text x="553" y="448">折弯处和黑臂有没有刮到</text>
+  <text x="553" y="494">横杆、胶带或舵机外壳。</text>
+  <text x="553" y="555" class="r b">别硬扭摇臂，也别剪钢丝。</text>
+  <path d="M552 605H952" stroke="#c9d9de" stroke-width="2"/>
+  <circle cx="580" cy="697" r="32" fill="#007971"/>
+  <text x="580" y="708" text-anchor="middle" class="w b">1</text>
+  <text x="628" y="708" class="b t" style="font-size:34px">先找黄星旁的金属头</text>
+  <text x="553" y="771">这是快调器。先在钢丝上</text>
+  <text x="553" y="815">标好原位，只松夹钢丝的</text>
+  <text x="553" y="859">顶丝，退出钢丝。别拆白色</text>
+  <text x="553" y="903">舵角，也别拧掉防脱件。</text>
+  <rect x="44" y="967" width="912" height="275" rx="16" fill="#eaf6f3"/>
+  <text x="76" y="1026" class="b t" style="font-size:35px">断电、拉杆脱开后，轻抬和轻压舵面后缘</text>
+  <text x="76" y="1090" class="b">仍然卡</text>
+  <text x="221" y="1090">查两端蹭板、铰链胶带、下偏时斜边相顶。</text>
+  <text x="76" y="1146" class="b">很顺滑</text>
+  <text x="221" y="1146">检查快调器转动，再做隔离电机的空载测试。</text>
+  <text x="76" y="1203" class="t">判断手感是否轻顺。拉杆脱开后，舵面无需自己弹起。</text>
+  <text x="500" y="1291" text-anchor="middle" class="s">圈出的是待查位置。静态照片无法确认碰擦或内部齿轮损伤。</text>
+</svg>
