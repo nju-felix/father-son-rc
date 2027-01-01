@@ -50,6 +50,14 @@ with sync_playwright() as pw:
         snap(p,'page'+str(width))
         p.click('#example')
         assert '3.36' in p.inner_text('#advice') and '1.49' in p.inner_text('#ratio')
+        for _ in range(2):
+            p.click('#alarmMass')
+            assert p.input_value('#mass')=='565.6' and p.input_value('#read')==''
+            p.click('#example')
+            assert '3.41' in p.inner_text('#advice') and '1.47' in p.inner_text('#ratio')
+        p.click('#baseMass')
+        assert p.input_value('#mass')=='557' and p.input_value('#read')==''
+        p.click('#example')
         p.fill('#mass','536')
         assert '3.23' in p.inner_text('#advice')
         p.fill('#pack','540')

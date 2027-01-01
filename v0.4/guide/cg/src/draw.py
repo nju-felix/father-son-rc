@@ -19,6 +19,7 @@ assert meta['parts']['B0']['bounds'][1][0]==314
 assert 20+(187-45)*284/268 > 120+14
 assert meta['parts']['T0']['bounds'][1][0]-cg==338
 assert round(5*165.8/557,2)==1.49 and round(557/165.8,2)==3.36
+assert round(5*165.8/(557+8.6),2)==1.47
 u=72/25.4
 def pt(x,y):return x*u,y*u
 def col(c):return [int(c[i:i+2],16)/255 for i in [0,2,4]] if c else None
@@ -63,7 +64,7 @@ def page(no,title,sub):
  p=pdf.new_page(width=W*u,height=H*u)
  for i,fnt in enumerate(fonts):p.insert_font(fontname=['regular','bold'][i],fontbuffer=fnt.buffer)
  txt(12,13,'DD01   /   纸燕 840     ·     v0.4  十步版',3.9,teal,1)
- end(W-12,13,'全备 557 g      /      单位 mm       0%d   /   03'%no,3.65,slate)
+ end(W-12,13,'未装报警器 557 g      /      单位 mm       0%d   /   03'%no,3.65,slate)
  ln(12,16,W-12,16,gray)
  txt(12,27.7,title,7.45,navy,1, W-24)
  txt(12,36,sub,4.05,slate,0,W-24)
@@ -195,9 +196,9 @@ def pose(x,y,ang,direction,title,desc,sug):
 pose(12,140,-9,1,'机头下沉','重心在参考线前','电池往机尾移')
 pose(75,140,0,0,'基本水平','重心接近参考线','先不移动')
 pose(138,140,9,-1,'机尾下沉','重心在参考线后','电池往机头移')
-txt(12,212,'电池移 5 mm，重心同向移约 1.49 mm',5,teal,1)
-txt(12,220,'按全备 557 g、电池 165.8 g 估算。只动电池时，重心每修正 1 mm，电池约需移动 3.36 mm。',3.81,ink,0,186)
-txt(12,227,'例如，实测 X188，比参考线靠后 1 mm。先向机头移电池约 3 mm，重新绑好、合盖再测。',3.9)
+txt(12,212,'未装报警器时，电池移 5 mm，重心同向移约 1.49 mm',5,teal,1)
+txt(12,220,'电池 165.8 g。未装报警器 557 g，重心每修正 1 mm，电池约移 3.36 mm。',3.81,ink,0,186)
+txt(12,227,'加报警器 8.6 g 后估计 565.6 g，电池移 5 mm 时重心约移 1.47 mm。装好后重新称量和找平。',3.9)
 box(12,233,186,22,warm)
 txt(16,241,'空间不够就停。不要硬挤电调和电线，或让任一绑带滑到电池边缘。',4.06,red,1,178)
 txt(16,249,'不靠舵面微调掩盖重心问题。检查重心后，拆桨复核舵向。从机尾看，右打应右上左下。',3.78,ink,0,178)
@@ -258,7 +259,7 @@ mid(m,185,'中线',3.4,teal)
 ln(m-120,bottom,m+120,bottom,blue,.48)
 mid(m,194.1,'整条蓝边贴下横碳杆 RB 的前侧   /   X324.5   /   机尾方向',4.3,blue)
 mid(m,201,'仅供原版十步方案辅助定位。若纸桥碰到腹脊或纸张翘起，改用第 1 页的量法。',3.6,slate)
-pdf.set_metadata(dict(title='DD01 纸燕 840 · 重心定位、测量与调节',subject='全备 557 g · X187 断电地检参考'))
+pdf.set_metadata(dict(title='DD01 纸燕 840 · 重心定位、测量与调节',subject='未装报警器 557 g · X187 断电地检参考'))
 pdf.set_toc([[1,k,i+1] for i,k in enumerate(['找到两个翼底托点','测平衡与调电池','A4 横向 1∶1 定位纸尺'])])
 out=root/'DD01-CG187-A4.pdf'
 pdf.save(out,garbage=4,deflate=True)

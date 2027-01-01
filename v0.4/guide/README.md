@@ -1,10 +1,10 @@
 # DD01 纸燕 840 · 10 步交互 3D 装机教学（极简实战版）
 
-**[实机双层防火墙 · 3D 分层复核](https://nju-felix.github.io/father-son-rc/guide/repair/)**　[实装清单](repair/DD01-557.csv) · [重心定位与换算](https://nju-felix.github.io/father-son-rc/guide/cg/)。两层粘合共 6 mm，十字架螺栓贯穿两层。修后全备 557 g，实测重心待补。
+**[实机双层防火墙 · 3D 分层复核](https://nju-felix.github.io/father-son-rc/guide/repair/)**　[实装清单](repair/DD01-557.csv) · [重心定位与换算](https://nju-felix.github.io/father-son-rc/guide/cg/)。两层粘合共 6 mm，十字架螺栓贯穿两层。未装报警器实称 557 g，加入 8.6 g 报警器后估计 565.6 g，实测重心待补。
 
 **[备选机头 N86 · 手机分解与拆换](https://nju-felix.github.io/father-son-rc/guide/nose/)**　[选购与试装说明](nose/README.md) · [A4 六片纸样与手册](nose/DD01-N86-A4.pdf) · [整机 GLB](nose/DD01-N86.glb?raw=true)。替换第 5 步的破损 P0，保留原翼和碳杆。仅地面试配，实测原架、端面和重心前不钻内孔或试飞。
 
-**[第 10 步 · 重心测量与电池调整](https://nju-felix.github.io/father-son-rc/guide/cg/)**　[直接看翼底托点](https://nju-felix.github.io/father-son-rc/guide/#step-10/cg) · [3 页 A4 图解与定位纸尺](cg/DD01-CG187-A4.pdf)。修后全备实称 557 g，X187 为地面初调参考，实机重心待量。
+**[第 10 步 · 重心测量与电池调整](https://nju-felix.github.io/father-son-rc/guide/cg/)**　[直接看翼底托点](https://nju-felix.github.io/father-son-rc/guide/#step-10/cg) · [3 页 A4 图解与定位纸尺](cg/DD01-CG187-A4.pdf)。修后未装报警器实称 557 g，X187 为地面初调参考，实机重心待量。
 
 **[第 9 步 · 中文 FS-i6X 调舵教程](https://nju-felix.github.io/father-son-rc/guide/servo-cn/)**　[四向演示与舵向判断](https://nju-felix.github.io/father-son-rc/guide/servo-cn/#p6) · [按键练习](https://nju-felix.github.io/father-son-rc/guide/servo-cn/#p8) · [14 页 A4 图解和记录表](servo-cn/DD01-FSi6X-CN.pdf)。适用两只侧卧 MG90S，先拆桨、隔离电机。已调好升降的实机先保留原设置。
 
@@ -31,7 +31,7 @@
 3. **电池绑带不绕滑靴底、主翼不开孔**：仓底贴背胶魔术贴 ＋ 2 道普通 200 mm 魔术绑带从左右舱壁 `SL`/`SR` 底边 `X120`、`X166` 扁口锚固（口上方外侧贴 20 mm 纤维胶带防撕裂），不磨地、不勒弯腹脊，仓内净高多出 3 mm 给 XT60。
 4. **方式 A 舵机侧卧平贴（零木座、零开孔、可无损拆换）**：`MG90S` 宽面朝下侧卧于 `X359`（输出轴朝翼尖、竖直单臂对准 `|Y|223.5` 舵角连杆），先缠 1 圈美纹纸胶带作保护隔离层，泡沫胶直贴裸翼，固化后顺前后方向（沿 X 轴、避开转轴）跨压 `55×20 mm` 纤维胶带。
 5. **1 分钟极简胶带翻盖**：左侧整条 `275×20 mm` 纤维胶带当柔性铰链，右侧透明胶带打底 ＋ 2 条带折耳可揭胶带封口；斜后盖 `C` 用 2 条可揭胶带固定不胶死。
-6. **10 步渐进式 3D 联动教学**：点到哪一步，3D 模型自动逐步拼装、高亮本步新装部件、镜头自动推近最佳观察角，支持一键「分解」「透视」「开盖」「重心（修后全备实称 557 g，参考线 X187）」「全机」与进度自动勾选保存。
+6. **10 步渐进式 3D 联动教学**：点到哪一步，3D 模型自动逐步拼装、高亮本步新装部件、镜头自动推近最佳观察角，支持一键「分解」「透视」「开盖」「重心（修后未装报警器实称 557 g，参考线 X187）」「全机」与进度自动勾选保存。
 
 ## 本地复现
 

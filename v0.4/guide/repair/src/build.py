@@ -56,5 +56,5 @@ for k,p in parts.items():
 (out/'DD01-557.glb').write_bytes(scene.export(file_type='glb'))
 (src/'data.json').write_text(json.dumps(dict(repair=True,parts=parts,newids=ids,glues=glues),ensure_ascii=False,indent=1)+'\n')
 with (out/'DD01-557.csv').open('w',encoding='utf-8-sig') as f:
-    csv.writer(f,lineterminator='\n').writerows([['编号','中文名称','X Y Z 下限 mm','X Y Z 上限 mm','尺寸与依据','安装与复核'],['AUW','修后全备','','','实测 557 g，撞前 536 g','整机净增 21 g，含电池、桨、桨夹和全部飞行件'],['P0','双层防火墙','','','机主确认总厚 6 mm，两板粘合','金属架外螺栓贯穿两层。以下位置均为参考，未经实测']]+[[k,p['name'],*[' / '.join(map(str,b)) for b in p['bounds']],p['dim'],p['how']] for k in ids+list(k for k in parts if k not in ids) for p in [parts[k]]])
+    csv.writer(f,lineterminator='\n').writerows([['编号','中文名称','X Y Z 下限 mm','X Y Z 上限 mm','尺寸与依据','安装与复核'],['AUW','修后全备','','','实测 557 g，撞前 536 g','含电池、桨及桨夹，未装报警器'],['BB','低压报警器','','','单独实测 8.6 g','位置待定，未计入 557 g'],['AUW+BB','仅加报警器','','','合计估算 565.6 g','未计新增固定件和延长线，固定后复称'],['P0','双层防火墙','','','机主确认总厚 6 mm，两板粘合','金属架外螺栓贯穿两层。以下位置均为参考，未经实测']]+[[k,p['name'],*[' / '.join(map(str,b)) for b in p['bounds']],p['dim'],p['how']] for k in ids+list(k for k in parts if k not in ids) for p in [parts[k]]])
 print('Laminated stack checked. Parts:',len(parts))

@@ -14,7 +14,7 @@
 <header><nav><b>DD01 纸燕 840　/　v0.4</b><a href="../#step-10/cg">看整机 3D ↗</a></nav></header>
 <main>
 <section><h1>从主翼前端往后量 187 mm</h1>
-<p>双层防火墙共 <b>6 mm</b>，修后全备实称 <b>557 g</b>，比撞前重 21 g。先找翼底的两个托点，距中心线左右各 <b>100 mm</b>。187 是十步版的地面初调参考，实际平衡点要量。</p>
+<p>双层防火墙共 <b>6 mm</b>，未装报警器时实称 <b>557 g</b>，比撞前重 21 g。先找翼底的两个托点，距中心线左右各 <b>100 mm</b>。187 是十步版的地面初调参考，实际平衡点要量。</p>
 <div class="row"><a class="btn" href="DD01-CG187-A4.pdf">A4 图解与纸尺</a><a href="#how">怎么托平</a><a href="#calc">算电池位移</a><a href="./lateral/">左右歪怎么查 ↗</a></div>
 <p class="note">纸尺在第 3 页。横向 100% 打印，实量横竖标尺都为 50 mm 才用。图片可点开放大。</p></section>
 <section class="gallery"><a href="points.png"><img src="points.png" alt="机头朝上，翼底横碳杆中心向前 139，左右各离中线 100，单位 mm。"><figcaption>01　定位图　·　点开大图</figcaption></a></section>
@@ -24,6 +24,8 @@
 <li>用等高的两个圆头软垫从下方支承，保持腹脊、翼尖及滑靴离桌，手在旁护住。侧看固定主翼是否水平。若一头下沉，先放下飞机，<b>把两个托点一起往下沉那头移 1–2 mm</b>，电池先不动。直到能托平，重复量三次。</li></ol>
 <p class="warn">只有实际平衡点才填入下方。第一次画的 X187 是参考线，不直接当作读数。</p></section>
 <section id="calc"><h2>再调电池，向 X187 靠近</h2>
+<div class="row"><button type="button" id="baseMass">未装报警器 · 557 g</button><button type="button" id="alarmMass">装报警器 · 约 565.6 g</button></div>
+<p class="note">报警器单独实称 8.6 g。第二项只计报警器，尚未算新增固定件或延长线。装好后直接填写整机实重，不再另加报警器。切换配置后请重新托平测量。</p>
 <div class="inputs">
 <label>含电池全备重量 g<input id="mass" type="number" inputmode="decimal" step="any" min="0" value="557"></label>
 <label>电池重量 g<input id="pack" type="number" inputmode="decimal" step="any" min="0" value="165.8"></label>
@@ -60,6 +62,9 @@ function calc(){
 }
 function reset(){input.value='';calc()}
 mode.onchange=reset
+function useMass(value){g('mass').value=value;reset()}
+g('baseMass').onclick=()=>useMass(557)
+g('alarmMass').onclick=()=>useMass(565.6)
 input.oninput=calc
 g('mass').oninput=g('pack').oninput=calc
 calc()
