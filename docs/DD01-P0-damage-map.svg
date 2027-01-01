@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="940" viewBox="0 0 1080 940" lang="zh-CN">
+  <title>DD01 防火墙 P0 撞后观察 · 正反面位置对照</title>
+  <desc>按穿线孔将两张照片的方位对应。正面右边与背面左边是同一侧，边缘露出木纤维。中央四组螺母仍在。红色仅表示可见的受损区域，未判定裂纹起点。</desc>
+  <defs>
+    <style>
+      text{font-family:"Noto Sans CJK SC",sans-serif;fill:#113145;font-size:29px}
+      .title{font-size:48px;font-weight:700}.bold{font-weight:700}
+      .sub{font-size:26px;fill:#496778}.note{font-size:25px}
+      .danger{fill:#ac3c22}.cool{fill:#006e69}
+      .edge{fill:none;stroke:#9e774a;stroke-width:3;stroke-linejoin:round}
+      .rail{stroke:#8396a3;stroke-width:2;stroke-dasharray:7 7;fill:none}
+    </style>
+    <pattern id="ply" width="45" height="25" patternUnits="userSpaceOnUse">
+      <rect width="45" height="25" fill="#f7e2ba"/>
+      <path d="M0 6H45 M0 18H45" stroke="#edd3a4" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="damage" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <rect width="10" height="10" fill="#ffe1cd"/>
+      <path d="M0 0V10" stroke="#c14c2a" stroke-width="4"/>
+    </pattern>
+    <g id="board">
+      <path d="M0 0H360V360H0Z" class="rail"/>
+      <path d="M0 0H360V56L337 58L339 67L326 76L334 102L324 116L332 126L322 135L339 151L328 163L344 174L330 194L338 208L335 282L346 301L343 315L360 322V360H0Z" fill="url(#ply)" stroke="#9e774a" stroke-width="2"/>
+      <path d="M360 56V322L343 315L346 301L335 282L338 208L330 194L344 174L328 163L339 151L322 135L332 126L324 116L334 102L326 76L339 67L337 58Z" fill="url(#damage)" stroke="#ac3c22" stroke-width="2"/>
+      <circle cx="56" cy="184" r="26" fill="#064b55" stroke="#fff" stroke-width="4"/>
+      <circle cx="56" cy="184" r="11" fill="#c2f7ec"/>
+    </g>
+    <g id="nut">
+      <circle r="22" fill="#f1f4f3" stroke="#627984" stroke-width="2.5"/>
+      <path d="M-16 0L-8 -14H8L16 0L8 14H-8Z" fill="#abbfc2" stroke="#364e59" stroke-width="2.2"/>
+      <circle r="7.5" fill="#506774"/>
+    </g>
+  </defs>
+  <rect width="1080" height="940" fill="#fff"/>
+  <text x="48" y="55" class="bold cool">DD01  /  P0 前防火墙</text>
+  <text x="1032" y="55" text-anchor="end" class="sub">照片方位示意 · 非尺寸图</text>
+  <text x="48" y="127" class="title">先认穿线孔，再看破损在哪一侧</text>
+  <rect x="32" y="159" width="1016" height="561" rx="23" fill="#f1f6f7"/>
+  <g text-anchor="middle">
+    <text x="278" y="213" class="bold">D03　正面 · 电机侧</text>
+    <text x="802" y="213" class="bold">D04　背面 · 机舱侧</text>
+  </g>
+  <g transform="translate(98 251)">
+    <use href="#board"/>
+    <path d="M63 347L100 347L112 338L125 345L175 335L246 346L254 360H63Z" fill="url(#damage)"/>
+    <path d="M104 92L256 253M104 253L256 92" stroke="#718992" stroke-width="42" stroke-linecap="round"/>
+    <g stroke-width="3" stroke="#365160" fill="#dbe4e4">
+      <circle cx="104" cy="253" r="13"/><circle cx="256" cy="253" r="13"/>
+    </g>
+    <g transform="translate(180 153)">
+      <circle cy="17" r="102" fill="#86949c" stroke="#365160" stroke-width="2"/>
+      <circle r="102" fill="#f29a32" stroke="#ae6028" stroke-width="2"/>
+      <g fill="#754723">
+        <ellipse cx="66" cy="0" rx="25" ry="19"/><ellipse cx="-66" cy="0" rx="25" ry="19"/>
+        <ellipse cx="0" cy="66" rx="19" ry="25"/><ellipse cx="0" cy="-66" rx="19" ry="25"/>
+      </g>
+      <circle r="33" fill="#ffd185"/><circle r="15" fill="#dbe4e4" stroke="#365160" stroke-width="3"/>
+    </g>
+  </g>
+  <g transform="translate(622 251)">
+    <use href="#board" transform="translate(360 0) scale(-1 1)"/>
+    <path d="M7 0H360V30L339 28L337 37L260 33L186 41L140 35L98 41L49 33L0 48Z" fill="url(#damage)"/>
+    <g stroke="#705c40" stroke-width="2" fill="none">
+      <path d="M180 64V336M50 167H270M39 39L324 300M282 69L12 320"/>
+      <circle cx="180" cy="167" r="30"/>
+    </g>
+    <use href="#nut" x="104" y="92"/><use href="#nut" x="256" y="92"/>
+    <use href="#nut" x="104" y="244"/><use href="#nut" x="256" y="244"/>
+    <path d="M304 184Q283 258 192 354" fill="none" stroke="#525e65" stroke-width="14" stroke-linecap="round"/>
+    <path d="M311 187Q293 262 211 354" fill="none" stroke="#e9b038" stroke-width="12" stroke-linecap="round"/>
+    <path d="M317 188Q307 264 229 354" fill="none" stroke="#c96651" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="danger bold" x="540" y="409">同一侧</text>
+    <path d="M462 434H618M476 423L462 434L476 445M604 423L618 434L604 445" stroke="#ac3c22" stroke-width="3" fill="none"/>
+    <text x="278" y="661" class="cool bold">孔在左 · 主要缺口在右</text>
+    <text x="802" y="661" class="cool bold">孔在右 · 主要缺口在左</text>
+    <text x="540" y="699" class="sub">背面按板边转正。图中左右均按看图方向。</text>
+  </g>
+  <rect x="52" y="751" width="31" height="31" rx="3" fill="url(#damage)" stroke="#c14c2a"/>
+  <text x="100" y="777" class="bold danger">缺口、露纤维或疑似表层剥离的区域</text>
+  <text x="52" y="826" class="note">四组螺母仍在。背面的黑色十字与斜线可见于安装前的定位标记。</text>
+  <text x="52" y="867" class="note">断口轮廓为示意，无法据此确定起裂点、撞击方向或分离先后。</text>
+  <text x="52" y="909" class="note bold">保持断电，保留断口。破损木板退出使用，检查相邻木片与碳杆接头。</text>
+</svg>
