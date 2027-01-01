@@ -1,5 +1,7 @@
 # 纸燕 840 · 十步版第 10 步重心测量
 
+[横向平衡复测 · 三点支撑与左右换秤](https://nju-felix.github.io/father-son-rc/guide/cg/lateral/) · [支撑示意图](lateral/support.svg)。X187 两点用于前后平衡，左右另测。
+
 [翼底 3D](https://nju-felix.github.io/father-son-rc/guide/#step-10/cg) · [手机图解与换算](https://nju-felix.github.io/father-son-rc/guide/cg/) · [A4 两页图解和一页纸尺](DD01-CG187-A4.pdf)
 
 - **实测**　[修后全备 557 g](../../../docs/log.md)，含电池、桨、桨夹与全部飞行件。撞前 536 g。电池参考同批实称 165.8 g。更换电池、增减附件或挪动配重后重新测量。

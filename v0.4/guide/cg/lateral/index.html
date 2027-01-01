@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DD01 · 左右平衡复测</title>
+<style>
+*{box-sizing:border-box}body{background:#eaf2f3;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#163849;margin:0}
+header{background:#113345}nav,main{max-width:740px;margin:auto;padding:14px}nav{color:white;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}a{color:#006a64;font-weight:bold}nav a{color:#b9f2e9}
+section{background:white;margin:0 auto 14px;padding:18px;border-radius:16px}h1,h2,p{margin:0 0 10px}h1{font-size:24px}h2{font-size:19px;color:#00645e}img{max-width:100%;display:block}ol{padding-left:22px}li{margin:.6em 0}.note{font-size:14px;color:#496477}
+.warn{padding:12px;border-left:4px solid #d86a23;background:#fff2df;color:#7a3909}table{width:100%;table-layout:fixed;text-align:center}th,td{padding:4px}th:first-child{width:58px}input,button{font:inherit;font-weight:550;border:1px solid #a4bbbf;border-radius:8px;padding:8px;background:white;color:#12414c;width:100%;min-width:0}
+button{background:#066b65;color:white;cursor:pointer;width:auto;padding:9px 16px}output{display:block;padding:12px;background:#e0f5f0;margin:14px 0;border-radius:10px;color:#095853;font-weight:600}
+</style></head>
+<body><header><nav><b>DD01　/　纸燕 840</b><a href="../">前后重心 ↗</a></nav></header>
+<main><section><h1>左翼低，先查支撑，再称左右</h1>
+<p>滑靴底面有胶带和接缝，靠桌面的角度不能判定哪边重。先把报警器从翼尖拿开。下图用一台秤轮流测两边。</p>
+<a href="support.svg"><img src="support.svg" alt="三个支点，前点在机身中心线上，后两点在下横杆前26毫米，左右各离中线150毫米。点开大图"></a>
+<p class="note">点击放大。图为建议的地检支点，单位 mm。前后重心用的 X187 两个加号不参与这次测量。</p>
+<a href="#readings">填左右读数 ↓</a></section>
+<section><h2>一台厨房秤，三轮换边测量</h2>
+<ol><li>用水平硬桌。拔主电、报警器和平衡插头。电池按实际位置绑好，合盖，收起散线。卸桨并在原位固定等重假件。报警器先放机舱中线附近临时固定，或取下单独测一组。每轮配置保持一致。</li>
+<li>机头朝前，站在机尾。主翼窄端中央是 X0。前支点放在 X70 的滑靴正中，用固定在稳固底座上的窄圆顶软垫，沿中线承托。左右两个后支点在 X300，距中线各 150，避开斜杆和接缝。按原图下横杆轴线 X326 可往前量 26。贴美纹纸作记号，无须钻孔。</li>
+<li>左边放秤，右边放与秤面等高的硬垫。两边顶上用相同、稳定的软头支撑，接触面约 20 mm，避免压伤 PP。调前支点让主翼水平。按原图，左右翼底比滑靴底高约 74，按实物调整。仅三处接触，不能让滑靴其余部分、桨轴或翼尖碰桌。支撑不稳就停。</li>
+<li>先把支撑物放到秤上再清零。平放飞机，手在旁保护，读数时不碰。记左值。拿起飞机，把秤和等高垫换边，重新清零、放回原标记，记右值。两值相加小于总重很正常，前支点也分担重量。</li>
+<li>重复三轮，其中一轮将飞机和支撑布置一起在桌上转 180°，按飞机自身左右记录。如果偏差跟桌子走，检查桌面、垫高和滑靴接触点。前支点必须对准真正的中线。</li></ol>
+</section>
+<section id="readings"><h2>看读数是否稳定偏向同一侧</h2>
+<p class="note">填写秤的净读数，单位 g。仅用于上图左右各 150 mm 的布置。</p>
+<table><thead><tr><th>轮次</th><th>左翼</th><th>右翼</th></tr></thead><tbody id="rows"></tbody></table>
+<output id="res" aria-live="polite"></output><button id="reset">清空读数</button>
+<p class="note">秤的分度、支点偏移和翼面变形都会影响结果。读数差和重复误差接近时先复测。这里显示的是支反力差，不能直接当作需加的配重克数。</p></section>
+<section><h2>8.6 g 的报警器有什么影响？</h2>
+<p>报警器同样重，放得越远，作用越大。假设从机身中线移到机右 300 mm，横向力矩增加 2,580 g·mm，相当于将 165.8 g 的电池向右挪约 15.6 mm。这个距离是例子，不能从一张斜拍照片精确量出，也不建议这样挤电池。</p>
+<p>如果稳定左重，先查电池是否居中、左侧线束和胶带、两边维修用胶。保持两条绑带有效，移动已有物件后重测。报警器如需随飞，优先在舱内让平衡线自然够到，固定防脱，避免夹线，不堵蜂鸣孔。固定后再查前后重心。</p>
+<p class="warn">不要在翼尖搁着报警器放飞。撞后还需检查两翼扭曲、舵面回中和反弯是否对称、机头木接头、桨夹与轴。掉桨原因未查清前停飞。</p>
+<a href="../#calc">复核前后重心</a>　<a href="../../repair/">看修后机头</a>
+</section></main>
+<script>
+const fields=[],result=document.getElementById('res')
+for(let j=1;j<=3;j++){
+ const row=document.getElementById('rows').insertRow()
+ row.insertCell().textContent=j
+ for(const side of ['左','右']){
+  let f=document.createElement('input')
+  f.type='number';f.min='0';f.step='any';f.inputMode='decimal';f.placeholder='克'
+  f.setAttribute('aria-label','第'+j+'轮'+side+'翼克数')
+  row.insertCell().appendChild(f);fields.push(f);f.oninput=calc
+ }
+}
+function calc(){
+ const values=fields.map(f=>f.valueAsNumber)
+ if(values.some(x=>x<=0||x>=600)){result.textContent='请检查去皮、单位和支撑。每侧应有正读数且小于全机重量。';return}
+ if(values.some(x=>!Number.isFinite(x))){result.textContent='请填三组左右读数。每轮测量都要放回相同的支点。';return}
+ const a=[0,2,4].map(i=>values[i]-values[i+1])
+ const avg=a.reduce((m,d)=>m+d,0)/3
+ const stable=a.every(d=>d>0)||a.every(d=>d<0)
+ const scatter=Math.max(...a)-Math.min(...a)
+ const d='平均左减右 '+avg.toFixed(1)+' g，三轮差值的最大波动 '+scatter.toFixed(1)+' g。'
+ result.textContent=d+(!stable||Math.abs(avg)<=scatter||Math.abs(avg)<.05?'未能可靠分辨哪侧重，暂不配重。':'三轮均为'+(avg>0?'左':'右')+'侧读数较大。若差值也明显超过秤误差，请复查中线支点和机舱物件，再测一次。')
+}
+document.getElementById('reset').onclick=()=>{fields.forEach(f=>f.value='');calc()}
+calc()
+</script></body></html>
