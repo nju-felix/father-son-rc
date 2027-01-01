@@ -14,36 +14,43 @@
 <header><nav><b>DD01 纸燕 840　/　v0.4</b><a href="../#step-10/cg">看整机 3D ↗</a></nav></header>
 <main>
 <section><h1>从主翼前端往后量 187 mm</h1>
-<p>全备实称 <b>536 g</b>。先找翼底的两个托点，距中心线左右各 <b>100 mm</b>。187 是十步版的地面初调参考，实际平衡点要量。</p>
+<p>双层防火墙共 <b>6 mm</b>，修后全备实称 <b>557 g</b>，比撞前重 21 g。先找翼底的两个托点，距中心线左右各 <b>100 mm</b>。187 是十步版的地面初调参考，实际平衡点要量。</p>
 <div class="row"><a class="btn" href="DD01-CG187-A4.pdf">A4 图解与纸尺</a><a href="#how">怎么托平</a><a href="#calc">算电池位移</a></div>
 <p class="note">纸尺在第 3 页。横向 100% 打印，实量横竖标尺都为 50 mm 才用。图片可点开放大。</p></section>
 <section class="gallery"><a href="points.png"><img src="points.png" alt="机头朝上，翼底横碳杆中心向前 139，左右各离中线 100，单位 mm。"><figcaption>01　定位图　·　点开大图</figcaption></a></section>
 <section id="how"><h2>先移动托点，测出真实位置</h2>
 <ol><li><b>拔开主电源和报警器。</b>电池和全部配件保持飞行位置，绑牢并合盖。拆下桨等任何零件都要用同质量假件在原位置补足力矩。</li>
-<li>主翼 PP 窄前端中点为 X0。按图纸，P0 防火墙靠机尾的面与这里齐平。避开你移动过的底板。用直角尺平行中线量到 X187，画垂直于中线的横线。下横碳杆 RB 若在 X326，也可从杆中心往前量 139。</li>
+<li>主翼 PP 窄前端中点为 X0。加厚的防火墙和前移的底板均不用作零点。用直角尺平行中线量到 X187，画垂直于中线的横线。下横碳杆 RB 若在 X326，也可从杆中心往前量 139。</li>
 <li>用等高的两个圆头软垫从下方支承，保持腹脊、翼尖及滑靴离桌，手在旁护住。侧看固定主翼是否水平。若一头下沉，先放下飞机，<b>把两个托点一起往下沉那头移 1–2 mm</b>，电池先不动。直到能托平，重复量三次。</li></ol>
 <p class="warn">只有实际平衡点才填入下方。第一次画的 X187 是参考线，不直接当作读数。</p></section>
 <section id="calc"><h2>再调电池，向 X187 靠近</h2>
 <div class="inputs">
+<label>含电池全备重量 g<input id="mass" type="number" inputmode="decimal" step="any" min="0" value="557"></label>
+<label>电池重量 g<input id="pack" type="number" inputmode="decimal" step="any" min="0" value="165.8"></label>
 <label>从哪里量到托平处<select id="mode"><option value="nose">从主翼窄前端往后</option><option value="spar">从 RB 中心往前</option><option value="tail">从 T0 固定后缘往前</option></select></label>
 <label>读数 mm<input type="number" inputmode="decimal" step="any" min="0" max="525" id="read" placeholder="填实测值"></label></div>
-<output id="advice" class="answer" aria-live="polite">输入平衡时量到的距离。按 536 g 全机、165.8 g 电池估算。</output>
+<output id="advice" class="answer" aria-live="polite">请填实际托平时的读数。电池重量默认用同批实称 165.8 g。</output>
 <div class="row"><button id="example">试算 X188</button><button id="clear">清空读数</button></div>
-<p class="note">全程保持断电。只移动电池，重心改变量约为电池位移 × 0.309。每次只小移，绑紧、合盖后重新测量。若双带无法完整压住电池、前端会碰电调或电线被挤住，停止移动。</p></section>
+<p class="note"><span id="ratio"></span>全程保持断电。每次只小移，绑紧、合盖后重新测量。若双带无法完整压住电池、前端会碰电调或电线被挤住，停止移动。</p></section>
 <section class="gallery"><a href="balance.png"><img src="balance.png" alt="托住 X187 判断，机头下沉往尾移电池，机尾下沉往前移电池。"><figcaption>02　如何判断方向　·　点开大图</figcaption></a></section>
-<section><h2>初调之后</h2><p>记录最终全备重心、左右平衡及电池位置。纸燕是飞翼，机尾重可能使俯仰过于敏感，机头过重会增加抬头负担。X187 来自十步版 X187.4 取整，实际可飞范围尚未验证。</p><p><strong>之前反馈右打时舵面反向，务必在拆桨后再查。</strong> 从机尾看，右打时右后缘升、左后缘降，后拉时两边同时升。未通过前不放飞。</p>
-<a href="../servo-cn/#p6">打开四向调舵演示</a>　<a href="../#step-10/cg">回第 10 步</a></section>
+<section><h2>初调之后</h2><p>记录最终全备重心、左右平衡及电池位置。纸燕是飞翼，机尾重可能使俯仰过于敏感，机头过重会增加抬头负担。X187 来自十步版 X187.4 取整，实际可飞范围尚未验证。</p><p><strong>撞后先查木接头、螺栓、桨夹和轴，疑似掉桨原因未查清前停飞。此前右打曾反向，拆桨复查。</strong> 从机尾看，右打时右后缘升、左后缘降，后拉时两边同时升。未通过前不放飞。</p>
+<a href="../repair/">查看双层机头 ↗</a>　<a href="../servo-cn/#p6">打开四向调舵演示</a>　<a href="../#step-10/cg">回第 10 步</a></section>
 </main>
 <script>
 const g=id=>document.getElementById(id)
 const mode=g('mode'), input=g('read'), advice=g('advice')
 const fmt=v=>String(Number(v.toFixed(2)))
 function calc(){
- const d=input.valueAsNumber
- if(!Number.isFinite(d)){advice.textContent='输入平衡时量到的距离。按 536 g 全机、165.8 g 电池估算。';return}
+ const d=input.valueAsNumber, mass=g('mass').valueAsNumber, pack=g('pack').valueAsNumber
+ if(!Number.isFinite(mass)||!Number.isFinite(pack)||pack<=0||mass<=pack){
+  g('ratio').textContent=''
+  advice.textContent='核对重量。电池应大于零，全备重量含电池且应大于电池重量。';return
+ }
+ g('ratio').textContent='按上面两项重量，电池移 5 mm，重心同向约移 '+fmt(5*pack/mass)+' mm。'
+ if(!Number.isFinite(d)){advice.textContent='请填实际托平时的读数。电池重量默认用同批实称 165.8 g。';return}
  const x=mode.value==='nose'?d:mode.value==='spar'?326-d:525-d
  if(d<0||x<=0||x>=525){advice.textContent='超出测量范围。请核对单位、测量基准和方向。';return}
- const dx=Number((187-x).toFixed(3)), dist=Math.abs(dx*536/165.8)
+ const dx=Number((187-x).toFixed(3)), dist=Math.abs(dx*mass/pack)
  const pos='实测换算 X'+fmt(x)+' mm。'
  if(Math.abs(dx)<.0001){advice.textContent=pos+'接近初调参考线，先不移电池。重新绑紧合盖再核实。';return}
  if(Math.abs(dx)<1){advice.textContent=pos+'与参考线相差不到 1 mm。先复测，不必追逐小数。';return}
@@ -54,6 +61,8 @@ function calc(){
 function reset(){input.value='';calc()}
 mode.onchange=reset
 input.oninput=calc
+g('mass').oninput=g('pack').oninput=calc
+calc()
 g('clear').onclick=reset
 g('example').onclick=()=>{mode.value='nose';input.value='188';calc();advice.textContent='示例 · '+advice.textContent}
 </script></body></html>
