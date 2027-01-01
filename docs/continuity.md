@@ -2,6 +2,10 @@
 
 ## 在新对话中从这里继续
 
+### 试飞撞击后暂停通电和试飞
+
+机主确认电机和 P0 防火墙一同脱落。优先检查电池安全，保留断口，按[最新试验记录](log.md)复核机头和动力件。原因与修复方式待核。先前的 536 g 是撞击前全备重量，不能用残机测量替代修复后的全备检查。
+
 ### 2026-12-31 · 重心地检定位图与纸尺
 
 [翼底托点 3D](https://nju-felix.github.io/father-son-rc/guide/#step-10/cg) · [手机换算](https://nju-felix.github.io/father-son-rc/guide/cg/) · [纸尺、几何和操作依据](../v0.4/guide/cg/README.md)
