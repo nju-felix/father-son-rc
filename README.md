@@ -1,12 +1,12 @@
 # DD01 · 纸燕 840
 
-**[实机双层防火墙 · 3D 分层复核](https://nju-felix.github.io/father-son-rc/guide/repair/)**　[实装清单](v0.4/guide/repair/DD01-557.csv) · [重心定位与换算](https://nju-felix.github.io/father-son-rc/guide/cg/)。两层粘合共 6 mm，十字架螺栓贯穿两层。未装报警器实称 557 g，加入 8.6 g 报警器后估计 565.6 g，实测重心待补。
+**[实机双层防火墙 · 3D 分层复核](https://nju-felix.github.io/father-son-rc/guide/repair/)**　[实装清单](v0.4/guide/repair/DD01-557.csv) · [重心定位与换算](https://nju-felix.github.io/father-son-rc/guide/cg/)。两层粘合共 6 mm，十字架螺栓贯穿两层。未装报警器实称 557 g，加入 8.6 g 报警器后估计 565.6 g。机主反馈修后纵向平衡点约在 X187，待按最终配置复测。
 
 **[备选机头 N86 · 手机分解与拆换](https://nju-felix.github.io/father-son-rc/guide/nose/)**　[选购与试装说明](v0.4/guide/nose/README.md) · [A4 六片纸样与手册](v0.4/guide/nose/DD01-N86-A4.pdf) · [整机 GLB](v0.4/guide/nose/DD01-N86.glb?raw=true)。替换第 5 步的破损 P0，保留原翼和碳杆。仅地面试配，实测原架、端面和重心前不钻内孔或试飞。
 
 **[DD01 实拍照片与归档清单](photos/README.md)**　整机外观、折纸原型、材料、电装、装配与撞后检查。已归档的照片可点开查看，待补文件单列。
 
-**[第 10 步 · 重心测量与电池调整](https://nju-felix.github.io/father-son-rc/guide/cg/)**　[直接看翼底托点](https://nju-felix.github.io/father-son-rc/guide/#step-10/cg) · [3 页 A4 图解与定位纸尺](v0.4/guide/cg/DD01-CG187-A4.pdf)。修后未装报警器实称 557 g，X187 为地面初调参考，实机重心待量。
+**[第 10 步 · 重心测量与电池调整](https://nju-felix.github.io/father-son-rc/guide/cg/)**　[直接看翼底托点](https://nju-felix.github.io/father-son-rc/guide/#step-10/cg) · [3 页 A4 图解与定位纸尺](v0.4/guide/cg/DD01-CG187-A4.pdf)。从主翼窄端中点向后量 187 mm。X187 是地面初调参考，机主反馈平衡点在这条线附近。
 
 **[第 9 步 · 中文 FS-i6X 调舵教程](https://nju-felix.github.io/father-son-rc/guide/servo-cn/)**　[四向演示与舵向判断](https://nju-felix.github.io/father-son-rc/guide/servo-cn/#p6) · [按键练习](https://nju-felix.github.io/father-son-rc/guide/servo-cn/#p8) · [14 页 A4 图解和记录表](v0.4/guide/servo-cn/DD01-FSi6X-CN.pdf)。适用两只侧卧 MG90S，先拆桨、隔离电机。已调好升降的实机先保留原设置。
 
@@ -14,7 +14,7 @@
 
 **[★ 推荐：10 步 3D 装机教学（手机直接看 · 极简实战版）](https://nju-felix.github.io/father-son-rc/guide/)**　[直接下载 3D 模型 DD01-Final.glb](v0.4/guide/DD01-Final.glb?raw=true) · [离线单页版](v0.4/guide/index.html?raw=true) · [说明](v0.4/guide/README.md)。保留已裁 17 件 PP，**仅切 11 块核心木件**，电池绑带穿舱壁底口（主翼不开孔、不绕滑靴底），1 分钟胶带翻盖，美纹纸直贴舵机。原方案估重约 570 g，电池试位 X129，重心估算 X187。
 
-**[未装报警器实称 557 g](docs/log.md)**，含电池、桨及桨夹。撞前 536 g，修后翼载约 17.44 g/dm²。实机重心、静拉力待测。
+**[未装报警器实称 557 g](docs/log.md)**，含电池、桨及桨夹。撞前 536 g，修后翼载约 17.44 g/dm²。静拉力待测。
 
 **[防火墙 P0 双胶分区与分解](https://nju-felix.github.io/father-son-rc/guide/#step-5/bond/P0)**　[极简版各步粘贴索引](v0.4/guide/contacts.md) · [修订 B 第 5.2 步](https://nju-felix.github.io/father-son-rc/lite/#5.2/bond/P0)。两个页面均可查材料、翻面、合拢和整机定位。请按版本选择绑带和舵机装法。
 

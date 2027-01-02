@@ -1,6 +1,6 @@
 # 纸燕 840 · DD01 v0.4
 
-**[实机双层防火墙 · 3D 分层复核](https://nju-felix.github.io/father-son-rc/guide/repair/)**　[实装清单](guide/repair/DD01-557.csv) · [重心定位与换算](https://nju-felix.github.io/father-son-rc/guide/cg/)。两层粘合共 6 mm，十字架螺栓贯穿两层。未装报警器实称 557 g，加入 8.6 g 报警器后估计 565.6 g，实测重心待补。
+**[实机双层防火墙 · 3D 分层复核](https://nju-felix.github.io/father-son-rc/guide/repair/)**　[实装清单](guide/repair/DD01-557.csv) · [重心定位与换算](https://nju-felix.github.io/father-son-rc/guide/cg/)。两层粘合共 6 mm，十字架螺栓贯穿两层。未装报警器实称 557 g，加入 8.6 g 报警器后估计 565.6 g。机主反馈修后纵向平衡点约在 X187，待按最终配置复测。
 
 **[备选机头 N86 · 手机分解与拆换](https://nju-felix.github.io/father-son-rc/guide/nose/)**　[选购与试装说明](guide/nose/README.md) · [A4 六片纸样与手册](guide/nose/DD01-N86-A4.pdf) · [整机 GLB](guide/nose/DD01-N86.glb?raw=true)。替换第 5 步的破损 P0，保留原翼和碳杆。仅地面试配，实测原架、端面和重心前不钻内孔或试飞。
 
