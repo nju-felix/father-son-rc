@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1820" viewBox="0 0 1080 1820" lang="zh-CN">
+  <title>纸燕 840 双舵中立位、快调器与升降微调</title>
+  <desc>固定翼底面延长线与活动舵面最后端下表面之间的垂直高度，左右各约三毫米为估算例，未实飞验证。</desc>
+  <style>
+    text {font-family:'Noto Sans CJK SC',sans-serif;font-size:30px;fill:#163347}
+    .heavy {font-weight:700} .teal {fill:#00685f} .hot {fill:#ad4014}
+    .small {font-size:26px} .thin {stroke:#648090;stroke-width:2;fill:none}
+    .line {stroke:#163347;stroke-width:3;fill:none;stroke-linejoin:round}
+  </style>
+  <rect width="1080" height="1820" fill="white"/>
+  <text x="52" y="52" class="teal heavy small">DD01　纸燕 840　/　v0.4 十步版</text>
+  <text x="1028" y="52" class="hot heavy small" text-anchor="end">地面初调　·　待验证</text>
+  <text x="52" y="123" class="heavy" style="font-size:49px">回中后，左右后缘各上翘约 3 mm</text>
+  <text x="52" y="171" class="small">侧视　·　机头向左　/　直尺贴固定主翼底面，向后伸到舵面下方</text>
+  <rect x="38" y="199" width="1004" height="358" rx="18" fill="#f1f7f8"/>
+  <text x="74" y="258" class="heavy">固定主翼 A</text>
+  <text x="335" y="258" text-anchor="middle" class="small">铰链</text>
+  <path d="M335 270V309 M160 270V316" class="thin"/>
+  <text x="605" y="258" class="teal heavy" text-anchor="middle">活动升降副翼</text>
+  <path d="M605 270V304" class="thin"/>
+  <path d="M78 325H335V369H78" fill="#fff" stroke="#163347" stroke-width="3"/>
+  <path d="M335 325H871.8V369H379L335 325" fill="none" stroke="#72899a" stroke-dasharray="9 8" stroke-width="2"/>
+  <g transform="translate(335 325) rotate(-2.819)">
+    <path d="M0 0H536.8V44H44Z" fill="#bcebe4" stroke="#00685f" stroke-width="3"/>
+  </g>
+  <circle cx="335" cy="325" r="7.5" fill="#00685f"/>
+  <path d="M75 369H990V409H75Z" fill="#dce6ed" stroke="#163347" stroke-width="2.6"/>
+  <path d="M78 369H990" class="line"/>
+  <path d="M110 369v16m20 -16v10m20 -10v10m20 -10v10m20 -10v10m20 -10v16m20 -16v10m20 -10v10m20 -10v10m20 -10v10m20 -10v16" class="thin"/>
+  <text x="211" y="457" class="heavy" text-anchor="middle">直尺</text>
+  <path d="M211 418V406" class="thin"/>
+  <path d="M872 342.5H954M872 369H954M918 298V332M918 380V413" stroke="#bd4815" stroke-width="3" fill="none"/>
+  <path d="M910 327L918 342.5L926 327 M910 385L918 369L926 385" fill="#bd4815"/>
+  <circle cx="872.3" cy="342.5" r="5.1" fill="#bd4815"/>
+  <text x="918" y="275" text-anchor="middle" class="hot heavy" style="font-size:36px">约 3 mm</text>
+  <path d="M335 428v40M872 428v40M335 450H504M702 450H872" class="thin"/>
+  <path d="M335 450l14 -6v12Z M872 450l-14 -6v12Z" fill="#648090"/>
+  <text x="603" y="460" text-anchor="middle" class="heavy">舵面弦长 61</text>
+  <text x="540" y="521" text-anchor="middle" class="hot heavy">用实厚 3 mm 的椴木边角料轻碰后缘下沿，别往里塞。</text>
+  <text x="52" y="620" class="heavy" style="font-size:34px">俯视　/　两边选同一个位置</text>
+  <text x="1028" y="620" text-anchor="end" class="small">↑ 机头方向</text>
+  <path d="M78 655V711H1002V655" fill="#f1f7f8" stroke="#537280" stroke-width="2"/>
+  <path d="M78 711H123V778H78Z M957 711H1002V778H957Z M465 711H615V778H465Z" stroke="#537280" fill="#e4ebf0" stroke-width="2"/>
+  <path d="M124.2 711H464.1V778.1H124.2Z M615.9 711H955.8V778.1H615.9Z" fill="#c6ece6" stroke="#00685f" stroke-width="2.6"/>
+  <path d="M540 646V805" stroke="#476577" stroke-width="2" stroke-dasharray="7 6"/>
+  <g text-anchor="middle">
+    <text x="294" y="692" class="small">左舵 EL</text>
+    <text x="786" y="692" class="small">右舵 ER</text>
+    <text x="540" y="754" class="small heavy" style="fill:#163347;stroke:#e4ebf0;stroke-width:8;paint-order:stroke">T0 固定</text>
+    <text x="294" y="753" class="teal heavy small">后缘中点</text>
+    <text x="786" y="753" class="teal heavy small">后缘中点</text>
+    <circle cx="294.15" cy="778" r="10" fill="#bd4815" stroke="#fff" stroke-width="2"/>
+    <circle cx="785.85" cy="778" r="10" fill="#bd4815" stroke="#fff" stroke-width="2"/>
+    <text x="540" y="838" class="heavy">橙点在活动舵面后缘中点，离各自内端 154.5 mm</text>
+  </g>
+  <path d="M52 872H1028" class="thin"/>
+  <text x="52" y="930" class="heavy" style="font-size:38px">调钢丝　/　先让舵机回中，再断电操作</text>
+  <rect x="38" y="956" width="1004" height="323" rx="18" fill="#f1f7f8"/>
+  <g transform="translate(56,987)">
+    <path d="M12 184H166V214H12Z" fill="white" stroke="#163347" stroke-width="3"/>
+    <path d="M166 184L411 172V202L196 213Z" fill="#bcebe4" stroke="#00685f" stroke-width="3"/>
+    <path d="M194 181L212 85H235L290 178Z" fill="#fff" stroke="#163347" stroke-width="3"/>
+    <path d="M28 111H326" stroke="#163347" stroke-width="7"/>
+    <path d="M202 91H245V131H202Z" fill="#ffdd95" stroke="#163347" stroke-width="3"/>
+    <path d="M216 91V69H231V91Z" fill="#bd4815"/>
+    <path d="M209 67H238V76H209Z" fill="#bd4815"/>
+    <path d="M223 35V60" stroke="#bd4815" stroke-width="3"/>
+    <path d="M242 114L322 90" class="thin"/>
+    <path d="M84 72V107" class="thin"/>
+    <text x="223" y="24" text-anchor="middle" class="hot heavy small">夹钢丝的顶丝</text>
+    <text x="84" y="62" text-anchor="middle" class="small">钢丝</text>
+    <text x="318" y="81" class="small">快调器</text>
+    <text x="172" y="260" class="teal small" text-anchor="middle">侧视示意　·　机头向左</text>
+    <text x="481" y="36">① 标记原位置，松开夹杆顶丝。</text>
+    <text x="481" y="96">② 托起舵面，摇臂保持中位。</text>
+    <text x="481" y="156">③ 锁紧钢丝，快调器仍能转动。</text>
+    <text x="481" y="216">④ 移走量具，重新通电复测。</text>
+  </g>
+  <text x="52" y="1344" class="heavy" style="font-size:38px">调升降　/　FS-i6X 右手控制升降时</text>
+  <rect x="38" y="1373" width="1004" height="266" rx="18" fill="#f1f7f8"/>
+  <g transform="translate(50,1380)">
+    <rect x="194" y="15" width="225" height="219" rx="31" fill="#163347"/>
+    <circle cx="317" cy="109" r="75" fill="#374f5e" stroke="#aec0c8" stroke-width="3"/>
+    <path d="M252 109H382M317 44V174" stroke="#b5c8cd" stroke-width="3"/>
+    <circle cx="317" cy="109" r="21" fill="#bcebe4"/>
+    <rect x="204" y="53" width="25" height="112" rx="10" fill="#ffb65a"/>
+    <rect x="199" y="98" width="35" height="22" rx="5" fill="#fff"/>
+    <rect x="260" y="196" width="110" height="18" rx="9" fill="#7d99a6"/>
+    <path d="M98 109H186M169 98L186 109L169 120" stroke="#ac4216" fill="none" stroke-width="4"/>
+    <text x="100" y="70" class="hot heavy small" text-anchor="middle">升降微调</text>
+    <text x="99" y="161" class="small" text-anchor="middle">竖向拨键</text>
+    <text x="475" y="55" class="heavy teal">拆桨隔离电机，先在地面认方向</text>
+    <text x="475" y="110">向自己拨一格，观察两侧后缘。</text>
+    <text x="475" y="166">同步上抬才是抬头方向，随后复原。</text>
+    <text x="475" y="222">若一上一下或只动一侧，停下排查。</text>
+  </g>
+  <text x="50" y="1696" class="heavy teal">假设重心 X187、空速 10 m/s，整机 557 g，按裸翼估算。</text>
+  <text x="50" y="1748" class="small">机翼几何取自 v0.4。中立位未实飞验证，检查回中、四向和组合行程后再评估。</text>
+  <text x="50" y="1792" class="small">调机前断电拆桨、隔离电机。图中尺寸单位 mm，按键和机构仅示意，非等大。</text>
+</svg>
